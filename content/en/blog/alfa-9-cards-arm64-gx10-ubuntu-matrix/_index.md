@@ -158,7 +158,7 @@ The following tools behave at the platform level across all 9 cards, independent
 | bettercap | ✅ | `wifi.recon` and the channel hopper work normally |
 | wifite (git 3.0.0) | ✅ | Can scan and build target lists (use the git version; the apt version conflicts with the self-built aircrack-ng) |
 | Wireshark / tshark | ✅ | Monitor capture and parsing work normally |
-| **hcxdumptool 8.x** (round 1) | ⚠️ | **Round 1: failed to arm on tested Realtek/mt76 cards except EACS on 2.4 GHz (5 GHz failed); AXM / AXML unverified on GX10 / kernel 6.17** → switch to `airodump-ng` + `aireplay-ng` |
+| **hcxdumptool** (round 2) | ✅ Passive scan (6 cards) | **Round 2: passive scan works right after re-plugging on ACM, ACHM, ACH, AX, AXER (`README.md`) and ACS (`matrix.yaml` r2)**; re-plug restores capture after multiple monitor/AP rounds. EACS, AXM, AXML unverified in round 2. Use `airodump-ng` + `aireplay-ng` for `.22000` (round 1). |
 
 ARM64 note: `aircrack-ng` must be built from source, and `wifite` is best run from the git 3.0.0 version to avoid dependency conflicts between the apt package and the self-built version.
 
@@ -166,9 +166,9 @@ ARM64 note: `aircrack-ng` must be built from source, and `wifite` is best run fr
 
 Condensing the three tables above into "pick directly by use case."
 
-| Use case | Top pick | Notes |
+| Use case | Verified options | Notes |
 |---|---|---|
-| **Authorized security testing (injection + handshake)** | **AWUS036ACH** / AWUS036EACS / AWUS036ACS / AWUS036ACHM | Six cards reach 30/30 (100%) dual-band injection in round 2 (ACH, EACS, ACS, ACHM, AX, AXER); end-to-end `.22000` corroborated on 7 cards (round 1); for authorized testing / owned networks only |
+| **Authorized security testing (injection + handshake)** | AWUS036ACH / AWUS036EACS / AWUS036ACS / AWUS036ACHM / AWUS036AX / AWUS036AXER | All six reached 30/30 (100%) dual-band injection in round 2 (ACM measured 73% / 90%); end-to-end `.22000` corroborated on 7 cards `(round 1)`; for authorized testing / owned networks only |
 | **Strongest reception / long-range monitor** | **AWUS036AXER** / AWUS036ACH | AXER scanned 63 APs + 12 clients in a single hop (round 1); ACH is dual-antenna high gain |
 | **Wi-Fi 6 + AP hotspot** | AWUS036AX / AWUS036AXER | 2x2 80 MHz, stable AP (WPA3 + HE on AX) and 30/30 dual-band injection |
 | **Wi-Fi 6E AP / general connectivity (no injection needed)** | AWUS036AXM / AWUS036AXML | 6 GHz HE20 WPA3 AP verified (6G HE80 AP starts, client not connected — unverified); monitor & injection **unverified on GX10 / kernel 6.17** |
@@ -193,7 +193,7 @@ These are the practical points common to all 9 cards when operating this batch o
 3. **BT + WiFi combo devices**: EACS and AXML both carry Bluetooth, and on re-plug they occasionally get stuck during WiFi probe and fail to create the `wlx` interface; switching to a different USB port usually fixes it.
 4. **Unlocking 5GHz TX**: before doing 5GHz injection in your own environment, set the correct regulatory domain first to unlock TX power, then set it back to the local domain after testing. This is the prerequisite for whether 5GHz transmits normally.
 5. **A handshake-capture tip**: the office often has multiple APs with the same name, so in practice it's more reliable not to lock onto a single BSSID but to capture the whole channel, using `hcxpcapngtool --all` for conversion.
-6. **hcxdumptool (round 1)**: failed to arm on tested Realtek/mt76 cards except EACS on 2.4 GHz (AXM / AXML unverified on GX10 / kernel 6.17), so switch to the aircrack-ng suite (`airodump-ng` + `aireplay-ng`) for authorized testing.
+6. **hcxdumptool (round 2)**: passive scan works right after re-plugging on **ACM, ACHM, ACH, AX, AXER** (`README.md`) and **ACS** (`matrix.yaml` r2); re-plugging restores capture after several monitor/AP rounds. **EACS, AXM, and AXML** are unverified in round 2. For `.22000` capture `(round 1)`, use `airodump-ng` + `aireplay-ng`.
 7. **ARM64 build details**: `aircrack-ng` must be built from source, and `wifite` uses the git version to bypass apt dependency conflicts.
 
 To reiterate the framing: all of the injection / deauth / handshake capabilities above were measured in Yopitek's own closed environment against our own test devices, for the purpose of validating product capability and compatibility boundaries. This article does not provide, nor recommend, performing any of the above against any third-party network.

@@ -11,7 +11,7 @@ tags:
   - Kali Linux
 hero_image: /static/img/AWUS036AXML/hero.webp
 hero_alt: "AWUS036AXML 在 Kali Linux 上怎么装？Wi-Fi 6E 监听模式与包注入教程｜Yopitek"
-seo_description: "ALFA AWUS036AXML（MT7921AUN 芯片）在 Kali Linux 上的安装教程：内置 mt7921u 驱动、kernel 版本条件、监听模式、包注入现状（stock 内核 6.17 实测未通过）与常见排错。"
+seo_description: "ALFA AWUS036AXML（MT7921AUN 芯片）在 Kali Linux 上的安装教程：内置 mt7921u 驱动、kernel 版本条件、监听与包注入现状（GX10 / kernel 6.17 上未验证）与常见排错。"
 date: "2026-08-10"
 draft: false
 showBreadcrumbs: true

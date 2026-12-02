@@ -20,7 +20,7 @@ tags:
   - wpa3-sae
   - asus-gx10
   - ubuntu-arm64
-description: "AWUS036AX（Wi-Fi 6）在 Ubuntu 24.04 ARM64 實測：免裝驅動，Monitor、2.4G 注入 96%、5G AP VHT80、WPA3-SAE、端到端 handshake（.22000）通過；不支援 IBSS / mesh。平台 ASUS GX10、RTL8832BU。"
+description: "AWUS036AX（Wi-Fi 6）在 Ubuntu 24.04 ARM64 實測：免裝驅動，第二輪 Monitor、兩頻 30/30（100%）注入、5G 80 MHz AP、WPA3+HE 與第一輪 .22000 通過；不支援 IBSS / mesh。平台 ASUS GX10、RTL8832BU。"
 faq:
   - question: "AWUS036AX 在 Ubuntu 24.04 ARM64 要裝驅動嗎？lsusb 顯示 0bda:1a2b 怎麼辦？"
     answer: "在本文測試的 kernel 6.17（ASUS GX10）上不用：RTL8832BU 由內建 rtw89_8852bu 驅動，免編譯、免 DKMS。若 lsusb 顯示 0bda:1a2b（光碟模式），執行 sudo usb_modeswitch -v 0bda -p 1a2b -K 切成 WLAN。"
@@ -125,7 +125,7 @@ iw phy $(cat /sys/class/net/$IF/phy80211/name) info | sed -n '/Supported interfa
 
 **Active monitor / IBSS / Mesh 是 N/A，不是壞掉。** 這三個模式沒有出現在第 2 節 `iw phy info` 的 supported interface modes 裡，代表 `rtw89_8852bu` 這支驅動根本沒實作。`sudo iw dev $IF set type ibss` 之類的指令會直接失敗，而且沒有解法：這不是參數或韌體能救的，要用到這三個模式就得換晶片路線（例如 MediaTek mt76 的 ACM / ACHM 在單機下可建 IBSS / mesh）。
 
-**一個平台層級的限制要先知道：hcxdumptool 在 GX10 上 `failed to arm`。** 這不是 AX 專屬問題。`hcxdumptool 8.x` 需要 active-monitor，而 GX10 內建三頻網卡，USB 卡列舉時容易被 `-I` 誤映射到內建 phy，所有受測 USB 卡在這台機器上都會 arm 失敗（唯一例外是 AWUS036EACS 在 2.4 GHz）。實務做法是**改用 aircrack-ng 套件**（airodump-ng + aireplay-ng）跑擷取，本卡注入可用，整條鏈路照樣端到端走完（見第 3 節）。
+**`hcxdumptool` 說明（第二輪）：** AWUS036AX 剛重插後被動掃描實測通過（2.4 GHz ch1／ch6 掃到 175 beacons）；同一插拔週期經過多輪監聽／AP 測試後，監聽擷取可能停止，重插即可恢復。端到端 `.22000` handshake 擷取（第一輪）則使用 **aircrack-ng 套件**（`airodump-ng` + `aireplay-ng`，見第 3 節）。
 
 **安全守則（GX10 平台共通）：** 絕對不要跑 `airmon-ng check kill`，它會關掉 NetworkManager 讓 GX10 對外斷線；操作時只動 `wlx*` 介面，不要碰內建的對外上網主線網卡。
 

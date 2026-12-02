@@ -122,7 +122,7 @@ ACH 在 GX10 的 6.17 kernel 上是真正的随插即用：`lsusb` 认到 `0bda:
 
 1. **不支持 Active monitor、Mesh（802.11s）与 Wi-Fi Direct（P2P）**：三者实测皆回 `Operation not supported (-95)`。需要这三项能力请改用 mt76 系列卡（ACM / ACHM 的 phy 有声明 mesh / P2P / active-monitor）。
 2. **5G RX 卡死（`rtw88_8812au` 已知现象）**：刚插卡时 5G monitor / injection 正常，但反复切换模式或变更 regdomain 后，5G 接收可能卡死（抓到 0 数据包），且软件无法复原，只能实体拔插或重开机。建议做 5G 测试前先拔插一次、并优先完成 5G 项目。这里也补充 5G injection 能送出的前提：默认 `country 00` 下 5G 全是 passive / no-IR（禁止 TX），定向注入根本送不出去；要设成能 TX 的法规（`iw reg set US` 可解锁 ch36 / ch149，`TW` 只放行 ch149 以上、不含 ch36），测完再设回 `TW`。而「新插卡」指的是实体拔插到 USB 重新枚举：`dmesg` 要看到 `USB disconnect` 与 `renamed from wlan0`、bus 编号改变才算数；若 5G 已卡死，aireplay 会回 `No such BSSID available`。
-3. **hcxdumptool 在本平台除 AWUS036EACS 的 2.4 GHz 外，其余卡皆 `failed to arm`**：因为它需要 active-monitor，而 rtw88 / rtw89 / mt7921u 都不支持；要截取 handshake 请改走 airodump-ng + aireplay-ng 这条路。
+3. **hcxdumptool 被动扫描（第二轮）**：AWUS036ACH 刚重插后实测通过（386 数据包／280 beacons）；同一插拔周期经过多轮监听／AP 后，重插可恢复截取。端到端 `.22000` handshake 截取（第一轮）则使用 `airodump-ng` + `aireplay-ng`。
 
 ### 工具链兼容性（Kali）
 
@@ -134,11 +134,11 @@ ACH 在 GX10 的 6.17 kernel 上是真正的随插即用：`lsusb` 认到 `0bda:
 | Wireshark / tshark | ✅ | `tshark -i $IF` 抓到 beacon（含 YUPITEK），20 packets captured |
 | kismet | ✅ 已安装 | `/usr/bin/kismet`，可当 data source 启动 |
 | bettercap | ✅ 已安装 | `/usr/bin/bettercap` |
-| hcxdumptool | ⚠️ | 已安装，但本平台 `failed to arm`（需 active-monitor，见上） |
+| hcxdumptool | ✅ | 第二轮刚重插后被动扫描通过（386 数据包／280 beacons）；多轮测试后若停滞请重插 |
 | macchanger | ✅ | GNU 1.7.0；`-r` 随机、`-p` 还原，实测正常 |
 | wifite | ❌ 未安装 | 本机无此指令，需另装（建议用 git 版，避开与自编 aircrack-ng 的 apt 依赖冲突） |
 
-结论很单纯：airmon-ng 能正确辨识并管理 ACH，一般 monitor 与截取流程走 aircrack-ng 套件（airodump-ng + aireplay-ng）最稳定；需要 active-monitor 的 hcxdumptool 在本平台无法 arm，不要卡在它身上。
+结论很单纯：`airmon-ng` 能正确辨识并管理 ACH，第二轮 `hcxdumptool` 刚重插后被动扫描可正常运作，而端到端 `.22000` 截取（第一轮）则采 `airodump-ng` + `aireplay-ng`。
 
 ## 5. 适用情境与选型建议（回到总表 Hub）
 

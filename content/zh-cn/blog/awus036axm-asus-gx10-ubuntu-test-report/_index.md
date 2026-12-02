@@ -20,7 +20,7 @@ tags:
   - ap-mode
   - wpa3-sae
   - monitor-mode
-description: "AWUS036AXM（mt7921u）在 ASUS GX10／Ubuntu 24.04 ARM64 实测：monitor、AP、WPA3 可用，但 packet injection 失败，不适合渗透测试，定位纯 AP 与连接。"
+description: "AWUS036AXM（mt7921u）在 ASUS GX10／Ubuntu 24.04 ARM64 实测：2.4/5 GHz 与 6 GHz HE20 WPA3 AP 通过，监听模式与数据包注入在 GX10 / kernel 6.17 上未验证。"
 faq:
   - question: "AWUS036AXM 能做数据包注入（packet injection）吗？"
     answer: "在 GX10 / kernel 6.17 上未验证。第二轮实测（2026-11-23～2026-12-02，ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17）中，AWUS036AXM 与 AWUS036AXML（MT7921AUN）的监听模式、数据包注入与 handshake 截取皆列为未验证。若在授权测试／自有网络需要已验证的注入，请改选 AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX、AWUS036AXER 或 AWUS036ACM。"

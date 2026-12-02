@@ -21,7 +21,7 @@ tags:
   - sae-pwe
   - ubuntu-24-04
   - arm64
-description: "AWUS036ACHM (MT7610U) needs no driver install on Ubuntu 24.04; dual-band monitor mode works and 2.4G packet injection is 96–100%. Running an AP requires disabling 802.11n, and WPA3 requires sae_pwe=0 for older iPhones to connect."
+description: "AWUS036ACHM (MT7610U) needs no driver install on Ubuntu 24.04; round-2 dual-band monitor and 30/30 (100%) packet injection work, 2.4G HT20 & 5G 80 MHz AP/WPA3 pass, and older iPhones need sae_pwe=0 for WPA3."
 faq:
   - question: "Does AWUS036ACHM need a driver on Ubuntu 24.04?"
     answer: "No. The MT7610U is handled by the kernel's built-in mt76x0u driver; Ubuntu 24.04 (kernel 6.17) recognizes it on plug-in with no DKMS and no extra firmware; lsusb shows USB ID 0e8d:7610."
@@ -197,7 +197,7 @@ First, a table to consolidate the ACHM's full coverage and status this time, wit
 
 **Active monitor 🟡.** Configurable and capture is normal, but the ACK reply behavior needs a second device to verify and was not verified this time.
 
-**Kali tools (platform-level, common across cards).** `airmon-ng`, `kismet`, `bettercap`, `wifite` (git version), and Wireshark/tshark can all use the ACHM as a source; only `hcxdumptool` on this platform `failed to arm interface` (except the AWUS036EACS on 2.4 GHz; the built-in driver has no active-monitor support), so for capture use `airodump-ng` with the aircrack-ng suite. Also note for ARM64: `aircrack-ng` often lacks a prebuilt package and must be compiled from source, and `wifite` is best used from the GitHub version to bypass apt dependency conflicts.
+**Kali tools (platform-level, common across cards).** `airmon-ng`, `kismet`, `bettercap`, `wifite` (git version), and Wireshark/tshark can all use the ACHM as a source; in round 2, `hcxdumptool` passive scan also passed on AWUS036ACHM right after re-plugging (`610 frames / 335 beacons`; re-plugging restores capture after several monitor/AP rounds), while end-to-end `.22000` capture `(round 1)` used `airodump-ng` + `aireplay-ng`. Also note for ARM64: `aircrack-ng` often lacks a prebuilt package and must be compiled from source, and `wifite` is best used from the GitHub version to bypass apt dependency conflicts.
 
 ## 5. Use Cases and Selection (back to the Hub)
 

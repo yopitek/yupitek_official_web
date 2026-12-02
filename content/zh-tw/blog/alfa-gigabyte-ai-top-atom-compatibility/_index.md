@@ -14,7 +14,7 @@ tags:
   - "ARM64"
 categories:
   - "邊緣 AI / GPU 伺服器"
-description: "ALFA 9 款 USB 網路卡在 GIGABYTE AI TOP ATOM（GB10）的相容性：ASUS GX10 實測 kernel 6.17 全部使用內建驅動、插上即用免 DKMS；EACS／ACH／ACS 注入最穩，AXM／AXML 注入失敗。"
+description: "ALFA 9 款 USB 網路卡在 GIGABYTE AI TOP ATOM（GB10）的相容性：ASUS GX10 實測 kernel 6.17 全部使用內建驅動、插上即用免 DKMS；6 款兩頻注入達 30/30，AXM／AXML 監聽與注入未驗證。"
 featureimage: ""
 author: "benny-lai"
 lastmod: 2026-12-02
@@ -104,7 +104,7 @@ AI TOP ATOM 的 USB 埠均為 Type-C，ALFA 全系列網路卡（除 AXML 為 US
 
 | 推薦等級 | 機型（晶片組） | 說明 |
 |---|---|---|
-| ⭐ 授權安全測試首選 | AWUS036ACH / AWUS036EACS / AWUS036ACS / AWUS036ACHM | 內建驅動免安裝；第二輪兩頻注入皆達 30/30（100%，僅限授權測試／自有網路）；第一輪端到端 WPA handshake `.22000` 已實證 |
+| ✅ 授權安全測試（兩頻 30/30） | AWUS036ACH / AWUS036EACS / AWUS036ACS / AWUS036ACHM / AWUS036AX / AWUS036AXER | 內建驅動免安裝；6 款在第二輪兩頻注入皆達 30/30（100%，僅限授權測試／自有網路）；第一輪端到端 WPA handshake `.22000` 已實證 |
 | ✅ 推薦 | AWUS036ACM（MT7612U） | 內建驅動免安裝；monitor、第二輪注入（2.4 GHz 73%、5 GHz 90%）、5 GHz 80 MHz AP 與雙頻 WPA3 皆可用（2.4G WPA2 用戶端未連上） |
 | ✅ 推薦（Wi-Fi 6） | AWUS036AX / AXER（RTL8832BU） | 內建驅動免安裝；第二輪兩頻注入皆達 30/30（100%），5G 80 MHz 與 WPA3 AP（AX 含 WPA3+HE；AXER 5G HE 用戶端未驗證） |
 | ⚠️ Wi-Fi 6E AP／一般連線 | AWUS036AXML / AXM（MT7921AUN） | 內建驅動；實測通過 2.4/5/6 GHz HE20 WPA3 AP（6G HE80：AP 可啟動、用戶端未連上／未驗證；AXML 三頻 WPA3+HE，AXM 僅 6G HE20）；監聽與注入在 **GX10 / kernel 6.17 上未驗證** |
@@ -190,7 +190,7 @@ nmcli dev wifi connect "SSID" password "密碼"
 
 ```bash
 sudo apt install -y aircrack-ng
-IF=wlx00c0cafe0000   # 換成 ip link 查到的介面名稱
+IF=wlx00c0caXXXXXX   # 換成 ip link 查到的介面名稱
 sudo ip link set $IF down
 sudo iw dev $IF set type monitor
 sudo ip link set $IF up
@@ -199,7 +199,7 @@ sudo aireplay-ng --test $IF
 
 - 不要執行 `airmon-ng check kill`：它會關閉 NetworkManager，讓主機對外斷線。
 - AWUS036AXM / AXML 的監聽模式、封包注入與 handshake 擷取在 ASUS GX10 / kernel 6.17 上未驗證。
-- hcxdumptool 8.x 在 9 款卡上都出現 `failed to arm`（EACS 在 2.4 GHz 除外；驅動不支援 active monitor），請改用 airodump-ng + aireplay-ng。
+- hcxdumptool 被動掃描（第二輪）：剛重插後於 ACM、ACHM、ACH、AX、AXER（`README.md`）與 ACS（`matrix.yaml` r2）實測通過；經多輪監聽／AP 後重插可恢復。EACS、AXM、AXML 第二輪未驗證；端到端 `.22000`（第一輪）請使用 `airodump-ng` + `aireplay-ng`。
 
 ## 8. 常見錯誤與排解
 
@@ -220,7 +220,7 @@ sudo aireplay-ng --test $IF
 - USB Type-C 轉接需求：除 AXML 外，所有 ALFA 網路卡需 USB-C to USB-A 轉接器
 - MT7921AUN 機型（AWUS036AXM / AXML）：監聽模式、封包注入與 handshake 擷取在 GX10 / kernel 6.17 上未驗證；兩款皆實測通過 2.4 / 5 / 6 GHz HE20 WPA3 AP（6G HE80：AP 可啟動，用戶端未連上／未驗證；AXML 三頻 WPA3+HE，AXM 僅 6G HE20）
 - 實測範圍：僅在 ASUS GX10（kernel 6.17.0-1014-nvidia）實測；GIGABYTE AI TOP ATOM 未逐台測試，預期行為相同
-- hcxdumptool 不可用：除 EACS 在 2.4 GHz 外，其餘卡皆出現 `failed to arm`，請改用 airodump-ng + aireplay-ng
+- hcxdumptool 被動掃描（第二輪）：剛重插後於 ACM、ACHM、ACH、AX、AXER（`README.md`）與 ACS（`matrix.yaml` r2）通過；EACS、AXM、AXML 第二輪未驗證，多輪監聽／AP 後若停滯請重插。
 - 內建 Wi-Fi 7 可能與外接衝突：AI TOP ATOM 已內建 Wi-Fi 7 + BT 5.4
 - AP 模式需手動設定：DGX OS 預設為開發環境
 - 6GHz 法規限制：Wi-Fi 6E 可用性取決於法規區域

@@ -11,7 +11,7 @@ tags:
   - Kali Linux
 hero_image: /static/img/AWUS036AXML/hero.webp
 hero_alt: "How to install AWUS036AXML on Kali Linux? Wi-Fi 6E Monitoring Mode and Packet Injection Tutorial | Yopitek"
-seo_description: "ALFA AWUS036AXML (MT7921AUN Chipset) installation guide for Kali Linux: Built-in mt7921u driver, kernel version requirements, monitoring mode, packet injection status (failed on stock kernel 6.17 in our tests), and common troubleshooting."
+seo_description: "ALFA AWUS036AXML (MT7921AUN Chipset) installation guide for Kali Linux: Built-in mt7921u driver, kernel version requirements, monitor & packet injection status (unverified on GX10 / kernel 6.17), and common troubleshooting."
 date: 2026-08-10
 draft: false
 showBreadcrumbs: true

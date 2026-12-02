@@ -31,7 +31,7 @@ faq:
   - question: "The AWUS036EACS shows up in lsusb after plug-in but has no wlx network interface — what do I do?"
     answer: "This is the probe race of a BT+Wi-Fi combo device: Bluetooth has bound to btusb while the Wi-Fi rtw88_8821cu is stuck. In practice, reloading the module or manually binding usually fails; the reliable fix is to unplug the card and re-insert it into a different USB port."
   - question: "Does the AWUS036EACS support mesh, IBSS, or hcxdumptool?"
-    answer: "No. rtw88's active-monitor, IBSS, mesh, and P2P return -95 or an invalid join; hcxdumptool 8.x arms only on 2.4 GHz (5 GHz fails to arm), so use airodump-ng + aireplay-ng. VHT is 80 MHz only. For mesh / IBSS, choose the AWUS036ACM / ACHM."
+    answer: "Active monitor, IBSS, mesh, and STA+AP are not supported. hcxdumptool was not run on EACS in round 2 (unverified; in round 1 it armed on 2.4 GHz only), whereas round-2 passive scan passed right after re-plugging on ACM, ACHM, ACH, ACS, AX, and AXER. Use airodump-ng + aireplay-ng for .22000 capture (round 1). For mesh, choose AWUS036ACM / ACHM."
 draft: false
 ---
 
@@ -125,13 +125,13 @@ Two key practical details worth noting: the office has multiple identically name
 The honest limitations, all at once:
 
 - **No active-monitor / IBSS (Ad-hoc) / Mesh (802.11s) / Wi-Fi Direct (P2P) support.** These modes return `-95` (Operation not supported) under `rtw88`, or are listed but with an invalid join — a driver-layer limitation with no workaround. Customers needing mesh / IBSS experiments should switch to MediaTek's AWUS036ACM / ACHM.
-- **`hcxdumptool` 8.x is limited.** It needs active-monitor; on this card it arms only on 2.4 GHz and fails to arm on 5 GHz (the other cards in the batch all return `failed to arm interface`); use `airodump-ng` + `aireplay-ng` instead — this card's injection is 100%, so it is unaffected.
+- **`hcxdumptool` status (round 2):** `hcxdumptool` was not run on AWUS036EACS in round 2 (`untested`; round 1 armed on 2.4 GHz only), while round-2 passive scan passed right after re-plugging on ACM, ACHM, ACH, ACS, AX, and AXER. For `.22000` capture `(round 1)`, `airodump-ng` + `aireplay-ng` worked with 30/30 (100%) dual-band injection.
 - **VHT is 80 MHz only.** Single stream, no 160 MHz or 80+80 — positioned as a lightweight travel card, not a throughput contender.
 - **VIF is partial.** Only a passive monitor interface running alongside a managed interface on the same channel (software monitor) works (100 frames measured); independent dual VIFs are not supported.
 
 ## 5. Use Cases and Selection
 
-Taken together, the AWUS036EACS's positioning is clear: if you need dual-band Monitor + Injection + end-to-end handshake verification and also want a compact travel card with built-in Bluetooth, it is a fitting solution. Its 100% injection on both bands and clean AP / WPA3 performance place it, within authorized scope, in the top-choice group for wireless auditing and security education alongside the AWUS036ACH and AWUS036ACS.
+Taken together, the AWUS036EACS's positioning is clear: if you need dual-band Monitor + Injection + end-to-end handshake verification and also want a compact travel card with built-in Bluetooth, it is a fitting solution. In round-2 testing (for authorized testing / owned networks only), it is one of the six adapters — alongside AWUS036ACH, AWUS036ACS, AWUS036ACHM, AWUS036AX, and AWUS036AXER — that reached 30/30 (100%) injection on both 2.4 and 5 GHz alongside 2.4 & 5 GHz (80 MHz) AP / WPA3.
 
 When to pick a different card instead:
 
@@ -157,7 +157,7 @@ Yes `(round 1)`. Tested end-to-end in round 1 with our own AP plus our own iPhon
 This is the probe race of a BT+Wi-Fi combo device: Bluetooth has bound btusb while the Wi-Fi rtw88_8821cu is stuck. In practice, reloading the module or manually binding usually fails; the reliable fix is to unplug the card and re-insert it into a different USB port.
 
 **Q: Does the AWUS036EACS support mesh, IBSS, or hcxdumptool?**
-No. rtw88's active-monitor, IBSS, mesh, and P2P return -95 or an invalid join; hcxdumptool 8.x arms only on 2.4 GHz (5 GHz fails to arm), so use airodump-ng + aireplay-ng. VHT is 80 MHz only. For mesh / IBSS, choose the AWUS036ACM / ACHM.
+Active monitor, IBSS, mesh, and STA+AP are not supported. `hcxdumptool` was not run on EACS in round 2 (`untested`; round 1 armed on 2.4 GHz only), whereas round-2 passive scan passed right after re-plugging on ACM, ACHM, ACH, ACS, AX, and AXER. Use `airodump-ng` + `aireplay-ng` for `.22000` capture `(round 1)`. For mesh, choose AWUS036ACM / ACHM.
 
 ---
 

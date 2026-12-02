@@ -21,7 +21,7 @@ tags:
   - sae-pwe
   - ubuntu-24-04
   - arm64
-description: "AWUS036ACHM（MT7610U）在 Ubuntu 24.04 免装驱动，双频监听模式可用、2.4G 数据包注入 96–100%；开 AP 须关 802.11n，WPA3 须设 sae_pwe=0 旧 iPhone 才连得上。"
+description: "AWUS036ACHM（MT7610U）在 Ubuntu 24.04 免装驱动，第二轮实测双频监听与 30/30（100%）数据包注入可用，2.4G HT20 与 5G 80 MHz AP／WPA3 通过，旧 iPhone 连 WPA3 须设 sae_pwe=0。"
 faq:
   - question: "AWUS036ACHM 在 Ubuntu 24.04 需要装驱动吗？"
     answer: "不需要。MT7610U 由 kernel 内置的 mt76x0u 驱动接管，Ubuntu 24.04（kernel 6.17）插上即认，不用 DKMS、不用额外固件；lsusb 可看到 USB ID 0e8d:7610。"
@@ -197,7 +197,7 @@ sae_password=请改成你的密码
 
 **Active monitor 🟡。** 可设置、侧录正常，但 ACK 回应行为需要第二台设备才能验证，本次未验。
 
-**Kali 工具（平台层级，与其他卡共通）。** `airmon-ng`、`kismet`、`bettercap`、`wifite`（git 版）、Wireshark/tshark 都可把 ACHM 当来源使用；只有 `hcxdumptool` 在本平台 `failed to arm interface`（AWUS036EACS 在 2.4 GHz 除外；内置驱动无 active-monitor 支持），截取请改用 `airodump-ng` 搭配 aircrack-ng 套件。ARM64 另需注意：`aircrack-ng` 常缺 prebuilt package 要自源代码编译、`wifite` 建议用 GitHub 版以绕过 apt 依赖冲突。
+**Kali 工具（平台层级，与其他卡共通）。** `airmon-ng`、`kismet`、`bettercap`、`wifite`（git 版）、Wireshark/tshark 都可把 ACHM 当来源使用；第二轮实测 `hcxdumptool` 刚重插后在 AWUS036ACHM 被动扫描亦通过（610 数据包／335 beacons；多轮监听／AP 测试后重插可恢复），端到端 `.22000` 截取（第一轮）则使用 `airodump-ng` + `aireplay-ng`。ARM64 另需注意：`aircrack-ng` 常缺 prebuilt package 要自源代码编译、`wifite` 建议用 GitHub 版以绕过 apt 依赖冲突。
 
 ## 5. 适用情境与选型（连回 Hub）
 

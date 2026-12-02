@@ -13,7 +13,7 @@ tags:
   - "DGX-OS"
 categories:
   - "Hardware Guide"
-description: "9 ALFA USB Wi-Fi adapters on ALTOS BrainSphere GB10 F1: ASUS GX10 tests on kernel 6.17 show in-kernel drivers, no DKMS; EACS/ACH/ACS inject best, AXM/AXML fail."
+description: "9 ALFA USB Wi-Fi adapters on ALTOS BrainSphere GB10 F1: ASUS GX10 tests on kernel 6.17 show in-kernel drivers, no DKMS; 6 models hit 30/30 dual-band injection, AXM/AXML injection unverified."
 featureimage: ""
 author: "benny-lai"
 lastmod: 2026-12-02
@@ -103,7 +103,7 @@ Note: The kernel 6.17 tested on the GX10 already includes drivers for all 9 card
 
 | Recommended Grade | Model (Chipset) | Description |
 |---|---|---|
-| ⭐ Top Pick for Authorized Security Testing | AWUS036ACH / AWUS036EACS / AWUS036ACS / AWUS036ACHM | In-kernel driver, nothing to install; round-2 injection 30/30 (100%) on both 2.4 & 5 GHz (for authorized testing / owned networks only); end-to-end WPA handshake `.22000` proven `(round 1)` |
+| ✅ 30/30 Dual-Band Injection (Authorized Testing) | AWUS036ACH / AWUS036EACS / AWUS036ACS / AWUS036ACHM / AWUS036AX / AWUS036AXER | In-kernel driver, nothing to install; all six reached 30/30 (100%) injection on both 2.4 & 5 GHz in round 2 (for authorized testing / owned networks only); end-to-end WPA handshake `.22000` proven `(round 1)` |
 | ✅ Recommended | AWUS036ACM (MT7612U) | In-kernel driver, nothing to install; monitor, round-2 injection (2.4 GHz 73%, 5 GHz 90%), 5 GHz 80 MHz AP and 2.4/5 GHz WPA3 work (2.4G WPA2 client did not connect) |
 | ✅ Recommended (Wi-Fi 6) | AWUS036AX / AXER (RTL8832BU) | In-kernel driver, nothing to install; round-2 injection 30/30 (100%) on both 2.4 & 5 GHz, 5G 80 MHz & WPA3 AP (AX incl. WPA3+HE; AXER 5G HE client unverified) |
 | ⚠️ Wi-Fi 6E AP / Connectivity | AWUS036AXML / AXM (MT7921AUN) | In-kernel driver; 2.4/5/6 GHz HE20 WPA3 AP verified (6G HE80: AP starts, client not connected — unverified; AXML WPA3+HE on 2.4/5/6G, AXM proven only on 6G HE20); monitor & injection **unverified on GX10 / kernel 6.17** |
@@ -190,7 +190,7 @@ Modules loaded automatically for each model: ACH → `rtw88_8812au`, ACS → `rt
 
 ```bash
 sudo apt install -y aircrack-ng
-IF=wlx00c0cafe0000   # replace with the interface name shown by ip link
+IF=wlx00c0caXXXXXX   # replace with the interface name shown by ip link
 sudo ip link set $IF down
 sudo iw dev $IF set type monitor
 sudo ip link set $IF up
@@ -199,7 +199,7 @@ sudo aireplay-ng --test $IF
 
 - Do not run `airmon-ng check kill`: it stops NetworkManager and cuts the host off the network.
 - On ASUS GX10 / kernel 6.17, monitor mode, packet injection, and handshake capture for AWUS036AXM / AXML remain unverified.
-- hcxdumptool 8.x reports `failed to arm` on all 9 cards except the EACS on 2.4 GHz (the drivers do not support active monitor); use airodump-ng + aireplay-ng instead.
+- hcxdumptool passive scan (round 2): works right after re-plugging on ACM, ACHM, ACH, AX, AXER (`README.md`) and ACS (`matrix.yaml` r2); re-plugging restores capture after several monitor/AP rounds. EACS, AXM, and AXML are unverified in round 2; for `.22000` capture `(round 1)`, use `airodump-ng` + `aireplay-ng`.
 
 ### 7.4 Using WiFi in aiGeni Container (Advanced)
 
@@ -228,7 +228,7 @@ If you need to use the ALFA network card in the Altos aiGeni Docker container:
 - USB Type-C Conversion Requirement: All ALFA network cards, except for AXML, require a USB-C to USB-A adapter.
 - MT7921AUN Models (AWUS036AXM / AXML): Monitor mode, packet injection, and handshake capture remain unverified on GX10 / kernel 6.17. Both verified 2.4 / 5 / 6 GHz HE20 WPA3 AP (6G HE80: AP starts, client not connected — unverified; AXML WPA3+HE on 2.4/5/6G, AXM proven only on 6G HE20).
 - Test Scope: Tested only on the ASUS GX10 (kernel 6.17.0-1014-nvidia); the ALTOS BrainSphere GB10 F1 has not been tested individually, but the same behavior is expected.
-- hcxdumptool Not Usable: All cards except the EACS on 2.4 GHz report `failed to arm`; use airodump-ng + aireplay-ng instead.
+- hcxdumptool Passive Scan (Round 2): Works right after re-plugging on ACM, ACHM, ACH, AX, AXER (`README.md`) and ACS (`matrix.yaml` r2); EACS, AXM, and AXML are unverified in round 2. Re-plug if capture stalls after multiple monitor/AP rounds.
 - Potential Conflict with Built-in Wi-Fi 7: BrainSphere is built with Wi-Fi 7 + BT 5.4.
 - AP Mode Requires Manual Configuration: DGX OS is set as a development environment by default.
 - 6GHz Regulatory Limitations: Wi-Fi 6E availability depends on the regulatory region.

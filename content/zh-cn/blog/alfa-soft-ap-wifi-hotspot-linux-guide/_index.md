@@ -366,7 +366,7 @@ lsusb | grep MediaTek
 
 # 检查驱动已加载
 dmesg | grep mt76
-# 预期输出: mt76x2u 1-1.4:1.0 wlx00c0ca9821a5: renamed from wlan0
+# 预期输出: mt76x2u 1-1.4:1.0 wlx00c0caXXXXXX: renamed from wlan0
 
 # 确认 AP 模式支持
 iw list | grep -A 10 "Supported interface modes"

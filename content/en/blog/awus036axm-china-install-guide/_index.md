@@ -1,6 +1,6 @@
 ---
 title: "ALFA AWUS036AXM Driver Install Guide for China: Kali Linux, Ubuntu, Debian & Raspberry Pi"
-description: "Step-by-step guide to install ALFA AWUS036AXM drivers in China using domestic mirrors. MT7921AUN WiFi 6 in-kernel driver, monitor mode and VIF support (packet injection is not supported on this adapter). Covers Kali Linux, Ubuntu 22/24, Debian, and Raspberry Pi. No GitHub required."
+description: "Step-by-step guide to install ALFA AWUS036AXM drivers in China using domestic mirrors. MT7921AUN WiFi 6E in-kernel driver, AP/WPA3 and VIF setup (monitor mode & packet injection unverified on GX10 / kernel 6.17). Covers Kali Linux, Ubuntu 22/24, Debian, and Raspberry Pi. No GitHub required."
 date: 2026-04-24
 author: "benny-lai"
 lastmod: 2026-12-02

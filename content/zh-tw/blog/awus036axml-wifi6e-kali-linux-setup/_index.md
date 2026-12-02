@@ -2,7 +2,7 @@
 title: "ALFA AWUS036AXML 安裝教學：Wi-Fi 6E 網路卡在 Kali Linux 上的監聽模式與封包注入實測"
 locale: "zh-TW"
 hreflang_group: "awus036axml-wifi6e-kali-linux-setup"
-description: "ALFA AWUS036AXML（MT7921AUN 晶片）在 Kali Linux 上的安裝教學：內建 mt7921u 驅動、kernel 版本條件、監聽模式、封包注入現況（stock kernel 6.17 實測未通過）與常見排錯。"
+description: "ALFA AWUS036AXML（MT7921AUN 晶片）在 Kali Linux 上的安裝教學：內建 mt7921u 驅動、kernel 版本條件、監聽與封包注入現況（GX10 / kernel 6.17 上未驗證）與常見排錯。"
 date: 2026-08-10
 draft: false
 showBreadcrumbs: true

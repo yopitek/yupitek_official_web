@@ -14,7 +14,7 @@ tags:
   - "ARM64"
 categories:
   - "边缘 AI / GPU 伺服器"
-description: "ALFA 9 款 USB 网卡在 NVIDIA DGX Spark（GB10）的兼容性：ASUS GX10 实测 kernel 6.17 全部使用内置驱动、插上即用免 DKMS；EACS／ACH／ACS 注入最稳，AXM／AXML 注入失败。"
+description: "ALFA 9 款 USB 网卡在 NVIDIA DGX Spark（GB10）的兼容性：ASUS GX10 实测 kernel 6.17 全部使用内置驱动、插上即用免 DKMS；6 款两频注入达 30/30，AXM／AXML 监听与注入未验证。"
 featureimage: ""
 author: "benny-lai"
 lastmod: 2026-12-02
@@ -113,7 +113,7 @@ DGX Spark 的 4 个 USB 端口均为 Type-C，而 ALFA 全系列网卡（除 AXM
 
 | 推荐等级 | 机型（芯片组） | 说明 |
 |---|---|---|
-| ⭐ 授权安全测试首选 | AWUS036ACH / AWUS036EACS / AWUS036ACS / AWUS036ACHM | 内置驱动免安装；第二轮两频注入皆达 30/30（100%，仅限授权测试／自有网络）；第一轮端到端 WPA handshake `.22000` 已实证 |
+| ✅ 授权安全测试（两频 30/30） | AWUS036ACH / AWUS036EACS / AWUS036ACS / AWUS036ACHM / AWUS036AX / AWUS036AXER | 内置驱动免安装；6 款在第二轮两频注入皆达 30/30（100%，仅限授权测试／自有网络）；第一轮端到端 WPA handshake `.22000` 已实证 |
 | ✅ 推荐 | AWUS036ACM（MT7612U） | 内置驱动免安装；monitor、第二轮注入（2.4 GHz 73%、5 GHz 90%）、5 GHz 80 MHz AP 与双频 WPA3 皆可用（2.4G WPA2 客户端未连上） |
 | ✅ 推荐（Wi-Fi 6） | AWUS036AX / AXER（RTL8832BU） | 内置驱动免安装；第二轮两频注入皆达 30/30（100%），5G 80 MHz 与 WPA3 AP（AX 含 WPA3+HE；AXER 5G HE 客户端未验证） |
 | ⚠️ Wi-Fi 6E AP／一般连接 | AWUS036AXML / AXM（MT7921AUN） | 内置驱动；实测通过 2.4/5/6 GHz HE20 WPA3 AP（6G HE80：AP 可启动、客户端未连上／未验证；AXML 三频 WPA3+HE，AXM 仅 6G HE20）；监听与注入在 **GX10 / kernel 6.17 上未验证** |
@@ -255,7 +255,7 @@ ip link show
 
 ```bash
 sudo apt install -y aircrack-ng
-IF=wlx00c0cafe0000   # 换成 ip link 查到的接口名称
+IF=wlx00c0caXXXXXX   # 换成 ip link 查到的接口名称
 sudo ip link set $IF down
 sudo iw dev $IF set type monitor
 sudo ip link set $IF up
@@ -264,7 +264,7 @@ sudo aireplay-ng --test $IF
 
 - 不要运行 `airmon-ng check kill`：它会关闭 NetworkManager，让主机对外断线。
 - AWUS036AXM / AXML 的监听模式、数据包注入与 handshake 截取在 ASUS GX10 / kernel 6.17 上未验证。
-- hcxdumptool 8.x 在 9 款卡上都出现 `failed to arm`，唯 EACS 在 2.4 GHz 除外（驱动不支持 active monitor），请改用 airodump-ng + aireplay-ng。
+- hcxdumptool 被动扫描（第二轮）：刚重插后于 ACM、ACHM、ACH、AX、AXER（`README.md`）与 ACS（`matrix.yaml` r2）实测通过；经多轮监听／AP 后重插可恢复。EACS、AXM、AXML 第二轮未验证；端到端 `.22000`（第一轮）请使用 `airodump-ng` + `aireplay-ng`。
 
 **旧 kernel（ACH／ACS 低于 6.14、EACS 低于 6.2）才需要的步骤**：安装 `build-essential git bc dkms` 后，编译社区驱动，例如 RTL8812AU 使用 morrownr/8812au-20210820（确认 Makefile 中 `CONFIG_PLATFORM_ARM64 = y`）。版本足够时请直接使用内置驱动。
 
@@ -299,7 +299,7 @@ GX10 实测：kernel 内置 `rtw89_8852bu` 自动加载，monitor 接收强，�
 - USB Type-C 转接需求：除 AXML 外，所有 ALFA 网卡需 USB-C to USB-A 转接器，转接器质量会影响性能与稳定性
 - MT7921AUN 机型（AWUS036AXM / AXML）：监听模式、数据包注入与 handshake 截取在 GX10 / kernel 6.17 上未验证；两款皆实测通过 2.4 / 5 / 6 GHz HE20 WPA3 AP（6G HE80：AP 可启动，客户端未连上／未验证；AXML 三频 WPA3+HE，AXM 仅 6G HE20）
 - 实测范围：仅在 ASUS GX10（kernel 6.17.0-1014-nvidia）实测；DGX Spark 未逐台测试，预期行为相同
-- hcxdumptool 不可用：除 EACS 在 2.4 GHz 外，其余卡皆出现 `failed to arm`，请改用 airodump-ng + aireplay-ng
+- hcxdumptool 被动扫描（第二轮）：刚重插后于 ACM、ACHM、ACH、AX、AXER（`README.md`）与 ACS（`matrix.yaml` r2）通过；EACS、AXM、AXML 第二轮未验证，多轮监听／AP 后若停滞请重插。
 - 内置 Wi-Fi 7 可能与外置冲突：DGX Spark 已内置 Wi-Fi 7，同时使用内置与外置 WiFi 时可能出现路由或资源冲突
 - AP 模式需手动设置：DGX OS 默认为开发环境，AP 热点模式需手动安装设置 hostapd / dnsmasq
 - 6GHz 法规限制：Wi-Fi 6E 的 6GHz 频段可用性取决于法规区域设置，台湾地区 6GHz 开放状况需确认最新法规

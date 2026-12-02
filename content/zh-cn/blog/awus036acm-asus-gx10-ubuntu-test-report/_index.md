@@ -20,7 +20,7 @@ tags:
   - packet-injection
   - wpa3-sae
   - mesh
-description: "AWUS036ACM（MT7612U）在 Ubuntu 24.04 ARM64 免装驱动，双频监听模式与 aircrack-ng（Kali 常用）可用，数据包注入 2.4G 63–83%、5G 76%，支持 VIF 与单机 mesh / IBSS。"
+description: "AWUS036ACM（MT7612U）在 Ubuntu 24.04 ARM64 免装驱动，双频监听与 aircrack-ng 可用，第二轮数据包注入为 2.4G 73%、5G 90%，通过 5G 80 MHz AP、WPA3 与单机 mesh。"
 faq:
   - question: "AWUS036ACM 在 Ubuntu 或 Kali 需要装驱动吗？"
     answer: "不需要。MT7612U 由 kernel 内置的 mt76x2u 驱动接管，Ubuntu 24.04（kernel 6.17）插上即认，不用 DKMS、不用手动灌固件。本次实测平台是 Ubuntu 24.04 ARM64，Kali 只要内核够新原则上相同，但本次未在 Kali 实机验证。"
@@ -149,7 +149,7 @@ AWUS036ACM 在单机上能把 802.11s mesh 与 ad-hoc（IBSS）接口建起来�
 ### 4-3. 诚实的能力边界
 
 - **handshake**：ACM 已跑完整端到端链（deauth 自有设备 → 截取完整 4-way M1–M4 → `hcxpcapngtool --all` 转出 hashcat `.22000`），第二轮注入成功率为 73%（2.4 GHz）／90%（5 GHz）；端到端 `.22000` 结果沿用第一轮。
-- **active monitor**：模式可以设置起来，但 ACK 回复行为本轮未验证（标 🟡）。相关的是，平台层级的 `hcxdumptool` 8.x 除 AWUS036EACS 在 2.4 GHz 外，在所有卡上都 `failed to arm`（它要 active-monitor，本平台的三频内置与现行驱动没提供），所以 ACM 的 handshake 流程改走 `airodump-ng` + `aireplay-ng`。
+- **active monitor**：模式可以设置起来，但 ACK 回复行为本轮未验证（标 🟡）。关于 `hcxdumptool`：第二轮实测确认 AWUS036ACM 刚重插后被动扫描可通过（195 数据包／124 beacons；经多轮监听／AP 测试后重插可恢复），而端到端 `.22000` handshake 截取（第一轮）则采 `airodump-ng` + `aireplay-ng`。
 - **Wi-Fi Direct（P2P）**：本轮未测，需第二台设备。
 
 ### 4-4. 平台操作注意（GX10 ARM64，ACM 相关）
@@ -179,7 +179,7 @@ AWUS036ACM 在单机上能把 802.11s mesh 与 ad-hoc（IBSS）接口建起来�
 |---|---|---|
 | mesh（802.11s）单机实验 | **AWUS036ACM** / AWUS036ACHM | `mt76` 驱动单机可创建 802.11s mesh（Realtek 仅能单机 IBSS、不支持 mesh） |
 | VIF 并发（STA+AP / AP+mon） | **AWUS036ACM** | 多接口并发成立 |
-| 双频注入都要 100% / 端到端 handshake | AWUS036EACS、AWUS036ACH、AWUS036ACS | 两频注入最佳，`.22000` 端到端已佐证 |
+| 双频注入 30/30（100%）/ `.22000` | AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX、AWUS036AXER | 第二轮 6 款皆达两频 30/30（100%）；`.22000` 端到端已佐证（第一轮） |
 | 最强接收 / 长距离 monitor | AWUS036AXER、AWUS036ACH | 跳频扫到更多目标 / 双天线高增益 |
 
 一句话选型：要玩 mesh / IBSS、要 VIF 并发、又想免驱动维运，AWUS036ACM 是这批里最对口的 mt76 卡；要双频注入都 100%，就往 EACS / ACH 走。完整九卡横向比较与选型决策，见 [ALFA 无线网卡总评 Hub（九卡总表）](/zh-cn/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。

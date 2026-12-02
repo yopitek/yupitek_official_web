@@ -72,7 +72,7 @@ The Wi-Fi 5 generation (ACH, ACM, ACS) is cheaper, has more stable drivers, and 
 | Model | Wi-Fi Gen | Chip | Max Speed | Monitor Mode | Kali Driver | Windows | macOS | Antennas | Best For |
 |---|---|---|---|---|---|---|---|---|---|
 | [AWUS036ACS](/en/products/alfa/awus036acs/) | Wi-Fi 5 | RTL8811AU | AC600 | ✅ | rtl8812au-dkms | ✅ | ⚠️ | 1× RP-SMA | Lightweight travel kit |
-| [AWUS036ACH](/en/products/alfa/awus036ach/) | Wi-Fi 5 | RTL8812AU | AC1200 | ✅✅ Best | rtl8812au-dkms | ✅ | ⚠️ | 2× RP-SMA | Red team ops |
+| [AWUS036ACH](/en/products/alfa/awus036ach/) | Wi-Fi 5 | RTL8812AU | AC1200 | ✅ | rtl8812au-dkms | ✅ | ⚠️ | 2× RP-SMA | Red team ops |
 | [AWUS036ACM](/en/products/alfa/awus036acm/) | Wi-Fi 5 | MT7612U | AC1200 | ✅ | mt76x2u (≥4.19) | ✅ | ⚠️ | 2× RP-SMA | Linux plug & play |
 | [AWUS036EACS](/en/products/alfa/awus036eacs/) | Wi-Fi 5 | RTL8821CU | AC1200 | ✅ | rtw88_8821cu (in-kernel ≥6.2) | ✅ | ⚠️ | Integrated 2dBi | General use, injection / pentesting, Bluetooth combo |
 | [AWUS036AX](/en/products/alfa/awus036ax/) | Wi-Fi 6 | RTL8832BU | AX1200 | ✅ (6.17+) | OOK (<6.17) | ✅ | ❌ | 2× RP-SMA | Windows WiFi 6 |

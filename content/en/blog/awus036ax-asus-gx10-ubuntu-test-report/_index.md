@@ -20,7 +20,7 @@ tags:
   - wpa3-sae
   - asus-gx10
   - ubuntu-arm64
-description: "AWUS036AX (Wi-Fi 6) tested on Ubuntu 24.04 ARM64: no driver install needed, and Monitor, 2.4G injection 96%, 5G AP VHT80, WPA3-SAE, and end-to-end handshake (.22000) all pass; IBSS / mesh not supported. Platform: ASUS GX10, RTL8832BU."
+description: "AWUS036AX (Wi-Fi 6) tested on Ubuntu 24.04 ARM64: no driver install needed, round-2 Monitor, 30/30 (100%) dual-band injection, 5G 80 MHz AP, WPA3+HE, and .22000 (round 1) pass; no IBSS / mesh. Platform: ASUS GX10, RTL8832BU."
 faq:
   - question: "Do I need to install a driver for the AWUS036AX on Ubuntu 24.04 ARM64? What if lsusb shows 0bda:1a2b?"
     answer: "Not on the kernel 6.17 (ASUS GX10) tested here: RTL8832BU is driven by the in-kernel rtw89_8852bu, with no compiling and no DKMS. If lsusb shows 0bda:1a2b (CD-ROM mode), run sudo usb_modeswitch -v 0bda -p 1a2b -K to switch it to WLAN."
@@ -125,7 +125,7 @@ This section states plainly, in one place, both "the advanced features it can do
 
 **Active monitor / IBSS / Mesh are N/A, not broken.** These three modes do not appear in the supported interface modes from the `iw phy info` in Section 2, meaning the `rtw89_8852bu` driver simply never implemented them. Commands like `sudo iw dev $IF set type ibss` fail outright, and there is no workaround: this isn't something a parameter or firmware can fix — to use these three modes you must switch chipset paths (for example, MediaTek mt76's ACM / ACHM can create IBSS / mesh on a single node).
 
-**One platform-level limitation to know up front: hcxdumptool `failed to arm` on the GX10.** This is not an AX-specific problem. `hcxdumptool 8.x` needs active-monitor, and the GX10 has a built-in tri-band adapter, so when a USB card is enumerated, `-I` easily mis-maps to the built-in phy, and every USB card under test fails to arm on this machine (the only exception is the AWUS036EACS on 2.4 GHz). The practical approach is to **use the aircrack-ng suite** (airodump-ng + aireplay-ng) for capture; this card's injection is usable, so the whole chain still completes end-to-end (see Section 3).
+**`hcxdumptool` note (round 2):** passive scan passed on AWUS036AX right after re-plugging (`175 beacons` on 2.4 GHz ch1/ch6); after several monitor/AP rounds in one plug-in, monitor capture can stop and re-plugging restores it. For end-to-end `.22000` handshake capture `(round 1)`, we used the **aircrack-ng suite** (`airodump-ng` + `aireplay-ng`; see Section 3).
 
 **Safety rule (common across the GX10 platform):** never run `airmon-ng check kill` — it shuts down NetworkManager and cuts the GX10's upstream connectivity; when operating, only touch the `wlx*` interface and do not disturb the built-in upstream adapter.
 

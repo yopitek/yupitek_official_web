@@ -122,7 +122,7 @@ On interface modes, `iw phy` reports support for IBSS / managed / AP / AP-VLAN /
 
 1. **No support for Active monitor, Mesh (802.11s), or Wi-Fi Direct (P2P)**: all three return `Operation not supported (-95)` in testing. For these three capabilities, use the mt76 series cards instead (the ACM / ACHM phy declares mesh / P2P / active-monitor).
 2. **5G RX lockup (`rtw88_8812au` known behavior)**: 5G monitor / injection is normal right after plugging in, but after repeatedly switching modes or changing the regdomain, 5G reception may lock up (captures 0 packets), and cannot be recovered in software — only a physical re-plug or reboot works. We recommend re-plugging once before 5G testing and completing the 5G items first. Also a note on the premise for 5G injection to transmit: under the default `country 00`, 5G is all passive / no-IR (TX forbidden), so directed injection simply can't go out; set a regulatory domain that allows TX (`iw reg set US` unlocks ch36 / ch149; `TW` only allows ch149 and above, not ch36), then set it back to `TW` after testing. And "freshly plugged card" means a physical re-plug to USB re-enumeration: `dmesg` must show `USB disconnect` and `renamed from wlan0` with a changed bus number to count; if 5G has already locked up, aireplay returns `No such BSSID available`.
-3. **hcxdumptool `failed to arm` on all cards on this platform except the AWUS036EACS on 2.4 GHz**: because it needs active-monitor, which rtw88 / rtw89 / mt7921u all do not support; to capture a handshake, use the airodump-ng + aireplay-ng route instead.
+3. **hcxdumptool passive scan (round 2)**: passes on AWUS036ACH right after re-plugging (`386 frames / 280 beacons`); after several monitor/AP rounds in one plug-in, re-plugging restores capture. For end-to-end `.22000` handshake capture `(round 1)`, use `airodump-ng` + `aireplay-ng`.
 
 ### Toolchain Compatibility (Kali)
 
@@ -134,11 +134,11 @@ We ran a quick screen of common Kali tools against the ACH (with our own `YUPITE
 | Wireshark / tshark | ✅ | `tshark -i $IF` captured beacons (including YUPITEK), 20 packets captured |
 | kismet | ✅ installed | `/usr/bin/kismet`, can start as a data source |
 | bettercap | ✅ installed | `/usr/bin/bettercap` |
-| hcxdumptool | ⚠️ | Installed, but `failed to arm` on this platform (needs active-monitor, see above) |
+| hcxdumptool | ✅ | Round 2 passive scan passes right after re-plugging (`386 frames / 280 beacons`); re-plug if capture stalls after multiple rounds |
 | macchanger | ✅ | GNU 1.7.0; `-r` random, `-p` restore, both work in testing |
 | wifite | ❌ not installed | Not present on this machine, needs a separate install (the git version is recommended, to avoid an apt dependency conflict with the self-compiled aircrack-ng) |
 
-The conclusion is simple: airmon-ng can correctly identify and manage the ACH, and for general monitor and capture flows the aircrack-ng suite (airodump-ng + aireplay-ng) is the most stable; hcxdumptool, which needs active-monitor, can't arm on this platform, so don't get stuck on it.
+The conclusion is simple: `airmon-ng` identifies and manages the ACH cleanly, `hcxdumptool` passive scan works right after re-plugging in round 2, and end-to-end `.22000` capture `(round 1)` ran via `airodump-ng` + `aireplay-ng`.
 
 ## 5. Use Cases and Selection Advice (back to the master-table Hub)
 

@@ -19,7 +19,7 @@ tags:
   - monitor-mode
   - packet-injection
   - wpa3-sae
-description: "AWUS036ACS 在 Ubuntu 24.04 ARM64 實測：免裝驅動，Monitor、注入（2.4G 100%、5G 96%）、AP、WPA3-SAE 與端到端 handshake（.22000）皆通過。平台 ASUS GX10、kernel 6.17、RTL8811AU。"
+description: "AWUS036ACS 在 Ubuntu 24.04 ARM64 實測：免裝驅動，第二輪 Monitor、兩頻 30/30（100%）注入、2.4G HT20 / 5G 80 MHz AP、WPA3-SAE 與第一輪 .22000 皆通過。平台 ASUS GX10、kernel 6.17、RTL8811AU。"
 faq:
   - question: "AWUS036ACS 在 Ubuntu 24.04 ARM64 要裝驅動嗎？"
     answer: "在本文測試的 kernel 6.17（ASUS GX10）上不用：RTL8811AU 由內建 rtw88_8821au 驅動，插上即認，免編譯、免 DKMS。kernel 較舊時，先用 modinfo rtw88_8821au 確認模組存在。"
@@ -30,7 +30,7 @@ faq:
   - question: "AWUS036ACS 可以當 AP 熱點嗎？支援 WPA3 嗎？"
     answer: "可以。第二輪實測（2026-11-23～2026-12-02）中，hostapd 成功架設 2.4 GHz HT20 與 5 GHz 80 MHz 熱點，且 2.4 GHz 與 5 GHz（5G 80 MHz）WPA3-SAE AP 皆通過。"
   - question: "AWUS036ACS 不支援哪些模式？hcxdumptool 能用嗎？"
-    answer: "不支援 active monitor、IBSS、mesh（802.11s）、Wi-Fi Direct（P2P）。hcxdumptool 8.x 會 failed to arm interface，請改用 airodump-ng + aireplay-ng。要 mesh / IBSS 請選 AWUS036ACM / ACHM。"
+    answer: "不支援 active monitor、IBSS（GX10 / 6.17 回 -95）、mesh（802.11s）與 STA+AP。第二輪實測 hcxdumptool 剛插卡被動掃描通過（786 封包／497 beacons；多輪切換後重插可恢復），端到端 .22000 擷取（第一輪）則用 airodump-ng + aireplay-ng。要 mesh 請選 AWUS036ACM / ACHM。"
 draft: false
 ---
 
@@ -172,7 +172,7 @@ sudo aireplay-ng --test --ignore-negative-one -a <YUPITEK-BSSID> $IF
 | Ad-hoc（IBSS） | ❌ 不支援 | 模式列出但 `ibss join` 後 `iw link` = Not connected |
 | Mesh（802.11s） | ❌ 不支援 | `set type mp` → `-95` |
 | Wi-Fi Direct（P2P） | ❌ 不支援 | `interface add type __p2pcl` → `-95` |
-| hcxdumptool 8.x | ⚠️ 無法 arm | `failed to arm interface`：rtw88_8821au 不提供 active-monitor；改用 airodump-ng + aireplay-ng |
+| hcxdumptool | ✅ 被動掃描（第二輪） | 第二輪剛插卡實測通過（786 封包／497 beacons）；多輪監聽／AP 後重插可恢復；`.22000`（第一輪）採 `airodump-ng` + `aireplay-ng` |
 
 另外還有兩個維運面的限制要知道。單串流 1x1 決定了它的理論上限（HT Max RX 150 Mbps、VHT80 約 433 Mbps），吞吐本來就不是它的強項。反覆切換 monitor / AP 之後，RX 偶爾會短暫 degraded（掃不到東西），這時實體拔插一次卡就能復原，介面名稱由 MAC 決定，拔插後維持不變。
 
@@ -216,7 +216,7 @@ sudo aireplay-ng --test --ignore-negative-one -a <YUPITEK-BSSID> $IF
 可以。第二輪實測（2026-11-23～2026-12-02）中，`hostapd` 成功架設 2.4 GHz HT20 與 5 GHz 80 MHz 熱點，且 2.4 GHz 與 5 GHz（5G 80 MHz）WPA3-SAE AP 皆通過。
 
 **Q：AWUS036ACS 不支援哪些模式？hcxdumptool 能用嗎？**
-不支援 active monitor、IBSS、mesh（802.11s）、Wi-Fi Direct（P2P）。hcxdumptool 8.x 會 failed to arm interface，請改用 airodump-ng + aireplay-ng。要 mesh / IBSS 請選 AWUS036ACM / ACHM。
+不支援 active monitor、IBSS（GX10 / 6.17 回 `-95`）、mesh（802.11s）與 STA+AP。第二輪實測 `hcxdumptool` 剛插卡被動掃描通過（786 封包／497 beacons；多輪切換後重插可恢復），端到端 `.22000` 擷取（第一輪）則使用 `airodump-ng` + `aireplay-ng`。要 mesh 請選 AWUS036ACM / ACHM。
 
 ---
 

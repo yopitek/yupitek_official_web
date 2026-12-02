@@ -96,14 +96,14 @@ MediaTek 卡則可改用 `dmesg` 觀察驅動初始化訊息，同時確認介�
 ```bash
 sudo dmesg | grep mt76x0u | tail -3
 # mt76x0u 3-1:1.0: ASIC revision: 76100002 MAC revision: 76502000
-# mt76x0u 3-1:1.0 wlx00c0cababcd2: renamed from wlan0
+# mt76x0u 3-1:1.0 wlx00c0caXXXXXX: renamed from wlan0
 ```
 
 **步驟三：取得介面名稱。** Ubuntu 採可預測命名（predictable naming），ALFA 外接卡一律是 `wlx` 加上 MAC 位址。這個名稱由 MAC 決定，**重新插拔後不會改變**，方便腳本化。內建的對外網卡則是另一組名稱（GX10 上為 `wlP9s9`），務必分辨清楚：
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo $IF
-# wlx00c0cabca7f5
+# wlx00c0caXXXXXX
 ```
 
 **步驟四：查詢晶片宣告支援的介面模式。** 這一步決定了後面哪些模式能用：
@@ -150,7 +150,7 @@ tcpdump -r /tmp/mon-ch36.pcap | wc -l
 
 **預期結果（實測節錄）：** AWUS036ACH 於 ch1 / ch6 / ch11 分別抓到 92 / 214 / 71 個 frame；5 GHz 的 ch36 / ch149 / ch157 分別抓到 260 / 137 / 127 個 frame，代表 2.4G 與 5G 監聽都正常。MediaTek 的 ACHM 以 `airodump-ng --band abg` 跳頻掃描 120 秒，可在 ch1/5/6/36/149/157 一帶找到 19 個基地台、14 個用戶端。某頻道抓到 0 封包，通常只是當下該頻道沒有 AP，不是網卡故障。
 
-切到 monitor 模式後，常見的標準診斷工具都能直接在 `wlx*` 介面上運作：`airmon-ng` 用來列出網卡與驅動狀態、`kismet` 可當成資料來源即時側錄並產生 `.kismet` log、`Wireshark` 與 `tshark` 負責解析擷取到的封包、`bettercap` 則可做頻道巡檢。這些工具在三個家族上都實測可用，很適合用來盤點自家無線環境的頻道使用狀況與訊號覆蓋。唯一要注意的是 `hcxdumptool` 8.x 在本平台對三個家族都會 `failed to arm`，唯 EACS 在 2.4 GHz 例外（內建驅動不提供 active-monitor），若需要類似功能請改用 `airodump-ng` 搭配 aircrack-ng 套件。
+切到 monitor 模式後，常見的標準診斷工具都能直接在 `wlx*` 介面上運作：`airmon-ng` 用來列出網卡與驅動狀態、`kismet` 可當成資料來源即時側錄並產生 `.kismet` log、`Wireshark` 與 `tshark` 負責解析擷取到的封包、`bettercap` 則可做頻道巡檢。這些工具在三個家族上都實測可用，很適合用來盤點自家無線環境的頻道使用狀況與訊號覆蓋。關於 `hcxdumptool`：第二輪實測確認剛重插後於 ACM、ACHM、ACH、AX、AXER（`README.md`）與 ACS（`matrix.yaml` r2）被動掃描可運作，經多輪監聽／AP 切換後重插可恢復擷取；EACS、AXM、AXML 在第二輪未驗證。
 
 > **5 GHz 提醒：** 預設 regdomain（`country 00`）下，許多 5 GHz 頻道是 passive/no-IR，監聽可以但主動傳送受限。若後續要做授權範圍內的 5 GHz 測試，請先 `sudo iw reg set US` 解鎖、測完再 `sudo iw reg set TW` 設回。Realtek `rtw88_8812au` 另有已知的 5G RX-stuck 現象（反覆切模式後 5G 收不到封包），遇到時請實體拔插一次卡再優先做 5G。
 
@@ -165,7 +165,7 @@ AP（熱點）模式用 `hostapd` 把網卡變成一個 Wi-Fi 基地台。三個
 建立設定檔 `/tmp/ap24.conf`：
 
 ```ini
-interface=wlx00c0cabca7f5
+interface=wlx00c0caXXXXXX
 driver=nl80211
 ssid=ALFA-AP-24G
 hw_mode=g
@@ -252,7 +252,7 @@ mt76 家族支援用一張卡同時連上現有 Wi-Fi、又另建一個 AP VIF �
 3. **RX stall 用拔插復原。** 反覆切換 monitor / AP 後若掃不到任何東西，多半是驅動的接收卡死（Realtek 5G 尤其常見）。軟體通常救不回來，直接**實體拔插一次**卡，USB 會重新列舉、介面名稱因 MAC 不變而維持一致。
 4. **BT+WiFi 複合卡換 USB 孔。** EACS、AXML 這類藍牙加 Wi-Fi 的複合裝置，重插時偶爾 Wi-Fi probe 會卡死、生不出 `wlx` 介面，換一個 USB 孔通常就正常。
 5. **5 GHz 傳送先設 regdomain。** 預設 `country 00` 下 5 GHz 多為 no-IR、禁止主動傳送。授權範圍內測試前 `sudo iw reg set US` 解鎖，測完 `sudo iw reg set TW` 設回。
-6. **ARM64 的套件注意。** GX10 是 aarch64，`aircrack-ng` 常缺 prebuilt wheel/package，需自原始碼編譯；`wifite` 建議用 GitHub 版以繞過 apt 依賴衝突。另外 `hcxdumptool` 8.x 在本平台對三個家族都會 `failed to arm`，唯 EACS 在 2.4 GHz 例外（內建驅動無 active-monitor 支援），監聽擷取請改用 `airodump-ng` 搭配 aircrack-ng 套件。
+6. **ARM64 的套件注意。** GX10 是 aarch64，`aircrack-ng` 常缺 prebuilt wheel/package，需自原始碼編譯；`wifite` 建議用 GitHub 版以繞過 apt 依賴衝突。另外 `hcxdumptool` 第二輪實測在剛重插後於 ACM、ACHM、ACH、AX、AXER（`README.md`）與 ACS（`matrix.yaml` r2）被動掃描可通過，多輪切換後若停滯請重插恢復（EACS、AXM、AXML 第二輪未驗證）。
 
 **測試結束後恢復一般模式：**
 

@@ -96,14 +96,14 @@ For MediaTek cards, use `dmesg` instead to observe the driver initialization mes
 ```bash
 sudo dmesg | grep mt76x0u | tail -3
 # mt76x0u 3-1:1.0: ASIC revision: 76100002 MAC revision: 76502000
-# mt76x0u 3-1:1.0 wlx00c0cababcd2: renamed from wlan0
+# mt76x0u 3-1:1.0 wlx00c0caXXXXXX: renamed from wlan0
 ```
 
 **Step 3: Get the interface name.** Ubuntu uses predictable naming, and ALFA external cards are always `wlx` plus the MAC address. This name is determined by the MAC and **does not change after unplug/replug**, which is convenient for scripting. The built-in uplink NIC has a different name (on the GX10 it's `wlP9s9`), so be sure to tell them apart:
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo $IF
-# wlx00c0cabca7f5
+# wlx00c0caXXXXXX
 ```
 
 **Step 4: Query the interface modes the chip declares it supports.** This step determines which modes will be usable later:
@@ -150,7 +150,7 @@ tcpdump -r /tmp/mon-ch36.pcap | wc -l
 
 **Expected result (test excerpt):** the AWUS036ACH captured 92 / 214 / 71 frames on ch1 / ch6 / ch11 respectively, and 260 / 137 / 127 frames on 5 GHz ch36 / ch149 / ch157, indicating both 2.4G and 5G monitoring work. The MediaTek ACHM, with `airodump-ng --band abg` hopping for 120 seconds, found 19 access points and 14 clients around ch1/5/6/36/149/157. Capturing 0 packets on some channel usually just means no AP was on that channel at the moment, not a card fault.
 
-Once in monitor mode, common standard diagnostic tools run directly on the `wlx*` interface: `airmon-ng` lists card and driver status, `kismet` can act as a data source for live side-capture and produce a `.kismet` log, `Wireshark` and `tshark` parse the captured packets, and `bettercap` does channel surveying. These tools were all tested working across the three families and are well suited to surveying channel usage and signal coverage of your own wireless environment. The one thing to note is that `hcxdumptool` 8.x will `failed to arm` for all three families on this platform, except the EACS on 2.4 GHz (the in-kernel driver doesn't provide active-monitor); if you need similar functionality, switch to `airodump-ng` with the aircrack-ng suite.
+Once in monitor mode, common standard diagnostic tools run directly on the `wlx*` interface: `airmon-ng` lists card and driver status, `kismet` can act as a data source for live side-capture and produce a `.kismet` log, `Wireshark` and `tshark` parse the captured packets, and `bettercap` does channel surveying. These tools were all tested working across the three families and are well suited to surveying channel usage and signal coverage of your own wireless environment. On `hcxdumptool`, round-2 testing confirmed passive scan works right after re-plugging on ACM, ACHM, ACH, AX, AXER (`README.md`) and ACS (`matrix.yaml` r2), though re-plugging is needed if capture stalls after multiple monitor/AP rounds; EACS, AXM, and AXML are unverified in round 2.
 
 > **5 GHz reminder:** under the default regdomain (`country 00`), many 5 GHz channels are passive/no-IR — monitoring is fine but active transmission is restricted. If you later do 5 GHz testing within authorized scope, first `sudo iw reg set US` to unlock, then `sudo iw reg set TW` to set it back when done. Realtek `rtw88_8812au` also has a known 5G RX-stuck behavior (after repeated mode switches, 5G stops receiving packets); when you hit it, physically unplug/replug the card once and do 5G first.
 
@@ -165,7 +165,7 @@ AP (hotspot) mode uses `hostapd` to turn the adapter into a Wi-Fi access point. 
 Create config file `/tmp/ap24.conf`:
 
 ```ini
-interface=wlx00c0cabca7f5
+interface=wlx00c0caXXXXXX
 driver=nl80211
 ssid=ALFA-AP-24G
 hw_mode=g
@@ -252,7 +252,7 @@ On GX10-style machines where "the built-in NIC handles the Internet uplink and t
 3. **Recover from an RX stall by unplugging/replugging.** After repeatedly switching monitor / AP, if you can't scan anything, it's usually a driver RX stall (especially common on Realtek 5G). Software usually can't recover it — just **physically unplug and replug** the card once; USB re-enumerates and the interface name stays consistent since the MAC doesn't change.
 4. **Switch USB ports for BT+WiFi combo cards.** For BT-plus-Wi-Fi combo devices like the EACS and AXML, on re-plug the Wi-Fi probe occasionally hangs and fails to create the `wlx` interface; switching to a different USB port usually fixes it.
 5. **Set regdomain before 5 GHz transmission.** Under the default `country 00`, 5 GHz is mostly no-IR and active transmission is prohibited. Before testing within authorized scope, `sudo iw reg set US` to unlock, and `sudo iw reg set TW` to set it back afterward.
-6. **ARM64 package notes.** The GX10 is aarch64; `aircrack-ng` often lacks a prebuilt wheel/package and must be built from source; `wifite` is best run from the GitHub version to bypass apt dependency conflicts. Also, `hcxdumptool` 8.x will `failed to arm` for all three families on this platform, except the EACS on 2.4 GHz (the in-kernel driver has no active-monitor support), so for capture use `airodump-ng` with the aircrack-ng suite.
+6. **ARM64 package notes.** The GX10 is aarch64; `aircrack-ng` often lacks a prebuilt wheel/package and must be built from source; `wifite` is best run from the GitHub version to bypass apt dependency conflicts. For `hcxdumptool`, round-2 passive scan works right after re-plugging on ACM, ACHM, ACH, AX, AXER (`README.md`) and ACS (`matrix.yaml` r2); re-plug to restore capture after repeated monitor/AP switches (EACS, AXM, AXML unverified in round 2).
 
 **Restore normal mode after testing:**
 

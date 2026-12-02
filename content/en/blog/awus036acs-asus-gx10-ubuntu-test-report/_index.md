@@ -19,7 +19,7 @@ tags:
   - monitor-mode
   - packet-injection
   - wpa3-sae
-description: "AWUS036ACS tested on Ubuntu 24.04 ARM64: no driver install needed, and Monitor, injection (2.4G 100%, 5G 96%), AP, WPA3-SAE, and end-to-end handshake (.22000) all pass. Platform: ASUS GX10, kernel 6.17, RTL8811AU."
+description: "AWUS036ACS tested on Ubuntu 24.04 ARM64: no driver install needed, round-2 Monitor, 30/30 (100%) dual-band injection, 2.4G HT20 / 5G 80 MHz AP, WPA3-SAE, and .22000 (round 1) pass. Platform: ASUS GX10, kernel 6.17, RTL8811AU."
 faq:
   - question: "Do I need to install a driver for the AWUS036ACS on Ubuntu 24.04 ARM64?"
     answer: "Not on the kernel 6.17 (ASUS GX10) tested here: RTL8811AU is driven by the in-kernel rtw88_8821au, recognized on plug-in with no compiling and no DKMS. On older kernels, first run modinfo rtw88_8821au to confirm the module exists."
@@ -30,7 +30,7 @@ faq:
   - question: "Can the AWUS036ACS act as an AP hotspot? Does it support WPA3?"
     answer: "Yes. In round-2 testing (2026-11-23–2026-12-02), hostapd brought up 2.4 GHz HT20 and 5 GHz 80 MHz hotspots, and WPA3-SAE AP passed on both 2.4 GHz and 5 GHz (5 GHz 80 MHz)."
   - question: "Which modes does the AWUS036ACS not support? Does hcxdumptool work?"
-    answer: "Active monitor, IBSS, mesh (802.11s), and Wi-Fi Direct (P2P) are not supported. hcxdumptool 8.x returns failed to arm interface; use airodump-ng + aireplay-ng instead. For mesh / IBSS, choose the AWUS036ACM / ACHM."
+    answer: "Active monitor, IBSS (returns -95 on GX10 / 6.17), mesh (802.11s), and STA+AP are not supported. In round 2, hcxdumptool passive scan passed right after plug-in (786 frames / 497 beacons; re-plug if capture stalls after multiple rounds), while end-to-end .22000 capture (round 1) used airodump-ng + aireplay-ng. For mesh, choose AWUS036ACM / ACHM."
 draft: false
 ---
 
@@ -172,7 +172,7 @@ The common Kali tools used in this handshake capture chain (aircrack-ng, hcxtool
 | Ad-hoc (IBSS) | ❌ Not supported | Mode listed but after `ibss join`, `iw link` = Not connected |
 | Mesh (802.11s) | ❌ Not supported | `set type mp` → `-95` |
 | Wi-Fi Direct (P2P) | ❌ Not supported | `interface add type __p2pcl` → `-95` |
-| hcxdumptool 8.x | ⚠️ Cannot arm | `failed to arm interface`: rtw88_8821au does not provide active-monitor; use airodump-ng + aireplay-ng |
+| hcxdumptool | ✅ Passive scan (r2) | Round 2 passive scan passed right after plug-in (`786 frames / 497 beacons`); re-plug after multiple monitor/AP rounds; `.22000` `(round 1)` used `airodump-ng` + `aireplay-ng` |
 
 There are also two operational limitations to know. The single 1x1 stream caps its theoretical ceiling (HT Max RX 150 Mbps, VHT80 ~433 Mbps), so throughput was never its strength. After repeatedly switching between monitor / AP, RX occasionally becomes briefly degraded (scans nothing); a single physical unplug-replug of the card recovers it, and the interface name is determined by the MAC, so it stays the same across unplug-replug.
 
@@ -216,7 +216,7 @@ Yes. Tested end-to-end against our own AP and our own iPhone 7 Plus: a targeted 
 Yes. In round-2 testing (2026-11-23–2026-12-02), `hostapd` brought up 2.4 GHz HT20 and 5 GHz 80 MHz hotspots, and WPA3-SAE AP passed on both 2.4 GHz and 5 GHz (5 GHz 80 MHz).
 
 **Q: Which modes does the AWUS036ACS not support? Does hcxdumptool work?**
-Active monitor, IBSS, mesh (802.11s), and Wi-Fi Direct (P2P) are not supported. hcxdumptool 8.x returns failed to arm interface; use airodump-ng + aireplay-ng instead. For mesh / IBSS, choose the AWUS036ACM / ACHM.
+Active monitor, IBSS (returns `-95` on GX10 / 6.17), mesh (802.11s), and STA+AP are not supported. In round 2, `hcxdumptool` passive scan passed right after plug-in (`786 frames / 497 beacons`; re-plug if capture stalls after multiple rounds), while end-to-end `.22000` capture `(round 1)` used `airodump-ng` + `aireplay-ng`. For mesh, choose AWUS036ACM / ACHM.
 
 ---
 

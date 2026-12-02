@@ -21,7 +21,7 @@ tags:
   - packet-injection
   - hostapd
   - wpa3-sae
-description: "AWUS036AXER on ASUS GX10 / Ubuntu 24.04 ARM64, driver-free (rtw89_8852bu): 60-second monitor scan caught 63 APs + 12 clients, 73% injection (2.4G), and both 5G VHT80 AP and WPA3 passed."
+description: "AWUS036AXER on ASUS GX10 / Ubuntu 24.04 ARM64, driver-free (rtw89_8852bu): round-2 dual-band monitor and 30/30 (100%) injection, 2.4G HE & 5G 80 MHz AP, and WPA3 all passed."
 faq:
   - question: "Does AWUS036AXER need a separate driver on Ubuntu 24.04 or Kali?"
     answer: "On Ubuntu 24.04 (ARM64, kernel 6.17.0-1014-nvidia), no: the in-kernel rtw89_8852bu driver recognizes it on plug-in, with no compilation and no DKMS (firmware rtw8852b_fw 0.29.29.5). Our platform is Ubuntu, not the Kali distribution, so Kali itself was not tested; common Kali tools airmon-ng, kismet, bettercap, wifite, and Wireshark all work on this platform. On older kernels the in-kernel driver is not guaranteed, so check your version first."
@@ -69,7 +69,7 @@ lsusb | grep -iE '0bda:b832|0bda:1a2b'
 
 The USB ID in normal WLAN mode is `0bda:b832`. If you see `0bda:1a2b` instead, the adapter is still stuck in "CD-ROM mode"; running `sudo usb_modeswitch -v 0bda -p 1a2b -K` once switches it to WLAN mode. Our unit enumerated directly in WLAN mode and did not hit CD-ROM mode.
 
-The interface name uses `wlx` + MAC naming (for example `wlxAABBCCDDEEFF`), which stays the same on whatever machine it's plugged into, making it easy to pin in scripts. To query which modes this adapter supports:
+The interface name uses `wlx` + MAC naming (for example `wlx00c0caXXXXXX`), which stays the same on whatever machine it's plugged into, making it easy to pin in scripts. To query which modes this adapter supports:
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1)
@@ -122,7 +122,7 @@ sudo aireplay-ng --test $IF
 # Injection is working!
 ```
 
-In round-2 testing (for authorized testing / owned networks only), both 2.4 GHz and 5 GHz reached **30/30 (100%)** (`Injection is working!`, improving on the round-1 73% sample above). One platform-wide rule to add: **before transmitting/injecting on 5 GHz, first run `iw reg set US` to unlock TX power, and remember to run `iw reg set TW` afterward to return to Taiwan's regulatory band**.
+In round-2 testing (2026-11-23–2026-12-02, fixed `TW` regdomain SOP; for authorized testing / owned networks only), both 2.4 GHz and 5 GHz reached **30/30 (100%)** (`Injection is working!`, improving on the round-1 73% sample above). Always follow your local regulatory domain rules when transmitting on 5 GHz.
 
 ### 3-3. AP Mode (2.4 GHz 802.11n, 5 GHz VHT 80 MHz)
 
@@ -132,7 +132,7 @@ The AXER can bring up a hostapd AP on both bands. On 2.4 GHz, `hw_mode=g` + `iee
 
 For WPA3-SAE, set `wpa_key_mgmt=SAE`, `ieee80211w=2`, and `sae_pwe=0` on the AP side; an iPhone 15 Pro connected in testing. **`sae_pwe` is a compatibility minefield across this batch of ALFA adapters**: some devices can't connect when `sae_pwe=2` (Hash-to-Element), and setting `sae_pwe=0` restores compatibility with older iPhones.
 
-The handshake capability was validated end-to-end on **our own office Wi-Fi (YUPITEK) plus our own test devices**: a complete 4-way (M1/M2/M3/M4) was captured and then converted with `hcxpcapngtool` into a hashcat-readable `.22000`. One GX10-platform-wide phenomenon to call out here: **`hcxdumptool` fails with `failed to arm` on every USB adapter on this platform except the AWUS036EACS on 2.4 GHz** (a GX10 tri-band built-in adapter enumeration conflict, plus the driver's lack of active monitor), so the handshake flow is routed through the aircrack-ng suite (airodump-ng + aireplay-ng) instead. The AXER's injection capability is sufficient on this path.
+The handshake capability was validated end-to-end on **our own office Wi-Fi (YUPITEK) plus our own test devices**: a complete 4-way (M1/M2/M3/M4) was captured and then converted with `hcxpcapngtool` into a hashcat-readable `.22000`. On **`hcxdumptool`**, round-2 testing confirmed passive scan works on AWUS036AXER right after re-plugging (`1,430 frames / 777 beacons`, 2.4 GHz; after multiple monitor/AP rounds in one plug-in, re-plugging restores capture). End-to-end `.22000` handshake capture `(round 1)` used the aircrack-ng suite (`airodump-ng` + `aireplay-ng`).
 
 ---
 

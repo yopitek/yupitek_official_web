@@ -15,7 +15,7 @@ tags:
   - "rtl8812au"
 categories:
   - "驅動 / 選購指南"
-description: "6 款盤點機型中，3 款 MediaTek 晶片（MT7610U / MT7612U / MT7921AUN）在現代 kernel 已內建驅動、插上即用；3 款 Realtek 晶片（RTL8812AU / RTL8821CU / RTL8832BU）在舊 kernel 需要手動編譯 out-of-tree 驅動；其中 RTL8821CU 自 kernel 6.2 起內建 rtw88_8821cu，ACH／ACS 自 6.13、AX／AXER 自 6.17 起也已內建（GX10 kernel 6.17 全部免安裝）。想省事，先看晶片與 kernel 版本再下單。"
+description: "6 款盤點機型中，3 款 MediaTek 晶片（MT7610U / MT7612U / MT7921AUN）在現代 kernel 已內建驅動、插上即用；3 款 Realtek 晶片（RTL8812AU / RTL8821CU / RTL8832BU）在舊 kernel 需要手動編譯 out-of-tree 驅動；其中 RTL8821CU 自 kernel 6.2 起內建 rtw88_8821cu，ACH／ACS 自 6.14、AX／AXER 自 6.17 起也已內建（GX10 kernel 6.17 全部免安裝）。想省事，先看晶片與 kernel 版本再下單。"
 featureimage: ""
 author: "benny-lai"
 lastmod: 2026-12-02

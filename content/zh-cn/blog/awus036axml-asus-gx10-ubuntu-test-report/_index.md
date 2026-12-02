@@ -1,5 +1,5 @@
 ---
-title: "AWUS036AXML 实测：Wi-Fi 6 + 蓝牙复合卡在 ASUS GX10（ARM64 / Ubuntu 24.04）——AP 稳定、注入失败的诚实报告"
+title: "AWUS036AXML 实测：Wi-Fi 6E + 蓝牙复合卡在 ASUS GX10（ARM64 / Ubuntu 24.04）——AP 已验证、注入未验证的诚实报告"
 slug: awus036axml-asus-gx10-ubuntu-test-report
 date: 2026-11-18
 lastmod: 2026-12-02
@@ -22,7 +22,7 @@ tags:
   - ap-mode
   - wpa3-sae
   - bluetooth-combo
-description: "AWUS036AXML（Wi-Fi＋蓝牙）在 ASUS GX10／Ubuntu 24.04 ARM64 实测：AP、WPA3、monitor 可用，但 injection 失败、无法截取 handshake，不建议渗透测试。"
+description: "AWUS036AXML（Wi-Fi 6E＋蓝牙）在 ASUS GX10／Ubuntu 24.04 ARM64 实测：2.4G HE20、5G HE80 与 6G HE20 WPA3 AP 通过；监听模式与注入在 GX10 / kernel 6.17 上未验证。"
 faq:
   - question: "AWUS036AXML 能做数据包注入（packet injection）吗？"
     answer: "在 GX10 / kernel 6.17 上未验证。第二轮实测（2026-11-23～2026-12-02，ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17）中，AWUS036AXML 与 AWUS036AXM（MT7921AUN）的监听模式、数据包注入与 handshake 截取皆列为未验证。若在授权测试／自有网络需要已验证的注入，请改选 AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX、AWUS036AXER 或 AWUS036ACM。"
@@ -176,7 +176,7 @@ AWUS036AXML 内含蓝牙，是这批里两款复合设备之一（另一款是 R
 ### 平台安全守则
 
 - 绝对不要运行 `airmon-ng check kill`：它会关掉 NetworkManager，让整台 GX10 断网。操作时只动外置的 `wlx*` 接口，不要碰内置的对外上网主线。
-- `hcxdumptool 8.x` 在这台机器上会 `failed to arm`（AWUS036EACS 在 2.4 GHz 除外；GX10 三频内置卡枚举冲突 + 驱动无 active-monitor），这是全平台通病、与 AXML 无关；需要类似功能时改用 `airodump-ng` 搭配其他 aircrack-ng 工具。
+- `hcxdumptool` 被动扫描在 AWUS036AXML 上第二轮为 **GX10 / kernel 6.17 上未验证**（25 数据包、0 beacon，与监听模式相同），而 ACM、ACHM、ACH、AX、AXER（`README.md`）与 ACS（`matrix.yaml` r2）刚重插后均通过。
 - ARM64 补充：`aircrack-ng` 需自源代码编译，`wifite` 建议用 git 版以绕过 apt 依赖冲突。
 
 ### 适用 / 不适用一览

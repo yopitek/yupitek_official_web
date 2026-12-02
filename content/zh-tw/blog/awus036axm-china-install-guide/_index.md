@@ -1,6 +1,6 @@
 ---
 title: "ALFA AWUS036AXM 中國安裝全攻略：Kali Linux / Ubuntu / Debian / 樹莓派"
-description: "專為國內使用者準備的 ALFA AWUS036AXM 安裝教程。使用國內映像站，涵蓋 MT7921AUN WiFi 6 驅動配置，支援監聽模式與 VIF（注意：此卡不支援封包注入）。適用於 Kali Linux, Ubuntu, Debian 以及樹莓派。無需訪問 GitHub。"
+description: "專為國內使用者準備的 ALFA AWUS036AXM 安裝教程。使用國內映像站，涵蓋 MT7921AUN WiFi 6E 驅動配置與 AP/WPA3、VIF 設定（注意：監聽與封包注入在 GX10 / kernel 6.17 上未驗證）。適用於 Kali Linux, Ubuntu, Debian 以及樹莓派。無需訪問 GitHub。"
 date: 2026-04-24
 draft: false
 showBreadcrumbs: true

@@ -190,7 +190,7 @@ $ lsusb | grep MediaTek
 ID 0e8d:7612 MediaTek Inc. MT7612U
 
 $ dmesg | grep mt76
-mt76x2u 1-1:1.0 wlx00c0ca9821a5: renamed from wlan0
+mt76x2u 1-1:1.0 wlx00c0caXXXXXX: renamed from wlan0
 ```
 
 **开箱即用**，模块名为 `mt76x2u`，无需任何额外步骤。

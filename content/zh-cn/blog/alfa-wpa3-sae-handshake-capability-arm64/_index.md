@@ -22,7 +22,7 @@ faq:
   - question: "AWUS036AXM 在 Ubuntu 能截取 WPA handshake 吗？"
     answer: "在 GX10 / kernel 6.17 上未验证。第二轮实测（ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17）中，AWUS036AXM 与 AWUS036AXML（MT7921AUN）的监听模式、数据包注入与 handshake 截取皆列为未验证。授权测试／自有网络请从其余 7 款已验证机型挑选。"
   - question: "哪一款 ALFA 网卡的 WPA handshake 截取最可靠？"
-    answer: "第一轮端到端实测中 AWUS036EACS 表现扎实（deauth 收 79 ACK 并转出 .22000，仅限授权测试／自有网络）；第二轮中 ACH、EACS、ACS、ACHM、AX、AXER 共 6 款两频数据包注入皆达 30/30（100%）。"
+    answer: "第二轮实测（仅限授权测试／自有网络）中，AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX、AWUS036AXER 共 6 款在 2.4 GHz 与 5 GHz 皆达 30/30（100%）数据包注入（ACM 为 73%／90%）。第一轮则有 7 款完成端到端 .22000 截取（如 EACS 收 79 ACK、ACH 转出 47 行 hashline）。"
   - question: "WPA3-SAE 的热点为什么旧 iPhone 连不上？"
     answer: "关键在 hostapd 的 sae_pwe 参数：设为 2（强制 H2E）时 iPhone 7 Plus 会连接失败；改回 sae_pwe=0（Hunting-and-Pecking）后才能正常完成 4-way 交握并连入。"
   - question: "WPA3 环境下还能截取到 4-way handshake 吗？"
@@ -43,7 +43,7 @@ draft: false
 - WPA3-SAE 普及后，审核重点从「能不能 monitor」转为「端到端 handshake 截取能力」与「`sae_pwe` 端点兼容性」。
 - **端到端 `.22000`（第一轮）已实证 7 款**（仅限授权测试／自有网络）：ACM、ACHM、ACH、ACS、EACS、AX、AXER；第二轮共 6 款（ACH、EACS、ACS、ACHM、AX、AXER）两频注入达 30/30（100%）。
 - **AXM / AXML（MT7921AUN）**：监听模式、数据包注入与 handshake 截取在 **GX10 / kernel 6.17 上未验证**，授权审核请选上述 7 款已验证机型。
-- `sae_pwe` 雷区：旧款 iPhone 需 `sae_pwe=0` 才连得上；5G 注入前先 `iw reg set US` 解锁 TX。
+- `sae_pwe` 雷区：旧款 iPhone 需 `sae_pwe=0` 才连得上；第二轮 SOP 固定在 `TW` 法规网域执行（`sop_pipeline.md:15`），仅 ACH 第一轮 5 GHz 重测曾记录切至 `US` 法规网域（`matrix.yaml:58`）。
 - 纯 WPA3 强制 PMF（`ieee80211w=2`），现场仍能截取多半因目标跑 WPA2/WPA3 过渡模式。
 
 ## 1. WPA3-SAE 普及，把无线审核的门槛整个抬高了
@@ -68,7 +68,7 @@ draft: false
 
 **三段全部在实机跑通，才算「端到端」**：真的对自家 iPhone 7 Plus 送出 deauth（injection）→ 收齐完整 M1–M4 → 转出 `.22000` 落档。只能收不能发、或四框收不齐、或转不出档，都不算端到端。本文不列任何逐步攻击指令；下列对照只回答一个问题：哪一张卡在这条能力链上走得完。
 
-以本批最扎实的 EACS 为例，一次成功的端到端长这样：deauth 送出后 client 回传 **79 个 ACKs**（确认框确实到达那支手机）、`aircrack-ng` 判定 YUPITEK 有 1 个 handshake、EAPOL 的 M1 / M2 / M3 / M4 四框各收到 1 份、截取到的 client MAC 开头为 Apple OUI（确认就是那支 iPhone 7 Plus），最后 `hcxpcapngtool --all` 转出约 784 bytes 的 `.22000`。这四个条件缺一，这场截取就不算数。这也是为什么「能 monitor」和「能端到端截取」是两件完全不同的事。
+以第一轮完成端到端 `.22000` 的 7 款之一 AWUS036EACS 为例，一次成功的端到端长这样：deauth 送出后 client 回传 **79 个 ACKs**（确认框确实到达那支手机）、`aircrack-ng` 判定 YUPITEK 有 1 个 handshake、EAPOL 的 M1 / M2 / M3 / M4 四框各收到 1 份、截取到的 client MAC 开头为 Apple OUI（确认就是那支 iPhone 7 Plus），最后 `hcxpcapngtool --all` 转出约 784 bytes 的 `.22000`。这四个条件缺一，这场截取就不算数。这也是为什么「能 monitor」和「能端到端截取」是两件完全不同的事。
 
 ## 3. 9 款卡 handshake 能力对照表
 
@@ -103,7 +103,7 @@ SAE 的 password element 推导有不同方式，hostapd 以 `sae_pwe` 控制。
 
 ### 4-2. 5G injection 前，先 `iw reg set US` 解锁 TX
 
-第二个雷与法规域（regulatory domain）有关。默认 `reg=TW` 会锁住部分 UNII 频段的 TX，导致 5 GHz 的 injection / deauth「发不出去」。本批在做 5G 注入前一律先 `iw reg set US` 解锁 TX，测完立即 `iw reg set TW` 还原。第二轮在解锁法规网域后，ACS、EACS、ACH、ACHM、AX、AXER 在 5 GHz 皆达 30/30（100%）。忘了解锁 reg，会把一张注入能力正常的卡误判成「5G 不能用」。
+第二个雷与法规域（regulatory domain）有关。第一轮中仅 AWUS036ACH 的 5 GHz 重测（`matrix.yaml:58`）曾记录以 `iw reg set US` 处理当地 UNII 频道 TX 限制，测后切回 `TW`。第二轮 SOP 则固定在 `TW` 法规网域下执行（`sop_pipeline.md:15`），ACS、EACS、ACH、ACHM、AX、AXER 共 6 款在 2.4 GHz 与 5 GHz 皆实测达 **30/30（100%）**（ACM 为 73%／90%，仅限授权测试／自有网络）。若 5 GHz 无法发送，务必先确认当地法规网域与频道限制，避免误判网卡能力。
 
 ### 4-3. 顺带一提：PMF 在 WPA3 是强制的
 
@@ -115,7 +115,7 @@ WPA3-SAE 规范强制 `ieee80211w=2`（Management Frame Protection）。这代�
 
 - **转档一律 `hcxpcapngtool --all`**。默认参数较严格，常回「not enough M1」而转不出档；加上 `--all`，才能由完整的 M1–M4 稳定转出 `.22000`。
 - **办公室多台同名 AP 时，不要锁 `--bssid`**。Yopitek 办公室同一个频道上有多台同名 YUPITEK AP，iPhone 会连上信号最强的那一台。截取时若用 `--bssid` 锁单一 BSSID，很可能把 iPhone 实际连上的那台滤掉、整场截取落空。实测结论是**不锁 BSSID、直接截取整个频道**，再从落档里挑出完整握手。
-- **`hcxdumptool` 8.x（第一轮）**：已测 Realtek／mt76 卡除 EACS 2.4 GHz 外皆 `failed to arm`（5 GHz 失败），AXM / AXML 在 GX10 / kernel 6.17 上未验证；授权测试请改用 `airodump-ng` + `aireplay-ng` 流程。
+- **`hcxdumptool` 被动扫描（第二轮）**：刚重插后于 **ACM、ACHM、ACH、AX、AXER**（`README.md`）及 **ACS**（`data/matrix.yaml` r2，2026-12-02）实测通过；同一插拔周期经过多轮监听／AP 测试后监听截取可能停止，重插可恢复。**EACS、AXM、AXML** 在第二轮未验证。端到端 `.22000` 截取（第一轮）则使用 `airodump-ng` + `aireplay-ng`。
 - **反复切换模式后扫不到东西，先拔插卡**。rtw88 / rtw89 在反复切 monitor / AP 之后可能发生 RX stall（扫描 0 数据包）；USB 重新枚举即可复原，且接口名由 MAC 决定、拔插后不变。截取 handshake 前，建议第一件事就是重插一次卡。
 - **BT+WiFi 复合设备（EACS / AXML）重插有竞态**。含蓝牙的复合卡在重插、或插在某些 USB 孔时，会发生 WiFi 功能 probe 卡死、生不出 `wlx` 接口；解法是换一个 USB 孔重插，`modprobe` 或手动 bind 多半无效。
 - **ARM64 的工具安装眉角**。aircrack-ng 在 aarch64 常缺 prebuilt 套件，需自源代码编译；wifite 则用 git 版（apt 版与自编 aircrack-ng 相依冲突）。
@@ -127,7 +127,7 @@ WPA3-SAE 规范强制 `ieee80211w=2`（Management Frame Protection）。这代�
 
 | 需求情境 | 建议型号 | 理由 |
 |---|---|---|
-| 综合首选（注入 + 端到端 handshake） | **AWUS036EACS** | 两频注入 30/30（100%）、第一轮 deauth 收 79 ACKs 与端到端 `.22000`；BT+WiFi 复合设备，重插偶尔要换 USB 孔 |
+| 第二轮两频 30/30 注入 + 第一轮 `.22000` | **AWUS036ACH / EACS / ACS / ACHM / AX / AXER** | 6 款在第二轮两频皆达 30/30（100%），并于第一轮完成 `.22000`（例：EACS 收 79 ACKs、ACH 47 行 hashline；EACS 为 BT+WiFi 复合卡，重插偶尔需换孔） |
 | 高增益 / 长距离 + 强注入 | **AWUS036ACH** | RTL8812AU 双天线、两频注入 30/30（100%）、USB-C 直插实测 5000M、第一轮端到端 `.22000` |
 | 轻量随身 | **AWUS036ACS** | 单串流、USB 2.0、两频注入 30/30（100%）、第一轮端到端 `.22000` |
 | Wi-Fi 6 需求 | **AWUS036AX / AWUS036AXER** | 2x2 80 MHz、两频注入 30/30（100%）、第一轮端到端 `.22000` |
@@ -141,7 +141,7 @@ WPA3-SAE 规范强制 `ieee80211w=2`（Management Frame Protection）。这代�
 A：在 GX10 / kernel 6.17 上未验证。第二轮实测中 AWUS036AXM 与 AWUS036AXML（MT7921AUN）的监听模式、数据包注入与 handshake 截取皆列为未验证；授权测试／自有网络请从其余 7 款已验证机型挑选。
 
 **Q：哪一款 ALFA 网卡的 WPA handshake 截取最可靠？**
-A：实测中 AWUS036EACS 表现最扎实：两频 injection 皆达 100%，deauth 后收到 79 个 ACK 回报，并成功转出 hashcat 可用的 `.22000` 文件，是本批端到端验证最完整的一款。
+A：第二轮实测（仅限授权测试／自有网络）中，AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX、AWUS036AXER 共 6 款在 2.4 与 5 GHz 皆达 30/30（100%）注入（ACM 为 73%／90%）。第一轮则有 7 款完成端到端 `.22000` 验证（含 EACS 收到 79 个 ACK、ACH 转出 47 行 hashline）。
 
 **Q：WPA3-SAE 的热点为什么旧 iPhone 连不上？**
 A：关键在 hostapd 的 `sae_pwe` 参数：设为 2（强制 H2E）时 iPhone 7 Plus 会连接失败；改回 `sae_pwe=0`（Hunting-and-Pecking）后才能正常完成 4-way 交握并连入。

@@ -21,7 +21,7 @@ tags:
   - packet-injection
   - hostapd
   - wpa3-sae
-description: "AWUS036AXER 在 ASUS GX10／Ubuntu 24.04 ARM64 免裝驅動（rtw89_8852bu）：monitor 60 秒掃到 63 AP＋12 client，注入 73%（2.4G）、5G VHT80 AP 與 WPA3 皆通過。"
+description: "AWUS036AXER 在 ASUS GX10／Ubuntu 24.04 ARM64 免裝驅動（rtw89_8852bu）：第二輪雙頻 monitor、兩頻 30/30（100%）注入、2.4G HE／5G 80 MHz AP 與 WPA3 皆通過。"
 faq:
   - question: "AWUS036AXER 在 Ubuntu 24.04 或 Kali 需要另外裝驅動嗎？"
     answer: "在 Ubuntu 24.04（ARM64，kernel 6.17.0-1014-nvidia）不用：內建的 rtw89_8852bu 驅動插上即辨識，免編譯、免 DKMS（firmware rtw8852b_fw 0.29.29.5）。本文平台是 Ubuntu 而非 Kali 發行版，Kali 本體未測；Kali 常用工具 airmon-ng、kismet、bettercap、wifite、Wireshark 在此平台可使用。kernel 較舊時不保證內建，請先確認版本。"
@@ -69,7 +69,7 @@ lsusb | grep -iE '0bda:b832|0bda:1a2b'
 
 正常 WLAN 模式的 USB ID 是 `0bda:b832`。如果看到的是 `0bda:1a2b`，代表卡還停在「光碟模式」（CD-ROM mode），執行一次 `sudo usb_modeswitch -v 0bda -p 1a2b -K` 切成 WLAN 模式即可；本測試單位這張卡是直接以 WLAN 模式列舉，沒有遇到光碟模式。
 
-介面名稱採 `wlx` + MAC 命名（例如 `wlxAABBCCDDEEFF`），插在哪台機器都不會變，方便腳本固定綁定。查詢這張卡支援哪些模式：
+介面名稱採 `wlx` + MAC 命名（例如 `wlx00c0caXXXXXX`），插在哪台機器都不會變，方便腳本固定綁定。查詢這張卡支援哪些模式：
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1)
@@ -122,7 +122,7 @@ sudo aireplay-ng --test $IF
 # Injection is working!
 ```
 
-第二輪實測（僅限授權測試／自有網路）2.4 GHz 與 5 GHz 皆達 **30/30（100%）**（`Injection is working!`，高於第一輪 73% 樣本）。補一個平台通則：**5 GHz 要發送/注入前，先 `iw reg set US` 解鎖 TX 功率，測完記得 `iw reg set TW` 切回台灣法規頻段**。
+第二輪實測（2026-11-23～2026-12-02，SOP 固定於 `TW` 法規網域執行；僅限授權測試／自有網路）2.4 GHz 與 5 GHz 皆達 **30/30（100%）**（`Injection is working!`，高於第一輪 73% 樣本）。5 GHz 發送請一律遵循當地法規頻段規範。
 
 ### 3-3. AP 熱點（2.4 GHz 802.11n、5 GHz VHT 80 MHz）
 
@@ -132,7 +132,7 @@ AXER 兩個頻段都能起 hostapd AP。2.4 GHz 以 `hw_mode=g` + `ieee80211n=1`
 
 WPA3-SAE 在 AP 端設 `wpa_key_mgmt=SAE`、`ieee80211w=2`、`sae_pwe=0`，實測 iPhone 15 Pro 連入。**`sae_pwe` 是 ALFA 這批卡上的相容性雷區**：部分裝置在 `sae_pwe=2`（Hash-to-Element）時連不上，設 `sae_pwe=0` 可相容較舊的 iPhone。
 
-handshake 能力則是在**自有辦公室 Wi-Fi（YUPITEK）＋ 自有測試裝置**上做的端到端驗證：擷取到完整 4-way（M1/M2/M3/M4），再用 `hcxpcapngtool` 轉出 hashcat 可讀的 `.22000`。這裡要點出一個 GX10 平台的共通現象：**`hcxdumptool` 在本平台除 AWUS036EACS 的 2.4 GHz 外，所有 USB 卡都會 `failed to arm`**（GX10 三頻內建網卡列舉衝突，加上驅動沒有 active monitor），所以 handshake 流程改走 aircrack-ng 套件（airodump-ng + aireplay-ng）。AXER 的注入能力在這條路上是夠用的。
+handshake 能力則是在**自有辦公室 Wi-Fi（YUPITEK）＋ 自有測試裝置**上做的端到端驗證：擷取到完整 4-way（M1/M2/M3/M4），再用 `hcxpcapngtool` 轉出 hashcat 可讀的 `.22000`。關於 **`hcxdumptool`**：第二輪實測確認 AWUS036AXER 剛重插後被動掃描可正常運作（2.4 GHz 擷取 1,430 封包／777 beacons；同一插拔週期經多輪監聽／AP 測試後，重插可恢復擷取）。端到端 `.22000` handshake 擷取（第一輪）則使用 aircrack-ng 套件（`airodump-ng` + `aireplay-ng`）。
 
 ---
 

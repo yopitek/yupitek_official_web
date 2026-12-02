@@ -1,5 +1,5 @@
 ---
-title: "AWUS036AXML Hands-On: A Wi-Fi 6 + Bluetooth Combo Adapter on ASUS GX10 (ARM64 / Ubuntu 24.04) — An Honest Report of Stable AP and Failed Injection"
+title: "AWUS036AXML Hands-On: A Wi-Fi 6E + Bluetooth Combo Adapter on ASUS GX10 (ARM64 / Ubuntu 24.04) — An Honest Report of Verified AP and Unverified Injection"
 slug: awus036axml-asus-gx10-ubuntu-test-report
 date: 2026-11-18
 lastmod: 2026-12-02
@@ -22,7 +22,7 @@ tags:
   - ap-mode
   - wpa3-sae
   - bluetooth-combo
-description: "AWUS036AXML (Wi-Fi + Bluetooth) tested on ASUS GX10 / Ubuntu 24.04 ARM64: AP, WPA3, and monitor work, but injection fails and handshake capture is impossible — not recommended for penetration testing."
+description: "AWUS036AXML (Wi-Fi 6E + Bluetooth) tested on ASUS GX10 / Ubuntu 24.04 ARM64: 2.4G HE20, 5G HE80, and 6G HE20 WPA3 AP verified; monitor mode and injection remain unverified on GX10 / kernel 6.17."
 faq:
   - question: "Can AWUS036AXML do packet injection?"
     answer: "Unverified on GX10 / kernel 6.17. In our round-2 testing (2026-11-23–2026-12-02) on ASUS GX10 (Ubuntu 24.04 ARM64 / kernel 6.17), monitor mode, packet injection, and handshake capture for AWUS036AXML and AWUS036AXM (MT7921AUN) remain unverified on this platform. For authorized testing / owned networks requiring verified injection, choose AWUS036ACH, AWUS036EACS, AWUS036ACS, AWUS036ACHM, AWUS036AX, AWUS036AXER, or AWUS036ACM."
@@ -176,7 +176,7 @@ Another small move to remember: in AP mode, if the phone suddenly can't see your
 ### Platform Safety Rules
 
 - Never run `airmon-ng check kill`: it shuts down NetworkManager and cuts the entire GX10 offline. Operate only on the external `wlx*` interface, and don't touch the built-in uplink.
-- `hcxdumptool 8.x` fails with `failed to arm` on this machine (except the AWUS036EACS on 2.4 GHz) (a GX10 tri-band built-in adapter enumeration conflict + the driver's lack of active monitor); this is a platform-wide issue unrelated to the AXML. When you need similar functionality, use `airodump-ng` with other aircrack-ng tools instead.
+- `hcxdumptool` passive scan on AWUS036AXML remains **unverified on GX10 / kernel 6.17** in round 2 (25 frames, 0 beacons — same as monitor mode), whereas ACM, ACHM, ACH, AX, AXER (`README.md`) and ACS (`matrix.yaml` r2) passed right after re-plugging.
 - ARM64 note: `aircrack-ng` must be compiled from source, and the git version of `wifite` is recommended to bypass apt dependency conflicts.
 
 ### Suitable / Unsuitable at a Glance

@@ -158,7 +158,7 @@ Yopitek 是 ALFA Network 的台灣經銷商。客戶選購 USB 無線網卡時�
 | bettercap | ✅ | `wifi.recon` 與 channel hopper 正常 |
 | wifite（git 3.0.0） | ✅ | 可掃描建目標清單（須用 git 版，apt 版與自編 aircrack-ng 衝突） |
 | Wireshark / tshark | ✅ | monitor 擷取與解析正常 |
-| **hcxdumptool 8.x**（第一輪） | ⚠️ | **第一輪：已測 Realtek／mt76 卡除 EACS 2.4 GHz 外皆 failed to arm（5 GHz 失敗）；AXM / AXML 在 GX10 / kernel 6.17 上未驗證** → 改用 `airodump-ng` + `aireplay-ng` |
+| **hcxdumptool**（第二輪） | ✅ 被動掃描（6 款） | **第二輪：剛重插後於 ACM、ACHM、ACH、AX、AXER（`README.md`）及 ACS（`matrix.yaml` r2）被動掃描通過**；多輪監聽／AP 後重插可恢復。EACS、AXM、AXML 第二輪未驗證。端到端 `.22000`（第一輪）使用 `airodump-ng` + `aireplay-ng`。 |
 
 ARM64 補充：`aircrack-ng` 需自原始碼編譯，`wifite` 建議用 git 3.0.0 版，以繞開 apt 套件與自編版本之間的依賴衝突。
 
@@ -166,9 +166,9 @@ ARM64 補充：`aircrack-ng` 需自原始碼編譯，`wifite` 建議用 git 3.0.
 
 把上面三張表收斂成「照用途直接選」。
 
-| 用途 | 首選 | 說明 |
+| 用途 | 已驗證機型 | 說明 |
 |---|---|---|
-| **授權安全測試（injection + handshake）** | **AWUS036ACH** / AWUS036EACS / AWUS036ACS / AWUS036ACHM | 第二輪共 6 款兩頻注入達 30/30（100%）（ACH、EACS、ACS、ACHM、AX、AXER）；7 款具端到端 `.22000`（第一輪）；僅限授權測試／自有網路 |
+| **授權安全測試（injection + handshake）** | AWUS036ACH / AWUS036EACS / AWUS036ACS / AWUS036ACHM / AWUS036AX / AWUS036AXER | 6 款於第二輪兩頻注入皆達 30/30（100%）（ACM 為 73%／90%）；7 款具端到端 `.22000`（第一輪）；僅限授權測試／自有網路 |
 | **最強接收 / 長距離 monitor** | **AWUS036AXER** / AWUS036ACH | AXER 跳頻一次掃到 63 個 AP + 12 個 client（第一輪）；ACH 雙天線高增益 |
 | **Wi-Fi 6 + AP 熱點** | AWUS036AX / AWUS036AXER | 2x2 80 MHz，AP 穩定（AX 含 WPA3 + HE）且兩頻注入 30/30 |
 | **Wi-Fi 6E AP / 一般連線（不需注入）** | AWUS036AXM / AWUS036AXML | 實測 6 GHz HE20 WPA3 AP（6G HE80：AP 可啟動、用戶端未連上／未驗證）；監聽與注入在 **GX10 / kernel 6.17 上未驗證** |
@@ -193,7 +193,7 @@ ARM64 補充：`aircrack-ng` 需自原始碼編譯，`wifite` 建議用 git 3.0.
 3. **BT + WiFi 複合裝置**：EACS 與 AXML 同時帶藍牙，重插時偶爾會卡在 WiFi probe、生不出 `wlx` 介面；換一個 USB 孔通常就能解決。
 4. **5GHz 的 TX 解鎖**：在自有環境做 5GHz injection 前，需先設定正確的法規網域（regulatory domain）以解鎖 TX 功率，測試結束後再設回在地網域。這是 5GHz 能否正常發射的前提。
 5. **handshake 擷取的小技巧**：辦公室內常有多台同名 AP，實務上不鎖定單一 BSSID、改擷取整個頻道較穩，轉檔時用 `hcxpcapngtool --all`。
-6. **hcxdumptool（第一輪）**：已測 Realtek／mt76 卡除 EACS 2.4 GHz 外皆 failed to arm（AXM / AXML 在 GX10 / kernel 6.17 上未驗證），授權測試建議改用 aircrack-ng 套件（`airodump-ng` + `aireplay-ng`）。
+6. **hcxdumptool（第二輪）**：剛重插後於 **ACM、ACHM、ACH、AX、AXER**（`README.md`）與 **ACS**（`matrix.yaml` r2）被動掃描實測通過；同一插拔週期經多輪監聽／AP 後重插可恢復。**EACS、AXM、AXML** 第二輪未驗證。端到端 `.22000`（第一輪）請使用 `airodump-ng` + `aireplay-ng`。
 7. **ARM64 的編譯細節**：`aircrack-ng` 需自原始碼編譯，`wifite` 用 git 版繞過 apt 依賴衝突。
 
 再次強調定位：上述 injection / deauth / handshake 的能力，全部在 Yopitek 自有封閉環境、對自有測試裝置量測，用途是驗證產品能力與相容性邊界。本文不提供、也不建議對任何第三方網路進行上述操作。

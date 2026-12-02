@@ -20,7 +20,7 @@ tags:
   - packet-injection
   - wpa3-sae
   - mesh
-description: "AWUS036ACM (MT7612U) needs no driver install on Ubuntu 24.04 ARM64; dual-band monitor mode and aircrack-ng (common on Kali) work, packet injection 63–83% on 2.4G and 76% on 5G, with VIF support and single-node mesh / IBSS."
+description: "AWUS036ACM (MT7612U) needs no driver install on Ubuntu 24.04 ARM64; dual-band monitor mode and aircrack-ng work, round-2 packet injection reaches 73% on 2.4G and 90% on 5G, with 5G 80 MHz AP, WPA3, and single-node mesh."
 faq:
   - question: "Does AWUS036ACM need a driver on Ubuntu or Kali?"
     answer: "No. The MT7612U is handled by the kernel's built-in mt76x2u driver; Ubuntu 24.04 (kernel 6.17) recognizes it on plug-in with no DKMS and no manual firmware. This round was tested on Ubuntu 24.04 ARM64; Kali should behave the same in principle as long as the kernel is recent enough, but we did not verify it on real Kali hardware this time."
@@ -149,7 +149,7 @@ To mark the boundary clearly: what this round confirmed is "the interface can be
 ### 4-3. Honest Capability Boundaries
 
 - **handshake**: the ACM completed the full end-to-end chain (deauth our own device → capture a complete 4-way M1–M4 → `hcxpcapngtool --all` to export a hashcat `.22000`), and in round 2 its injection rate measured 73% (2.4 GHz) / 90% (5 GHz); the end-to-end `.22000` result is from `(round 1)`.
-- **active monitor**: the mode can be set up, but the ACK reply behavior was not verified this round (marked 🟡). Relatedly, platform-level `hcxdumptool` 8.x `failed to arm` on all cards except the AWUS036EACS on 2.4 GHz (it wants active-monitor, which this platform's tri-band built-in and current drivers do not provide), so the ACM's handshake flow uses `airodump-ng` + `aireplay-ng` instead.
+- **active monitor**: the mode can be set up, but the ACK reply behavior was not verified this round (marked 🟡). For `hcxdumptool`, round-2 testing confirmed passive scan passes on AWUS036ACM right after re-plugging (`195 frames / 124 beacons`; re-plugging restores capture after several monitor/AP rounds), while end-to-end `.22000` handshake capture `(round 1)` used `airodump-ng` + `aireplay-ng`.
 - **Wi-Fi Direct (P2P)**: not tested this round, needs a second device.
 
 ### 4-4. Platform Operation Notes (GX10 ARM64, ACM-related)
@@ -179,7 +179,7 @@ Compared with the same family, the positioning differences are as follows:
 |---|---|---|
 | mesh (802.11s) single-node experiment | **AWUS036ACM** / AWUS036ACHM | `mt76` driver can create 802.11s mesh single-node (Realtek can only do single-node IBSS, no mesh) |
 | VIF concurrency (STA+AP / AP+mon) | **AWUS036ACM** | Multi-interface concurrency works |
-| 100% injection on both bands / end-to-end handshake | AWUS036EACS, AWUS036ACH, AWUS036ACS | Best injection on both bands, `.22000` end-to-end already proven |
+| 30/30 (100%) injection on both bands / `.22000` | AWUS036ACH, AWUS036EACS, AWUS036ACS, AWUS036ACHM, AWUS036AX, AWUS036AXER | All six reached 30/30 (100%) dual-band injection in round 2; `.22000` end-to-end proven `(round 1)` |
 | Strongest reception / long-range monitor | AWUS036AXER, AWUS036ACH | Frequency-hop to more targets / dual-antenna high gain |
 
 Selection in one line: to play with mesh / IBSS, to want VIF concurrency, and to want driverless operation, the AWUS036ACM is the best-fit mt76 card in this batch; for 100% injection on both bands, go toward the EACS / ACH. For the full nine-card cross comparison and selection decisions, see the [ALFA Wireless NIC Overall Review Hub (nine-card master table)](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/).

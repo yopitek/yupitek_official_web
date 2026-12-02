@@ -31,7 +31,7 @@ faq:
   - question: "AWUS036EACS 插上后 lsusb 看得到、却没有 wlx 网络接口怎么办？"
     answer: "这是 BT+Wi-Fi 复合设备的 probe 竞态：蓝牙已绑 btusb，Wi-Fi 的 rtw88_8821cu 卡住。实测重载模块、手动 bind 多半无效，可靠解法是拔卡后换另一个 USB 孔重插。"
   - question: "AWUS036EACS 支持 mesh、IBSS 或 hcxdumptool 吗？"
-    answer: "不支持。rtw88 的 active-monitor、IBSS、mesh、P2P 回 -95 或 join 无效；hcxdumptool 8.x 仅在 2.4 GHz 可 arm（5 GHz 会 failed to arm），请改用 airodump-ng + aireplay-ng。VHT 仅 80 MHz。要 mesh / IBSS 请选 AWUS036ACM / ACHM。"
+    answer: "不支持 active monitor、IBSS、mesh 与 STA+AP。hcxdumptool 在第二轮未于 EACS 执行（未验证；第一轮仅 2.4 GHz 可 arm），而第二轮被动扫描于 ACM、ACHM、ACH、ACS、AX、AXER 刚重插后均通过；端到端 .22000 截取（第一轮）请用 airodump-ng + aireplay-ng。要 mesh 请选 AWUS036ACM / ACHM。"
 draft: false
 ---
 
@@ -125,13 +125,13 @@ Kali 工具链（平台层）在这张卡上也都带得起来：`airmon-ng` 侦
 诚实限制也要一次讲清楚：
 
 - **不支持 active-monitor / IBSS（Ad-hoc）/ Mesh（802.11s）/ Wi-Fi Direct（P2P）。** 这些模式在 `rtw88` 下回 `-95`（Operation not supported），或列得出来但 join 无效，属驱动层限制，无解。需要 mesh / IBSS 实验的客户应改走 MediaTek 的 AWUS036ACM / ACHM。
-- **`hcxdumptool` 8.x 受限。** 它需要 active-monitor；本卡仅在 2.4 GHz 可 arm，5 GHz 会 `failed to arm`（同批其余卡皆 `failed to arm interface`）；改用 `airodump-ng` + `aireplay-ng` 即可，本卡注入 100%，不受影响。
+- **`hcxdumptool` 状态（第二轮）：** 第二轮未对 AWUS036EACS 执行 `hcxdumptool`（未验证；第一轮仅 2.4 GHz 可 arm），而 ACM、ACHM、ACH、ACS、AX、AXER 刚重插后被动扫描均通过。端到端 `.22000`（第一轮）使用 `airodump-ng` + `aireplay-ng`，本卡第二轮两频注入达 30/30（100%）。
 - **VHT 仅 80MHz。** 单串流、无 160MHz 或 80+80，定位就是轻量随身卡，不是冲吞吐的角色。
 - **VIF 为部分支持。** 仅支持被动 monitor 接口与 managed 接口在同一频道并存（software monitor，实测 100 frames）；不支持独立的双 VIF。
 
 ## 5. 适用情境与选型
 
-综合实测，AWUS036EACS 的定位很清楚：需要双频 Monitor + Injection + 端到端 handshake 验证，又想要一张轻巧、内置蓝牙的随身卡，它就是合适解。两频注入 100% 与干净的 AP / WPA3 表现，让它在授权范围内的无线审核与资安教学用途上，和 AWUS036ACH、AWUS036ACS 同列首选群。
+综合实测，AWUS036EACS 的定位很清楚：需要双频 Monitor + Injection + 端到端 handshake 验证，又想要一张轻巧、内置蓝牙的随身卡，它就是合适解。第二轮实测（仅限授权测试／自有网络）中，它与 AWUS036ACH、AWUS036ACS、AWUS036ACHM、AWUS036AX、AWUS036AXER 同为 6 款在 2.4 与 5 GHz 皆达 30/30（100%）注入并通过双频（5G 80 MHz）AP／WPA3 的机型。
 
 什么情况建议改选别张：
 
@@ -157,7 +157,7 @@ monitor 在 2.4G、5G 都稳，多数频道收满 300 frames；`aireplay-ng --te
 这是 BT+Wi-Fi 复合设备的 probe 竞态：蓝牙已绑 btusb，Wi-Fi 的 rtw88_8821cu 卡住。实测重载模块、手动 bind 多半无效，可靠解法是拔卡后换另一个 USB 孔重插。
 
 **Q：AWUS036EACS 支持 mesh、IBSS 或 hcxdumptool 吗？**
-不支持。rtw88 的 active-monitor、IBSS、mesh、P2P 回 -95 或 join 无效；hcxdumptool 8.x 仅在 2.4 GHz 可 arm（5 GHz 会 failed to arm），请改用 airodump-ng + aireplay-ng。VHT 仅 80 MHz。要 mesh / IBSS 请选 AWUS036ACM / ACHM。
+不支持 active monitor、IBSS、mesh 与 STA+AP。`hcxdumptool` 在第二轮未于 EACS 执行（未验证；第一轮仅 2.4 GHz 可 arm），而第二轮被动扫描于 ACM、ACHM、ACH、ACS、AX、AXER 刚重插后均通过；端到端 `.22000` 截取（第一轮）请用 `airodump-ng` + `aireplay-ng`。要 mesh 请选 AWUS036ACM / ACHM。
 
 ---
 

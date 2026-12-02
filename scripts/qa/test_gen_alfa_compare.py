@@ -232,3 +232,52 @@ def test_no_best_ranking_and_axer_internal_antenna(loc):
     rows = _spec_rows(loc)
     axer = next(r for r in rows if r[0].startswith("[AWUS036AXER]"))
     assert "nano" not in axer[6].lower(), f"{loc} AXER 天線欄不應含 nano：{axer[6]!r}"
+
+
+def test_en_has_no_best_header_or_label():
+    """en 頁面不可有 Best 欄名或 Best: 標籤，也不得有 Best for desktops。"""
+    text = (REPO / "content" / "en" / "alfa_compare.md").read_text(encoding="utf-8")
+    header_line = next(ln for ln in text.splitlines() if ln.startswith("| Model |"))
+    assert "Best" not in header_line, f"en 規格表標頭仍含 Best：{header_line!r}"
+    assert "Use case" in header_line, f"en 規格表標頭缺少 Use case：{header_line!r}"
+    assert "Best:" not in text, "en 頁面仍殘留 'Best:' 標籤"
+    assert "Best for" not in text, "en 頁面仍殘留 'Best for'"
+
+
+def test_zh_eacs_card_translated_without_english_best_or_suited():
+    """zh-tw 與 zh-cn 的 EACS 卡片不可含以 Best for 或 Suited to 開頭的英文句子。"""
+    for loc in ("zh-tw", "zh-cn"):
+        text = (REPO / "content" / loc / "alfa_compare.md").read_text(encoding="utf-8")
+        assert "Best for" not in text, f"{loc} EACS 卡片仍含英文 'Best for'"
+        assert "Suited to" not in text, f"{loc} EACS 卡片仍含英文 'Suited to'"
+    tw_text = (REPO / "content" / "zh-tw" / "alfa_compare.md").read_text(encoding="utf-8")
+    cn_text = (REPO / "content" / "zh-cn" / "alfa_compare.md").read_text(encoding="utf-8")
+    assert "桌上型電腦" in tw_text and "台式机" not in tw_text
+    assert "台式机" in cn_text
+
+
+HUB_RE = re.compile(
+    r"USB hub|USB 集線器|USB 集线器|USB ハブ|USB 허브|USB-Hub|hub USB|USB-концентратор|موزّع USB",
+    re.I,
+)
+MODEL_RE = re.compile(r"AWUS036|\b(?:AXML|AXER|AXM|ACHM|EACS|ACH|ACM|ACS|AX)\b")
+WATT_RE = re.compile(r"\b\d+(?:\.\d+)?\s*[WVA]\b|\bW\b")
+
+
+@pytest.mark.parametrize("loc", LOCALES)
+def test_powered_usb_hub_sentence_no_model_or_wattage(loc):
+    """11 種語言的供電 USB hub 建議句不可綁定特定型號（AWUS036...）或瓦數 W。"""
+    text = (REPO / "content" / loc / "alfa_compare.md").read_text(encoding="utf-8")
+    hub_texts = []
+    for line in text.splitlines():
+        if not HUB_RE.search(line):
+            continue
+        if line.startswith("|"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            hub_texts.append(cells[-1])
+        else:
+            hub_texts.append(line)
+    assert len(hub_texts) >= 2, f"{loc} 預期至少 2 處供電 USB hub 建議，實得 {len(hub_texts)}"
+    for snippet in hub_texts:
+        assert not MODEL_RE.search(snippet), f"{loc} USB hub 句不可含型號：{snippet!r}"
+        assert not WATT_RE.search(snippet), f"{loc} USB hub 句不可含瓦數或電流：{snippet!r}"

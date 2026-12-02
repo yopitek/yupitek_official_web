@@ -27,39 +27,39 @@ showTableOfContents: true
 
 ## 按用途快速选型
 
-**🔴 Kali Linux / 渗透测试** — 推荐: AWUS036ACH
+**🔴 Kali Linux / 渗透测试** — 建议: AWUS036ACH
 
 RTL8812AU — 在 Kali 上成熟的监听模式与数据包注入（仅限授权测试／自有网络）；在 GX10（kernel 6.17）上 2.4 & 5 GHz 注入均为 30/30（100%），USB-C 直插实测 5000M。内核内置 rtw88_8812au 驱动自 6.14 起提供。提示：较旧内核请使用固定在稳定 commit 63cf0b4 的 aircrack-ng DKMS 驱动。
 
-**🔵 WiFi 6E（三频）进阶用户** — 推荐: AWUS036AXML or AWUS036AXM
+**🔵 WiFi 6E（三频）进阶用户** — 建议: AWUS036AXML or AWUS036AXM
 
 MT7921AUN — Linux 内核内置驱动自 5.18 起提供，AXML 与 AXM 均已实测 6 GHz HE20 WPA3 AP（6 GHz HE80：AP 可启动，客户端未连上（未验证）），支持 Bluetooth 5.2。WPA3 + HE：AXML 在 2.4 / 5 / 6 GHz 三频均有实测（USB-C 实测 5000M）；AXM 仅 6 GHz HE20 证实 WPA3 + HE（USB 3 未验证；经 USB 2.0 OTG 线测试）。注意：监听与数据包注入在 GX10 / kernel 6.17 上未验证。
 
-**🌐 Soft-AP / 热点模拟** — 推荐: AWUS036ACM
+**🌐 Soft-AP / 热点模拟** — 建议: AWUS036ACM
 
 MT7612U — 自 4.19 起内核内置驱动，支持原生 hostapd AP 模式（GX10 实测 5 GHz 80 MHz 与 2.4 GHz WPA3；2.4 GHz WPA2 客户端未连上；仅限授权测试／自有网络）。
 
-**🟢 Linux 日常使用（免驱动）** — 推荐: AWUS036ACM
+**🟢 Linux 日常使用（免驱动）** — 建议: AWUS036ACM
 
 MT7612U — 内核 4.19 起内置，在 Ubuntu / Debian / Fedora 上无需任何驱动设置。Linux 使用体验最省心。
 
-**🟣 Raspberry Pi / 嵌入式** — 推荐: AWUS036ACM
+**🟣 Raspberry Pi / 嵌入式** — 建议: AWUS036ACM
 
-内核自 4.19 起内置驱动、无需手动编译，适合 Raspberry Pi 使用。注意：较高功耗型号（例如 AX 最高 3.6 W、AXER 最高 0.8 A @ 5 V）可能需要带外接供电的 USB hub，以免 Pi 出现电压下降和连接重置。
+内核自 4.19 起内置驱动、无需手动编译，适合 Raspberry Pi 使用。注意：高功耗网卡在 Raspberry Pi 上可能需要带外接供电的 USB 集线器。
 
-**🟡 高性价比 / 入门安全测试** — 推荐: AWUS036ACS
+**🟡 高性价比 / 入门安全测试** — 建议: AWUS036ACS
 
 RTL8811AU — 高性价比 USB 2.0 入门型号，支持监听模式与 2.4 & 5 GHz 30/30 数据包注入（仅限授权测试／自有网络），以及 5 GHz 80 MHz 与 WPA3 AP。内核内置 rtw88_8821au 自 6.14 起提供。
 
-**⚡ 小巧便携型** — 推荐: AWUS036AXER
+**⚡ 小巧便携型** — 建议: AWUS036AXER
 
 小巧机身搭配内置天线，仅重 10.5g。WiFi 6（1800 Mbps），USB-A。适合商务出差，以 Windows 使用为主。
 
-**🏠 Windows 家庭用户＋蓝牙** — 推荐: AWUS036EACS
+**🏠 Windows 家庭用户＋蓝牙** — 建议: AWUS036EACS
 
 RTL8821CU — WiFi 5 与蓝牙 4.2 二合一双模。纳米外形。适合没有 PCIe 插槽、需要快速添加无线与蓝牙的台式机。
 
-**🍎 macOS 兼容性** — 推荐: AWUS036ACH or AWUS036AXML
+**🍎 macOS 兼容性** — 建议: AWUS036ACH or AWUS036AXML
 
 ACH 通过第三方驱动对 macOS 支持良好。AXML 的 MT7921AUN 有社区提供的 macOS 支持。请务必确认 macOS 版本兼容性。Intel Mac 的驱动历史支持比 M 系列更完善。
 
@@ -69,7 +69,7 @@ ACH 通过第三方驱动对 macOS 支持良好。AXML 的 MT7921AUN 有社区�
 |---|---|---|---|
 | 🐧 Kali Linux | AWUS036ACH | AWUS036ACM | ACH = 监听模式与 2.4 & 5 GHz 30/30 注入（仅限授权测试／自有网络）；ACM = 内核自 4.19 起内置驱动。虚拟机使用时：请将虚拟机配置为 USB 3.0（xHCI）控制器，以防掉线。 |
 | 🐧 Ubuntu / Debian | AWUS036ACM | AWUS036AXML | MT7612U 自 4.19 起内核内置；MT7921AUN 自 5.18 起内置 |
-| 🐧 Raspberry Pi OS | AWUS036ACM | AWUS036ACH | 内核内置驱动，无需手动编译。大功率网卡建议搭配带外接供电的 USB hub，以避免重置。 |
+| 🐧 Raspberry Pi OS | AWUS036ACM | AWUS036ACH | 内核内置驱动，无需手动编译。高功耗网卡在 Raspberry Pi 上可能需要带外接供电的 USB 集线器。 |
 | 🪟 Windows 10 / 11 | AWUS036AX | AWUS036EACS | WiFi 6 性能；EACS 另带蓝牙二合一 |
 | 🍎 macOS | AWUS036ACH | AWUS036AXML | 有第三方驱动可用，请确认 macOS 版本。Intel Mac 有历史驱动；Apple Silicon（M1/M2/M3）仅有受限的实验性支持。 |
 | 📱 Android / NetHunter | AWUS036ACH | AWUS036ACS | RTL8812AU 与 RTL8811AU 支持 NetHunter；需要 OTG 转接器并自行编译内核。 |

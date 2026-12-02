@@ -27,39 +27,39 @@ showTableOfContents: true
 
 ## 用途別クイック購入ガイド
 
-**🔴 Kali Linux / ペネトレーションテスト** — おすすめ: AWUS036ACH
+**🔴 Kali Linux / ペネトレーションテスト** — 推奨: AWUS036ACH
 
 RTL8812AU — Kali 上で実績のあるモニターモードとパケットインジェクション（認可されたテスト／自社ネットワーク限定）。GX10（kernel 6.17）で 2.4 & 5 GHz とも 30/30（100%）のインジェクション、USB-C 直結で 5000M 実測。カーネル内蔵 rtw88_8812au は 6.14 以降で利用可能。ヒント：古いカーネルでは安定版 commit 63cf0b4 に固定した aircrack-ng DKMS ドライバーを使用してください。
 
-**🔵 WiFi 6E（トライバンド）ヘビーユーザー** — おすすめ: AWUS036AXML or AWUS036AXM
+**🔵 WiFi 6E（トライバンド）ヘビーユーザー** — 推奨: AWUS036AXML or AWUS036AXM
 
 MT7921AUN — Linux カーネル内蔵ドライバーは 5.18 以降で利用可能。AXML・AXM ともに 6 GHz HE20 WPA3 AP を実測（6 GHz HE80：AP 起動可、クライアント未接続・未検証）、Bluetooth 5.2 対応。WPA3 + HE：AXML は 2.4 / 5 / 6 GHz 全帯域で実測（USB-C 5000M 実測）、AXM は 6 GHz HE20 のみ実証（USB 3 未検証、USB 2.0 OTG ケーブルで測定）。注意：モニターモードとパケットインジェクションは GX10 / kernel 6.17 では未検証です。
 
-**🌐 Soft-AP / ホットスポットエミュレーション** — おすすめ: AWUS036ACM
+**🌐 Soft-AP / ホットスポットエミュレーション** — 推奨: AWUS036ACM
 
 MT7612U — カーネル 4.19 以降で内蔵、標準 hostapd の AP モードに対応（GX10 で 5 GHz 80 MHz および 2.4 GHz WPA3 を実測、2.4 GHz WPA2 クライアントは未接続。認可されたテスト／自社ネットワーク限定）。
 
-**🟢 Linux 日常利用（プラグアンドプレイ）** — おすすめ: AWUS036ACM
+**🟢 Linux 日常利用（プラグアンドプレイ）** — 推奨: AWUS036ACM
 
 MT7612U — カーネル 4.19 以降で内蔵。Ubuntu / Debian / Fedora ではドライバーの設定は不要で、最も手間のかからない Linux 環境です。
 
-**🟣 Raspberry Pi / 組み込み** — おすすめ: AWUS036ACM
+**🟣 Raspberry Pi / 組み込み** — 推奨: AWUS036ACM
 
-カーネル 4.19 以降でドライバーが内蔵されており手動ビルド不要なため、Raspberry Pi で手軽に使えます。注意：消費電力が高いモデル（AX は最大 3.6 W、AXER は最大 0.8 A @ 5 V など）は、Pi での電圧低下や接続リセットを防ぐためセルフパワーの USB ハブが必要になる場合があります。
+カーネル 4.19 以降でドライバーが内蔵されており手動ビルド不要なため、Raspberry Pi で手軽に使えます。注意：高出力アダプターは Raspberry Pi でセルフパワーの USB ハブが必要になる場合があります。
 
-**🟡 低価格 / セキュリティ入門** — おすすめ: AWUS036ACS
+**🟡 低価格 / セキュリティ入門** — 推奨: AWUS036ACS
 
 RTL8811AU — 手頃な USB 2.0 入門モデル。モニターモードと 2.4 & 5 GHz の 30/30 パケットインジェクション（認可されたテスト／自社ネットワーク限定）、さらに 5 GHz 80 MHz および WPA3 AP に対応。カーネル内蔵 rtw88_8821au は 6.14 以降。
 
-**⚡ コンパクトな携帯用アダプター** — おすすめ: AWUS036AXER
+**⚡ コンパクトな携帯用アダプター** — 推奨: AWUS036AXER
 
 内蔵アンテナを備えたコンパクト筐体で重量はわずか 10.5g。WiFi 6（1800 Mbps）、USB-A。出張に適しており、Windows 利用向けです。
 
-**🏠 Windows 家庭向け＋Bluetooth** — おすすめ: AWUS036EACS
+**🏠 Windows 家庭向け＋Bluetooth** — 推奨: AWUS036EACS
 
 RTL8821CU — WiFi 5 と Bluetooth 4.2 のデュアルモード一体型。ナノサイズ。PCIe スロットがなく、手軽に無線と Bluetooth を追加したいデスクトップ PC に適しています。
 
-**🍎 macOS 互換性** — おすすめ: AWUS036ACH or AWUS036AXML
+**🍎 macOS 互換性** — 推奨: AWUS036ACH or AWUS036AXML
 
 ACH はサードパーティ製ドライバーにより macOS で良好に動作します。AXML の MT7921AUN にはコミュニティ版の macOS 対応があります。必ず macOS バージョンとの互換性をご確認ください。Intel Mac は M シリーズよりも過去のドライバー資産が充実しています。
 
@@ -69,7 +69,7 @@ ACH はサードパーティ製ドライバーにより macOS で良好に動作
 |---|---|---|---|
 | 🐧 Kali Linux | AWUS036ACH | AWUS036ACM | ACH = モニターモードおよび 2.4 & 5 GHz で 30/30 インジェクション（認可されたテスト／自社ネットワーク限定）、ACM = カーネル 4.19 以降で内蔵ドライバー対応。仮想マシンで使う場合：接続断を防ぐため、VM の USB コントローラーを USB 3.0（xHCI）に設定してください。 |
 | 🐧 Ubuntu / Debian | AWUS036ACM | AWUS036AXML | MT7612U はカーネル 4.19 以降、MT7921AUN は 5.18 以降で内蔵 |
-| 🐧 Raspberry Pi OS | AWUS036ACM | AWUS036ACH | カーネル内蔵ドライバーのため手動ビルドは不要です。高出力カードにはリセット防止のためセルフパワーの USB ハブを推奨します。 |
+| 🐧 Raspberry Pi OS | AWUS036ACM | AWUS036ACH | カーネル内蔵ドライバーのため手動ビルドは不要です。高出力アダプターは Raspberry Pi でセルフパワーの USB ハブが必要になる場合があります。 |
 | 🪟 Windows 10 / 11 | AWUS036AX | AWUS036EACS | WiFi 6 の性能。EACS は Bluetooth 一体型 |
 | 🍎 macOS | AWUS036ACH | AWUS036AXML | サードパーティ製ドライバーがありますが、macOS バージョンをご確認ください。Intel Mac には従来のドライバーがあり、Apple Silicon（M1/M2/M3）は限定的な実験的対応にとどまります。 |
 | 📱 Android / NetHunter | AWUS036ACH | AWUS036ACS | RTL8812AU と RTL8811AU は NetHunter に対応。OTG アダプターとカスタムカーネルのビルドが必要です。 |

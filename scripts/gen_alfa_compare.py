@@ -95,7 +95,8 @@ def render(locale: str, facts: dict, strings: dict) -> str:
 
     lines += ["", f"## {strings['section_usecase']}", ""]
     for card in facts["cards"]:
-        lines.append(f"**{_tr(strings, card['title'])}** — {strings['best']}{strings.get('colon', ': ')}{card['rec'].replace('Best: ', '')}")
+        rec_model = re.sub(r"^(?:Best|Suggested):\s*", "", card["rec"])
+        lines.append(f"**{_tr(strings, card['title'])}** — {strings['best']}{strings.get('colon', ': ')}{rec_model}")
         lines.append("")
         lines.append(_tr(strings, card["body"]))
         lines.append("")

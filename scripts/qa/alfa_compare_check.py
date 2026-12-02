@@ -55,6 +55,9 @@ STALE_PATTERNS = [
     r"802\.11a 20 MHz",
     r"✅✅",
     r"best monitor mode",
+    r"\bBest For\b",
+    r"\bBest:\s*AWUS036",
+    r"\bBest for desktops\b",
 ]
 
 

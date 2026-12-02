@@ -256,7 +256,7 @@ Módulos carregados automaticamente por modelo: ACH → `rtw88_8812au`, ACS → 
 
 ```bash
 sudo apt install -y aircrack-ng
-IF=wlx00c0cafe0000   # substitua pelo nome da interface mostrado em ip link
+IF=wlx00c0caxxxxxx   # substitua pelo nome da interface mostrado em ip link
 sudo ip link set $IF down
 sudo iw dev $IF set type monitor
 sudo ip link set $IF up

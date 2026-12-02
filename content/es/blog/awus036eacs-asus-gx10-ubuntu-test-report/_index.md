@@ -81,7 +81,7 @@ sudo dmesg | grep -i 8821cu
 # rtw88_8821cu ...: Firmware version 24.11.0, H2C version 12 -> renamed from wlan0
 ```
 
-Una vez cargada, la interfaz Wi-Fi se nombra como `wlx` + MAC (por ejemplo `wlx00c0cab3a52e`), y no `wlan0`; el nombre no cambia tras reenchufar, así que se puede referenciar de forma estable al escribir scripts.
+Una vez cargada, la interfaz Wi-Fi se nombra como `wlx` + MAC (por ejemplo `wlx00c0caxxxxxx`), y no `wlan0`; el nombre no cambia tras reenchufar, así que se puede referenciar de forma estable al escribir scripts.
 
 Lo que de verdad hay que vigilar es el hecho de que sea un «dispositivo combinado». Inspeccionándolo con `lsusb -t`, se ve que bajo un mismo chip RTL8821CU cuelgan varias interfaces USB: la función Bluetooth está vinculada a `btusb` y la función Wi-Fi, por separado, a `rtw88_8821cu`.
 

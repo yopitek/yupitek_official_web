@@ -75,10 +75,10 @@ lsusb | grep 0e8d:7610
 
 sudo dmesg | grep mt76x0u | tail -3
 # mt76x0u 3-1:1.0: ASIC revision: 76100002 MAC revision: 76502000
-# mt76x0u 3-1:1.0 wlx00c0cababcd2: renamed from wlan0
+# mt76x0u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo $IF
-# wlx00c0cababcd2
+# wlx00c0caxxxxxx
 ```
 
 Имя интерфейса задаётся по MAC (`wlx<MAC>`) и не меняется при переподключении карты, поэтому в скриптах его можно жёстко привязывать. Заявленные `iw phy info` режимы интерфейса включают `managed`, `AP`, `monitor`, `mesh point`, `IBSS`, `P2P-client`, `P2P-GO` — они покрывают все сценарии, которые мы тестируем в этой статье.
@@ -127,7 +127,7 @@ Found 0 APs
 Здесь первый подводный камень совместимости ACHM. При включении AP в конфигурации hostapd не добавляйте `ieee80211n=1` и `ht_capab`: в 2.4 ГГц используйте чистый `hw_mode=g`, в 5 ГГц — чистый `hw_mode=a` (20 МГц). Минимальная рабочая конфигурация для 2.4 ГГц выглядит так:
 
 ```ini
-interface=wlx00c0cababcd2
+interface=wlx00c0caxxxxxx
 driver=nl80211
 ssid=ALFA-TEST-ACHM-24
 # Чистый 802.11g, не добавляйте ieee80211n=1 или ht_capab

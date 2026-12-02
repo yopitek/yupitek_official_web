@@ -216,7 +216,7 @@ Abra com Google Earth para ver a trajetória de voo do drone. Exemplo típico de
 
 ```json
 {
-  "mac": "ac:67:b2:09:50:d4",
+  "mac": "AA:BB:CC:DD:EE:01",
   "operator": "GBR-OP-ZZZZZZZZZZZZ",
   "uav id": "SERIAL NUMBER",
   "uav latitude": 25.0330,

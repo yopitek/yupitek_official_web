@@ -363,7 +363,7 @@ lsusb | grep MediaTek
 
 # ドライバがロードされたことを確認
 dmesg | grep mt76
-# 期待される出力: mt76x2u 1-1.4:1.0 wlx00c0ca9821a5: renamed from wlan0
+# 期待される出力: mt76x2u 1-1.4:1.0 wlx00c0caxxxxxx: renamed from wlan0
 
 # APモードサポートを確認
 iw list | grep -A 10 "Supported interface modes"

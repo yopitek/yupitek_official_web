@@ -96,14 +96,14 @@ Bei MediaTek-Karten lässt sich stattdessen mit `dmesg` die Treiberinitialisieru
 ```bash
 sudo dmesg | grep mt76x0u | tail -3
 # mt76x0u 3-1:1.0: ASIC revision: 76100002 MAC revision: 76502000
-# mt76x0u 3-1:1.0 wlx00c0cababcd2: renamed from wlan0
+# mt76x0u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 ```
 
 **Schritt drei: Den Schnittstellennamen ermitteln.** Ubuntu verwendet vorhersagbare Benennung (predictable naming), eine externe ALFA-Karte ist stets `wlx` plus MAC-Adresse. Dieser Name wird durch die MAC bestimmt und **ändert sich nach dem erneuten Ein- und Ausstecken nicht**, was die Skriptbarkeit erleichtert. Die interne Uplink-Karte trägt einen anderen Namen (am GX10 `wlP9s9`), unbedingt klar unterscheiden:
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo $IF
-# wlx00c0cabca7f5
+# wlx00c0caxxxxxx
 ```
 
 **Schritt vier: Die vom Chip deklarierten unterstützten Schnittstellenmodi abfragen.** Dieser Schritt bestimmt, welche Modi später nutzbar sind:
@@ -165,7 +165,7 @@ Der AP- (Hotspot-)Modus macht die Karte mit `hostapd` zu einer Wi-Fi-Basisstatio
 Konfigurationsdatei `/tmp/ap24.conf` anlegen:
 
 ```ini
-interface=wlx00c0cabca7f5
+interface=wlx00c0caxxxxxx
 driver=nl80211
 ssid=ALFA-AP-24G
 hw_mode=g

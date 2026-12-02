@@ -96,14 +96,14 @@ MediaTek 카드는 `dmesg`로 드라이버 초기화 메시지를 관찰하면�
 ```bash
 sudo dmesg | grep mt76x0u | tail -3
 # mt76x0u 3-1:1.0: ASIC revision: 76100002 MAC revision: 76502000
-# mt76x0u 3-1:1.0 wlx00c0cababcd2: renamed from wlan0
+# mt76x0u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 ```
 
 **3단계: 인터페이스 이름 가져오기.** Ubuntu는 예측 가능한 명명(predictable naming)을 채택하며, ALFA 외장 카드는 항상 `wlx` 뒤에 MAC 주소가 붙습니다. 이 이름은 MAC으로 결정되므로 **다시 꽂아도 바뀌지 않아** 스크립트화에 편리합니다. 내장된 외부 랜카드는 또 다른 이름(GX10에서는 `wlP9s9`)이므로 반드시 구분하십시오.
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo $IF
-# wlx00c0cabca7f5
+# wlx00c0caxxxxxx
 ```
 
 **4단계: 칩이 선언한 지원 인터페이스 모드 조회.** 이 단계가 뒤에서 어떤 모드를 쓸 수 있는지 결정합니다.
@@ -165,7 +165,7 @@ AP(핫스팟) 모드는 `hostapd`로 랜카드를 하나의 Wi-Fi 기지국으�
 설정 파일 `/tmp/ap24.conf`를 만듭니다.
 
 ```ini
-interface=wlx00c0cabca7f5
+interface=wlx00c0caxxxxxx
 driver=nl80211
 ssid=ALFA-AP-24G
 hw_mode=g

@@ -256,7 +256,7 @@ ip link show
 
 ```bash
 sudo apt install -y aircrack-ng
-IF=wlx00c0cafe0000   # استبدله باسم الواجهة الذي يظهر في ip link
+IF=wlx00c0caxxxxxx   # استبدله باسم الواجهة الذي يظهر في ip link
 sudo ip link set $IF down
 sudo iw dev $IF set type monitor
 sudo ip link set $IF up

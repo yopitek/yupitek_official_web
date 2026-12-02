@@ -75,10 +75,10 @@ lsusb | grep 0e8d:7610
 
 sudo dmesg | grep mt76x0u | tail -3
 # mt76x0u 3-1:1.0: ASIC revision: 76100002 MAC revision: 76502000
-# mt76x0u 3-1:1.0 wlx00c0cababcd2: renamed from wlan0
+# mt76x0u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo $IF
-# wlx00c0cababcd2
+# wlx00c0caxxxxxx
 ```
 
 インターフェース名は MAC に基づく名前（`wlx<MAC>`）で、カードを挿し直しても変わらないため、スクリプトを書くときはそのままバインドできます。`iw phy info` が対応を宣言しているインターフェースモードには `managed`、`AP`、`monitor`、`mesh point`、`IBSS`、`P2P-client`、`P2P-GO` が含まれ、本記事でテストするすべてのシナリオをカバーしています。
@@ -127,7 +127,7 @@ Found 0 APs
 ACHM の 1 つ目の互換性の落とし穴はここです。AP を開くとき、hostapd の設定ファイルに `ieee80211n=1` と `ht_capab` を入れないでください。2.4GHz は純粋な `hw_mode=g`、5GHz は純粋な `hw_mode=a`（20 MHz）にします。動作する最小限の 2.4GHz 設定は次のようになります。
 
 ```ini
-interface=wlx00c0cababcd2
+interface=wlx00c0caxxxxxx
 driver=nl80211
 ssid=ALFA-TEST-ACHM-24
 # 純粋な 802.11g. ieee80211n=1 や ht_capab は追加しない

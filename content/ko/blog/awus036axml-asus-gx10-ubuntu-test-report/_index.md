@@ -66,7 +66,7 @@ ALFA AWUS036AXML은 이번 9종 랜카드 중 유일한 "MediaTek Wi-Fi 6 + 블�
 | 세대 / 스트림 | Wi-Fi 6 / 2x2(2T2R) |
 | 블루투스 | 있음(BT + WiFi 복합 장치; 본 장비 실측에서 hci 컨트롤러 UP, BLE와 클래식 블루투스 기기 스캔 가능, WiFi+BT 공존) |
 | USB 열거 | USB 3 |
-| 인터페이스 명명 | `wlx<MAC>`(예: `wlx00c0cabd65b9`) |
+| 인터페이스 명명 | `wlx<MAC>`(예: `wlx00c0caxxxxxx`) |
 
 인식 방법은 매우 직접적입니다. 꽂은 뒤 `lsusb`로 MediaTek의 USB ID를 보고, `dmesg`로 `mt7921u`가 적재되어 인터페이스를 개명하는 것을 봅니다:
 
@@ -75,7 +75,7 @@ lsusb | grep 0e8d:7961
 # Bus 004 Device 002: ID 0e8d:7961 MediaTek Inc. Wireless_Device
 
 sudo dmesg | grep mt7921u | tail -1
-# mt7921u 4-1:1.3 wlx00c0cabd65b9: renamed from wlan0
+# mt7921u 4-1:1.3 wlx00c0caxxxxxx: renamed from wlan0
 ```
 
 핵심은 두 가지입니다. 첫째는 컴파일 불필요입니다. AWUS036AXML은 kernel 6.17에 내장된 `mt7921u` 드라이버를 쓰므로 꽂자마자 인식되며, aarch64에서 어떠한 out-of-tree DKMS 모듈도 다룰 필요가 없어 ARM64 플랫폼에서 특히 손이 덜 갑니다. 둘째는 USB 3으로 열거된다는 점입니다(이전 세대 일부 모델의 OTG 케이블은 USB 2.0에 불과). 전송 대역폭이 병목이 아닙니다.

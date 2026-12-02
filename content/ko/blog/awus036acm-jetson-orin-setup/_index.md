@@ -192,7 +192,7 @@ $ lsusb | grep MediaTek
 ID 0e8d:7612 MediaTek Inc. MT7612U
 
 $ dmesg | grep mt76
-mt76x2u 1-1:1.0 wlx00c0ca9821a5: renamed from wlan0
+mt76x2u 1-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 ```
 
 **설정 없이 바로 동작합니다.** 모듈은 `mt76x2u`입니다. 추가 단계가 필요 없습니다.

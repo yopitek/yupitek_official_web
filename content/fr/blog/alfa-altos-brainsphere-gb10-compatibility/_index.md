@@ -191,7 +191,7 @@ Modules chargés automatiquement pour chaque modèle : ACH → `rtw88_8812au`, A
 
 ```bash
 sudo apt install -y aircrack-ng
-IF=wlx00c0cafe0000   # remplacez par le nom d'interface trouvé avec ip link
+IF=wlx00c0caxxxxxx   # remplacez par le nom d'interface trouvé avec ip link
 sudo ip link set $IF down
 sudo iw dev $IF set type monitor
 sudo ip link set $IF up

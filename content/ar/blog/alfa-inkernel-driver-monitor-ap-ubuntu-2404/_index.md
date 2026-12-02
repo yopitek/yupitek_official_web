@@ -96,14 +96,14 @@ lsusb -t | grep rtw88_8812au
 ```bash
 sudo dmesg | grep mt76x0u | tail -3
 # mt76x0u 3-1:1.0: ASIC revision: 76100002 MAC revision: 76502000
-# mt76x0u 3-1:1.0 wlx00c0cababcd2: renamed from wlan0
+# mt76x0u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 ```
 
 **الخطوة الثالثة: الحصول على اسم الواجهة.** يعتمد Ubuntu التسمية القابلة للتنبؤ (predictable naming)، وبطاقات ALFA الخارجية تكون دائمًا `wlx` متبوعًا بعنوان MAC. هذا الاسم يحدّده MAC، و**لا يتغير بعد إعادة الفصل والتوصيل**، مما يسهّل الأتمتة. أما البطاقة المدمجة للاتصال الخارجي فلها اسم آخر (في GX10 هو `wlP9s9`)، فاحرص على التمييز بوضوح:
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo $IF
-# wlx00c0cabca7f5
+# wlx00c0caxxxxxx
 ```
 
 **الخطوة الرابعة: الاستعلام عن أوضاع الواجهة التي تعلنها الشريحة.** تحدّد هذه الخطوة أي الأوضاع ستكون متاحة لاحقًا:
@@ -165,7 +165,7 @@ tcpdump -r /tmp/mon-ch36.pcap | wc -l
 أنشئ ملف الإعداد `/tmp/ap24.conf`:
 
 ```ini
-interface=wlx00c0cabca7f5
+interface=wlx00c0caxxxxxx
 driver=nl80211
 ssid=ALFA-AP-24G
 hw_mode=g

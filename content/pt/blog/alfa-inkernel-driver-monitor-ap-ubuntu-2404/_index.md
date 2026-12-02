@@ -96,14 +96,14 @@ Nas placas MediaTek, pode-se usar o `dmesg` para observar as mensagens de inicia
 ```bash
 sudo dmesg | grep mt76x0u | tail -3
 # mt76x0u 3-1:1.0: ASIC revision: 76100002 MAC revision: 76502000
-# mt76x0u 3-1:1.0 wlx00c0cababcd2: renamed from wlan0
+# mt76x0u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 ```
 
 **Passo 3: obter o nome da interface.** O Ubuntu adota a nomenclatura previsível (predictable naming); as placas externas ALFA são sempre `wlx` seguido do endereço MAC. Esse nome é determinado pelo MAC e **não muda ao desconectar e reconectar**, o que facilita a automação via script. A placa interna de acesso externo tem outro conjunto de nomes (no GX10, `wlP9s9`); é fundamental distinguir bem:
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo $IF
-# wlx00c0cabca7f5
+# wlx00c0caxxxxxx
 ```
 
 **Passo 4: consultar os modos de interface que o chip declara suportar.** Esse passo define quais modos poderão ser usados mais adiante:
@@ -165,7 +165,7 @@ O modo AP (hotspot) usa o `hostapd` para transformar a placa em um ponto de aces
 Crie o arquivo de configuração `/tmp/ap24.conf`:
 
 ```ini
-interface=wlx00c0cabca7f5
+interface=wlx00c0caxxxxxx
 driver=nl80211
 ssid=ALFA-AP-24G
 hw_mode=g

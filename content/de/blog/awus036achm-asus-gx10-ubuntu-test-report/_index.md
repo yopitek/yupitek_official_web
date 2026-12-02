@@ -75,10 +75,10 @@ lsusb | grep 0e8d:7610
 
 sudo dmesg | grep mt76x0u | tail -3
 # mt76x0u 3-1:1.0: ASIC revision: 76100002 MAC revision: 76502000
-# mt76x0u 3-1:1.0 wlx00c0cababcd2: renamed from wlan0
+# mt76x0u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo $IF
-# wlx00c0cababcd2
+# wlx00c0caxxxxxx
 ```
 
 Der Schnittstellenname wird nach der MAC benannt (`wlx<MAC>`), bleibt beim erneuten Einstecken gleich und kann in Skripten direkt gebunden werden. Die von `iw phy info` deklarierten unterstützten Schnittstellenmodi umfassen `managed`, `AP`, `monitor`, `mesh point`, `IBSS`, `P2P-client`, `P2P-GO` und decken alle in diesem Artikel getesteten Szenarien ab.
@@ -127,7 +127,7 @@ Das heißt: Die Broadcast-Injektion auf 5 GHz ist nutzbar (der Treiber meldet `I
 Hier liegt die erste Kompatibilitätsfalle des ACHM. Fügen Sie beim AP-Betrieb der hostapd-Konfiguration nicht `ieee80211n=1` und `ht_capab` hinzu: 2,4 GHz läuft über reines `hw_mode=g`, 5 GHz über reines `hw_mode=a` (20 MHz). Eine minimale funktionsfähige 2,4-GHz-Konfiguration sieht so aus:
 
 ```ini
-interface=wlx00c0cababcd2
+interface=wlx00c0caxxxxxx
 driver=nl80211
 ssid=ALFA-TEST-ACHM-24
 # reines 802.11g, kein ieee80211n=1 oder ht_capab hinzufügen

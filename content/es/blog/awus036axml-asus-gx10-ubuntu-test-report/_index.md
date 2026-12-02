@@ -66,7 +66,7 @@ Todos los resultados se registran como el número o el estado efectivamente medi
 | Generación / flujos | Wi-Fi 6 / 2x2 (2T2R) |
 | Bluetooth | Sí (dispositivo combinado BT + WiFi; en nuestra máquina probamos que el controlador hci está UP, detecta dispositivos BLE y Bluetooth clásico, y hay coexistencia WiFi+BT) |
 | Enumeración USB | USB 3 |
-| Nombre de interfaz | `wlx<MAC>` (p. ej.: `wlx00c0cabd65b9`) |
+| Nombre de interfaz | `wlx<MAC>` (p. ej.: `wlx00c0caxxxxxx`) |
 
 La forma de reconocerla es directa: tras conectarla, con `lsusb` se ve el USB ID de MediaTek y con `dmesg` se ve que `mt7921u` se ha montado y ha renombrado la interfaz:
 
@@ -75,7 +75,7 @@ lsusb | grep 0e8d:7961
 # Bus 004 Device 002: ID 0e8d:7961 MediaTek Inc. Wireless_Device
 
 sudo dmesg | grep mt7921u | tail -1
-# mt7921u 4-1:1.3 wlx00c0cabd65b9: renamed from wlan0
+# mt7921u 4-1:1.3 wlx00c0caxxxxxx: renamed from wlan0
 ```
 
 Dos puntos clave. El primero, sin compilar: la AWUS036AXML usa el controlador `mt7921u` integrado en el kernel 6.17 y queda reconocida nada más conectarla, sin tener que lidiar con ningún módulo DKMS out-of-tree en aarch64, lo cual es especialmente cómodo en plataformas ARM64. El segundo, que se enumera como USB 3 (en algunos modelos de la generación anterior el cable OTG era solo USB 2.0), así que el ancho de banda de transferencia no es un cuello de botella.

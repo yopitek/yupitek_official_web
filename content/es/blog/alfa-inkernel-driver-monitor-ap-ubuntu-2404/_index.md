@@ -96,14 +96,14 @@ Para las tarjetas MediaTek se puede usar `dmesg` para observar los mensajes de i
 ```bash
 sudo dmesg | grep mt76x0u | tail -3
 # mt76x0u 3-1:1.0: ASIC revision: 76100002 MAC revision: 76502000
-# mt76x0u 3-1:1.0 wlx00c0cababcd2: renamed from wlan0
+# mt76x0u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 ```
 
 **Paso tres: obtener el nombre de la interfaz.** Ubuntu usa nombres predecibles (predictable naming), y las tarjetas externas ALFA son siempre `wlx` seguido de la dirección MAC. Este nombre lo determina la MAC y **no cambia tras desconectar y reconectar**, lo que facilita el scripting. La tarjeta de red integrada de salida a internet tiene otro nombre (en el GX10 es `wlP9s9`); distíngalos con cuidado:
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo $IF
-# wlx00c0cabca7f5
+# wlx00c0caxxxxxx
 ```
 
 **Paso cuatro: consultar los modos de interfaz que el chip declara soportar.** Este paso determina qué modos se podrán usar después:
@@ -165,7 +165,7 @@ El modo AP (punto de acceso) usa `hostapd` para convertir el adaptador en una es
 Cree el archivo de configuración `/tmp/ap24.conf`:
 
 ```ini
-interface=wlx00c0cabca7f5
+interface=wlx00c0caxxxxxx
 driver=nl80211
 ssid=ALFA-AP-24G
 hw_mode=g

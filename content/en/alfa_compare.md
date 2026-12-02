@@ -19,11 +19,11 @@ Scroll the table sideways on mobile; tap a model name for its product page.
 | [AWUS036AXM](/en/products/alfa/awus036axm/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz | 600 / 1200 / 1200 Mbps | USB-A 3.2 L (USB 3 unverified; tested via USB 2.0 OTG cable) | 2× RP-SMA 5dBi | 2×2 MIMO | ⚠️ Unverified on GX10 / kernel 6.17 | ⚠️ Unverified on GX10 / kernel 6.17 | ⚠️ Unverified on GX10 / kernel 6.17 | In-kernel ≥5.18 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz, 6G HE20; 6G HE80: AP starts, client not connected — unverified) | ✅ 2.4 / 5 / 6 GHz (WPA3 + HE proven only on 6 GHz HE20) | 2.7 W | BT 5.2 | WiFi 6E + dual antenna |
 | [AWUS036AX](/en/products/alfa/awus036ax/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 573.5 / 1201 Mbps | USB-A 3.2 Gen 1 (USB 3 unverified; tested via USB 2.0 OTG cable) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ Yes | ✅ Yes (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥6.17 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz, HE) | ✅ 2.4 & 5 GHz (incl. WPA3 + HE) | 3.6 W | — | WiFi 6 + AP hotspot |
 | [AWUS036AXER](/en/products/alfa/awus036axer/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 573.5 / 1201 Mbps | USB-A 3.2 (USB 3 unverified; tested via USB 2.0 OTG cable) | internal antenna | 2×2 MIMO | ✅ Yes | ✅ Yes (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥6.17 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20/HE, 5G 80 MHz; 5 GHz HE client unverified) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 0.8 A @ 5 V | — | Compact travel adapter |
-| [AWUS036ACH](/en/products/alfa/awus036ach/) | WiFi 5 | RTL8812AU | 2.4 + 5 GHz | 300 / 867 Mbps | USB-C 3.0 (5000M measured, USB-C direct) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ Yes | ✅ Yes (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥6.14 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | — | Kali Linux gold standard |
+| [AWUS036ACH](/en/products/alfa/awus036ach/) | WiFi 5 | RTL8812AU | 2.4 + 5 GHz | 300 / 867 Mbps | USB-C 3.0 (5000M measured, USB-C direct) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ Yes | ✅ Yes (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥6.14 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 0.7 A @ 5 V | — | Kali Linux gold standard |
 | [AWUS036ACM](/en/products/alfa/awus036acm/) | WiFi 5 | MT7612U | 2.4 + 5 GHz | 300 / 867 Mbps | USB-A 3.0 (USB 3 unverified; tested via A-to-C adapter) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ Yes | ✅ Yes (73% / 90% on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥4.19 | In-Kernel (Plug & Play) | ✅ Native (5G 80 MHz; 2.4G WPA3 only, WPA2 client did not connect) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | — | Linux plug & play |
 | [AWUS036ACHM](/en/products/alfa/awus036achm/) | WiFi 5 | MT7610U | 2.4 + 5 GHz | 150 / 433 Mbps | USB 2.0 | 1× RP-SMA 5dBi | 1×1 SISO | ✅ Yes | ✅ Yes (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥4.19 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | — | Compact AC600, Linux plug & play |
 | [AWUS036ACS](/en/products/alfa/awus036acs/) | WiFi 5 | RTL8811AU | 2.4 + 5 GHz | 150 / 433 Mbps | USB-A 2.0 | 1× RP-SMA 2dBi | 1×1 SISO | ✅ Yes | ✅ Yes (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥6.14 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | — | Budget security testing |
-| [AWUS036EACS](/en/products/alfa/awus036eacs/) | WiFi 5 | RTL8821CU | 2.4 + 5 GHz | — | USB 2.0 nano | Integrated 2dBi | 1×1 SISO | ✅ Yes | ✅ Yes (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥6.2 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | BT 4.2 | Windows home WiFi + BT |
+| [AWUS036EACS](/en/products/alfa/awus036eacs/) | WiFi 5 | RTL8821CU | 2.4 + 5 GHz | 150 / 433 Mbps | USB 2.0 nano | Integrated 2dBi | 1×1 SISO | ✅ Yes | ✅ Yes (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥6.2 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | BT 4.2 | Windows home WiFi + BT |
 
 ## Quick Buyer Guide — By Use Case
 
@@ -45,7 +45,7 @@ MT7612U — in-kernel since kernel 4.19, zero driver setup on Ubuntu / Debian / 
 
 **🟣 Raspberry Pi / Embedded** — Best: AWUS036ACM
 
-Low power consumption + in-kernel driver makes it ideal for Raspberry Pi. Note: Higher-power models (e.g., AX up to 3.6 W, AXER up to 0.8 A @ 5 V) may require a powered USB hub to prevent voltage drops and connection resets on Pi.
+In-kernel driver (since 4.19) with zero manual compilation makes it convenient for Raspberry Pi. Note: Higher-power models (e.g., AX up to 3.6 W, AXER up to 0.8 A @ 5 V) may require a powered USB hub to prevent voltage drops and connection resets on Pi.
 
 **🟡 Budget / Beginner Security** — Best: AWUS036ACS
 
@@ -69,7 +69,7 @@ ACH has good macOS support via third-party driver. AXML's MT7921AUN has communit
 |---|---|---|---|
 | 🐧 Kali Linux | AWUS036ACH | AWUS036ACM | ACH = monitor mode & 30/30 injection on 2.4 & 5 GHz (for authorized testing / owned networks only); ACM = in-kernel driver since 4.19. For VMs: Configure VM to use USB 3.0 (xHCI) controller to prevent drops. |
 | 🐧 Ubuntu / Debian | AWUS036ACM | AWUS036AXML | MT7612U in-kernel since 4.19; MT7921AUN since 5.18 |
-| 🐧 Raspberry Pi OS | AWUS036ACM | AWUS036ACH | Low power + in-kernel driver; no manual compile needed. Recommends powered USB hub for high-power cards to avoid resets. |
+| 🐧 Raspberry Pi OS | AWUS036ACM | AWUS036ACH | In-kernel driver; no manual compile needed. Recommends powered USB hub for high-power cards to avoid resets. |
 | 🪟 Windows 10 / 11 | AWUS036AX | AWUS036EACS | WiFi 6 performance; EACS adds Bluetooth combo |
 | 🍎 macOS | AWUS036ACH | AWUS036AXML | Third-party drivers available; verify macOS version. Intel Macs have legacy drivers; Apple Silicon (M1/M2/M3) has restricted experimental support. |
 | 📱 Android / NetHunter | AWUS036ACH | AWUS036ACS | RTL8812AU & RTL8811AU have NetHunter support; OTG adapter & custom kernel compilation required. |

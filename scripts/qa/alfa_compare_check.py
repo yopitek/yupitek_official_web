@@ -27,7 +27,7 @@ EXPECTED_MAX_POWER = {
     "AWUS036AXM": "2.7 W",
     "AWUS036AX": "3.6 W",
     "AWUS036AXER": "0.8 A @ 5 V",
-    "AWUS036ACH": "—",
+    "AWUS036ACH": "0.7 A @ 5 V",
     "AWUS036ACM": "—",
     "AWUS036ACHM": "—",
     "AWUS036ACS": "—",
@@ -42,7 +42,7 @@ EXPECTED_MAX_SPEED = {
     "AWUS036ACM": "300 / 867 Mbps",
     "AWUS036ACHM": "150 / 433 Mbps",
     "AWUS036ACS": "150 / 433 Mbps",
-    "AWUS036EACS": "—",
+    "AWUS036EACS": "150 / 433 Mbps",
 }
 STALE_PATTERNS = [
     r"6\.13",

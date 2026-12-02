@@ -19,11 +19,11 @@ showTableOfContents: true
 | [AWUS036AXM](/zh-tw/products/alfa/awus036axm/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz | 600 / 1200 / 1200 Mbps | USB-A 3.2 L（USB 3 未驗證；經 USB 2.0 OTG 線測試） | 2× RP-SMA 5dBi | 2×2 MIMO | ⚠️ GX10 / kernel 6.17 上未驗證 | ⚠️ GX10 / kernel 6.17 上未驗證 | ⚠️ GX10 / kernel 6.17 上未驗證 | 核心內建 ≥5.18 | 核心內建（免安裝） | ✅ 原生支援（2.4G HT20、5G 80 MHz、6G HE20；6G HE80：AP 可啟動，用戶端未連上（未驗證）） | ✅ 2.4 / 5 / 6 GHz（僅 6 GHz HE20 證實 WPA3 + HE） | 2.7 W | BT 5.2 | Wi-Fi 6E＋雙天線 |
 | [AWUS036AX](/zh-tw/products/alfa/awus036ax/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 573.5 / 1201 Mbps | USB-A 3.2 Gen 1（USB 3 未驗證；經 USB 2.0 OTG 線測試） | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ 支援 | ✅ 支援（2.4 & 5 GHz 均 30/30） | ✅ 端到端（.22000）（第一輪） | 核心內建 ≥6.17 | 核心內建（免安裝） | ✅ 原生支援（2.4G HT20、5G 80 MHz、HE） | ✅ 2.4 & 5 GHz（含 WPA3 + HE） | 3.6 W | — | Wi-Fi 6＋AP 熱點 |
 | [AWUS036AXER](/zh-tw/products/alfa/awus036axer/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 573.5 / 1201 Mbps | USB-A 3.2（USB 3 未驗證；經 USB 2.0 OTG 線測試） | 內建天線 | 2×2 MIMO | ✅ 支援 | ✅ 支援（2.4 & 5 GHz 均 30/30） | ✅ 端到端（.22000）（第一輪） | 核心內建 ≥6.17 | 核心內建（免安裝） | ✅ 原生支援（2.4G HT20/HE、5G 80 MHz；5 GHz HE 用戶端未驗證） | ✅ 2.4 & 5 GHz（5G 80 MHz） | 0.8 A @ 5 V | — | 輕巧隨身型 |
-| [AWUS036ACH](/zh-tw/products/alfa/awus036ach/) | WiFi 5 | RTL8812AU | 2.4 + 5 GHz | 300 / 867 Mbps | USB-C 3.0（實測 5000M，USB-C 直插） | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ 支援 | ✅ 支援（2.4 & 5 GHz 均 30/30） | ✅ 端到端（.22000）（第一輪） | 核心內建 ≥6.14 | 核心內建（免安裝） | ✅ 原生支援（2.4G HT20、5G 80 MHz） | ✅ 2.4 & 5 GHz（5G 80 MHz） | — | — | Kali Linux 首選 |
+| [AWUS036ACH](/zh-tw/products/alfa/awus036ach/) | WiFi 5 | RTL8812AU | 2.4 + 5 GHz | 300 / 867 Mbps | USB-C 3.0（實測 5000M，USB-C 直插） | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ 支援 | ✅ 支援（2.4 & 5 GHz 均 30/30） | ✅ 端到端（.22000）（第一輪） | 核心內建 ≥6.14 | 核心內建（免安裝） | ✅ 原生支援（2.4G HT20、5G 80 MHz） | ✅ 2.4 & 5 GHz（5G 80 MHz） | 0.7 A @ 5 V | — | Kali Linux 首選 |
 | [AWUS036ACM](/zh-tw/products/alfa/awus036acm/) | WiFi 5 | MT7612U | 2.4 + 5 GHz | 300 / 867 Mbps | USB-A 3.0（USB 3 未驗證；經 A 轉 C 轉接線測試） | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ 支援 | ✅ 支援（2.4 & 5 GHz 為 73% / 90%） | ✅ 端到端（.22000）（第一輪） | 核心內建 ≥4.19 | 核心內建（免安裝） | ✅ 原生支援（5G 80 MHz；2.4G 僅 WPA3，WPA2 用戶端未連上） | ✅ 2.4 & 5 GHz（5G 80 MHz） | — | — | Linux 免驅動 |
 | [AWUS036ACHM](/zh-tw/products/alfa/awus036achm/) | WiFi 5 | MT7610U | 2.4 + 5 GHz | 150 / 433 Mbps | USB 2.0 | 1× RP-SMA 5dBi | 1×1 SISO | ✅ 支援 | ✅ 支援（2.4 & 5 GHz 均 30/30） | ✅ 端到端（.22000）（第一輪） | 核心內建 ≥4.19 | 核心內建（免安裝） | ✅ 原生支援（2.4G HT20、5G 80 MHz） | ✅ 2.4 & 5 GHz（5G 80 MHz） | — | — | 輕巧 AC600，Linux 免驅動 |
 | [AWUS036ACS](/zh-tw/products/alfa/awus036acs/) | WiFi 5 | RTL8811AU | 2.4 + 5 GHz | 150 / 433 Mbps | USB-A 2.0 | 1× RP-SMA 2dBi | 1×1 SISO | ✅ 支援 | ✅ 支援（2.4 & 5 GHz 均 30/30） | ✅ 端到端（.22000）（第一輪） | 核心內建 ≥6.14 | 核心內建（免安裝） | ✅ 原生支援（2.4G HT20、5G 80 MHz） | ✅ 2.4 & 5 GHz（5G 80 MHz） | — | — | 平價資安測試 |
-| [AWUS036EACS](/zh-tw/products/alfa/awus036eacs/) | WiFi 5 | RTL8821CU | 2.4 + 5 GHz | — | USB 2.0 nano | 內建 2dBi | 1×1 SISO | ✅ 支援 | ✅ 支援（2.4 & 5 GHz 均 30/30） | ✅ 端到端（.22000）（第一輪） | 核心內建 ≥6.2 | 核心內建（免安裝） | ✅ 原生支援（2.4G HT20、5G 80 MHz） | ✅ 2.4 & 5 GHz（5G 80 MHz） | — | BT 4.2 | Windows 家用 Wi-Fi＋藍牙 |
+| [AWUS036EACS](/zh-tw/products/alfa/awus036eacs/) | WiFi 5 | RTL8821CU | 2.4 + 5 GHz | 150 / 433 Mbps | USB 2.0 nano | 內建 2dBi | 1×1 SISO | ✅ 支援 | ✅ 支援（2.4 & 5 GHz 均 30/30） | ✅ 端到端（.22000）（第一輪） | 核心內建 ≥6.2 | 核心內建（免安裝） | ✅ 原生支援（2.4G HT20、5G 80 MHz） | ✅ 2.4 & 5 GHz（5G 80 MHz） | — | BT 4.2 | Windows 家用 Wi-Fi＋藍牙 |
 
 ## 依用途快速選型
 
@@ -45,7 +45,7 @@ MT7612U — in-kernel since kernel 4.19, zero driver setup on Ubuntu / Debian / 
 
 **🟣 Raspberry Pi / Embedded** — 推薦: AWUS036ACM
 
-低功耗搭配核心內建驅動，適合 Raspberry Pi 使用。注意：較高功耗機型（如 AX 最高 3.6 W、AXER 最高 0.8 A @ 5 V）可能需要外接供電的 USB 集線器，以避免 Pi 電壓下降與連線重置。
+核心自 4.19 起內建驅動、免手動編譯，適合 Raspberry Pi 使用。注意：較高功耗機型（如 AX 最高 3.6 W、AXER 最高 0.8 A @ 5 V）可能需要外接供電的 USB 集線器，以避免 Pi 電壓下降與連線重置。
 
 **🟡 Budget / Beginner Security** — 推薦: AWUS036ACS
 
@@ -69,7 +69,7 @@ ACH has good macOS support via third-party driver. AXML's MT7921AUN has communit
 |---|---|---|---|
 | 🐧 Kali Linux | AWUS036ACH | AWUS036ACM | ACH = 監聽模式與 2.4 & 5 GHz 30/30 封包注入（僅限授權測試／自有網路）；ACM = 核心自 4.19 起內建驅動。虛擬機使用時請設定為 USB 3.0（xHCI）控制器以避免斷線。 |
 | 🐧 Ubuntu / Debian | AWUS036ACM | AWUS036AXML | MT7612U in-kernel since 4.19; MT7921AUN since 5.18 |
-| 🐧 Raspberry Pi OS | AWUS036ACM | AWUS036ACH | Low power + in-kernel driver; no manual compile needed. Recommends powered USB hub for high-power cards to avoid resets. |
+| 🐧 Raspberry Pi OS | AWUS036ACM | AWUS036ACH | 核心內建驅動，免手動編譯；高功耗網卡建議搭配外接供電的 USB 集線器以避免重置。 |
 | 🪟 Windows 10 / 11 | AWUS036AX | AWUS036EACS | WiFi 6 performance; EACS adds Bluetooth combo |
 | 🍎 macOS | AWUS036ACH | AWUS036AXML | Third-party drivers available; verify macOS version. Intel Macs have legacy drivers; Apple Silicon (M1/M2/M3) has restricted experimental support. |
 | 📱 Android / NetHunter | AWUS036ACH | AWUS036ACS | RTL8812AU & RTL8811AU have NetHunter support; OTG adapter & custom kernel compilation required. |

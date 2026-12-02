@@ -22,6 +22,28 @@ MIN_KERNELS = {
 }
 UNVERIFIED_MON_INJ = {"AWUS036AXM", "AWUS036AXML"}
 AP_5G_80MHZ = {"AWUS036ACS", "AWUS036EACS"}
+EXPECTED_MAX_POWER = {
+    "AWUS036AXML": "2.7 W",
+    "AWUS036AXM": "2.7 W",
+    "AWUS036AX": "3.6 W",
+    "AWUS036AXER": "0.8 A @ 5 V",
+    "AWUS036ACH": "—",
+    "AWUS036ACM": "—",
+    "AWUS036ACHM": "—",
+    "AWUS036ACS": "—",
+    "AWUS036EACS": "—",
+}
+EXPECTED_MAX_SPEED = {
+    "AWUS036AXML": "600 / 1200 / 1200 Mbps",
+    "AWUS036AXM": "600 / 1200 / 1200 Mbps",
+    "AWUS036AX": "573.5 / 1201 Mbps",
+    "AWUS036AXER": "573.5 / 1201 Mbps",
+    "AWUS036ACH": "300 / 867 Mbps",
+    "AWUS036ACM": "300 / 867 Mbps",
+    "AWUS036ACHM": "150 / 433 Mbps",
+    "AWUS036ACS": "150 / 433 Mbps",
+    "AWUS036EACS": "—",
+}
 STALE_PATTERNS = [
     r"6\.13",
     r"broadcast only",
@@ -31,6 +53,8 @@ STALE_PATTERNS = [
     r"6 GHz untested",
     r"VHT80 not tested",
     r"802\.11a 20 MHz",
+    r"✅✅",
+    r"best monitor mode",
 ]
 
 
@@ -88,8 +112,26 @@ def problems(page):
             errs.append(f"{model} AP Mode {row.get('AP Mode')!r} lacks 5 GHz 80 MHz")
         if wpa3 and "✅" not in row.get(wpa3, ""):
             errs.append(f"{model} {wpa3} {row.get(wpa3)!r} should contain ✅")
-    if wpa3 and rows.get("AWUS036AXM", {}).get(wpa3) == rows.get("AWUS036AXML", {}).get(wpa3):
-        errs.append("AWUS036AXM and AWUS036AXML WPA3 AP cells must not be identical")
+        for col in ("Monitor Mode", "Packet Inject"):
+            if "best" in row.get(col, "").lower():
+                errs.append(f"{model} {col} {row.get(col)!r} must not contain 'Best' ranking mark")
+        if row.get("Max Power") != EXPECTED_MAX_POWER[model]:
+            errs.append(f"{model} Max Power {row.get('Max Power')!r} != {EXPECTED_MAX_POWER[model]!r}")
+        if row.get("Max Speed") != EXPECTED_MAX_SPEED[model]:
+            errs.append(f"{model} Max Speed {row.get('Max Speed')!r} != {EXPECTED_MAX_SPEED[model]!r}")
+    axer_ant = rows.get("AWUS036AXER", {}).get("Antennas", "")
+    if "internal antenna" not in axer_ant.lower() or "nano" in axer_ant.lower():
+        errs.append(f"AWUS036AXER Antennas {axer_ant!r} should say 'internal antenna' without 'nano'")
+    if wpa3:
+        axm_w = rows.get("AWUS036AXM", {}).get(wpa3, "")
+        axml_w = rows.get("AWUS036AXML", {}).get(wpa3, "")
+        if axm_w == axml_w:
+            errs.append("AWUS036AXM and AWUS036AXML WPA3 AP cells must not be identical")
+        if "only on 6 ghz he20" not in axm_w.lower() or "2.4g he20" in axm_w.lower() or "5g he80" in axm_w.lower():
+            errs.append(f"AWUS036AXM {wpa3} {axm_w!r} must state 6 GHz HE20 only")
+        for band_tok in ("2.4 / 5 / 6 GHz", "2.4G HE20", "5G HE80", "6G HE20"):
+            if band_tok not in axml_w:
+                errs.append(f"AWUS036AXML {wpa3} {axml_w!r} lacks {band_tok!r}")
     if re.search(r"All 8 Models|8 款", page):
         errs.append("page still says 8 models")
     for pat in STALE_PATTERNS:

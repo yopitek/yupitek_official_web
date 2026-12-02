@@ -159,3 +159,76 @@ def test_acs_eacs_5ghz_80mhz_and_wpa3_all_nine(loc):
     axm = next(r for r in rows if r[0].startswith("[AWUS036AXM]"))
     axml = next(r for r in rows if r[0].startswith("[AWUS036AXML]"))
     assert axm[14] != axml[14], f"{loc} AXM 與 AXML 的 WPA3 AP 不可寫成一樣"
+
+
+ROUND1_MARKERS = {
+    "en": "round 1",
+    "zh-tw": "第一輪",
+    "zh-cn": "第一轮",
+    "ja": "第1ラウンド",
+    "ko": "1차 테스트",
+    "de": "Runde 1",
+    "fr": "série 1",
+    "es": "ronda 1",
+    "pt": "rodada 1",
+    "ru": "раунд 1",
+    "ar": "الجولة 1",
+}
+
+AXM_ONLY_6G_HE20_MARKERS = {
+    "en": ("only on 6 GHz HE20",),
+    "zh-tw": ("僅 6 GHz HE20",),
+    "zh-cn": ("仅 6 GHz HE20",),
+    "ja": ("6 GHz HE20 のみ",),
+    "ko": ("6 GHz HE20에서만",),
+    "de": ("nur auf 6 GHz HE20",),
+    "fr": ("uniquement sur 6 GHz HE20",),
+    "es": ("solo en 6 GHz HE20",),
+    "pt": ("apenas em 6 GHz HE20",),
+    "ru": ("только на 6 GHz HE20",),
+    "ar": ("على 6 GHz HE20 فقط",),
+}
+
+
+@pytest.mark.parametrize("loc", LOCALES)
+def test_handshake_round1_marker_all_locales(loc):
+    """11 種語言的 7 款通過 handshake 欄都必須帶有該語系的 (round 1) 標示。"""
+    marker = ROUND1_MARKERS[loc]
+    rows = _spec_rows(loc)
+    ok_rows = [r for r in rows if "✅" in r[10]]
+    assert len(ok_rows) == 7
+    for r in ok_rows:
+        assert marker in r[10], f"{loc} {r[0]} handshake 欄缺少 {marker!r}：{r[10]!r}"
+
+
+@pytest.mark.parametrize("loc", LOCALES)
+def test_axm_axml_wpa3_scope_all_locales(loc):
+    """11 種語言中 AXM 的 WPA3 欄必載明「僅 6 GHz HE20」，AXML 必載明 2.4 / 5 / 6 GHz 三頻 HE。"""
+    rows = _spec_rows(loc)
+    axm = next(r for r in rows if r[0].startswith("[AWUS036AXM]"))
+    axml = next(r for r in rows if r[0].startswith("[AWUS036AXML]"))
+    for tok in AXM_ONLY_6G_HE20_MARKERS[loc]:
+        assert tok in axm[14], f"{loc} AXM WPA3 欄缺少 {tok!r}：{axm[14]!r}"
+    assert "2.4G HE20" not in axm[14] and "5G HE80" not in axm[14], \
+        f"{loc} AXM WPA3 欄不應宣稱 2.4G/5G HE：{axm[14]!r}"
+    for tok in ("2.4 / 5 / 6 GHz", "2.4G HE20", "5G HE80", "6G HE20"):
+        assert tok in axml[14], f"{loc} AXML WPA3 欄缺少 {tok!r}：{axml[14]!r}"
+
+
+def test_zh_tw_has_no_untranslated_native():
+    """zh-tw 頁面不可殘留未翻譯的 'Native'，也不可用簡體「原生支持」，應使用台灣用語「原生支援」。"""
+    text = (REPO / "content" / "zh-tw" / "alfa_compare.md").read_text(encoding="utf-8")
+    assert "Native" not in text, "zh-tw 頁面仍殘留未翻譯的 'Native'"
+    assert "原生支持" not in text, "zh-tw 頁面不可使用「原生支持」，應為「原生支援」"
+    rows = _spec_rows("zh-tw")
+    assert all("原生支援" in r[13] for r in rows), "zh-tw 所有機型的 AP 模式欄應為「原生支援」"
+
+
+@pytest.mark.parametrize("loc", LOCALES)
+def test_no_best_ranking_and_axer_internal_antenna(loc):
+    """11 種語言不得出現 ✅✅ 排名標記，且 AXER 天線欄不得含 nano。"""
+    text = (REPO / "content" / loc / "alfa_compare.md").read_text(encoding="utf-8")
+    assert "✅✅" not in text, f"{loc} 仍殘留 ✅✅ 排名標記"
+    rows = _spec_rows(loc)
+    axer = next(r for r in rows if r[0].startswith("[AWUS036AXER]"))
+    assert "nano" not in axer[6].lower(), f"{loc} AXER 天線欄不應含 nano：{axer[6]!r}"

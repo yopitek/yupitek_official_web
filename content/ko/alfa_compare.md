@@ -15,15 +15,15 @@ showTableOfContents: true
 
 | 모델 | Wi-Fi 세대 | 칩셋 | 주파수 대역 | 최대 속도 | USB 인터페이스 | 안테나 | MIMO | 모니터 모드 | 패킷 인젝션 | 엔드투엔드 handshake (GX10 실측) | Linux 드라이버 | 드라이버 유형 | AP 모드 | WPA3 AP | 최대 소비 전력 | 블루투스 | 권장 용도 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [AWUS036AXML](/ko/products/alfa/awus036axml/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz | 3000 Mbps | USB-C 3.2 (5000M 실측) | 2× RP-SMA 5dBi | 2×2 MIMO | ⚠️ GX10 / kernel 6.17에서 미검증 | ⚠️ GX10 / kernel 6.17에서 미검증 | ⚠️ GX10 / kernel 6.17에서 미검증 | 커널 내장 ≥5.18 | 커널 내장 (플러그 앤 플레이) | ✅ 기본 지원 (2.4G HT20, 5G HE80, 6G HE20; 6G HE80: AP 시작 가능, 클라이언트 미연결 — 미검증) | ✅ 2.4 / 5 / 6 GHz (2.4G HE20, 5G HE80, 6G HE20 모두 WPA3 + HE 실측) | 3.6W | BT 5.2 | Wi-Fi 6E + Linux + USB-C |
-| [AWUS036AXM](/ko/products/alfa/awus036axm/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz | 3000 Mbps | USB-A 3.2 L (USB 3 미검증; USB 2.0 OTG 케이블로 테스트) | 2× RP-SMA 5dBi | 2×2 MIMO | ⚠️ GX10 / kernel 6.17에서 미검증 | ⚠️ GX10 / kernel 6.17에서 미검증 | ⚠️ GX10 / kernel 6.17에서 미검증 | 커널 내장 ≥5.18 | 커널 내장 (플러그 앤 플레이) | ✅ 기본 지원 (2.4G HT20, 5G 80 MHz, 6G HE20; 6G HE80: AP 시작 가능, 클라이언트 미연결 — 미검증) | ✅ 2.4 / 5 / 6 GHz (WPA3 + HE는 6 GHz HE20에서만 검증) | 3.6W | BT 5.2 | Wi-Fi 6E + 듀얼 안테나 |
-| [AWUS036AX](/ko/products/alfa/awus036ax/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 1200 Mbps | USB-A 3.2 Gen 1 (USB 3 미검증; USB 2.0 OTG 케이블로 테스트) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ 지원 | ✅ 지원 (2.4 & 5 GHz 모두 30/30) | ✅ 엔드투엔드 (.22000) (1차 테스트) | 커널 내장 ≥6.17 | 커널 내장 (플러그 앤 플레이) | ✅ 기본 지원 (2.4G HT20, 5G 80 MHz, HE) | ✅ 2.4 & 5 GHz (WPA3 + HE 포함) | 3.6W | — | Wi-Fi 6 + AP 핫스팟 |
-| [AWUS036AXER](/ko/products/alfa/awus036axer/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 1800 Mbps | USB-A 3.2 (USB 3 미검증; USB 2.0 OTG 케이블로 테스트) | 내장(nano) | 2×2 MIMO | ✅ 지원 | ✅ 지원 (2.4 & 5 GHz 모두 30/30) | ✅ 엔드투엔드 (.22000) (1차 테스트) | 커널 내장 ≥6.17 | 커널 내장 (플러그 앤 플레이) | ✅ 기본 지원 (2.4G HT20/HE, 5G 80 MHz; 5 GHz HE 클라이언트 미검증) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 3.0W | — | 소형 휴대용 어댑터 |
-| [AWUS036ACH](/ko/products/alfa/awus036ach/) | WiFi 5 | RTL8812AU | 2.4 + 5 GHz | 867 Mbps | USB-C 3.0 (5000M 실측, USB-C 직결) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅✅ 최적 | ✅✅ 최적 (2.4 & 5 GHz 모두 30/30) | ✅ 엔드투엔드 (.22000) (1차 테스트) | 커널 내장 ≥6.14 | 커널 내장 (플러그 앤 플레이) | ✅ 기본 지원 (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 3.6W | — | Kali Linux 표준 선택 |
-| [AWUS036ACM](/ko/products/alfa/awus036acm/) | WiFi 5 | MT7612U | 2.4 + 5 GHz | 867 Mbps | USB-A 3.0 (USB 3 미검증; A-to-C 어댑터로 테스트) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ 지원 | ✅ 지원 (2.4 & 5 GHz 73% / 90%) | ✅ 엔드투엔드 (.22000) (1차 테스트) | 커널 내장 ≥4.19 | 커널 내장 (플러그 앤 플레이) | ✅ 기본 지원 (5G 80 MHz; 2.4G는 WPA3만 지원, WPA2 클라이언트 미연결) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 3.0W | — | Linux 플러그 앤 플레이 |
-| [AWUS036ACHM](/ko/products/alfa/awus036achm/) | WiFi 5 | MT7610U | 2.4 + 5 GHz | 433 Mbps | USB 2.0 | 1× RP-SMA 5dBi | 1×1 SISO | ✅ 지원 | ✅ 지원 (2.4 & 5 GHz 모두 30/30) | ✅ 엔드투엔드 (.22000) (1차 테스트) | 커널 내장 ≥4.19 | 커널 내장 (플러그 앤 플레이) | ✅ 기본 지원 (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | — | 소형 AC600, Linux 플러그 앤 플레이 |
-| [AWUS036ACS](/ko/products/alfa/awus036acs/) | WiFi 5 | RTL8811AU | 2.4 + 5 GHz | 433 Mbps | USB-A 2.0 | 1× RP-SMA 2dBi | 1×1 SISO | ✅ 지원 | ✅ 지원 (2.4 & 5 GHz 모두 30/30) | ✅ 엔드투엔드 (.22000) (1차 테스트) | 커널 내장 ≥6.14 | 커널 내장 (플러그 앤 플레이) | ✅ 기본 지원 (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 2.5W | — | 가성비 보안 테스트 |
-| [AWUS036EACS](/ko/products/alfa/awus036eacs/) | WiFi 5 | RTL8821CU | 2.4 + 5 GHz | 433 Mbps | USB 2.0 nano | 내장 2dBi | 1×1 SISO | ✅ 지원 | ✅✅ 최적 (2.4 & 5 GHz 모두 30/30) | ✅ 엔드투엔드 (.22000) (1차 테스트) | 커널 내장 ≥6.2 | 커널 내장 (플러그 앤 플레이) | ✅ 기본 지원 (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 2.5W | BT 4.2 | Windows 가정용 Wi-Fi + 블루투스 |
+| [AWUS036AXML](/ko/products/alfa/awus036axml/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz | 600 / 1200 / 1200 Mbps | USB-C 3.2 (5000M 실측) | 2× RP-SMA 5dBi | 2×2 MIMO | ⚠️ GX10 / kernel 6.17에서 미검증 | ⚠️ GX10 / kernel 6.17에서 미검증 | ⚠️ GX10 / kernel 6.17에서 미검증 | 커널 내장 ≥5.18 | 커널 내장 (플러그 앤 플레이) | ✅ 기본 지원 (2.4G HT20, 5G HE80, 6G HE20; 6G HE80: AP 시작 가능, 클라이언트 미연결 — 미검증) | ✅ 2.4 / 5 / 6 GHz (2.4G HE20, 5G HE80, 6G HE20 모두 WPA3 + HE 실측) | 2.7 W | BT 5.2 | Wi-Fi 6E + Linux + USB-C |
+| [AWUS036AXM](/ko/products/alfa/awus036axm/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz | 600 / 1200 / 1200 Mbps | USB-A 3.2 L (USB 3 미검증; USB 2.0 OTG 케이블로 테스트) | 2× RP-SMA 5dBi | 2×2 MIMO | ⚠️ GX10 / kernel 6.17에서 미검증 | ⚠️ GX10 / kernel 6.17에서 미검증 | ⚠️ GX10 / kernel 6.17에서 미검증 | 커널 내장 ≥5.18 | 커널 내장 (플러그 앤 플레이) | ✅ 기본 지원 (2.4G HT20, 5G 80 MHz, 6G HE20; 6G HE80: AP 시작 가능, 클라이언트 미연결 — 미검증) | ✅ 2.4 / 5 / 6 GHz (WPA3 + HE는 6 GHz HE20에서만 검증) | 2.7 W | BT 5.2 | Wi-Fi 6E + 듀얼 안테나 |
+| [AWUS036AX](/ko/products/alfa/awus036ax/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 573.5 / 1201 Mbps | USB-A 3.2 Gen 1 (USB 3 미검증; USB 2.0 OTG 케이블로 테스트) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ 지원 | ✅ 지원 (2.4 & 5 GHz 모두 30/30) | ✅ 엔드투엔드 (.22000) (1차 테스트) | 커널 내장 ≥6.17 | 커널 내장 (플러그 앤 플레이) | ✅ 기본 지원 (2.4G HT20, 5G 80 MHz, HE) | ✅ 2.4 & 5 GHz (WPA3 + HE 포함) | 3.6 W | — | Wi-Fi 6 + AP 핫스팟 |
+| [AWUS036AXER](/ko/products/alfa/awus036axer/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 573.5 / 1201 Mbps | USB-A 3.2 (USB 3 미검증; USB 2.0 OTG 케이블로 테스트) | 내장 안테나 | 2×2 MIMO | ✅ 지원 | ✅ 지원 (2.4 & 5 GHz 모두 30/30) | ✅ 엔드투엔드 (.22000) (1차 테스트) | 커널 내장 ≥6.17 | 커널 내장 (플러그 앤 플레이) | ✅ 기본 지원 (2.4G HT20/HE, 5G 80 MHz; 5 GHz HE 클라이언트 미검증) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 0.8 A @ 5 V | — | 소형 휴대용 어댑터 |
+| [AWUS036ACH](/ko/products/alfa/awus036ach/) | WiFi 5 | RTL8812AU | 2.4 + 5 GHz | 300 / 867 Mbps | USB-C 3.0 (5000M 실측, USB-C 직결) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ 지원 | ✅ 지원 (2.4 & 5 GHz 모두 30/30) | ✅ 엔드투엔드 (.22000) (1차 테스트) | 커널 내장 ≥6.14 | 커널 내장 (플러그 앤 플레이) | ✅ 기본 지원 (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | — | Kali Linux 표준 선택 |
+| [AWUS036ACM](/ko/products/alfa/awus036acm/) | WiFi 5 | MT7612U | 2.4 + 5 GHz | 300 / 867 Mbps | USB-A 3.0 (USB 3 미검증; A-to-C 어댑터로 테스트) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ 지원 | ✅ 지원 (2.4 & 5 GHz 73% / 90%) | ✅ 엔드투엔드 (.22000) (1차 테스트) | 커널 내장 ≥4.19 | 커널 내장 (플러그 앤 플레이) | ✅ 기본 지원 (5G 80 MHz; 2.4G는 WPA3만 지원, WPA2 클라이언트 미연결) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | — | Linux 플러그 앤 플레이 |
+| [AWUS036ACHM](/ko/products/alfa/awus036achm/) | WiFi 5 | MT7610U | 2.4 + 5 GHz | 150 / 433 Mbps | USB 2.0 | 1× RP-SMA 5dBi | 1×1 SISO | ✅ 지원 | ✅ 지원 (2.4 & 5 GHz 모두 30/30) | ✅ 엔드투엔드 (.22000) (1차 테스트) | 커널 내장 ≥4.19 | 커널 내장 (플러그 앤 플레이) | ✅ 기본 지원 (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | — | 소형 AC600, Linux 플러그 앤 플레이 |
+| [AWUS036ACS](/ko/products/alfa/awus036acs/) | WiFi 5 | RTL8811AU | 2.4 + 5 GHz | 150 / 433 Mbps | USB-A 2.0 | 1× RP-SMA 2dBi | 1×1 SISO | ✅ 지원 | ✅ 지원 (2.4 & 5 GHz 모두 30/30) | ✅ 엔드투엔드 (.22000) (1차 테스트) | 커널 내장 ≥6.14 | 커널 내장 (플러그 앤 플레이) | ✅ 기본 지원 (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | — | 가성비 보안 테스트 |
+| [AWUS036EACS](/ko/products/alfa/awus036eacs/) | WiFi 5 | RTL8821CU | 2.4 + 5 GHz | — | USB 2.0 nano | 내장 2dBi | 1×1 SISO | ✅ 지원 | ✅ 지원 (2.4 & 5 GHz 모두 30/30) | ✅ 엔드투엔드 (.22000) (1차 테스트) | 커널 내장 ≥6.2 | 커널 내장 (플러그 앤 플레이) | ✅ 기본 지원 (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | BT 4.2 | Windows 가정용 Wi-Fi + 블루투스 |
 
 ## 용도별 빠른 선택 가이드
 
@@ -45,7 +45,7 @@ MT7612U — 커널 4.19부터 내장되어 Ubuntu / Debian / Fedora에서 별도
 
 **🟣 Raspberry Pi / 임베디드** — 추천: AWUS036ACM
 
-낮은 소비 전력과 커널 내장 드라이버 덕분에 Raspberry Pi에 적합합니다. 참고: 고출력 모델(ACH, AXML)은 최대 3.6W를 소비하므로 Pi에서 전압 강하와 연결 재설정을 막으려면 외부 전원 USB 허브가 필요합니다.
+낮은 소비 전력과 커널 내장 드라이버 덕분에 Raspberry Pi에 적합합니다. 참고: 소비 전력이 높은 모델(예: AX 최대 3.6 W, AXER 최대 0.8 A @ 5 V)은 Pi에서 전압 강하와 연결 재설정을 막기 위해 외부 전원 USB 허브가 필요할 수 있습니다.
 
 **🟡 가성비 / 입문용 보안 테스트** — 추천: AWUS036ACS
 
@@ -53,7 +53,7 @@ RTL8811AU — 합리적인 USB 2.0 입문용 모델로 모니터 모드 및 2.4 
 
 **⚡ 소형 휴대용 어댑터** — 추천: AWUS036AXER
 
-초박형 나노 본체로 무게는 10.5g에 불과합니다. WiFi 6(1800 Mbps), USB-A. 출장용으로 적합하며 Windows 중심 환경에 맞습니다.
+내장 안테나를 갖춘 소형 본체로 무게는 10.5g에 불과합니다. WiFi 6(1800 Mbps), USB-A. 출장용으로 적합하며 Windows 중심 환경에 맞습니다.
 
 **🏠 Windows 가정 사용자 + 블루투스** — 추천: AWUS036EACS
 
@@ -67,7 +67,7 @@ ACH는 서드파티 드라이버로 macOS에서 잘 동작합니다. AXML의 MT7
 
 | 플랫폼 / OS | 1순위 | 2순위 | 비고 |
 |---|---|---|---|
-| 🐧 Kali Linux | AWUS036ACH | AWUS036ACM | ACH = 최상의 모니터 모드 및 30/30 인젝션(인가된 테스트 / 자체 네트워크 전용), ACM = 커널 지원이 가장 쉬움. 가상 머신 사용 시: 연결 끊김을 방지하려면 VM을 USB 3.0(xHCI) 컨트롤러로 설정하세요. |
+| 🐧 Kali Linux | AWUS036ACH | AWUS036ACM | ACH = 모니터 모드 및 2.4 & 5 GHz 30/30 인젝션(인가된 테스트 / 자체 네트워크 전용), ACM = 커널 4.19부터 내장 드라이버 지원. 가상 머신 사용 시: 연결 끊김을 방지하려면 VM을 USB 3.0(xHCI) 컨트롤러로 설정하세요. |
 | 🐧 Ubuntu / Debian | AWUS036ACM | AWUS036AXML | MT7612U는 4.19부터, MT7921AUN은 5.18부터 커널 내장 |
 | 🐧 Raspberry Pi OS | AWUS036ACM | AWUS036ACH | 저전력에 커널 내장 드라이버라 수동 컴파일이 필요 없습니다. 고출력 카드는 리셋 방지를 위해 외부 전원 USB 허브를 권장합니다. |
 | 🪟 Windows 10 / 11 | AWUS036AX | AWUS036EACS | WiFi 6 성능, EACS는 블루투스 콤보 추가 |

@@ -15,15 +15,15 @@ Scroll the table sideways on mobile; tap a model name for its product page.
 
 | Model | WiFi Gen | Chipset | Bands | Max Speed | USB | Antennas | MIMO | Monitor Mode | Packet Inject | Handshake (GX10 test) | Linux Driver | Driver Type | AP Mode | WPA3 AP | Max Power | Bluetooth | Best For |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [AWUS036AXML](/en/products/alfa/awus036axml/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz | 3000 Mbps | USB-C 3.2 (5000M measured) | 2× RP-SMA 5dBi | 2×2 MIMO | ⚠️ Unverified on GX10 / kernel 6.17 | ⚠️ Unverified on GX10 / kernel 6.17 | ⚠️ Unverified on GX10 / kernel 6.17 | In-kernel ≥5.18 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G HE80, 6G HE20; 6G HE80: AP starts, client not connected — unverified) | ✅ 2.4 / 5 / 6 GHz (WPA3 + HE measured on 2.4G HE20, 5G HE80, 6G HE20) | 3.6W | BT 5.2 | WiFi 6E + Linux + USB-C |
-| [AWUS036AXM](/en/products/alfa/awus036axm/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz | 3000 Mbps | USB-A 3.2 L (USB 3 unverified; tested via USB 2.0 OTG cable) | 2× RP-SMA 5dBi | 2×2 MIMO | ⚠️ Unverified on GX10 / kernel 6.17 | ⚠️ Unverified on GX10 / kernel 6.17 | ⚠️ Unverified on GX10 / kernel 6.17 | In-kernel ≥5.18 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz, 6G HE20; 6G HE80: AP starts, client not connected — unverified) | ✅ 2.4 / 5 / 6 GHz (WPA3 + HE proven only on 6 GHz HE20) | 3.6W | BT 5.2 | WiFi 6E + dual antenna |
-| [AWUS036AX](/en/products/alfa/awus036ax/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 1200 Mbps | USB-A 3.2 Gen 1 (USB 3 unverified; tested via USB 2.0 OTG cable) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ Yes | ✅ Yes (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥6.17 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz, HE) | ✅ 2.4 & 5 GHz (incl. WPA3 + HE) | 3.6W | — | WiFi 6 + AP hotspot |
-| [AWUS036AXER](/en/products/alfa/awus036axer/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 1800 Mbps | USB-A 3.2 (USB 3 unverified; tested via USB 2.0 OTG cable) | Integrated nano | 2×2 MIMO | ✅ Yes | ✅ Yes (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥6.17 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20/HE, 5G 80 MHz; 5 GHz HE client unverified) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 3.0W | — | Compact travel adapter |
-| [AWUS036ACH](/en/products/alfa/awus036ach/) | WiFi 5 | RTL8812AU | 2.4 + 5 GHz | 867 Mbps | USB-C 3.0 (5000M measured, USB-C direct) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅✅ Best | ✅✅ Best (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥6.14 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 3.6W | — | Kali Linux gold standard |
-| [AWUS036ACM](/en/products/alfa/awus036acm/) | WiFi 5 | MT7612U | 2.4 + 5 GHz | 867 Mbps | USB-A 3.0 (USB 3 unverified; tested via A-to-C adapter) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ Yes | ✅ Yes (73% / 90% on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥4.19 | In-Kernel (Plug & Play) | ✅ Native (5G 80 MHz; 2.4G WPA3 only, WPA2 client did not connect) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 3.0W | — | Linux plug & play |
-| [AWUS036ACHM](/en/products/alfa/awus036achm/) | WiFi 5 | MT7610U | 2.4 + 5 GHz | 433 Mbps | USB 2.0 | 1× RP-SMA 5dBi | 1×1 SISO | ✅ Yes | ✅ Yes (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥4.19 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | — | Compact AC600, Linux plug & play |
-| [AWUS036ACS](/en/products/alfa/awus036acs/) | WiFi 5 | RTL8811AU | 2.4 + 5 GHz | 433 Mbps | USB-A 2.0 | 1× RP-SMA 2dBi | 1×1 SISO | ✅ Yes | ✅ Yes (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥6.14 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 2.5W | — | Budget security testing |
-| [AWUS036EACS](/en/products/alfa/awus036eacs/) | WiFi 5 | RTL8821CU | 2.4 + 5 GHz | 433 Mbps | USB 2.0 nano | Integrated 2dBi | 1×1 SISO | ✅ Yes | ✅✅ Best (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥6.2 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 2.5W | BT 4.2 | Windows home WiFi + BT |
+| [AWUS036AXML](/en/products/alfa/awus036axml/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz | 600 / 1200 / 1200 Mbps | USB-C 3.2 (5000M measured) | 2× RP-SMA 5dBi | 2×2 MIMO | ⚠️ Unverified on GX10 / kernel 6.17 | ⚠️ Unverified on GX10 / kernel 6.17 | ⚠️ Unverified on GX10 / kernel 6.17 | In-kernel ≥5.18 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G HE80, 6G HE20; 6G HE80: AP starts, client not connected — unverified) | ✅ 2.4 / 5 / 6 GHz (WPA3 + HE measured on 2.4G HE20, 5G HE80, 6G HE20) | 2.7 W | BT 5.2 | WiFi 6E + Linux + USB-C |
+| [AWUS036AXM](/en/products/alfa/awus036axm/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz | 600 / 1200 / 1200 Mbps | USB-A 3.2 L (USB 3 unverified; tested via USB 2.0 OTG cable) | 2× RP-SMA 5dBi | 2×2 MIMO | ⚠️ Unverified on GX10 / kernel 6.17 | ⚠️ Unverified on GX10 / kernel 6.17 | ⚠️ Unverified on GX10 / kernel 6.17 | In-kernel ≥5.18 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz, 6G HE20; 6G HE80: AP starts, client not connected — unverified) | ✅ 2.4 / 5 / 6 GHz (WPA3 + HE proven only on 6 GHz HE20) | 2.7 W | BT 5.2 | WiFi 6E + dual antenna |
+| [AWUS036AX](/en/products/alfa/awus036ax/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 573.5 / 1201 Mbps | USB-A 3.2 Gen 1 (USB 3 unverified; tested via USB 2.0 OTG cable) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ Yes | ✅ Yes (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥6.17 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz, HE) | ✅ 2.4 & 5 GHz (incl. WPA3 + HE) | 3.6 W | — | WiFi 6 + AP hotspot |
+| [AWUS036AXER](/en/products/alfa/awus036axer/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 573.5 / 1201 Mbps | USB-A 3.2 (USB 3 unverified; tested via USB 2.0 OTG cable) | internal antenna | 2×2 MIMO | ✅ Yes | ✅ Yes (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥6.17 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20/HE, 5G 80 MHz; 5 GHz HE client unverified) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 0.8 A @ 5 V | — | Compact travel adapter |
+| [AWUS036ACH](/en/products/alfa/awus036ach/) | WiFi 5 | RTL8812AU | 2.4 + 5 GHz | 300 / 867 Mbps | USB-C 3.0 (5000M measured, USB-C direct) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ Yes | ✅ Yes (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥6.14 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | — | Kali Linux gold standard |
+| [AWUS036ACM](/en/products/alfa/awus036acm/) | WiFi 5 | MT7612U | 2.4 + 5 GHz | 300 / 867 Mbps | USB-A 3.0 (USB 3 unverified; tested via A-to-C adapter) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ Yes | ✅ Yes (73% / 90% on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥4.19 | In-Kernel (Plug & Play) | ✅ Native (5G 80 MHz; 2.4G WPA3 only, WPA2 client did not connect) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | — | Linux plug & play |
+| [AWUS036ACHM](/en/products/alfa/awus036achm/) | WiFi 5 | MT7610U | 2.4 + 5 GHz | 150 / 433 Mbps | USB 2.0 | 1× RP-SMA 5dBi | 1×1 SISO | ✅ Yes | ✅ Yes (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥4.19 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | — | Compact AC600, Linux plug & play |
+| [AWUS036ACS](/en/products/alfa/awus036acs/) | WiFi 5 | RTL8811AU | 2.4 + 5 GHz | 150 / 433 Mbps | USB-A 2.0 | 1× RP-SMA 2dBi | 1×1 SISO | ✅ Yes | ✅ Yes (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥6.14 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | — | Budget security testing |
+| [AWUS036EACS](/en/products/alfa/awus036eacs/) | WiFi 5 | RTL8821CU | 2.4 + 5 GHz | — | USB 2.0 nano | Integrated 2dBi | 1×1 SISO | ✅ Yes | ✅ Yes (30/30 on 2.4 & 5 GHz) | ✅ End-to-end (.22000) (round 1) | In-kernel ≥6.2 | In-Kernel (Plug & Play) | ✅ Native (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | BT 4.2 | Windows home WiFi + BT |
 
 ## Quick Buyer Guide — By Use Case
 
@@ -45,7 +45,7 @@ MT7612U — in-kernel since kernel 4.19, zero driver setup on Ubuntu / Debian / 
 
 **🟣 Raspberry Pi / Embedded** — Best: AWUS036ACM
 
-Low power consumption + in-kernel driver makes it ideal for Raspberry Pi. Note: High-power models (ACH, AXML) will draw up to 3.6W and require a powered USB hub to prevent voltage drops and connection resets on Pi.
+Low power consumption + in-kernel driver makes it ideal for Raspberry Pi. Note: Higher-power models (e.g., AX up to 3.6 W, AXER up to 0.8 A @ 5 V) may require a powered USB hub to prevent voltage drops and connection resets on Pi.
 
 **🟡 Budget / Beginner Security** — Best: AWUS036ACS
 
@@ -53,7 +53,7 @@ RTL8811AU — affordable USB 2.0 entry point with monitor mode and 30/30 packet 
 
 **⚡ Compact Travel Adapter** — Best: AWUS036AXER
 
-Ultra-thin nano body at only 10.5g. WiFi 6 (1800 Mbps), USB-A. Great for business travel, Windows-focused.
+Compact body with internal antenna at only 10.5g. WiFi 6 (1800 Mbps), USB-A. Great for business travel, Windows-focused.
 
 **🏠 Windows Home User + Bluetooth** — Best: AWUS036EACS
 
@@ -67,7 +67,7 @@ ACH has good macOS support via third-party driver. AXML's MT7921AUN has communit
 
 | Platform / OS | Top Pick | Runner-Up | Notes |
 |---|---|---|---|
-| 🐧 Kali Linux | AWUS036ACH | AWUS036ACM | ACH = best monitor mode & 30/30 injection (for authorized testing / owned networks only); ACM = easiest kernel support. For VMs: Configure VM to use USB 3.0 (xHCI) controller to prevent drops. |
+| 🐧 Kali Linux | AWUS036ACH | AWUS036ACM | ACH = monitor mode & 30/30 injection on 2.4 & 5 GHz (for authorized testing / owned networks only); ACM = in-kernel driver since 4.19. For VMs: Configure VM to use USB 3.0 (xHCI) controller to prevent drops. |
 | 🐧 Ubuntu / Debian | AWUS036ACM | AWUS036AXML | MT7612U in-kernel since 4.19; MT7921AUN since 5.18 |
 | 🐧 Raspberry Pi OS | AWUS036ACM | AWUS036ACH | Low power + in-kernel driver; no manual compile needed. Recommends powered USB hub for high-power cards to avoid resets. |
 | 🪟 Windows 10 / 11 | AWUS036AX | AWUS036EACS | WiFi 6 performance; EACS adds Bluetooth combo |

@@ -1,43 +1,43 @@
 ---
 title: "ALFA Network 无线网卡完整对比"
-description: "ALFA Network 9 款 USB 无线网卡完整规格对比：芯片、Linux 驱动、Monitor／Injection／AP 能力，含 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17）实测结果。"
+description: "ALFA Network 9 款 USB 无线网卡完整规格对比：芯片、Linux 驱动、Monitor／Injection／AP／WPA3 AP 能力，含 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17）第二轮实测结果。"
 date: 2026-03-12
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
 ---
 
-下表汇总了 ALFA Network 9 款 USB 无线网卡的完整规格。Monitor、Injection、AP 以及端到端 handshake 各栏均为 Yopitek 在 ASUS GX10（Ubuntu 24.04 LTS / ARM64 / kernel 6.17）上，使用自有设备和自有办公室 Wi-Fi 得出的实测结果，并非照抄规格书。
+下表汇总了 ALFA Network 9 款 USB 无线网卡的完整规格。Monitor、Injection、AP、WPA3 AP 以及端到端 handshake 各栏均为 Yopitek 在 ASUS GX10（Ubuntu 24.04 LTS / ARM64 / kernel 6.17）上，使用自有设备和自有办公室 Wi-Fi 得出的实测结果，并非照抄规格书。监听模式、数据包注入与握手捕获仅限授权测试／自有网络使用。
 
 ## 完整规格对比
 
 手机上请左右滑动表格；点击型号可前往产品页。
 
-| 型号 | Wi-Fi 世代 | 芯片 | 频段 | 最高速率 | USB 接口 | 天线 | MIMO | Monitor 模式 | 数据包注入 | 端到端 handshake（GX10 实测） | Linux 驱动 | 驱动类型 | AP 模式 | 最大功耗 | 蓝牙 | 适用场景 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [AWUS036AXML](/zh-cn/products/alfa/awus036axml/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz | 3000 Mbps | USB-C 3.2 | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ 支持 | ❌ 原生 6.17 内核下失败 | ❌ 否（注入失败） | 内核内置 ≥5.18 | 内核内置（免安装） | ✅ 原生支持 | 3.6W | BT 5.2 | Wi-Fi 6E＋Linux＋USB-C |
-| [AWUS036AXM](/zh-cn/products/alfa/awus036axm/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz（6 GHz 未测试） | 3000 Mbps | USB-A 3.2 L | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ 支持 | ❌ 原生 6.17 内核下失败 | ❌ 否（注入失败） | 内核内置 ≥5.18 | 内核内置（免安装） | ✅ 原生支持 | 3.6W | BT 5.2 | Wi-Fi 6E＋双天线 |
-| [AWUS036AX](/zh-cn/products/alfa/awus036ax/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 1200 Mbps | USB-A 3.2 Gen 1 | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ 支持 | ✅ 支持 | ✅ 端到端（.22000） | 内核内置 ≥6.17 | 内核内置（免安装） | ✅ 原生支持 | 3.6W | — | Wi-Fi 6＋AP 热点 |
-| [AWUS036AXER](/zh-cn/products/alfa/awus036axer/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 1800 Mbps | USB-A 3.2 | 内置（nano） | 2×2 MIMO | ✅ 支持 | ✅ 支持 | ✅ 端到端（.22000） | 内核内置 ≥6.17 | 内核内置（免安装） | ✅ 原生支持 | 3.0W | — | 小巧便携型 |
-| [AWUS036ACH](/zh-cn/products/alfa/awus036ach/) | WiFi 5 | RTL8812AU | 2.4 + 5 GHz | 867 Mbps | USB-C 3.0 | 2× RP-SMA 5dBi | 2×2 MIMO | ✅✅ 最佳 | ✅✅ 最佳 | ✅ 端到端（.22000） | 内核内置 ≥6.13 | 内核内置（免安装） | ✅ 原生支持 | 3.6W | — | Kali Linux 首选 |
-| [AWUS036ACM](/zh-cn/products/alfa/awus036acm/) | WiFi 5 | MT7612U | 2.4 + 5 GHz | 867 Mbps | USB-A 3.0 | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ 支持 | ✅ 支持 | ✅ 端到端（.22000） | 内核内置 ≥4.19 | 内核内置（免安装） | ✅ 原生支持 | 3.0W | — | Linux 免驱动 |
-| [AWUS036ACHM](/zh-cn/products/alfa/awus036achm/) | WiFi 5 | MT7610U | 2.4 + 5 GHz | 433 Mbps | USB 2.0 | 1× RP-SMA 5dBi | 1×1 SISO | ✅ 支持 | ✅ 2.4 GHz／⚠️ 5 GHz 仅广播 | ✅ 端到端（.22000） | 内核内置 ≥4.19 | 内核内置（免安装） | ✅ 原生支持 | — | — | 小巧 AC600，Linux 免驱动 |
-| [AWUS036ACS](/zh-cn/products/alfa/awus036acs/) | WiFi 5 | RTL8811AU | 2.4 + 5 GHz | 433 Mbps | USB-A 2.0 | 1× RP-SMA 2dBi | 1×1 SISO | ✅ 支持 | ✅ 支持 | ✅ 端到端（.22000） | 内核内置 ≥6.13 | 内核内置（免安装） | ✅ 原生支持（5 GHz 以 802.11a 20 MHz 测试；未测试 VHT80） | 2.5W | — | 高性价比安全测试 |
-| [AWUS036EACS](/zh-cn/products/alfa/awus036eacs/) | WiFi 5 | RTL8821CU | 2.4 + 5 GHz | 433 Mbps | USB 2.0 nano | 内置 2dBi | 1×1 SISO | ✅ 支持 | ✅✅ 最佳 | ✅ 端到端（.22000） | 内核内置 ≥6.2 | 内核内置（免安装） | ✅ 原生支持（5 GHz 以 802.11a 20 MHz 测试；未测试 VHT80） | 2.5W | BT 4.2 | Windows 家用 Wi-Fi＋蓝牙 |
+| 型号 | Wi-Fi 世代 | 芯片 | 频段 | 最高速率 | USB 接口 | 天线 | MIMO | Monitor 模式 | 数据包注入 | 端到端 handshake（GX10 实测） | Linux 驱动 | 驱动类型 | AP 模式 | WPA3 AP | 最大功耗 | 蓝牙 | 适用场景 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [AWUS036AXML](/zh-cn/products/alfa/awus036axml/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz | 3000 Mbps | USB-C 3.2（实测 5000M） | 2× RP-SMA 5dBi | 2×2 MIMO | ⚠️ GX10 / kernel 6.17 上未验证 | ⚠️ GX10 / kernel 6.17 上未验证 | ⚠️ GX10 / kernel 6.17 上未验证 | 内核内置 ≥5.18 | 内核内置（免安装） | ✅ 原生支持（2.4G HT20、5G HE80、6G HE20；6G HE80：AP 可启动，客户端未连上（未验证）） | ✅ 2.4 / 5 / 6 GHz（2.4G HE20、5G HE80、6G HE20 均实测 WPA3 + HE） | 3.6W | BT 5.2 | Wi-Fi 6E＋Linux＋USB-C |
+| [AWUS036AXM](/zh-cn/products/alfa/awus036axm/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz | 3000 Mbps | USB-A 3.2 L（USB 3 未验证；经 USB 2.0 OTG 线测试） | 2× RP-SMA 5dBi | 2×2 MIMO | ⚠️ GX10 / kernel 6.17 上未验证 | ⚠️ GX10 / kernel 6.17 上未验证 | ⚠️ GX10 / kernel 6.17 上未验证 | 内核内置 ≥5.18 | 内核内置（免安装） | ✅ 原生支持（2.4G HT20、5G 80 MHz、6G HE20；6G HE80：AP 可启动，客户端未连上（未验证）） | ✅ 2.4 / 5 / 6 GHz（仅 6 GHz HE20 证实 WPA3 + HE） | 3.6W | BT 5.2 | Wi-Fi 6E＋双天线 |
+| [AWUS036AX](/zh-cn/products/alfa/awus036ax/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 1200 Mbps | USB-A 3.2 Gen 1（USB 3 未验证；经 USB 2.0 OTG 线测试） | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ 支持 | ✅ 支持（2.4 & 5 GHz 均 30/30） | ✅ 端到端（.22000）（第一轮） | 内核内置 ≥6.17 | 内核内置（免安装） | ✅ 原生支持（2.4G HT20、5G 80 MHz、HE） | ✅ 2.4 & 5 GHz（含 WPA3 + HE） | 3.6W | — | Wi-Fi 6＋AP 热点 |
+| [AWUS036AXER](/zh-cn/products/alfa/awus036axer/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 1800 Mbps | USB-A 3.2（USB 3 未验证；经 USB 2.0 OTG 线测试） | 内置（nano） | 2×2 MIMO | ✅ 支持 | ✅ 支持（2.4 & 5 GHz 均 30/30） | ✅ 端到端（.22000）（第一轮） | 内核内置 ≥6.17 | 内核内置（免安装） | ✅ 原生支持（2.4G HT20/HE、5G 80 MHz；5 GHz HE 客户端未验证） | ✅ 2.4 & 5 GHz（5G 80 MHz） | 3.0W | — | 小巧便携型 |
+| [AWUS036ACH](/zh-cn/products/alfa/awus036ach/) | WiFi 5 | RTL8812AU | 2.4 + 5 GHz | 867 Mbps | USB-C 3.0（实测 5000M，USB-C 直插） | 2× RP-SMA 5dBi | 2×2 MIMO | ✅✅ 最佳 | ✅✅ 最佳（2.4 & 5 GHz 均 30/30） | ✅ 端到端（.22000）（第一轮） | 内核内置 ≥6.14 | 内核内置（免安装） | ✅ 原生支持（2.4G HT20、5G 80 MHz） | ✅ 2.4 & 5 GHz（5G 80 MHz） | 3.6W | — | Kali Linux 首选 |
+| [AWUS036ACM](/zh-cn/products/alfa/awus036acm/) | WiFi 5 | MT7612U | 2.4 + 5 GHz | 867 Mbps | USB-A 3.0（USB 3 未验证；经 A 转 C 转接线测试） | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ 支持 | ✅ 支持（2.4 & 5 GHz 为 73% / 90%） | ✅ 端到端（.22000）（第一轮） | 内核内置 ≥4.19 | 内核内置（免安装） | ✅ 原生支持（5G 80 MHz；2.4G 仅 WPA3，WPA2 客户端未连上） | ✅ 2.4 & 5 GHz（5G 80 MHz） | 3.0W | — | Linux 免驱动 |
+| [AWUS036ACHM](/zh-cn/products/alfa/awus036achm/) | WiFi 5 | MT7610U | 2.4 + 5 GHz | 433 Mbps | USB 2.0 | 1× RP-SMA 5dBi | 1×1 SISO | ✅ 支持 | ✅ 支持（2.4 & 5 GHz 均 30/30） | ✅ 端到端（.22000）（第一轮） | 内核内置 ≥4.19 | 内核内置（免安装） | ✅ 原生支持（2.4G HT20、5G 80 MHz） | ✅ 2.4 & 5 GHz（5G 80 MHz） | — | — | 小巧 AC600，Linux 免驱动 |
+| [AWUS036ACS](/zh-cn/products/alfa/awus036acs/) | WiFi 5 | RTL8811AU | 2.4 + 5 GHz | 433 Mbps | USB-A 2.0 | 1× RP-SMA 2dBi | 1×1 SISO | ✅ 支持 | ✅ 支持（2.4 & 5 GHz 均 30/30） | ✅ 端到端（.22000）（第一轮） | 内核内置 ≥6.14 | 内核内置（免安装） | ✅ 原生支持（2.4G HT20、5G 80 MHz） | ✅ 2.4 & 5 GHz（5G 80 MHz） | 2.5W | — | 高性价比安全测试 |
+| [AWUS036EACS](/zh-cn/products/alfa/awus036eacs/) | WiFi 5 | RTL8821CU | 2.4 + 5 GHz | 433 Mbps | USB 2.0 nano | 内置 2dBi | 1×1 SISO | ✅ 支持 | ✅✅ 最佳（2.4 & 5 GHz 均 30/30） | ✅ 端到端（.22000）（第一轮） | 内核内置 ≥6.2 | 内核内置（免安装） | ✅ 原生支持（2.4G HT20、5G 80 MHz） | ✅ 2.4 & 5 GHz（5G 80 MHz） | 2.5W | BT 4.2 | Windows 家用 Wi-Fi＋蓝牙 |
 
 ## 按用途快速选型
 
 **🔴 Kali Linux / 渗透测试** — 推荐: AWUS036ACH
 
-RTL8812AU — 在 Kali 上 monitor 模式与数据包注入最为成熟；在 GX10（kernel 6.17）上双频段注入成功率均为 100%。内核内置 rtw88_8812au 驱动自 6.13 起提供。提示：较旧内核请使用固定在稳定 commit 63cf0b4 的 aircrack-ng DKMS 驱动。
+RTL8812AU — 在 Kali 上成熟的监听模式与数据包注入（仅限授权测试／自有网络）；在 GX10（kernel 6.17）上 2.4 & 5 GHz 注入均为 30/30（100%），USB-C 直插实测 5000M。内核内置 rtw88_8812au 驱动自 6.14 起提供。提示：较旧内核请使用固定在稳定 commit 63cf0b4 的 aircrack-ng DKMS 驱动。
 
 **🔵 WiFi 6E（三频）进阶用户** — 推荐: AWUS036AXML or AWUS036AXM
 
-MT7921AUN — Linux 内核内置驱动自 5.18 起提供，支持 6 GHz 频段（已在 AXML 上验证；AXM 未测试），蓝牙 5.2。注意：在原生 kernel 6.17 上数据包注入失败（自 6.16 起的 mac80211 回归），因此不适合用于渗透测试。外形差异：AXML 采用可拆卸 USB-C 接头，单天线机身带双输出；AXM 采用内置 L 型 USB-A 外形。
+MT7921AUN — Linux 内核内置驱动自 5.18 起提供，AXML 与 AXM 均已实测 6 GHz HE20 WPA3 AP（6 GHz HE80：AP 可启动，客户端未连上（未验证）），支持 Bluetooth 5.2。WPA3 + HE：AXML 在 2.4 / 5 / 6 GHz 三频均有实测（USB-C 实测 5000M）；AXM 仅 6 GHz HE20 证实 WPA3 + HE（USB 3 未验证；经 USB 2.0 OTG 线测试）。注意：监听与数据包注入在 GX10 / kernel 6.17 上未验证。
 
 **🌐 Soft-AP / 热点模拟** — 推荐: AWUS036ACM
 
-MT7612U — 通过 Linux 内核原生 hostapd 即插即用支持 AP 模式。与需要自行编译、问题较多的 hostapd 版本的 Realtek 网卡不同，MediaTek 方案顺畅稳定，适合 Rogue AP / Evil Twin 模拟。
+MT7612U — 自 4.19 起内核内置驱动，支持原生 hostapd AP 模式（GX10 实测 5 GHz 80 MHz 与 2.4 GHz WPA3；2.4 GHz WPA2 客户端未连上；仅限授权测试／自有网络）。
 
 **🟢 Linux 日常使用（免驱动）** — 推荐: AWUS036ACM
 
@@ -49,7 +49,7 @@ MT7612U — 内核 4.19 起内置，在 Ubuntu / Debian / Fedora 上无需任何
 
 **🟡 高性价比 / 入门安全测试** — 推荐: AWUS036ACS
 
-RTL8811AU — 入门级的实惠之选，支持 monitor 模式与数据包注入。单天线，机身小巧。
+RTL8811AU — 高性价比 USB 2.0 入门型号，支持监听模式与 2.4 & 5 GHz 30/30 数据包注入（仅限授权测试／自有网络），以及 5 GHz 80 MHz 与 WPA3 AP。内核内置 rtw88_8821au 自 6.14 起提供。
 
 **⚡ 小巧便携型** — 推荐: AWUS036AXER
 
@@ -67,7 +67,7 @@ ACH 通过第三方驱动对 macOS 支持良好。AXML 的 MT7921AUN 有社区�
 
 | 平台／操作系统 | 首选 | 次选 | 说明 |
 |---|---|---|---|
-| 🐧 Kali Linux | AWUS036ACH | AWUS036ACM | ACH = monitor 模式表现最佳；ACM = 内核支持最容易。虚拟机使用时：请将虚拟机配置为 USB 3.0（xHCI）控制器，以防掉线。 |
+| 🐧 Kali Linux | AWUS036ACH | AWUS036ACM | ACH = 最佳监听与 30/30 注入（仅限授权测试／自有网络）；ACM = 内核支持最省心。虚拟机使用时：请将虚拟机配置为 USB 3.0（xHCI）控制器，以防掉线。 |
 | 🐧 Ubuntu / Debian | AWUS036ACM | AWUS036AXML | MT7612U 自 4.19 起内核内置；MT7921AUN 自 5.18 起内置 |
 | 🐧 Raspberry Pi OS | AWUS036ACM | AWUS036ACH | 低功耗加内核内置驱动，无需手动编译。大功率网卡建议搭配带外接供电的 USB hub，以避免重置。 |
 | 🪟 Windows 10 / 11 | AWUS036AX | AWUS036EACS | WiFi 6 性能；EACS 另带蓝牙二合一 |
@@ -76,4 +76,4 @@ ACH 通过第三方驱动对 macOS 支持良好。AXML 的 MT7921AUN 有社区�
 
 ---
 
-实测平台：ASUS GX10 / Ubuntu 24.04 LTS / ARM64 / kernel 6.17.0-1014-nvidia（2026-11）。各网卡的完整报告请见[博客](/zh-cn/blog/)。
+实测平台：ASUS GX10 / Ubuntu 24.04 LTS / ARM64 / kernel 6.17.0-1014-nvidia（第二轮：2026-11-23–2026-12-02；端到端 .22000 handshake 为第一轮实测）。监听与数据包注入仅限授权测试／自有网络。各网卡的完整报告请见[博客](/zh-cn/blog/)。

@@ -1,43 +1,43 @@
 ---
 title: "ALFA Network USB-WLAN-Adapter im Vergleich"
-description: "Vollständiger Spezifikationsvergleich von 9 ALFA Network USB-WLAN-Adaptern: Chipsatz, Linux-Treiber, Monitor-/Injection-/AP-Fähigkeit, mit gemessenen Ergebnissen am ASUS GX10 (Ubuntu 24.04 ARM64, Kernel 6.17)."
+description: "Vollständiger Spezifikationsvergleich von 9 ALFA Network USB-WLAN-Adaptern: Chipsatz, Linux-Treiber, Monitor-/Injection-/AP-/WPA3-AP-Fähigkeit, mit Runde-2-Messergebnissen am ASUS GX10 (Ubuntu 24.04 ARM64, Kernel 6.17)."
 date: 2026-03-12
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
 ---
 
-Die folgende Tabelle vergleicht alle 9 ALFA Network USB-WLAN-Adapter. Die Spalten Monitor, Injection, AP und durchgängiger Handshake sind Messergebnisse aus Yopitek-Tests an einem ASUS GX10 (Ubuntu 24.04 LTS / ARM64 / Kernel 6.17) mit eigener Ausrüstung und dem WLAN unseres eigenen Büros — keine aus Datenblättern übernommenen Werte.
+Die folgende Tabelle vergleicht alle 9 ALFA Network USB-WLAN-Adapter. Die Spalten Monitor, Injection, AP, WPA3-AP und durchgängiger Handshake sind Messergebnisse aus Yopitek-Tests an einem ASUS GX10 (Ubuntu 24.04 LTS / ARM64 / Kernel 6.17) mit eigener Ausrüstung und dem WLAN unseres eigenen Büros — keine aus Datenblättern übernommenen Werte. Monitor Mode, Packet Injection und Handshake-Erfassung sind nur für autorisierte Tests / eigene Netzwerke bestimmt.
 
 ## Vollständiger Spezifikationsvergleich
 
 Auf Mobilgeräten die Tabelle seitlich scrollen; auf einen Modellnamen tippen, um die Produktseite zu öffnen.
 
-| Modell | WiFi-Generation | Chipsatz | Frequenzbänder | Max. Geschwindigkeit | USB | Antennen | MIMO | Monitor Mode | Packet Injection | Handshake (GX10-Test) | Linux-Treiber | Treibertyp | AP-Modus | Max. Leistung | Bluetooth | Am besten für |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [AWUS036AXML](/de/products/alfa/awus036axml/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz | 3000 Mbps | USB-C 3.2 | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ Ja | ❌ Schlägt unter Standard-6.17 fehl | ❌ Nein (Injection schlägt fehl) | Im Kernel ≥5.18 | Im Kernel (Plug & Play) | ✅ Nativ | 3.6W | BT 5.2 | WiFi 6E + Linux + USB-C |
-| [AWUS036AXM](/de/products/alfa/awus036axm/) | WiFi 6E | MT7921AUN | 2,4 + 5 + 6 GHz (6 GHz ungetestet) | 3000 Mbps | USB-A 3.2 L | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ Ja | ❌ Schlägt unter Standard-6.17 fehl | ❌ Nein (Injection schlägt fehl) | Im Kernel ≥5.18 | Im Kernel (Plug & Play) | ✅ Nativ | 3.6W | BT 5.2 | WiFi 6E + Dualantenne |
-| [AWUS036AX](/de/products/alfa/awus036ax/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 1200 Mbps | USB-A 3.2 Gen 1 | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ Ja | ✅ Ja | ✅ Durchgängig (.22000) | Im Kernel ≥6.17 | Im Kernel (Plug & Play) | ✅ Nativ | 3.6W | — | WiFi 6 + AP-Hotspot |
-| [AWUS036AXER](/de/products/alfa/awus036axer/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 1800 Mbps | USB-A 3.2 | Integriert (nano) | 2×2 MIMO | ✅ Ja | ✅ Ja | ✅ Durchgängig (.22000) | Im Kernel ≥6.17 | Im Kernel (Plug & Play) | ✅ Nativ | 3.0W | — | Kompakter Reiseadapter |
-| [AWUS036ACH](/de/products/alfa/awus036ach/) | WiFi 5 | RTL8812AU | 2.4 + 5 GHz | 867 Mbps | USB-C 3.0 | 2× RP-SMA 5dBi | 2×2 MIMO | ✅✅ Am besten | ✅✅ Am besten | ✅ Durchgängig (.22000) | Im Kernel ≥6.13 | Im Kernel (Plug & Play) | ✅ Nativ | 3.6W | — | Goldstandard unter Kali Linux |
-| [AWUS036ACM](/de/products/alfa/awus036acm/) | WiFi 5 | MT7612U | 2.4 + 5 GHz | 867 Mbps | USB-A 3.0 | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ Ja | ✅ Ja | ✅ Durchgängig (.22000) | Im Kernel ≥4.19 | Im Kernel (Plug & Play) | ✅ Nativ | 3.0W | — | Linux Plug & Play |
-| [AWUS036ACHM](/de/products/alfa/awus036achm/) | WiFi 5 | MT7610U | 2.4 + 5 GHz | 433 Mbps | USB 2.0 | 1× RP-SMA 5dBi | 1×1 SISO | ✅ Ja | ✅ 2,4 GHz / ⚠️ 5 GHz nur Broadcast | ✅ Durchgängig (.22000) | Im Kernel ≥4.19 | Im Kernel (Plug & Play) | ✅ Nativ | — | — | Kompaktes AC600, Linux Plug & Play |
-| [AWUS036ACS](/de/products/alfa/awus036acs/) | WiFi 5 | RTL8811AU | 2.4 + 5 GHz | 433 Mbps | USB-A 2.0 | 1× RP-SMA 2dBi | 1×1 SISO | ✅ Ja | ✅ Ja | ✅ Durchgängig (.22000) | Im Kernel ≥6.13 | Im Kernel (Plug & Play) | ✅ Nativ (5 GHz getestet als 802.11a 20 MHz; VHT80 nicht getestet) | 2.5W | — | Sicherheitstests mit kleinem Budget |
-| [AWUS036EACS](/de/products/alfa/awus036eacs/) | WiFi 5 | RTL8821CU | 2.4 + 5 GHz | 433 Mbps | USB 2.0 nano | Integriert 2dBi | 1×1 SISO | ✅ Ja | ✅✅ Am besten | ✅ Durchgängig (.22000) | Im Kernel ≥6.2 | Im Kernel (Plug & Play) | ✅ Nativ (5 GHz getestet als 802.11a 20 MHz; VHT80 nicht getestet) | 2.5W | BT 4.2 | WLAN für Windows-Heimnutzer + BT |
+| Modell | WiFi-Generation | Chipsatz | Frequenzbänder | Max. Geschwindigkeit | USB | Antennen | MIMO | Monitor Mode | Packet Injection | Handshake (GX10-Test) | Linux-Treiber | Treibertyp | AP-Modus | WPA3-AP | Max. Leistung | Bluetooth | Am besten für |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [AWUS036AXML](/de/products/alfa/awus036axml/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz | 3000 Mbps | USB-C 3.2 (5000M gemessen) | 2× RP-SMA 5dBi | 2×2 MIMO | ⚠️ Auf GX10 / Kernel 6.17 nicht verifiziert | ⚠️ Auf GX10 / Kernel 6.17 nicht verifiziert | ⚠️ Auf GX10 / Kernel 6.17 nicht verifiziert | Im Kernel ≥5.18 | Im Kernel (Plug & Play) | ✅ Nativ (2.4G HT20, 5G HE80, 6G HE20; 6G HE80: AP startet, Client nicht verbunden — nicht verifiziert) | ✅ 2.4 / 5 / 6 GHz (WPA3 + HE auf 2.4G HE20, 5G HE80, 6G HE20 gemessen) | 3.6W | BT 5.2 | WiFi 6E + Linux + USB-C |
+| [AWUS036AXM](/de/products/alfa/awus036axm/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz | 3000 Mbps | USB-A 3.2 L (USB 3 nicht verifiziert; über USB 2.0 OTG-Kabel getestet) | 2× RP-SMA 5dBi | 2×2 MIMO | ⚠️ Auf GX10 / Kernel 6.17 nicht verifiziert | ⚠️ Auf GX10 / Kernel 6.17 nicht verifiziert | ⚠️ Auf GX10 / Kernel 6.17 nicht verifiziert | Im Kernel ≥5.18 | Im Kernel (Plug & Play) | ✅ Nativ (2.4G HT20, 5G 80 MHz, 6G HE20; 6G HE80: AP startet, Client nicht verbunden — nicht verifiziert) | ✅ 2.4 / 5 / 6 GHz (WPA3 + HE nur auf 6 GHz HE20 nachgewiesen) | 3.6W | BT 5.2 | WiFi 6E + Dualantenne |
+| [AWUS036AX](/de/products/alfa/awus036ax/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 1200 Mbps | USB-A 3.2 Gen 1 (USB 3 nicht verifiziert; über USB 2.0 OTG-Kabel getestet) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ Ja | ✅ Ja (30/30 auf 2.4 & 5 GHz) | ✅ Durchgängig (.22000) (Runde 1) | Im Kernel ≥6.17 | Im Kernel (Plug & Play) | ✅ Nativ (2.4G HT20, 5G 80 MHz, HE) | ✅ 2.4 & 5 GHz (inkl. WPA3 + HE) | 3.6W | — | WiFi 6 + AP-Hotspot |
+| [AWUS036AXER](/de/products/alfa/awus036axer/) | WiFi 6 | RTL8832BU | 2.4 + 5 GHz | 1800 Mbps | USB-A 3.2 (USB 3 nicht verifiziert; über USB 2.0 OTG-Kabel getestet) | Integriert (nano) | 2×2 MIMO | ✅ Ja | ✅ Ja (30/30 auf 2.4 & 5 GHz) | ✅ Durchgängig (.22000) (Runde 1) | Im Kernel ≥6.17 | Im Kernel (Plug & Play) | ✅ Nativ (2.4G HT20/HE, 5G 80 MHz; 5 GHz HE-Client nicht verifiziert) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 3.0W | — | Kompakter Reiseadapter |
+| [AWUS036ACH](/de/products/alfa/awus036ach/) | WiFi 5 | RTL8812AU | 2.4 + 5 GHz | 867 Mbps | USB-C 3.0 (5000M gemessen, USB-C direkt) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅✅ Am besten | ✅✅ Am besten (30/30 auf 2.4 & 5 GHz) | ✅ Durchgängig (.22000) (Runde 1) | Im Kernel ≥6.14 | Im Kernel (Plug & Play) | ✅ Nativ (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 3.6W | — | Goldstandard unter Kali Linux |
+| [AWUS036ACM](/de/products/alfa/awus036acm/) | WiFi 5 | MT7612U | 2.4 + 5 GHz | 867 Mbps | USB-A 3.0 (USB 3 nicht verifiziert; über A-auf-C-Adapter getestet) | 2× RP-SMA 5dBi | 2×2 MIMO | ✅ Ja | ✅ Ja (73% / 90% auf 2.4 & 5 GHz) | ✅ Durchgängig (.22000) (Runde 1) | Im Kernel ≥4.19 | Im Kernel (Plug & Play) | ✅ Nativ (5G 80 MHz; 2.4G nur WPA3, WPA2-Client verband sich nicht) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 3.0W | — | Linux Plug & Play |
+| [AWUS036ACHM](/de/products/alfa/awus036achm/) | WiFi 5 | MT7610U | 2.4 + 5 GHz | 433 Mbps | USB 2.0 | 1× RP-SMA 5dBi | 1×1 SISO | ✅ Ja | ✅ Ja (30/30 auf 2.4 & 5 GHz) | ✅ Durchgängig (.22000) (Runde 1) | Im Kernel ≥4.19 | Im Kernel (Plug & Play) | ✅ Nativ (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | — | — | Kompaktes AC600, Linux Plug & Play |
+| [AWUS036ACS](/de/products/alfa/awus036acs/) | WiFi 5 | RTL8811AU | 2.4 + 5 GHz | 433 Mbps | USB-A 2.0 | 1× RP-SMA 2dBi | 1×1 SISO | ✅ Ja | ✅ Ja (30/30 auf 2.4 & 5 GHz) | ✅ Durchgängig (.22000) (Runde 1) | Im Kernel ≥6.14 | Im Kernel (Plug & Play) | ✅ Nativ (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 2.5W | — | Sicherheitstests mit kleinem Budget |
+| [AWUS036EACS](/de/products/alfa/awus036eacs/) | WiFi 5 | RTL8821CU | 2.4 + 5 GHz | 433 Mbps | USB 2.0 nano | Integriert 2dBi | 1×1 SISO | ✅ Ja | ✅✅ Am besten (30/30 auf 2.4 & 5 GHz) | ✅ Durchgängig (.22000) (Runde 1) | Im Kernel ≥6.2 | Im Kernel (Plug & Play) | ✅ Nativ (2.4G HT20, 5G 80 MHz) | ✅ 2.4 & 5 GHz (5G 80 MHz) | 2.5W | BT 4.2 | WLAN für Windows-Heimnutzer + BT |
 
 ## Kurzer Kaufratgeber — nach Anwendungsfall
 
 **🔴 Kali Linux / Pentesting** — Am besten: AWUS036ACH
 
-RTL8812AU — der ausgereifteste Monitor Mode und Packet Injection unter Kali; 100 % Injection auf beiden Bändern am GX10 (Kernel 6.17). Treiber rtw88_8812au im Kernel seit 6.13. Tipp: Bei älteren Kernels den aircrack-ng-DKMS-Treiber verwenden, festgelegt auf den stabilen Commit 63cf0b4.
+RTL8812AU — ausgereifter Monitor Mode & Packet Injection unter Kali (nur für autorisierte Tests / eigene Netzwerke); 30/30 (100%) Injection auf 2.4 & 5 GHz am GX10 (Kernel 6.17), USB-C direkt 5000M gemessen. Treiber rtw88_8812au im Kernel seit 6.14. Tipp: Bei älteren Kernels den aircrack-ng-DKMS-Treiber auf dem stabilen Commit 63cf0b4 verwenden.
 
 **🔵 WiFi 6E (Tri-Band) für Power-User** — Am besten: AWUS036AXML or AWUS036AXM
 
-MT7921AUN — Linux-Treiber im Kernel seit 5.18, 6-GHz-Band (an AXML verifiziert; AXM ungetestet), Bluetooth 5.2. Hinweis: Packet Injection schlägt unter dem Standard-Kernel 6.17 fehl (mac80211-Regression seit 6.16), daher nicht für Pentesting geeignet. Bauformen: AXML hat einen abnehmbaren USB-C-Anschluss und ein Gehäuse mit einer Antenne und zwei Ausgängen; AXM hat ein integriertes L-förmiges USB-A-Format.
+MT7921AUN — Linux-Treiber im Kernel seit 5.18, 6 GHz HE20 WPA3-AP auf AXML und AXM verifiziert (6 GHz HE80: AP startet, Client nicht verbunden — nicht verifiziert), Bluetooth 5.2. WPA3 + HE: AXML auf 2.4 / 5 / 6 GHz gemessen (USB-C 5000M gemessen); AXM nur auf 6 GHz HE20 nachgewiesen (USB 3 nicht verifiziert; über USB 2.0 OTG-Kabel getestet). Hinweis: Monitor Mode und Packet Injection sind auf GX10 / Kernel 6.17 nicht verifiziert.
 
 **🌐 Soft-AP / Hotspot-Emulation** — Am besten: AWUS036ACM
 
-MT7612U — AP-Modus Plug & Play über das native hostapd im Linux-Kernel. Anders als Realtek-Adapter, die problematische angepasste hostapd-Builds erfordern, läuft MediaTek nahtlos und stabil für Rogue-AP-/Evil-Twin-Simulationen.
+MT7612U — Treiber im Kernel seit 4.19 mit nativem hostapd-AP-Modus (5 GHz 80 MHz und 2.4 GHz WPA3 am GX10 gemessen; 2.4 GHz WPA2-Client verband sich nicht; nur für autorisierte Tests / eigene Netzwerke).
 
 **🟢 Linux im Alltag (Plug & Play)** — Am besten: AWUS036ACM
 
@@ -49,7 +49,7 @@ Geringer Stromverbrauch + Treiber im Kernel machen ihn ideal für den Raspberry 
 
 **🟡 Einstieg / Sicherheitstests mit kleinem Budget** — Am besten: AWUS036ACS
 
-RTL8811AU — günstiger Einstieg mit Unterstützung für Monitor Mode und Packet Injection. Eine Antenne, kompaktes Design.
+RTL8811AU — günstiger USB 2.0-Einstieg mit Monitor Mode und 30/30 Packet Injection auf 2.4 & 5 GHz (nur für autorisierte Tests / eigene Netzwerke) sowie 5 GHz 80 MHz & WPA3-AP. Treiber rtw88_8821au im Kernel seit 6.14.
 
 **⚡ Kompakter Reiseadapter** — Am besten: AWUS036AXER
 
@@ -67,7 +67,7 @@ ACH hat über einen Drittanbieter-Treiber gute macOS-Unterstützung. Der MT7921A
 
 | Plattform / Betriebssystem | Erste Wahl | Alternative | Hinweise |
 |---|---|---|---|
-| 🐧 Kali Linux | AWUS036ACH | AWUS036ACM | ACH = bester Monitor Mode; ACM = einfachste Kernel-Unterstützung. Für VMs: VM auf einen USB-3.0-Controller (xHCI) konfigurieren, um Verbindungsabbrüche zu vermeiden. |
+| 🐧 Kali Linux | AWUS036ACH | AWUS036ACM | ACH = bester Monitor Mode & 30/30 Injection (nur für autorisierte Tests / eigene Netzwerke); ACM = einfachste Kernel-Unterstützung. Für VMs: VM auf einen USB 3.0-Controller (xHCI) konfigurieren, um Verbindungsabbrüche zu vermeiden. |
 | 🐧 Ubuntu / Debian | AWUS036ACM | AWUS036AXML | MT7612U im Kernel seit 4.19; MT7921AUN seit 5.18 |
 | 🐧 Raspberry Pi OS | AWUS036ACM | AWUS036ACH | Geringer Stromverbrauch + Treiber im Kernel; kein manuelles Kompilieren nötig. Für Karten mit hoher Leistung wird ein aktiver USB-Hub empfohlen, um Abbrüche zu vermeiden. |
 | 🪟 Windows 10 / 11 | AWUS036AX | AWUS036EACS | WiFi-6-Leistung; EACS ergänzt eine Bluetooth-Kombination |
@@ -76,4 +76,4 @@ ACH hat über einen Drittanbieter-Treiber gute macOS-Unterstützung. Der MT7921A
 
 ---
 
-Testplattform: ASUS GX10 / Ubuntu 24.04 LTS / ARM64 / Kernel 6.17.0-1014-nvidia (November 2026). Berichte zu den einzelnen Adaptern finden Sie im [Blog](/de/blog/).
+Testplattform: ASUS GX10 / Ubuntu 24.04 LTS / ARM64 / Kernel 6.17.0-1014-nvidia (Runde 2: 2026-11-23–2026-12-02; durchgängige .22000-Handshake-Ergebnisse stammen aus Runde 1). Monitor Mode und Packet Injection nur für autorisierte Tests / eigene Netzwerke. Berichte zu den einzelnen Adaptern finden Sie im [Blog](/de/blog/).

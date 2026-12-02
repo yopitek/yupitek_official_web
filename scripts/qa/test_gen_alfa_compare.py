@@ -1,6 +1,6 @@
-"""產生器測試：11 語系的 alfa_compare 必須與 static/alfa_compare.html 的事實一致。
+"""產生器測試：11 語系的 alfa_compare 必須與 static/alfa_compare.html 的第二輪事實一致。
 
-重點是「事實不可因語系而異」：型號、晶片、驅動、kernel 版本、handshake 結果，
+重點是「事實不可因語系而異」：型號、晶片、驅動、kernel 版本、handshake 與 WPA3 AP 結果，
 在每個語系都必須完全相同；語系之間只有標籤與說明文字不同。
 """
 import importlib.util
@@ -29,8 +29,8 @@ def test_parses_nine_models(facts):
 
 
 def test_spec_table_shape(facts):
-    assert len(facts["spec_headers"]) == 17
-    assert all(len(r) == 17 for r in facts["spec_rows"])
+    assert len(facts["spec_headers"]) == 18
+    assert all(len(r) == 18 for r in facts["spec_rows"])
 
 
 def test_i18n_covers_every_locale():
@@ -58,7 +58,7 @@ def test_generated_page_exists_and_lists_nine_models(loc):
 
 @pytest.mark.parametrize("loc", LOCALES)
 def test_generated_page_is_not_a_stub(loc):
-    """先前 11 語系都是空殼（本文 <100 字），這是本次要修的問題。"""
+    """先前 11 語系都是空殼（本文 <100 字），確保產出頁為完整比較表。"""
     body = (REPO / "content" / loc / "alfa_compare.md").read_text(encoding="utf-8").split("---", 2)[2]
     assert len(body) > 2000, f"{loc} 本文僅 {len(body)} 字，仍是空殼"
 
@@ -73,35 +73,43 @@ def _spec_rows(loc):
     return rows
 
 
+def _nums(value):
+    value = value.replace(",", ".")
+    return sorted(re.findall(r"\d+(?:\.\d+)?", value))
+
+
 @pytest.mark.parametrize("loc", LOCALES)
 def test_fact_columns_identical_to_english(loc):
-    """事實欄（型號、晶片、頻段、速率、USB、天線、MIMO、功耗、藍牙）各語系必須一字不差。
+    """事實欄（型號、晶片、頻段、速率、USB 數字、MIMO、功耗、藍牙）各語系必須一致。
 
-    只有標籤與描述可以因語系而異；規格數據不行。先前 11 語系各自為政才會出現
-    AXM 晶片與官方規格不符這類錯誤。
+    只有標籤與括號註記可以因語系而異；規格數據不行。
     """
-    FACT_COLS = {0: "型號", 2: "晶片", 3: "頻段", 4: "速率", 5: "USB", 6: "天線",
-                 7: "MIMO", 14: "功耗", 15: "藍牙"}
+    FACT_COLS = {0: "型號", 2: "晶片", 3: "頻段", 4: "速率", 5: "USB",
+                 7: "MIMO", 15: "功耗", 16: "藍牙"}
 
     def bands(value):
-        """只留頻段數字：允許在地化的小數逗號與括號註記，但數字必須一致。"""
         value = re.sub(r"[（(].*?[）)]", "", value)
         value = value.replace(",", ".").replace("ГГц", "GHz")
         return sorted(re.findall(r"\d+(?:\.\d+)?", value))
+
     en_rows, rows = _spec_rows("en"), _spec_rows(loc)
     assert len(rows) == len(en_rows) == 9
     for en_row, row in zip(en_rows, rows):
         for i, name in FACT_COLS.items():
-            if i == 6:   # 天線欄含「Integrated」等可翻譯字樣，不比對
-                continue
             got, want = row[i], en_row[i]
-            if i == 3:   # 頻段欄可在地化（小數逗號、括號註記翻譯），但頻段數字必須相同
+            if i == 3:
                 assert bands(got) == bands(want), \
                     f"{loc} 頻段與英文版不符：{got!r} vs {want!r}"
                 continue
-            if i in (6,):
+            if i == 5:
+                got_base = re.split(r"[（(]", got, maxsplit=1)[0].strip()
+                want_base = re.split(r"[（(]", want, maxsplit=1)[0].strip()
+                assert got_base == want_base, \
+                    f"{loc} USB 介面與英文版不符：{got!r} vs {want!r}"
+                assert _nums(got) == _nums(want), \
+                    f"{loc} USB 數字與英文版不符：{got!r} vs {want!r}"
                 continue
-            if i == 0:   # 型號欄是連結，各語系指向自己的產品頁；只比對型號本身
+            if i == 0:
                 got = re.match(r"\[([^\]]+)\]", got).group(1)
                 want = re.match(r"\[([^\]]+)\]", want).group(1)
                 assert f"/{loc}/products/alfa/{got.lower()}/" in row[i], \
@@ -111,7 +119,7 @@ def test_fact_columns_identical_to_english(loc):
 
 @pytest.mark.parametrize("loc", LOCALES)
 def test_chipsets_present(loc):
-    """9 款的晶片都要出現。AXM 與 AXML 同為 MT7921AUN（ALFA 官方規格，2026-11-22 查證）。"""
+    """9 款的晶片都要出現。AXM 與 AXML 同為 MT7921AUN（ALFA 官方規格）。"""
     chips = [r[2] for r in _spec_rows(loc)]
     assert sorted(chips) == sorted(["MT7921AUN", "MT7921AUN", "RTL8832BU", "RTL8832BU",
                                     "RTL8812AU", "MT7612U", "MT7610U", "RTL8811AU", "RTL8821CU"])
@@ -120,26 +128,34 @@ def test_chipsets_present(loc):
 @pytest.mark.parametrize("loc", LOCALES)
 def test_kernel_versions_present(loc):
     text = (REPO / "content" / loc / "alfa_compare.md").read_text(encoding="utf-8")
-    for kernel in ("4.19", "5.18", "6.2", "6.13", "6.17"):
+    for kernel in ("4.19", "5.18", "6.2", "6.14", "6.17"):
         assert kernel in text, f"{loc} 缺少 kernel 版本 {kernel}"
+    assert "6.13" not in text, f"{loc} 仍殘留舊版 kernel 6.13"
 
 
 @pytest.mark.parametrize("loc", LOCALES)
-def test_handshake_seven_of_nine(loc):
-    """9 款中 7 款端到端成功，AXM / AXML 失敗。"""
+def test_handshake_seven_of_nine_and_axm_axml_unverified(loc):
+    """9 款中 7 款為第一輪端到端成功，AXM / AXML 標示 GX10 / kernel 6.17 未驗證（不寫 ❌）。"""
     rows = _spec_rows(loc)
     ok = [r for r in rows if "✅" in r[10]]
     assert len(ok) == 7, f"{loc} 端到端成功應為 7 款，實得 {len(ok)}"
     for model in ("AWUS036AXM", "AWUS036AXML"):
         row = next(r for r in rows if r[0].startswith(f"[{model}]"))
-        assert "❌" in row[10], f"{loc} {model} 端到端應為失敗"
+        for col_idx in (8, 9, 10):
+            assert "⚠️" in row[col_idx] and "❌" not in row[col_idx], \
+                f"{loc} {model} 第 {col_idx} 欄應為未驗證（⚠️），實得：{row[col_idx]!r}"
 
 
 @pytest.mark.parametrize("loc", LOCALES)
-def test_acs_eacs_5ghz_ap_note(loc):
-    """ACS / EACS 的 5 GHz AP 實測是 802.11a 20 MHz，VHT80 未測。"""
+def test_acs_eacs_5ghz_80mhz_and_wpa3_all_nine(loc):
+    """ACS / EACS 的 5 GHz AP 改為 80 MHz 實測；9 款皆有 WPA3 AP 結果；AXM 與 AXML 寫法不同。"""
     rows = _spec_rows(loc)
     for model in ("AWUS036ACS", "AWUS036EACS"):
         row = next(r for r in rows if r[0].startswith(f"[{model}]"))
-        assert "802.11a" in row[13] and "20 MHz" in row[13], \
-            f"{loc} {model} 的 AP 欄缺少 5 GHz 頻寬註記：{row[13]!r}"
+        assert "80 MHz" in row[13], f"{loc} {model} AP 欄缺少 80 MHz：{row[13]!r}"
+        assert "20 MHz" not in row[13] and "802.11a" not in row[13]
+    for row in rows:
+        assert "✅" in row[14], f"{loc} {row[0]} WPA3 AP 欄缺少 ✅：{row[14]!r}"
+    axm = next(r for r in rows if r[0].startswith("[AWUS036AXM]"))
+    axml = next(r for r in rows if r[0].startswith("[AWUS036AXML]"))
+    assert axm[14] != axml[14], f"{loc} AXM 與 AXML 的 WPA3 AP 不可寫成一樣"

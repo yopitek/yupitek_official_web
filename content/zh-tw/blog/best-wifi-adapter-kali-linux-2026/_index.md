@@ -9,14 +9,14 @@ tags: ["Kali-Linux", "無線網路卡", "Monitor-Mode", "ALFA-Network", "滲透�
 featureimage: "/images/blog/best-wifi-adapter-kali-linux-2026.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "為什麼 Kali Linux 需要外接無線網路卡？"
     answer: "筆電內建網路卡不支援 Monitor Mode 與封包注入，無法執行 airodump-ng 等滲透測試工具，必須使用支援這兩項功能的外接 USB 網路卡。"
   - question: "RTL8812AU 和 MT7612U 哪個驅動更穩定？"
     answer: "MT7612U 的 mt76x2u 驅動自 Linux 核心 4.19 起內建於 mainline，免編譯即插即用；RTL8812AU 需透過 DKMS 外部安裝，核心更新後可能需重新編譯。"
   - question: "WiFi 6E 網路卡對 Kali Linux 有必要嗎？"
-    answer: "目前非必要。MT7921AUN 驅動自核心 5.18 起逐步整合，但 AWUS036AXML 在 stock kernel 6.17 的封包注入測試未通過（kernel 6.16 以前有社群回報可用），需要注入請改用 AWUS036ACH；建議僅有 6 GHz 監聽需求的進階使用者再選購。"
+    answer: "若以注入為主目前非必要。MT7921AUN 驅動自核心 5.18 起整合，AWUS036AXML 於 GX10 第二輪已通過 2.4/5/6 GHz（HE20）AP 與 WPA3，但監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證；需要已驗證注入（僅限授權測試／自有網路）請改用 AWUS036ACH、EACS、ACS、ACHM、AX 或 AXER（兩頻皆 30/30＝100%）。"
   - question: "如何在 Kali Linux 設定 Monitor Mode？"
     answer: "先執行 sudo airmon-ng check kill 終止干擾行程，再執行 sudo airmon-ng start wlan1 啟用監聽模式，確認 iwconfig 顯示 Mode:Monitor 即可。"
   - question: "Kali Linux 新手推薦哪款 ALFA 網路卡？"
@@ -68,7 +68,7 @@ ALFA Network 是無線網路卡領域最受資安社群信賴的品牌，以下�
 | 型號 | Wi-Fi 標準 | 晶片組 | 監聽模式 | 封包注入 | 天線 | 最高速率 | 適合場景 |
 |------|-----------|--------|----------|----------|------|----------|----------|
 | AWUS036ACH | Wi-Fi 5 AC1200 | RTL8812AU | ✅ | ✅ | 2× RP-SMA | 1200 Mbps | 最佳全能款 |
-| AWUS036AXML | Wi-Fi 6E AX3000 | MT7921AUN | ✅ | ⚠️ kernel 6.16 以前有社群回報；6.17 實測失敗 | 2× RP-SMA | 3000 Mbps | 前瞻性選擇 |
+| AWUS036AXML | Wi-Fi 6E AX3000 | MT7921AUN | ⚠️ GX10 / kernel 6.17 上未驗證 | ⚠️ GX10 / kernel 6.17 上未驗證 | 2× RP-SMA | 3000 Mbps | 前瞻性選擇 |
 | AWUS036ACM | Wi-Fi 5 AC1200 | MT7612U | ✅ | ✅ | 2× RP-SMA | 1200 Mbps | 輕巧平價 |
 
 ---
@@ -93,10 +93,10 @@ AWUS036ACH 搭載 <strong>Realtek RTL8812AU</strong> 晶片組，是目前 Kali 
 隨著 Wi-Fi 6E 路由器逐漸普及，AWUS036AXML 代表了下一個世代的滲透測試工具。核心優勢在於：
 
 - <strong>6 GHz 頻段支援</strong>：Wi-Fi 6E 獨有的 6 GHz 頻段提供更大頻寬與更少干擾，是未來企業與家用網路的主流。
-- <strong>MT7921AUN 晶片</strong>：MediaTek 新一代晶片，Linux 核心 5.18 以上版本逐步完善支援。MT7921AUN 驅動自核心 5.18 起逐步整合進 mainline（[kernel.org](https://www.kernel.org/)），Monitor、AP、WPA3 均可用；但封包注入在 kernel 6.16 以前有社群回報可用，stock kernel 6.17 實測未通過（主因是 kernel 6.16 以後 mac80211 chanctx 回歸，非晶片先天限制；社群 patched 驅動可讓注入運作，但韌體仍鎖速率，不可注入 HT/VHT）。
+- <strong>MT7921AUN 晶片</strong>：MediaTek 新一代晶片，Linux 核心 5.18 以上版本逐步完善支援。MT7921AUN 驅動自核心 5.18 起逐步整合進 mainline（[kernel.org](https://www.kernel.org/)），第二輪實測通過 2.4/5/6 GHz（HE20）AP 與 WPA3，而監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證。
 - <strong>AX1800 規格</strong>：理論最高 1800 Mbps，應付未來高速 Wi-Fi 環境綽綽有餘。
 
-<strong>注意</strong>：由於 MT7921AUN 驅動在 Linux 上仍屬相對新的整合，封包注入在 stock kernel 6.17 實測未通過，需要注入請改用 AWUS036ACH 或 AWUS036ACM。建議有一定 Linux 基礎的使用者選購。
+<strong>注意</strong>：由於 MT7921AUN 驅動在 Linux 上仍屬相對新的整合，監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證，需要已驗證注入（僅限授權測試／自有網路）請改用 AWUS036ACH、EACS、ACS、ACHM、AX、AXER 或 AWUS036ACM。建議有一定 Linux 基礎的使用者選購。
 
 <strong>適合對象</strong>：希望搶先部署 Wi-Fi 6E 測試能力的進階使用者，或已購入 Wi-Fi 6E 路由器的企業資安團隊。
 

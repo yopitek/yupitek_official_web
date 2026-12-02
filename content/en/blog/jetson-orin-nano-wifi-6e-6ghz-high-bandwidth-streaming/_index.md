@@ -3,7 +3,7 @@ title: "Break Edge AI Bandwidth Bottlenecks with 6GHz Wi-Fi 6E"
 description: "Install the ALFA AWUS036AXML Wi-Fi 6E adapter on Jetson Orin Nano to move multi-stream RTSP 4K video to the 6GHz band, with iperf3 and GStreamer A/B test results."
 date: 2026-08-31
 author: benny-lai
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -102,7 +102,7 @@ Reference table:
 | JetPack 5.1.x | Ubuntu 20.04 (verify yourself) | 5.10 | Driver must be verified; we recommend upgrading straight to JetPack 6.x |
 | JetPack 6.0 / 6.1 / 6.2 / 6.2.2 (L4T 36.2–36.5) | Ubuntu 22.04 LTS | 5.15 LTS (e.g. `5.15.116-release-tegra`) | Older than the mainline merge (5.18); works only if NVIDIA's L4T kernel backports the driver, so run `modinfo mt7921u` first |
 
-> **This adapter has not been tested on Jetson.** Yopitek's only test platform is the ASUS GX10 (Ubuntu 24.04, kernel 6.17): the AXML's 6 GHz works, monitor mode is weak, and packet injection fails. Every JetPack 6.x release uses Kernel 5.15, so upgrading to JetPack 6.2 does not make the driver built in. Run `modinfo mt7921u`: if it prints output, the L4T kernel already ships the driver; if not, you need a backported / DKMS driver or to swap in an upstream kernel 5.18 or newer (NVIDIA says JetPack 6 can run an upstream kernel 5.14 or newer, but that is not the default setup).
+> **This adapter has not been tested on Jetson.** Yopitek's only test platform is the ASUS GX10 (Ubuntu 24.04, kernel 6.17): the AXML's 2.4G HE20, 5G HE80, and 6G HE20 WPA3 AP work (6G HE80 AP starts, client not connected — unverified), while monitor mode and packet injection remain unverified on GX10 / kernel 6.17. Every JetPack 6.x release uses Kernel 5.15, so upgrading to JetPack 6.2 does not make the driver built in. Run `modinfo mt7921u`: if it prints output, the L4T kernel already ships the driver; if not, you need a backported / DKMS driver or to swap in an upstream kernel 5.18 or newer (NVIDIA says JetPack 6 can run an upstream kernel 5.14 or newer, but that is not the default setup).
 
 Verify the driver and firmware are ready:
 
@@ -270,7 +270,7 @@ sudo tegrastats
 | Platform | Support status |
 |---|---|
 | Ubuntu 22.04 / 24.04 | ✅ `mt7921u` is mainline from Kernel 5.18; JetPack 6.x defaults to 5.15, so confirm with `modinfo mt7921u` first or use a backported / DKMS driver |
-| Kali Linux | ✅ Native support (Monitor Mode); ⚠️ Packet Injection: community reports before kernel 6.16, failed in testing on stock 6.17 |
+| Kali Linux | ✅ In-kernel `mt7921u` (AP & WPA3 incl. 6G HE20 verified); ⚠️ Monitor Mode & Packet Injection: unverified on GX10 / kernel 6.17 |
 | Windows 11 | ✅ (6GHz band requires Windows 11 or newer) |
 | Windows 10 | ✅ (but no 6GHz band — 2.4/5GHz only) |
 | macOS (Intel / Apple Silicon) | ❌ **Not supported** (no macOS driver for MT7921AU — don't buy for this) |

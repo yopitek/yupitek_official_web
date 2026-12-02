@@ -2,7 +2,7 @@
 title: "ALFA AWUS036EACS 單卡實測：RTL8821CU（BT + WiFi 複合）在 ASUS GX10（ARM64 / Ubuntu 24.04）的 Monitor・Injection・AP・端到端 handshake"
 slug: awus036eacs-asus-gx10-ubuntu-test-report
 date: 2026-11-18
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 showBreadcrumbs: true
 showTableOfContents: true
 featureimage: "/images/blog/awus036eacs-asus-gx10-ubuntu-test-report.webp"
@@ -27,7 +27,7 @@ faq:
   - question: "AWUS036EACS 的 monitor mode 與封包注入表現如何？"
     answer: "monitor 在 2.4G、5G 都穩，多數頻道收滿 300 frames；aireplay-ng --test 兩頻皆 30/30（100%）。5G 注入前需 iw reg set US 解除 TW 對 TX 的限制。"
   - question: "AWUS036EACS 能擷取 WPA handshake 嗎？"
-    answer: "能。自有 AP 加自有 iPhone 7 Plus 端到端實測：deauth 收到 79 ACKs，擷取完整 M1–M4，hcxpcapngtool --all 轉出 .22000（784 bytes、2 組 EAPOL pairs）。僅限自有或已授權網路。"
+    answer: "能（第一輪）。第一輪自有 AP 加自有 iPhone 7 Plus 端到端實測：deauth 收到 79 ACKs，擷取完整 M1–M4，hcxpcapngtool --all 轉出 .22000（784 bytes、2 組 EAPOL pairs）。僅限授權測試／自有網路。"
   - question: "AWUS036EACS 插上後 lsusb 看得到、卻沒有 wlx 網路介面怎麼辦？"
     answer: "這是 BT+Wi-Fi 複合裝置的 probe 競態：藍牙已綁 btusb，Wi-Fi 的 rtw88_8821cu 卡住。實測重載模組、手動 bind 多半無效，可靠解法是拔卡後換另一個 USB 孔重插。"
   - question: "AWUS036EACS 支援 mesh、IBSS 或 hcxdumptool 嗎？"
@@ -39,7 +39,7 @@ draft: false
 >
 > 本文為 AWUS036EACS 單卡的能力與相容性實測。所有 Monitor / Injection / handshake 擷取，均於 Yopitek 自有設備、自有辦公室 Wi-Fi、對自有測試手機進行，屬經銷商對硬體的正當能力驗證；不針對任何第三方網路，亦不提供攻擊操作步驟。
 
-**重點摘要（TL;DR）**：AWUS036EACS 在 GX10 / Ubuntu 24.04（kernel 6.17）免裝驅動；兩頻注入 100%，端到端 .22000 通過（79 ACKs）；BT+Wi-Fi 複合卡須留意重插。
+**重點摘要（TL;DR）**：AWUS036EACS（USB 2.0）在 GX10 / Ubuntu 24.04（kernel 6.17）免裝驅動；第二輪兩頻注入 30/30（100%，僅限授權測試／自有網路）、5 GHz 80 MHz AP 與雙頻 WPA3-SAE AP 皆通過，端到端 `.22000` 通過（第一輪，79 ACKs）；BT+Wi-Fi 複合卡須留意重插。
 
 ## 1. 這張卡與測試平台
 
@@ -81,7 +81,7 @@ sudo dmesg | grep -i 8821cu
 # rtw88_8821cu ...: Firmware version 24.11.0, H2C version 12 -> renamed from wlan0
 ```
 
-Wi-Fi 介面載入後會以 `wlx` + MAC 命名（例如 `wlx00c0cab3a52e`），而非 `wlan0`；重插後名稱不變，寫腳本時可穩定引用。
+Wi-Fi 介面載入後會以 `wlx` + MAC 命名（例如 `wlx00c0caXXXXXX`），而非 `wlan0`；重插後名稱不變，寫腳本時可穩定引用。
 
 真正要留意的是「複合裝置」這件事。用 `lsusb -t` 檢視，會看到同一顆 RTL8821CU 底下掛了多個 USB interface：藍牙功能綁 `btusb`，Wi-Fi 功能另外綁 `rtw88_8821cu`。
 
@@ -98,21 +98,21 @@ Wi-Fi 介面載入後會以 `wlx` + MAC 命名（例如 `wlx00c0cab3a52e`），�
 
 ## 3. 實測能力：Monitor / Injection / AP / WPA3
 
-下表是 AWUS036EACS 的核心能力實測摘要，每條均於 2026-11-18 在 GX10 實機執行：
+下表是 AWUS036EACS 的核心能力實測摘要（第二輪：2026-11-23～2026-12-02；端到端 `.22000` 沿用第一輪）：
 
 | 能力項目 | 2.4GHz | 5GHz | 實測重點 |
 |---|---|---|---|
 | Monitor | ✅ 強 | ✅ 強 | 多數頻道滿額 300 frames；社群 #453「ch1 卡死」未重現 |
 | Injection | ✅ 100%（30/30） | ✅ 100%（30/30） | Power 2.4G -38.27 / 5G -76.10；本批 ac 卡注入最強 |
-| AP 熱點 | ✅ 乾淨收尾 | ✅ 802.11a、20 MHz（VHT80 未測） | `hostapd` 建站，iPhone 7 Plus 連入並完成 4-way |
-| WPA3-SAE（AP 端） | ✅ iPhone 連入 | 未實測 | SAE-only + 強制 PMF（`ieee80211w=2`、`sae_pwe=0`） |
-| WPA handshake 擷取 | — | ✅ 端到端 | M1–M4 完整，deauth 收 79 ACKs，轉出 `.22000` |
+| AP 熱點 | ✅ HT20（第二輪） | ✅ **5 GHz 80 MHz 實測**（第二輪） | `hostapd` 建站，支援 2.4G HT20 與 5G 80 MHz AP |
+| WPA3-SAE（AP 端） | ✅ 2.4 GHz（第二輪） | ✅ **5 GHz 80 MHz**（第二輪） | SAE-only + 強制 PMF（`ieee80211w=2`、`sae_pwe=0`） |
+| WPA handshake 擷取（第一輪） | — | ✅ 端到端（第一輪） | M1–M4 完整，deauth 收 79 ACKs，轉出 `.22000` |
 
 Monitor（監聽模式）在 2.4 與 5GHz 都穩。六個頻道逐一擷取，多數都收到滿額 300 frames。對 8821cu 來說，這裡還有一個很重要的正面結果：rtw88 社群長期追蹤的 GitHub #453「8821cu 在 kernel ≥6.9、STA up 時 monitor 卡在 ch1」，在 GX10 這個環境並未重現，5GHz 的 ch36、ch149、ch157 都能穩定收滿 300 幀。要跨 2.4 / 5GHz 做頻譜勘查或封包解析，這張卡的 monitor 可以放心用。
 
-Injection（封包注入）的表現最亮眼。以 `aireplay-ng --test` 量測，2.4GHz 與 5GHz 都是 30/30、100%，是本批 ac 卡裡注入最強的一張（同為 1x1 的 AWUS036ACS 在 5G 只有 96%）。這裡有個台灣在地的細節：5GHz 的 TX 在 regulatory domain 設為 TW 時會被鎖，量測前先 `iw reg set US` 解鎖，測完再 `iw reg set TW` 還原。
+Injection（封包注入）的表現最亮眼。以 `aireplay-ng --test` 量測，2.4GHz 與 5GHz 都是 30/30、100%，是本批 ac 卡裡注入最強的一張（第二輪中 ACH、ACS、ACHM、AX、AXER 亦皆達兩頻 30/30＝100%；僅限授權測試／自有網路）。這裡有個台灣在地的細節：5GHz 的 TX 在 regulatory domain 設為 TW 時會被鎖，量測前先 `iw reg set US` 解鎖，測完再 `iw reg set TW` 還原。
 
-AP 熱點這邊，以 `hostapd` 分別架 2.4GHz（WPA2）、5GHz（802.11a、20 MHz；VHT80 未測）、WPA3-SAE 三種，iPhone 7 Plus 都能連入並完成 4-way handshake，關站也收尾乾淨（`AP-DISABLED` / `TERMINATING`）。沒有出現某些卡會有的 beacon re-key 問題，2.4G 這點比姊妹卡 ACS 更穩。WPA3 採 SAE-only 搭配強制 PMF（`ieee80211w=2`、`sae_pwe=0`），以 iPhone 15 Pro 成功連入，確認 RTL8821CU 在 AP 端的 WPA3-SAE 可用。
+AP 熱點這邊（第二輪），以 `hostapd` 分別架 2.4 GHz HT20、5 GHz 80 MHz 與 2.4 & 5 GHz WPA3-SAE，用戶端皆能穩定連入且關站乾淨（`AP-DISABLED` / `TERMINATING`）。沒有出現某些卡會有的 beacon re-key 問題，2.4G 這點比姊妹卡 ACS 更穩。WPA3 採 SAE-only 搭配強制 PMF（`ieee80211w=2`、`sae_pwe=0`），以 iPhone 15 Pro 成功連入，確認 RTL8821CU 在 AP 端的 WPA3-SAE 可用。
 
 Kali 工具鏈（平台層）在這張卡上也都帶得起來：`airmon-ng` 偵測得到 EACS（`rtw88_8821cu`），但一樣不要用 `check kill`；`kismet` 以本卡當 data source 啟動成功，實測產出約 733 KB 的 `.kismet` log；`bettercap` 2.32 的 `wifi.recon on` 正常運作（txpower 警告可忽略）；`wifite`（git 3.0.0）掃到 10 台以上 AP、含自家 YUPITEK（ch5、PWR 84），這一版沒有 `--band` 旗標，要改用 `-c 1,6,11,36,149,157` 指定頻道；`Wireshark` / `tshark` 4.x 在 monitor ch6 實擷取並解析 325 frames；`macchanger` 的隨機 MAC 偽裝也能用。工具層這一段跟本批其他卡一致，差異主要落在前面的 injection 與 monitor 硬體能力。
 
@@ -138,7 +138,7 @@ Kali 工具鏈（平台層）在這張卡上也都帶得起來：`airmon-ng` 偵
 - **現場會頻繁重插、或機箱 USB 孔品質參差** → 複合裝置的 probe 競態會增加困擾，可考慮非複合的 AWUS036ACS（RTL8811AU，同為 1x1 ac，少了藍牙那層變數）。
 - **要做 mesh / IBSS 實驗** → `rtw88` 不支援，改用 MediaTek 的 AWUS036ACM / ACHM。
 - **追求最強接收或長距離 monitor** → 雙天線的 AWUS036ACH 或 Wi-Fi 6 的 AWUS036AXER 更合適。
-- **避雷**：若用途是 injection / handshake，不要選 MT7921 的 AWUS036AXM / AXML，注入在本平台直接失敗。
+- **備註**：MT7921AUN 的 AWUS036AXM / AXML 監聽模式與封包注入在 **GX10 / kernel 6.17 上未驗證**，授權測試／自有網路請選已驗證機型。
 
 想一次看完 9 款 ALFA 卡的 Monitor / Injection / AP / WPA3 橫向對照與完整選型矩陣，請回到總表：[2026 最完整實測：9 款 ALFA 無線網卡在 ASUS GX10 的全矩陣](/zh-tw/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。
 
@@ -151,7 +151,7 @@ Kali 工具鏈（平台層）在這張卡上也都帶得起來：`airmon-ng` 偵
 monitor 在 2.4G、5G 都穩，多數頻道收滿 300 frames；`aireplay-ng --test` 兩頻皆 30/30（100%）。5G 注入前需 `iw reg set US` 解除 TW 對 TX 的限制。
 
 **Q：AWUS036EACS 能擷取 WPA handshake（握手封包）嗎？**
-能。自有 AP 加自有 iPhone 7 Plus 端到端實測：deauth 收到 79 ACKs，擷取完整 M1–M4，`hcxpcapngtool --all` 轉出 .22000（784 bytes、2 組 EAPOL pairs）。僅限自有或已授權網路。
+能（第一輪）。第一輪自有 AP 加自有 iPhone 7 Plus 端到端實測：deauth 收到 79 ACKs，擷取完整 M1–M4，`hcxpcapngtool --all` 轉出 `.22000`（784 bytes、2 組 EAPOL pairs）。僅限授權測試／自有網路。
 
 **Q：AWUS036EACS 插上後 lsusb 看得到、卻沒有 wlx 網路介面怎麼辦？**
 這是 BT+Wi-Fi 複合裝置的 probe 競態：藍牙已綁 btusb，Wi-Fi 的 rtw88_8821cu 卡住。實測重載模組、手動 bind 多半無效，可靠解法是拔卡後換另一個 USB 孔重插。

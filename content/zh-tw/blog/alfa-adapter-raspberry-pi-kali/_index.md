@@ -9,7 +9,7 @@ tags: ["raspberry-pi", "kali-linux", "alfa-network", "AWUS036ACH", "RTL8812AU", 
 featureimage: "/images/blog/alfa-adapter-raspberry-pi-kali.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "哪一款 Raspberry Pi 最適合滲透測試？"
     answer: "Raspberry Pi 5（4 GB 或 8 GB）是最佳選擇。Pi 4（4 GB+）也能正常運作；Pi 3B+ 速度不足以應付即時封包擷取。"
@@ -168,7 +168,7 @@ sudo modprobe mt7921u
 ip link show
 ```
 
-若 `lsusb` 顯示 MediaTek 裝置，且 `ip link show` 列出新的無線介面，網路卡即已就緒。MT7921AUN 的監聽模式支援自核心 5.18 起已大幅改善，但在某些封包注入測試中可能不如 RTL8812AU 穩定。若需最大程度相容舊有滲透測試工作流程，AWUS036ACH 仍是更穩健的選擇。但注入需視核心版本而定：kernel 6.16 以前的社群回報中注入可用；在 stock kernel 6.16 以上（實測 6.17）上，AXML 的封包注入測試未通過（`aireplay-ng --test` 顯示 Found 0 APs / No Answer），因此無法 deauth 或擷取 handshake。原因是 mac80211 chanctx 回歸，並非晶片先天限制；社群 patched 驅動可讓注入運作，但韌體仍鎖定速率（1/6 Mbps，無法注入 HT/VHT）。monitor、AP、WPA3 不受影響。需要注入請改用 AWUS036ACH 或 AWUS036EACS。
+若 `lsusb` 顯示 MediaTek 裝置，且 `ip link show` 列出新的無線介面，網路卡即已就緒。MT7921AUN 的監聽模式支援自核心 5.18 起已大幅改善，但在某些封包注入測試中可能不如 RTL8812AU 穩定。若需最大程度相容舊有滲透測試工作流程，AWUS036ACH 仍是更穩健的選擇。另請注意：在 GX10 / kernel 6.17 上，AWUS036AXML 的 AP 與 WPA3（2.4G HE20、5G HE80、6G HE20）已實測通過，但監聽模式與封包注入在 **GX10 / kernel 6.17 上未驗證**（僅限授權測試／自有網路）。若在 kernel 6.17 上需要已驗證的封包注入，請改用 AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX 或 AWUS036AXER（第二輪兩頻皆 30/30＝100%）。
 
 ---
 

@@ -2,7 +2,7 @@
 title: "AWUS036ACS Card-by-Card Test: RTL8811AU Lightweight Travel Adapter on ASUS GX10 + Ubuntu 24.04 (ARM64) — Compatibility and Capability Report"
 slug: awus036acs-asus-gx10-ubuntu-test-report
 date: 2026-11-18
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 showBreadcrumbs: true
 showTableOfContents: true
 featureimage: "/images/blog/awus036acs-asus-gx10-ubuntu-test-report.webp"
@@ -24,17 +24,17 @@ faq:
   - question: "Do I need to install a driver for the AWUS036ACS on Ubuntu 24.04 ARM64?"
     answer: "Not on the kernel 6.17 (ASUS GX10) tested here: RTL8811AU is driven by the in-kernel rtw88_8821au, recognized on plug-in with no compiling and no DKMS. On older kernels, first run modinfo rtw88_8821au to confirm the module exists."
   - question: "Does the AWUS036ACS support monitor mode and packet injection?"
-    answer: "Yes. It can monitor on both 2.4 GHz and 5 GHz; aireplay-ng --test injection is 100% (30/30) on 2.4G and 96% (29/30) on 5G, after first running iw reg set US to lift the TW restriction. Active monitor is not supported."
+    answer: "Yes (for authorized testing / owned networks only). It can monitor on both 2.4 GHz and 5 GHz; round-2 aireplay-ng --test injection reached 30/30 (100%) on both 2.4 GHz and 5 GHz (after setting an appropriate regulatory domain). Active monitor is not supported (round 1)."
   - question: "Can the AWUS036ACS capture a WPA handshake and convert it to a hashcat .22000?"
-    answer: "Yes. Tested end-to-end against our own AP and our own iPhone 7 Plus: a targeted deauth triggers reconnection, the full 4-way (M1-M4) is captured, and hcxpcapngtool --all exports the .22000. Only on networks you own or are authorized to test."
+    answer: "Yes (round 1). Tested end-to-end in round 1 against our own AP and our own iPhone 7 Plus: a targeted deauth triggers reconnection, the full 4-way (M1-M4) is captured, and hcxpcapngtool --all exports the .22000. For authorized testing / owned networks only."
   - question: "Can the AWUS036ACS act as an AP hotspot? Does it support WPA3?"
-    answer: "Yes. hostapd brings up 2.4G and 5G hotspots (5G was tested as 802.11a at 20 MHz; VHT80 was not tested), an iPhone 7 Plus associates and completes the 4-way; the 5G WPA3-SAE (SAE-only, ieee80211w=2, sae_pwe=0) also associates successfully (WPA3 on 2.4G was not tested)."
+    answer: "Yes. In round-2 testing (2026-11-23–2026-12-02), hostapd brought up 2.4 GHz HT20 and 5 GHz 80 MHz hotspots, and WPA3-SAE AP passed on both 2.4 GHz and 5 GHz (5 GHz 80 MHz)."
   - question: "Which modes does the AWUS036ACS not support? Does hcxdumptool work?"
     answer: "Active monitor, IBSS, mesh (802.11s), and Wi-Fi Direct (P2P) are not supported. hcxdumptool 8.x returns failed to arm interface; use airodump-ng + aireplay-ng instead. For mesh / IBSS, choose the AWUS036ACM / ACHM."
 draft: false
 ---
 
-**TL;DR**: In hands-on testing by Yopitek (ALFA Network's Taiwan distributor), the AWUS036ACS needs no driver install on the ASUS GX10 / Ubuntu 24.04 ARM64 (kernel 6.17) and works for dual-band monitor and AP (5G AP usable: 802.11a, 20 MHz tested; VHT80 not tested); injection is 100% on 2.4G and 96% on 5G, end-to-end .22000 passes, and mesh / IBSS are not supported.
+**TL;DR**: In round-2 testing (2026-11-23–2026-12-02) by Yopitek (ALFA Network's Taiwan distributor), the AWUS036ACS (USB 2.0) needs no driver install on the ASUS GX10 / Ubuntu 24.04 ARM64 (kernel 6.17; in-kernel ≥ 6.14) and works for dual-band monitor, 2.4 GHz HT20 & 5 GHz 80 MHz AP, and 2.4 & 5 GHz WPA3-SAE AP; injection is 30/30 (100%) on both 2.4 GHz and 5 GHz (for authorized testing / owned networks only), end-to-end `.22000` passed `(round 1)`, and mesh / IBSS are not supported `(round 1)`.
 
 > This is Yopitek's product compatibility and capability test log for the ALFA AWUS036ACS on a recent Linux platform, intended for evaluation and selection.
 > Test platform: ASUS GX10 / Ubuntu 24.04 LTS / ARM64 / kernel `6.17.0-1014-nvidia`. All data are excerpts from Yopitek's hands-on testing on **our own equipment and our own office Wi-Fi** (SSID `YUPITEK`, 2.4G ch5 / 5G ch36) against **our own test phone** (Apple iPhone 7 Plus); MAC addresses are partially masked.
@@ -62,7 +62,7 @@ This round of testing drops it into a typical operations scenario: the GX10's bu
 
 ## 2. Hardware and Driver (No Install)
 
-This card is recognized on plug-in on the GX10 — no compiling, no DKMS. Since mainline kernel 6.13, the RTL8811AU / RTL8821AU chip has been officially merged into Realtek's in-kernel `rtw88` driver family, and the 6.17 that ships on the GX10 already includes the `rtw88_8821au` module, so there is no need to pull any out-of-tree project from GitHub. (This differs from older install guides: earlier site articles assumed the `morrownr` out-of-tree driver or an older kernel and said you had to DKMS-compile it yourself; under the in-kernel driver on kernel 6.17 this is no longer necessary.) The once-common `morrownr/8821au-20210708` is now legacy (recommended only for kernels below 6.13, and installing it blacklists the built-in driver), and there is no reason to take that old path on a new kernel. The operational benefit is even more tangible: the in-kernel driver updates along with the kernel, so users don't each maintain a branch and don't get stuck on a DKMS build failure every upgrade — the same procedure is repeatable across several kernel updates. Firmware comes from `linux-firmware` with the system; on this machine it tested as 42.4.0, again with nothing to handle manually.
+This card is recognized on plug-in on the GX10 — no compiling, no DKMS. Since mainline kernel 6.14, the RTL8811AU / RTL8821AU chip has been officially merged into Realtek's in-kernel `rtw88` driver family, and the 6.17 that ships on the GX10 already includes the `rtw88_8821au` module, so there is no need to pull any out-of-tree project from GitHub. (This differs from older install guides: earlier site articles assumed the `morrownr` out-of-tree driver or an older kernel and said you had to DKMS-compile it yourself; under the in-kernel driver on kernel 6.17 this is no longer necessary.) The once-common `morrownr/8821au-20210708` is now legacy (recommended only for kernels below 6.14, and installing it blacklists the built-in driver), and there is no reason to take that old path on a new kernel. The operational benefit is even more tangible: the in-kernel driver updates along with the kernel, so users don't each maintain a branch and don't get stuck on a DKMS build failure every upgrade — the same procedure is repeatable across several kernel updates. Firmware comes from `linux-firmware` with the system; on this machine it tested as 42.4.0, again with nothing to handle manually.
 
 Confirm the card is recognized, the driver is bound, and the interface has appeared:
 
@@ -73,7 +73,7 @@ lsusb | grep -i 0bda:0811
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo "IF=$IF"
 cat /sys/class/net/$IF/phy80211/name
 basename "$(readlink -f /sys/class/net/$IF/device/driver)"
-# IF=wlx00c0cabce039 / phy1 / rtw88_8821au
+# IF=wlx00c0caXXXXXX / phy1 / rtw88_8821au
 ```
 
 The firmware version can be confirmed from `dmesg` (measured as 42.4.0):
@@ -103,9 +103,9 @@ First the core capability summary, then each item in detail. All items were comp
 | Capability | 2.4 GHz | 5 GHz |
 |---|---|---|
 | Monitor (receive) | ✅ Strong | ✅ Strong |
-| Injection | ✅ **100%** (30/30) | ✅ **96%** (29/30, reg must be unlocked first) |
-| AP hotspot (hostapd) | ✅ iPhone associates + completes handshake | ✅ **Stable** (802.11a, 20 MHz tested; VHT80 not tested) |
-| AP WPA3-SAE | Not tested | ✅ iPhone associates (SAE-only + PMF) |
+| Injection | ✅ **100%** (30/30) | ✅ **100%** (30/30, round 2) |
+| AP hotspot (hostapd) | ✅ HT20 (round 2) | ✅ **5 GHz 80 MHz measured** (round 2) |
+| AP WPA3-SAE | ✅ 2.4 GHz (round 2) | ✅ **5 GHz 80 MHz** (round 2) |
 
 ### 3-1. Monitor (Monitor Mode, 2.4 GHz + 5 GHz) ✅
 
@@ -124,7 +124,7 @@ Reception is steady on both 2.4 GHz and 5 GHz. For a single-antenna travel card,
 
 ### 3-2. Injection (Packet Injection) ✅
 
-Targeted injection testing against our own YUPITEK AP using `aireplay-ng --test`. 2.4 GHz reached 100% (30/30, `Injection is working!`), while 5 GHz was 96% (29/30). There is a configuration detail to watch on 5 GHz: the default `reg=TW` locks active transmission on part of the UNII bands, so run `sudo iw reg set US` to unlock before testing and `sudo iw reg set TW` to restore afterward.
+Targeted injection testing against our own YUPITEK AP using `aireplay-ng --test`. In round 2 (for authorized testing / owned networks only), both 2.4 GHz and 5 GHz reached **30/30 (100%)** (`Injection is working!`). There is a configuration detail to watch on 5 GHz: the default `reg=TW` locks active transmission on part of the UNII bands, so run `sudo iw reg set US` to unlock before testing and `sudo iw reg set TW` to restore afterward.
 
 ```bash
 # 2.4 GHz (YUPITEK is actually on ch5 / 2432)
@@ -133,15 +133,15 @@ sudo aireplay-ng --test --ignore-negative-one -a <YUPITEK-BSSID> $IF
 # Injection is working!  30/30: 100%  Power: -60.00
 ```
 
-A single-antenna card reaching 100% on 2.4 GHz and 96% on 5 GHz is already quite reliable injection, and it is the foundation for the end-to-end handshake capture that follows.
+A single-antenna USB 2.0 card reaching 30/30 (100%) on both 2.4 GHz and 5 GHz is reliable injection, and it is the foundation for the end-to-end handshake capture that follows.
 
 ### 3-3. AP Hotspot (2.4 GHz / 5 GHz) ✅
 
 Using `hostapd` to turn the card into a base station, all three configurations let the iPhone 7 Plus associate and complete the 4-way handshake (`EAPOL-4WAY-HS-COMPLETED`):
 
-- **5 GHz (802.11a, 20 MHz tested; VHT80 not tested)**: the most stable of the set — iPhone associated, handshake completed, and a clean `AP-DISABLED` shutdown.
+- **5 GHz (80 MHz measured in round 2)**: stable — client associated, handshake completed, and a clean `AP-DISABLED` shutdown.
 - **2.4 GHz (WPA2-PSK)**: iPhone associated, handshake completed, and a clean shutdown after disconnect. An honest note here: in a previous round with the same configuration, a `key not allowed / Failed to set beacon parameters` once aborted after the STA disconnected, but a retest could not reproduce it — judged to be an occasional rtw88_8821au beacon re-key, not a fixed defect. For long-running, high-frequency reconnection scenarios it is still worth watching, or simply use a 5 GHz AP.
-- **WPA3-SAE (5 GHz, PMF enforced; 2.4 GHz not tested)**: the key settings are `wpa_key_mgmt=SAE` (pure WPA3, no WPA2 fallback), `ieee80211w=2` (enforced Management Frame Protection), and `sae_pwe=0` (compatible with older endpoints). The iPhone 7 Plus (iOS 15) associated successfully via SAE. Since the AP only enables SAE with no WPA2 fallback, a successful association means the SAE authentication handshake held. WPA3-SAE on the AP side is usable with RTL8811AU + rtw88_8821au.
+- **WPA3-SAE (2.4 & 5 GHz 80 MHz measured in round 2, PMF enforced)**: the key settings are `wpa_key_mgmt=SAE` (pure WPA3, no WPA2 fallback), `ieee80211w=2` (enforced Management Frame Protection), and `sae_pwe=0` (compatible with older endpoints). The iPhone 7 Plus (iOS 15) associated successfully via SAE. Since the AP only enables SAE with no WPA2 fallback, a successful association means the SAE authentication handshake held. WPA3-SAE on the AP side is usable with RTL8811AU + rtw88_8821au.
 
 ---
 
@@ -151,7 +151,7 @@ Using `hostapd` to turn the card into a base station, all three configurations l
 
 This is the integrated test that verifies whether injection plus capture can truly be "chained together," performed entirely against our own YUPITEK AP and our own iPhone 7 Plus under authorized conditions. The flow is: monitor the target channel → send a targeted deauth to our own device to trigger reconnection → capture the full 4-way (M1–M4) → use `hcxpcapngtool --all` to export a hashcat-readable `.22000`.
 
-Measured result: `aircrack-ng` judged that YUPITEK obtained 1 handshake, all four EAPOL messages M1–M4 arrived, the client is an Apple OUI (`b8:53:ac`, confirmed to be the iPhone 7 Plus), and the exported `.22000` can be fed directly to hashcat. This means the AWUS036ACS has full end-to-end handshake capture capability.
+Measured result: `aircrack-ng` judged that YUPITEK obtained 1 handshake, all four EAPOL messages M1–M4 arrived, the client is an Apple OUI (`b8:53:ac`, confirmed to be the iPhone 7 Plus), and the exported `.22000` can be fed directly to hashcat. This means the AWUS036ACS has full end-to-end handshake capture capability `(round 1)`.
 
 Two practical points worth recording (full step-by-step config in a separate article):
 
@@ -192,7 +192,7 @@ Compared to the rest of the family, the positioning differences are:
 
 | Need | Recommended card | Reason |
 |---|---|---|
-| Lightweight travel + complete main-line capability | **AWUS036ACS** | 2.4G injection 100%, 5G 96%, end-to-end handshake usable, single-antenna and portable |
+| Lightweight travel + complete main-line capability | **AWUS036ACS** | USB 2.0, 30/30 (100%) injection on 2.4 & 5 GHz, 5G 80 MHz & WPA3 AP, end-to-end handshake `(round 1)` |
 | Both bands at 100% injection / tougher pen-test verification | AWUS036EACS, AWUS036ACH | 100% injection on both bands; EACS also includes BT |
 | Strongest reception / long-range monitor | AWUS036AXER, AWUS036ACH | hopping scans more targets / dual-antenna high gain |
 | Single-node mesh / IBSS experiments | AWUS036ACM, AWUS036ACHM | mt76 driver can create them on a single node (Realtek rtw88 does not support them) |
@@ -207,13 +207,13 @@ Selection in one line: if you want portability with a complete main-line capabil
 Not on the kernel 6.17 (ASUS GX10) tested here: RTL8811AU is driven by the in-kernel rtw88_8821au, recognized on plug-in, with no compiling and no DKMS. On older kernels, first run `modinfo rtw88_8821au` to confirm the module exists.
 
 **Q: Does the AWUS036ACS support monitor mode and packet injection?**
-Yes. It can monitor on both 2.4 GHz and 5 GHz; `aireplay-ng --test` injection is 100% (30/30) on 2.4G and 96% (29/30) on 5G, after first running `iw reg set US` to lift the TW restriction. Active monitor is not supported.
+Yes (for authorized testing / owned networks only). It can monitor on both 2.4 GHz and 5 GHz; round-2 `aireplay-ng --test` injection reached 30/30 (100%) on both 2.4 GHz and 5 GHz (after setting an appropriate regulatory domain). Active monitor is not supported `(round 1)`.
 
 **Q: Can the AWUS036ACS capture a WPA handshake and convert it to a hashcat .22000?**
 Yes. Tested end-to-end against our own AP and our own iPhone 7 Plus: a targeted deauth triggers reconnection, the full 4-way (M1–M4) is captured, and `hcxpcapngtool --all` exports the .22000. Only on networks you own or are authorized to test.
 
 **Q: Can the AWUS036ACS act as an AP hotspot? Does it support WPA3?**
-Yes. `hostapd` brings up 2.4G and 5G hotspots (5G was tested as 802.11a at 20 MHz; VHT80 was not tested), an iPhone 7 Plus associates and completes the 4-way; the 5G WPA3-SAE (SAE-only, ieee80211w=2, sae_pwe=0) also associates successfully (WPA3 on 2.4G was not tested).
+Yes. In round-2 testing (2026-11-23–2026-12-02), `hostapd` brought up 2.4 GHz HT20 and 5 GHz 80 MHz hotspots, and WPA3-SAE AP passed on both 2.4 GHz and 5 GHz (5 GHz 80 MHz).
 
 **Q: Which modes does the AWUS036ACS not support? Does hcxdumptool work?**
 Active monitor, IBSS, mesh (802.11s), and Wi-Fi Direct (P2P) are not supported. hcxdumptool 8.x returns failed to arm interface; use airodump-ng + aireplay-ng instead. For mesh / IBSS, choose the AWUS036ACM / ACHM.

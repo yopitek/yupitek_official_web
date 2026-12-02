@@ -2,7 +2,7 @@
 title: "完整教程：在中国大陆 Linux 系统安装所有 Alfa USB WiFi 网卡 — Kali、Ubuntu、Raspberry Pi"
 date: 2026-04-24
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 slug: "alfa-china-install-complete-guide"
 tags: ["alfa", "kali-linux", "ubuntu", "raspberry-pi", "驱动程序", "中国", "监控模式", "封包注入", "无线网络"]
@@ -19,7 +19,7 @@ faq:
   - question: "哪款 Alfa 网卡支持 WiFi 6？"
     answer: "AWUS036AX 和 AWUS036AXER 采用 RTL8832BU 芯片支持 WiFi 6，Ubuntu 24.04 免驱即用。"
   - question: "哪款 Alfa 网卡支持 WiFi 6E？"
-    answer: "AWUS036AXM 和 AWUS036AXML 均采用 MT7921AUN 芯片，依规格支持 WiFi 6E；其中 AXML 的 6 GHz 本机实测可用，AXM 的 6 GHz 未实测。"
+    answer: "AWUS036AXM 和 AWUS036AXML 均采用 MT7921AUN 芯片，第二轮于 GX10 实测皆通过 6 GHz HE20 WPA3 AP（6 GHz HE80：AP 可启动，客户端未连上／未验证）。"
   - question: "树莓派上使用 Alfa 网卡需要注意什么？"
     answer: "务必搭配有源 USB Hub 供电，并刷 Kali ARM64 版本以获得最佳驱动支持。"
 ---

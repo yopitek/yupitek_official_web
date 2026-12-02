@@ -3,14 +3,14 @@ title: "ALFA AWUS036AXER Driver Install Guide for China: Kali Linux, Ubuntu, Deb
 description: "Step-by-step guide to install ALFA AWUS036AXER drivers in China using domestic mirrors. RTL8832BU driver, WiFi 6 nano adapter. Covers Kali Linux, Ubuntu 22/24 (DKMS), Debian, and Raspberry Pi."
 date: 2026-04-24
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "What chipset does AWUS036AXER use? Is it the same as AWUS036AX?"
     answer: "Same Realtek RTL8832BU chipset with WiFi 6 support, but in a smaller, more portable form factor."
   - question: "Does AWUS036AXER need a driver on Ubuntu 24.04?"
     answer: "It depends on your kernel. Linux kernel 6.17 and newer (for example Ubuntu 24.04 HWE / kernel 6.17) ships the in-kernel rtw89_8852bu driver — plug-and-play, no DKMS. Only on kernels older than 6.17 do you build the community rtl8852bu driver (morrownr/rtl8852bu-20250826) once via DKMS. Check with uname -r first."
   - question: "Is AWUS036AXER suitable for wireless security research?"
-    answer: "Yes. With the in-kernel rtw89_8852bu driver on kernel 6.17+, monitor mode and packet injection both work in our testing (Ubuntu 24.04 / kernel 6.17: injection 73% on 2.4GHz, and an end-to-end WPA .22000 capture). Note: on older kernels using the community DKMS driver, monitor support may be limited. Only on networks you own or are authorized to test."
+    answer: "Yes. With the in-kernel rtw89_8852bu driver on kernel 6.17+, monitor mode and packet injection both work in our testing (round-2 GX10 / kernel 6.17: 30/30 = 100% injection on both 2.4 & 5 GHz, plus end-to-end WPA .22000 capture in round 1). Note: on older kernels using the community DKMS driver, monitor support may be limited. Only on networks you own or are authorized to test."
   - question: "What is the USB ID of AWUS036AXER?"
     answer: "The Realtek RTL8832BU vendor ID is 0bda. The product ID is 8832 or 885a depending on the unit, so confirm yours with lsusb."
   - question: "Do I need a VPN to install AWUS036AXER in China?"
@@ -38,7 +38,7 @@ AWUS036AXER uses the RTL8832BU chipset. A mini portable WiFi 6 adapter. Kernel 6
 
 
 
-> **Security research note:** With the **in-kernel rtw89_8852bu driver on kernel 6.17+**, AWUS036AXER's monitor mode and packet injection work in testing (Ubuntu 24.04 / kernel 6.17: 2.4GHz injection 73%, end-to-end WPA .22000). Only on older kernels using the community DKMS driver is monitor support limited. Check `uname -r` first. Only on networks you own or are authorized to test.
+> **Security research note:** With the **in-kernel rtw89_8852bu driver on kernel 6.17+**, AWUS036AXER's monitor mode and packet injection work in testing (round-2 GX10 / kernel 6.17: 30/30 = 100% injection on both 2.4 & 5 GHz, plus end-to-end WPA .22000 in round 1). Only on older kernels using the community DKMS driver is monitor support limited. Check `uname -r` first. Only on networks you own or are authorized to test.
 
 > **Range note:** The AWUS036AXER has an integrated non-removable antenna. For security research, adapters with external RP-SMA antennas (AWUS036ACH, AWUS036ACM) provide significantly better range.
 
@@ -125,7 +125,7 @@ iwconfig
 
 ### Step 6: Test Packet Injection {#test-packet-injection}
 
-> **Works on kernel 6.17+:** After entering monitor mode, test injection with aireplay-ng (73% on 2.4GHz in testing):
+> **Works on kernel 6.17+:** After entering monitor mode, test injection with aireplay-ng (30/30 = 100% on both 2.4 & 5 GHz in round-2 testing):
 > ```bash
 > sudo iw dev wlxXXXX set channel 6
 > sudo aireplay-ng --test wlxXXXX

@@ -2,7 +2,7 @@
 title: "AWUS036AXER 实测报告：ASUS GX10 + Ubuntu 24.04（ARM64）上接收最强的 Wi-Fi 6 网卡"
 slug: awus036axer-asus-gx10-ubuntu-test-report
 date: 2026-11-18
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 showBreadcrumbs: true
 showTableOfContents: true
 featureimage: "/images/blog/awus036axer-asus-gx10-ubuntu-test-report.webp"
@@ -28,15 +28,15 @@ faq:
   - question: "AWUS036AXER 支持 monitor mode 吗？接收有多强？"
     answer: "支持，2.4 GHz 与 5 GHz 都能进 monitor。我们在自有办公室用 airodump-ng 跳频扫描 60 秒，扫到 63 个 AP 与 12 个 client，是我们同场测试的九款卡中接收最强的一张；同芯片的 AWUS036AX 另次测试为 14 AP＋4 client（两次异步量测，仅供参考）。"
   - question: "AWUS036AXER 能做数据包注入（packet injection）吗？"
-    answer: "可以。2.4 GHz 的 aireplay-ng --test 回应率 73%（22/30）并显示 Injection is working!，5 GHz 逐台自测也通过；我们在自有网络与自有设备上完成 handshake 截取并转出 .22000。若要两频接近 100%，本平台实测以 AWUS036EACS、ACH、ACS 更稳。仅限自有或已授权的网络。"
+    answer: "可以（仅限授权测试／自有网络）。第二轮实测 2.4 GHz 与 5 GHz 的 aireplay-ng --test 皆达 30/30（100%）；端到端 handshake 截取与 .22000 转档已于第一轮通过。"
   - question: "AWUS036AXER 和 AWUS036AX 差在哪？"
     answer: "两者同为 Realtek RTL8832BU、同用 rtw89_8852bu，在本平台的模式支持与注入行为一致；差别在天线调校与增益带来的接收表现（AXER 60 秒 63 AP＋12 client，AX 为 14 AP＋4 client）。两者皆为内嵌天线、无 RP-SMA，天线规格请以产品页为准。"
   - question: "AWUS036AXER 可以当 AP 或开 WPA3 吗？不支持哪些模式？"
-    answer: "可以。2.4 GHz 802.11n 与 5 GHz VHT80（VHT-NSS2、351 Mbit）都有 iPhone 连入并 authorized；WPA3-SAE 以 sae_pwe=0 让 iPhone 15 Pro 连入（于 2.4 GHz；5 GHz 的 WPA3 未实测）；STA＋AP 并行可用。但 rtw89_8852bu 不支持 active monitor、IBSS、mesh。"
+    answer: "可以。第二轮实测（2026-11-23～2026-12-02）通过 2.4 GHz（HT20/HE）与 5 GHz 80 MHz AP（5G HE 客户端未验证）以及 2.4 & 5 GHz（5G 80 MHz）WPA3-SAE AP；STA＋AP 并行可用（第一轮）。不支持 active monitor、IBSS、mesh（第一轮）。"
 draft: false
 ---
 
-{{< tldr >}}AWUS036AXER 在 ASUS GX10／Ubuntu 24.04 ARM64 插上即用（内置 rtw89_8852bu）；monitor 60 秒扫到 63 AP＋12 client，2.4 GHz 注入 73%，AP 与 WPA3 皆通过；不支持 active monitor、IBSS、mesh。{{< /tldr >}}
+{{< tldr >}}AWUS036AXER 在 ASUS GX10／Ubuntu 24.04 ARM64（第二轮 2026-11-23～2026-12-02；USB 3 未验证，经 USB 2.0 OTG 线测试）插上即用（内置 rtw89_8852bu）：两频数据包注入皆达 30/30（100%，仅限授权测试／自有网络），2.4/5 GHz（5G 80 MHz）AP 与 WPA3 皆通过，monitor 60 秒扫到 63 AP＋12 client（第一轮）；不支持 active monitor、IBSS、mesh（第一轮）。{{< /tldr >}}
 
 > 本文为 Yopitek（ALFA 台湾经销）于自有设备上的产品兼容性与能力实测。
 > 测试平台：ASUS GX10 / Ubuntu 24.04 LTS / ARM64 / kernel `6.17.0-1014-nvidia`。测试环境为自有办公室 Wi-Fi（SSID `YUPITEK`），对自有测试手机 iPhone 7 Plus（WPA3 另测 iPhone 15 Pro）进行。
@@ -48,7 +48,7 @@ draft: false
 
 AWUS036AXER 是 ALFA 的 Wi-Fi 6（802.11ax）2x2 USB 网卡，采 Realtek RTL8832BU 芯片（无蓝牙）。它与同厂的 AWUS036AX 用的是**同一颗芯片、同一支驱动**（`rtw89_8852bu`），在本平台上的模式支持与行为一致；两者真正的差别在**天线调校与增益**，而不是外置或内置——AXER 采**内嵌（Nano）天线设计、无 RP-SMA**，靠芯片与 RF 调校把接收拉到最满。先记住这篇的核心结论：在我们同场比较的九张 ALFA 卡里，AXER 的**接收是最强的一张**。
 
-测试平台为 ASUS GX10，搭载 NVIDIA GB10 超级芯片与 128GB 统一内存，操作系统 Ubuntu 24.04 LTS、架构 ARM64（aarch64）、kernel `6.17.0-1014-nvidia`。所有结果均于 2026-11-18 在这台机器实机跑出，测试设备为自有的 iPhone 7 Plus（WPA3 另测 iPhone 15 Pro），测试网络为自有办公室 Wi-Fi。对经销验证而言，ARM64 搭配新版 kernel 是相对严苛的组合，底下第 2 节会说明为什么这一代反而更省事。
+测试平台为 ASUS GX10，搭载 NVIDIA GB10 超级芯片与 128GB 统一内存，操作系统 Ubuntu 24.04 LTS、架构 ARM64（aarch64）、kernel `6.17.0-1014-nvidia`。结果已更新至第二轮（2026-11-23～2026-12-02；USB 3 未验证，经 USB 2.0 OTG 线测试），标注「第一轮」项目沿用第一轮，测试设备为自有的 iPhone 7 Plus（WPA3 另测 iPhone 15 Pro），测试网络为自有办公室 Wi-Fi。对经销验证而言，ARM64 搭配新版 kernel 是相对严苛的组合，底下第 2 节会说明为什么这一代反而更省事。
 
 补一点规格脉络：AXER 是 2x2（双空间串流）的 Wi-Fi 6 卡，可同时收发两条空间串流，这也对应到后面 5 GHz AP 实测协商出的 VHT-NSS2。但这张卡在本轮胜出，靠的是天线设计与 RF 调校，不是串流数（AX 同样是 2x2）。芯片、驱动、平台三者全部相同，天线调校几乎是唯一变因，所以 AXER 和 AX 的接收差距可以干净地归到内嵌天线设计与增益调校。
 
@@ -89,10 +89,10 @@ iw phy $(cat /sys/class/net/$IF/phy80211/name) info | sed -n '/Supported interfa
 | 能力 | 2.4 GHz | 5 GHz | 实测重点 |
 |---|---|---|---|
 | **Monitor（监听）** | ✅ 强 | ✅ 强 | 跳频扫到 **63 AP + 12 client**，九张卡中接收最强 |
-| **Injection（注入）** | ✅ 73% | ✅ 可用 | 2.4G `22/30 73%`；5G `Injection is working!` |
+| **Injection（注入）** | ✅ **30/30（100%）** | ✅ **30/30（100%）** | 第二轮双频皆 30/30（100%）（仅限授权测试／自有网络） |
 | **AP（热点）** | ✅ 802.11n | ✅ VHT 80 MHz | iPhone 连入；5G VHT-NSS2、351 Mbit |
-| **WPA3-SAE** | ✅ | 未实测 | AP 端 iPhone 15 Pro 连入（`sae_pwe=0`）；仅在 2.4 GHz 实测 |
-| **WPA handshake 截取** | ✅ 端到端 | — | 自有网络＋自有设备，4-way（M1–M4）→ `.22000` |
+| **WPA3-SAE** | ✅（2.4 GHz） | ✅（5 GHz 80 MHz） | 第二轮实测 2.4 & 5 GHz（5G 80 MHz）WPA3-SAE AP（5G HE 客户端未验证） |
+| **WPA handshake 截取（第一轮）** | ✅ 端到端（第一轮） | — | 自有网络＋自有设备，4-way（M1–M4）→ `.22000` |
 
 ### 3-1. Monitor（本篇亮点：接收最强）
 
@@ -122,7 +122,7 @@ sudo aireplay-ng --test $IF
 # Injection is working!
 ```
 
-2.4 GHz 回应率 73%（22/30），判定为可用。5 GHz 逐台对指定 AP 自测也回报 `Injection is working!`。补一个平台通则：**5 GHz 要发送/注入前，先 `iw reg set US` 解锁 TX 功率，测完记得 `iw reg set TW` 切回台湾法规频段**。
+第二轮实测（仅限授权测试／自有网络）2.4 GHz 与 5 GHz 皆达 **30/30（100%）**（`Injection is working!`，高于第一轮 73% 样本）。补一个平台通则：**5 GHz 要发送/注入前，先 `iw reg set US` 解锁 TX 功率，测完记得 `iw reg set TW` 切回台湾法规频段**。
 
 ### 3-3. AP 热点（2.4 GHz 802.11n、5 GHz VHT 80 MHz）
 
@@ -162,12 +162,12 @@ handshake 能力则是在**自有办公室 Wi-Fi（YUPITEK）＋ 自有测试设
 |---|---|---|
 | 最强接收 / 长距离 monitor / 现场盘点 | ✅ **首选** | 跳频扫到 63 AP + 12 client，九张卡最强；可搭 AWUS036ACH（双天线高增益）互补 |
 | Wi-Fi 6 + AP 热点 | ✅ 适合 | 2x2、5G VHT80；与 AWUS036AX 同级 |
-| Injection + 端到端 handshake | 🟡 可用 | 2.4G 73% 可用；若要两频接近 100%，AWUS036EACS / ACH / ACS 更稳 |
+| Injection + 端到端 handshake（仅限授权测试／自有网络） | ✅ 可胜任 | 第二轮双频 30/30（100%）；端到端 `.22000`（第一轮） |
 | mesh / IBSS 实验 | ❌ 不适合 | rtw89 不支持，改用 AWUS036ACM / ACHM（mt76） |
 
 典型落地场景：把 AXER 当成**远程无线监测节点**，放在信号较弱或距离较远的点位，靠它内嵌天线的接收优势把现场的 AP / client 尽量收全，扫描结果再汇整回中央主机统一查看。由于是内嵌（Nano）天线、无 RP-SMA，天线不可更换；需要更高增益或更强指向性时，改搭双天线高增益的 AWUS036ACH 互补即可。
 
-反过来说，如果用途是纯 AP 或一般连接、完全不需要注入，MediaTek 的 AWUS036AXM / AXML 也能用；但**只要牵涉注入或 handshake，就不要选 AXM / AXML**，它们在本平台注入是失败的（主因是 kernel 6.16 以后的 mac80211 chanctx 回归，另有固件把注入速率锁在 1/6 Mbps，并非芯片本身的限制）。AXER 刚好相反：注入可用、接收又最强。
+反过来说，若用途是 Wi-Fi 6E AP 或一般连接、不需要注入，MediaTek 的 AWUS036AXM / AXML 支持 2.4 / 5 / 6 GHz HE20 WPA3 AP；若授权测试／自有网络需要已验证的注入或 handshake 截取，请留意 AXM / AXML 在 **GX10 / kernel 6.17 上未验证**。AXER 刚好相反：注入可用、接收又最强。
 
 想一次看完九款卡的完整矩阵与交叉比较，可回到总评页 → [`/zh-cn/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/`](/zh-cn/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。
 
@@ -182,13 +182,13 @@ handshake 能力则是在**自有办公室 Wi-Fi（YUPITEK）＋ 自有测试设
 支持，2.4 GHz 与 5 GHz 都能进 monitor。我们在自有办公室用 airodump-ng 跳频扫描 60 秒，扫到 63 个 AP 与 12 个 client，是我们同场测试的九款卡中接收最强的一张；同芯片的 AWUS036AX 另次测试为 14 AP＋4 client（两次异步量测，仅供参考）。
 
 **Q3. AWUS036AXER 能做数据包注入（packet injection）吗？**
-可以。2.4 GHz 的 `aireplay-ng --test` 回应率 73%（22/30）并显示 `Injection is working!`，5 GHz 逐台自测也通过；我们在自有网络与自有设备上完成 handshake 截取并转出 `.22000`。若要两频接近 100%，本平台实测以 AWUS036EACS、ACH、ACS 更稳。仅限自有或已授权的网络。
+可以（仅限授权测试／自有网络）。第二轮实测 2.4 GHz 与 5 GHz 的 `aireplay-ng --test` 皆达 30/30（100%）；端到端 handshake 截取与 `.22000` 转档已于第一轮通过。
 
 **Q4. AWUS036AXER 和 AWUS036AX 差在哪？**
 两者同为 Realtek RTL8832BU、同用 `rtw89_8852bu`，在本平台的模式支持与注入行为一致；差别在天线调校与增益带来的接收表现（AXER 60 秒 63 AP＋12 client，AX 为 14 AP＋4 client）。两者皆为内嵌天线、无 RP-SMA，天线规格请以产品页为准。
 
 **Q5. AWUS036AXER 可以当 AP 或开 WPA3 吗？不支持哪些模式？**
-可以。2.4 GHz 802.11n 与 5 GHz VHT80（VHT-NSS2、351 Mbit）都有 iPhone 连入并 authorized；WPA3-SAE 以 `sae_pwe=0` 让 iPhone 15 Pro 连入（于 2.4 GHz；5 GHz 的 WPA3 未实测）；STA＋AP 并行可用。但 `rtw89_8852bu` 不支持 active monitor、IBSS、mesh。
+可以。第二轮实测（2026-11-23～2026-12-02）通过 2.4 GHz（HT20/HE）与 5 GHz 80 MHz AP（5G HE 客户端未验证）以及 2.4 & 5 GHz（5G 80 MHz）WPA3-SAE AP；STA＋AP 并行可用（第一轮）。`rtw89_8852bu` 不支持 active monitor、IBSS、mesh（第一轮）。
 
 ---
 

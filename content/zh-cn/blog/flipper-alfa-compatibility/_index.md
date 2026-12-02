@@ -3,7 +3,7 @@ title: "Flipper Zero 与 Flipper One 搭配 ALFA 无线网卡：完整兼容性�
 description: "Flipper Zero 能接 ALFA USB 无线网卡做数据包注入吗？不行——这里解释为什么。Flipper One 支持 ALFA AWUS036AXML 监听模式（数据包注入视内核版本而定）。包含芯片分析、驱动兼容性与设置步骤的完整指南。"
 date: 2026-06-10
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -181,7 +181,7 @@ Flipper One 还引入了 **Flipper OS Profiles**——一种基于快照的系�
 | **需要 DKMS** | ❌ 不需要 |
 | **天线** | 双 RP-SMA（可更换）+ Bluetooth 5.2 |
 
-> **为什么是最佳选择：** 这是 Flipper One 创始人特别测试过的网卡。`mt7921u` 驱动已在 mainline kernel 中，无需任何 vendor patch。它支持全部三个 WiFi 频段（2.4/5/6 GHz），使 Wi-Fi 6E 安全评估具备前瞻性。Monitor Mode 稳定且经过充分测试；Packet Injection 在内核 6.16 以前有社区反馈可用，但在 stock 内核 6.17 实测失败（aireplay-ng --test 显示 Found 0 APs / No Answer），原因是内核 6.16 以后 mac80211 chanctx 回归，并非芯片先天限制；社区 patched 驱动可让注入运作，但固件仍锁速率（1/6 Mbps）。需要注入请改用 AWUS036ACM 或 ACH。
+> **为什么是最佳选择：** 这是 Flipper One 创始人特别测试过的网卡。`mt7921u` 驱动已在 mainline kernel 中，无需任何 vendor patch。它支持全部三个 WiFi 频段（2.4/5/6 GHz），使 Wi-Fi 6E 安全评估具备前瞻性。在 GX10 / kernel 6.17 第二轮实测中，AP 与 WPA3（2.4G HE20、5G HE80、6G HE20）已通过，而监听模式与数据包注入在 **GX10 / kernel 6.17 上未验证**。需要已验证注入（仅限授权测试／自有网络）请改用 AWUS036ACH、EACS、ACS、ACHM、AX、AXER（两频皆 30/30＝100%）或 AWUS036ACM（73%／90%）。
 
 ### ⭐⭐⭐⭐⭐ 最佳性价比：AWUS036ACM（Wi-Fi 5 AC1200）
 
@@ -239,9 +239,9 @@ Flipper One 还引入了 **Flipper OS Profiles**——一种基于快照的系�
 
 | 型号 | 芯片组 | 问题 |
 |-------|---------|-------|
-| AWUS036AX | RTL8832BU | RTL8832BU 的 rtw89_8852bu 驱动自内核 6.17 起进入主线；GX10 实测 Monitor 可用，注入 2.4 GHz 96%、5 GHz 可用；旧内核需社区驱动 |
-| AWUS036AXER | RTL8832BU | 同为 RTL8832BU；GX10 实测 Monitor 可用，注入 2.4 GHz 73%、5 GHz 可用 |
-| AWUS036ACS | RTL8811AU | rtw88_8821au 驱动自内核 6.13 起进入主线；GX10 实测 Monitor 可用，注入 2.4 GHz 100%、5 GHz 96% |
+| AWUS036AX | RTL8832BU | RTL8832BU 的 rtw89_8852bu 驱动自内核 6.17 起进入主线；GX10 第二轮实测 Monitor 可用，2.4 & 5 GHz 注入皆达 30/30（100%）；旧内核需社区驱动 |
+| AWUS036AXER | RTL8832BU | 同为 RTL8832BU；GX10 第二轮实测 Monitor 可用，2.4 & 5 GHz 注入皆达 30/30（100%） |
+| AWUS036ACS | RTL8811AU | rtw88_8821au 驱动自内核 6.14 起进入主线；GX10 第二轮实测 Monitor 可用，2.4 & 5 GHz 注入皆达 30/30（100%） |
 
 ---
 
@@ -314,7 +314,7 @@ sudo ip link set wlan0 up
 # 测试注入能力
 sudo aireplay-ng --test wlan0mon
 # 看到 "Injection is working!" 表示成功
-# 注: AXML/AXM 在内核 6.16 以上 (实测 6.17) 会失败 (Found 0 APs / No Answer), 需要注入请改用 ACM / ACH
+# 注: AXML/AXM 的监听与注入在 GX10 / kernel 6.17 上未验证；需要已验证注入请改用 ACH / EACS / ACS / ACHM / AX / AXER 或 ACM
 
 # 执行基本扫描
 sudo airodump-ng wlan0mon

@@ -17,16 +17,16 @@ categories:
 description: "9 ALFA USB Wi-Fi adapters on NVIDIA DGX Spark (GB10): ASUS GX10 tests on kernel 6.17 show in-kernel drivers, no DKMS; EACS/ACH/ACS inject best, AXM/AXML fail."
 featureimage: ""
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 ---
 
-> 📌 Updated with November 2026 GX10 test results: on the ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), all 9 current ALFA adapters use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed. Full data: [ALFA 9-Card ARM64 Test Matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Tested on the GX10 only; other GB10 models have not been tested individually.
+> 📌 Updated with round-2 (2026-11-23–2026-12-02) GX10 test results: on the ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), all 9 current ALFA adapters use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed. Full data: [ALFA 9-Card ARM64 Test Matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Tested on the GX10 only; other GB10 models have not been tested individually.
 
 ## 1. Problem Summary
 
 Customer Inquiry: "Can the ALFA series USB wireless network card be used on the NVIDIA DGX Spark (GB10 Grace Blackwell) personal AI supercomputer?"
 
-Short Conclusion: The DGX Spark runs NVIDIA DGX OS (based on Ubuntu, kernel 6.x). We tested ALFA's 9 current USB network cards on the ASUS GX10, which is also a GB10 platform (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia): all of them use in-kernel drivers and work as soon as they are plugged in, with no compilation or DKMS required. The DGX Spark uses the same GB10 chip and NVIDIA kernel series, so the same behavior is expected, but testing was done on the GX10 only; the DGX Spark itself has not been tested. Functional differences: the MediaTek MT7921 models (AWUS036AXM / AXML) fail packet injection on the stock 6.17 kernel, while monitor, AP and WPA3 work; monitor mode and injection were verified working on the other 7 models. The minimum kernel version at which each driver entered mainline differs by card (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.13, AX/AXER 6.17); only older kernels below that version need community DKMS drivers. Note: All USB ports on the DGX Spark are USB Type-C, while the ALFA network cards are USB Type-A, so a USB-C to USB-A adapter or cable is required.
+Short Conclusion: The DGX Spark runs NVIDIA DGX OS (based on Ubuntu, kernel 6.x). We tested ALFA's 9 current USB network cards on the ASUS GX10, which is also a GB10 platform (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia): all of them use in-kernel drivers and work as soon as they are plugged in, with no compilation or DKMS required. The DGX Spark uses the same GB10 chip and NVIDIA kernel series, so the same behavior is expected, but testing was done on the GX10 only; the DGX Spark itself has not been tested. Functional differences (round 2, 2026-11-23–2026-12-02): all 9 models pass 2.4 & 5 GHz (5G 80 MHz) AP and WPA3-SAE (AXM & AXML also verified 6 GHz HE20 WPA3 AP; 6 GHz HE80 AP starts, client not connected — unverified); monitor mode and packet injection were verified on 7 models (6 at 30/30 = 100% on both bands, ACM at 73% / 90%, for authorized testing / owned networks only), while MediaTek MT7921AUN models (AWUS036AXM / AXML) remain unverified on GX10 / kernel 6.17 for monitor mode and packet injection. The minimum kernel version at which each driver entered mainline differs by card (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.14, AX/AXER 6.17); only older kernels below that version need community DKMS drivers. Note: All USB ports on the DGX Spark are USB Type-C, while the ALFA network cards are USB Type-A, so a USB-C to USB-A adapter or cable is required.
 
 Assessment Subject: ALFA's current 9 USB network cards (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
 
@@ -68,7 +68,7 @@ Assessment Subject: ALFA's current 9 USB network cards (AWUS036ACM / ACHM / ACS 
 
 The software environment of the DGX Spark has two key impacts on the compatibility with the ALFA network card:
 
-- Kernel 6.x (modern): Kernel 6.17 (the version tested on the GX10) already includes drivers for all 9 cards in this article, including mt76 (MT7612U / MT7610U, 4.19+), mt7921u (MT7921AUN, 5.18+), rtw88 (RTL8821CU 6.2+; RTL8812AU / RTL8811AU 6.13+) and rtw89 (RTL8832BU, 6.17+). This contrasts sharply with the kernel 4.9 of Jetson Nano.
+- Kernel 6.x (modern): Kernel 6.17 (the version tested on the GX10) already includes drivers for all 9 cards in this article, including mt76 (MT7612U / MT7610U, 4.19+), mt7921u (MT7921AUN, 5.18+), rtw88 (RTL8821CU 6.2+; RTL8812AU / RTL8811AU 6.14+) and rtw89 (RTL8832BU, 6.17+). This contrasts sharply with the kernel 4.9 of Jetson Nano.
 - ARM64 (aarch64) architecture: With the in-kernel drivers, nothing needs to be compiled on ARM64. Only on older systems with a kernel below a card's minimum version do the Realtek models need community DKMS drivers compiled (such as the morrownr series, where you must confirm that CONFIG_PLATFORM_ARM64 = y is set in the Makefile).
 
 ### 2.4 USB Type-C Adapter Requirement
@@ -95,14 +95,14 @@ As of September 2026, ALFA Network's current USB wireless network card product l
 
 | Model | Wi-Fi Level | Chipset | Interface | Linux In-kernel Driver (minimum kernel version) |
 |---|---|---|---|---|
-| AWUS036AXML | Wi-Fi 6E (6GHz verified) | MediaTek MT7921AUN | USB-C / USB 3.2 | ✅ In-kernel (mt7921u, 5.18+) |
-| AWUS036AXM | Wi-Fi 6E (vendor spec, 6GHz not tested) | MediaTek MT7921AUN | USB 3.2 + BT 5.2 | ✅ In-kernel (mt7921u, 5.18+) |
-| AWUS036AX | Wi-Fi 6 | Realtek RTL8832BU | USB 3.2 | ✅ In-kernel (rtw89_8852bu, 6.17+) |
-| AWUS036AXER | Wi-Fi 6 | Realtek RTL8832BU | USB 3.2 | ✅ In-kernel (rtw89_8852bu, 6.17+) |
-| AWUS036ACH | Wi-Fi 5 (AC1200) | Realtek RTL8812AU | USB 3.0 | ✅ In-kernel (rtw88_8812au, 6.13+) |
+| AWUS036AXML | Wi-Fi 6E (6GHz HE20 WPA3 verified; WPA3+HE on 2.4/5/6G) | MediaTek MT7921AUN | USB-C / USB 3.2 (5000M measured) | ✅ In-kernel (mt7921u, 5.18+) |
+| AWUS036AXM | Wi-Fi 6E (6GHz HE20 WPA3 verified; WPA3+HE proven only on 6G HE20) | MediaTek MT7921AUN | USB 3.2 (USB 3 unverified; tested via USB 2.0 OTG cable) | ✅ In-kernel (mt7921u, 5.18+) |
+| AWUS036AX | Wi-Fi 6 | Realtek RTL8832BU | USB 3.2 (USB 3 unverified; tested via USB 2.0 OTG cable) | ✅ In-kernel (rtw89_8852bu, 6.17+) |
+| AWUS036AXER | Wi-Fi 6 | Realtek RTL8832BU | USB 3.2 (USB 3 unverified; tested via USB 2.0 OTG cable) | ✅ In-kernel (rtw89_8852bu, 6.17+) |
+| AWUS036ACH | Wi-Fi 5 (AC1200) | Realtek RTL8812AU | USB-C 3.0 (5000M measured, USB-C direct) | ✅ In-kernel (rtw88_8812au, 6.14+) |
 | AWUS036ACHM | Wi-Fi 5 (AC600) | MediaTek MT7610U | USB 2.0 | ✅ In-kernel (mt76x0u, 4.19+) |
-| AWUS036ACM | Wi-Fi 5 (AC1200) | MediaTek MT7612U | USB 3.0 | ✅ In-kernel (mt76x2u, 4.19+) |
-| AWUS036ACS | Wi-Fi 5 (AC600) | Realtek RTL8811AU | USB 2.0 | ✅ In-kernel (rtw88_8821au, 6.13+) |
+| AWUS036ACM | Wi-Fi 5 (AC1200) | MediaTek MT7612U | USB 3.0 (USB 3 unverified; tested via A-to-C adapter) | ✅ In-kernel (mt76x2u, 4.19+) |
+| AWUS036ACS | Wi-Fi 5 (AC600) | Realtek RTL8811AU | USB 2.0 | ✅ In-kernel (rtw88_8821au, 6.14+) |
 | AWUS036EACS | Wi-Fi 5 (AC600) + Bluetooth | Realtek RTL8821CU | USB 2.0 | ✅ In-kernel (rtw88_8821cu, 6.2+) |
 
 Note: The kernel 6.17 tested on the GX10 already includes drivers for all 9 cards; the minimum kernel version differs by card (see the parentheses in the table above). Only older systems running a kernel below a card's minimum version need community-maintained DKMS drivers.
@@ -113,21 +113,20 @@ Note: The kernel 6.17 tested on the GX10 already includes drivers for all 9 card
 
 | Recommended Grade | Model (Chipset) | Description |
 |---|---|---|
-| ⭐ Top Pick for Penetration Testing | AWUS036EACS (RTL8821CU) / AWUS036ACH (RTL8812AU) / AWUS036ACS (RTL8811AU) | In-kernel driver, nothing to install; measured injection: EACS and ACH 100% on both bands, ACS 100% on 2.4GHz and 96% on 5GHz; end-to-end WPA handshake capture works |
-| ✅ Recommended | AWUS036ACM (MT7612U) | In-kernel driver, nothing to install; monitor, injection (2.4GHz 63–83%, 5GHz 76%), AP and WPA3 all work |
-| ✅ Recommended | AWUS036ACHM (MT7610U) | In-kernel driver, nothing to install; 2.4GHz injection 96–100%, 5GHz injection works for broadcast only; WPA3 AP requires sae_pwe=0 |
-| ✅ Recommended (Wi-Fi 6) | AWUS036AX / AXER (RTL8832BU) | In-kernel driver, nothing to install; strong monitor reception, injection works (2.4GHz: AX 96%, AXER 73%), AP supports 80MHz |
-| ⚠️ Connection / AP Only | AWUS036AXML / AXM (MT7921AUN) | In-kernel driver, nothing to install; monitor, AP and WPA3 work, but injection fails on the stock 6.17 kernel, so they are not suitable for penetration testing; AXML is USB-C and plugs in directly |
+| ⭐ Top Pick for Authorized Security Testing | AWUS036ACH / AWUS036EACS / AWUS036ACS / AWUS036ACHM | In-kernel driver, nothing to install; round-2 injection 30/30 (100%) on both 2.4 & 5 GHz (for authorized testing / owned networks only); end-to-end WPA handshake `.22000` proven `(round 1)` |
+| ✅ Recommended | AWUS036ACM (MT7612U) | In-kernel driver, nothing to install; monitor, round-2 injection (2.4 GHz 73%, 5 GHz 90%), 5 GHz 80 MHz AP and 2.4/5 GHz WPA3 work (2.4G WPA2 client did not connect) |
+| ✅ Recommended (Wi-Fi 6) | AWUS036AX / AXER (RTL8832BU) | In-kernel driver, nothing to install; round-2 injection 30/30 (100%) on both 2.4 & 5 GHz, 5G 80 MHz & WPA3 AP (AX incl. WPA3+HE; AXER 5G HE client unverified) |
+| ⚠️ Wi-Fi 6E AP / Connectivity | AWUS036AXML / AXM (MT7921AUN) | In-kernel driver; 2.4/5/6 GHz HE20 WPA3 AP verified (6G HE80: AP starts, client not connected — unverified; AXML WPA3+HE on 2.4/5/6G, AXM proven only on 6G HE20); monitor & injection **unverified on GX10 / kernel 6.17** |
 
 ### 4.2 Usage Scenario Recommendations
 
 | Usage Scenario | Recommended Model | Description |
 |---|---|---|
 | General Wireless Internet (simplest) | Any of the 9 models (e.g. AWUS036ACM / ACHM) | All use in-kernel drivers and work as soon as they are plugged in |
-| Wireless Penetration Testing / Monitoring / Injection | AWUS036EACS / ACH / ACS | Measured injection 96–100%, end-to-end WPA handshake capture works; avoid AXM / AXML (injection fails) |
+| Wireless Penetration Testing / Monitoring / Injection | AWUS036ACH / EACS / ACS / ACHM / AX / AXER | Round-2 injection 30/30 (100%) on 2.4 & 5 GHz, end-to-end `.22000` `(round 1)` (for authorized testing / owned networks only); AXM / AXML monitor & injection unverified on GX10 / kernel 6.17 |
 | Wi-Fi 6 + AP Hotspot | AWUS036AX / AXER | 2x2, 80MHz AP verified working |
-| 6GHz Band | AWUS036AXML | Verified able to run a WPA3 AP on 6GHz; AXM uses the same chip but 6GHz was not tested |
-| Already own an AWUS036ACH and want to keep using it | AWUS036ACH | Kernel 6.13 and later include rtw88_8812au, so it works as soon as it is plugged in; measured injection 100% on both bands |
+| 6GHz Band | AWUS036AXML / AWUS036AXM | Both verified 6 GHz HE20 WPA3 AP (6G HE80: AP starts, client not connected — unverified); AXML WPA3+HE on 2.4/5/6G, AXM proven only on 6G HE20 |
+| Already own an AWUS036ACH and want to keep using it | AWUS036ACH | Kernel 6.14 and later include rtw88_8812au, so it works as soon as it is plugged in; measured injection 100% on both bands |
 | No external WiFi needed (use built-in) | — | DGX Spark has built-in Wi-Fi 7, so general internet access does not require an external ALFA card |
 
 Note: The DGX Spark already has built-in Wi-Fi 7 + Bluetooth 5.4, so general internet use does not require an external ALFA network card. The main reasons to add an external ALFA card are penetration testing (monitoring / injection), specific chipset requirements, or situations where the built-in WiFi is not enough.
@@ -147,7 +146,7 @@ Note: The DGX Spark already has built-in Wi-Fi 7 + Bluetooth 5.4, so general int
 | Item | Requirement |
 |---|---|
 | DGX OS Version | Any active version (kernel 6.x) |
-| Kernel Version | Kernel 6.17 (GX10 tested on 6.17.0-1014-nvidia) includes drivers for all 9 cards, so no compilation tools are needed; the minimum version differs by card (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.13, AX/AXER 6.17), and only kernels below that version need community DKMS drivers |
+| Kernel Version | Kernel 6.17 (GX10 tested on 6.17.0-1014-nvidia) includes drivers for all 9 cards, so no compilation tools are needed; the minimum version differs by card (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.14, AX/AXER 6.17), and only kernels below that version need community DKMS drivers |
 | Wireless Management Tools | iw, wpa_supplicant, network-manager (installed by default in DGX OS) |
 
 ## 6. Compatibility Determination
@@ -156,17 +155,17 @@ Note: The DGX Spark already has built-in Wi-Fi 7 + Bluetooth 5.4, so general int
 
 | Model | Chipset | Driver (in-kernel) | USB Detection | STA Internet | AP Mode | Monitor | Packet Injection | Installation Difficulty | Overall Rating |
 |---|---|---|---|---|---|---|---|---|---|
-| AWUS036EACS | RTL8821CU | rtw88_8821cu | ✅ | ✅ | ✅ | ✅ | ✅ 100% on both bands | No installation required | ⭐ Best |
-| AWUS036ACH | RTL8812AU | rtw88_8812au | ✅ | ✅ | ✅ | ✅ | ✅ 100% on both bands | No installation required | ⭐ Best |
-| AWUS036ACS | RTL8811AU | rtw88_8821au | ✅ | ✅ | ✅ | ✅ | ✅ 2.4G 100% / 5G 96% | No installation required | ⭐ Best |
-| AWUS036ACM | MT7612U | mt76x2u | ✅ | ✅ | ✅ | ✅ | ✅ 2.4G 63–83% / 5G 76% | No installation required | ✅ Good |
-| AWUS036ACHM | MT7610U | mt76x0u | ✅ | ✅ | ✅ | ✅ | ⚠️ 2.4G 96–100% / 5G broadcast only | No installation required | ✅ Good |
-| AWUS036AX | RTL8832BU | rtw89_8852bu | ✅ | ✅ | ✅ | ✅ Strong reception | ✅ 2.4G 96% / 5G works | No installation required | ✅ Good |
-| AWUS036AXER | RTL8832BU | rtw89_8852bu | ✅ | ✅ | ✅ | ✅ Strong reception | ✅ 2.4G 73% / 5G works | No installation required | ✅ Good |
-| AWUS036AXML | MT7921AUN | mt7921u | ✅ | ✅ | ✅ | ⚠️ Weak reception | ❌ Fails | No installation required | ⚠️ Connection / AP only |
-| AWUS036AXM | MT7921AUN | mt7921u | ✅ | ✅ | ✅ | ⚠️ Weak reception | ❌ Fails | No installation required | ⚠️ Connection / AP only |
+| AWUS036EACS | RTL8821CU | rtw88_8821cu | ✅ | ✅ | ✅ 5G 80 MHz + WPA3 | ✅ | ✅ 30/30 (100%) on both bands | No installation required | ⭐ Best |
+| AWUS036ACH | RTL8812AU | rtw88_8812au | ✅ | ✅ | ✅ 5G 80 MHz + WPA3 | ✅ | ✅ 30/30 (100%) on both bands | No installation required | ⭐ Best |
+| AWUS036ACS | RTL8811AU | rtw88_8821au | ✅ | ✅ | ✅ 5G 80 MHz + WPA3 | ✅ | ✅ 30/30 (100%) on both bands | No installation required | ⭐ Best |
+| AWUS036ACHM | MT7610U | mt76x0u | ✅ | ✅ | ✅ 5G 80 MHz + WPA3 | ✅ | ✅ 30/30 (100%) on both bands | No installation required | ⭐ Best |
+| AWUS036AX | RTL8832BU | rtw89_8852bu | ✅ | ✅ | ✅ 5G 80 MHz + WPA3+HE | ✅ | ✅ 30/30 (100%) on both bands | No installation required | ✅ Good |
+| AWUS036AXER | RTL8832BU | rtw89_8852bu | ✅ | ✅ | ✅ 5G 80 MHz + WPA3 | ✅ | ✅ 30/30 (100%) on both bands | No installation required | ✅ Good |
+| AWUS036ACM | MT7612U | mt76x2u | ✅ | ✅ | ✅ 5G 80 MHz (2.4G WPA3 only) | ✅ | ✅ 2.4G 73% / 5G 90% | No installation required | ✅ Good |
+| AWUS036AXML | MT7921AUN | mt7921u | ✅ | ✅ | ✅ 2.4/5/6G HE20 WPA3+HE | ⚠️ Unverified on GX10 / kernel 6.17 | ⚠️ Unverified on GX10 / kernel 6.17 | No installation required | ⚠️ Wi-Fi 6E AP / Connectivity |
+| AWUS036AXM | MT7921AUN | mt7921u | ✅ | ✅ | ✅ 6G HE20 WPA3+HE | ⚠️ Unverified on GX10 / kernel 6.17 | ⚠️ Unverified on GX10 / kernel 6.17 | No installation required | ⚠️ Wi-Fi 6E AP / Connectivity |
 
-Determination Criteria: Hands-on tests on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia) from 2026-11-16 to 2026-11-18, using our own Wi-Fi network and our own phone as test targets. The DGX Spark uses the same GB10 chip and NVIDIA kernel series, so the same behavior is expected, but testing was done on the GX10 only; the DGX Spark itself has not been tested. Full data: [ALFA 9-Card ARM64 Test Matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/).
+Determination Criteria: Hands-on tests on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia) in round 2 (2026-11-23–2026-12-02; end-to-end `.22000` handshake retained from round 1), using our own Wi-Fi network and our own phone as test targets. The DGX Spark uses the same GB10 chip and NVIDIA kernel series, so the same behavior is expected, but testing was done on the GX10 only; the DGX Spark itself has not been tested. Full data: [ALFA 9-Card ARM64 Test Matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/).
 
 ## 7. Detailed Step by Step Setup Steps
 
@@ -189,7 +188,7 @@ uname -r
 
 **Step 3: Confirm the kernel is 6.17 or later**
 
-Kernel 6.17 and later include drivers for all 9 cards, so there is no need to install compilation tools. The minimum version differs by card (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.13, AX/AXER 6.17); below that version, only the Realtek models need community DKMS drivers (see the last paragraph of 7.3).
+Kernel 6.17 and later include drivers for all 9 cards, so there is no need to install compilation tools. The minimum version differs by card (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.14, AX/AXER 6.17); below that version, only the Realtek models need community DKMS drivers (see the last paragraph of 7.3).
 
 ### 7.2 Path A: MediaTek Chip Models (AWUS036ACM / ACHM / AXML / AXM) — Ready to Use
 
@@ -235,12 +234,12 @@ sudo ip link set wlan0 up
 sudo iw dev wlan0 info
 ```
 
-### 7.3 Path B: Realtek Wi-Fi 5 Models (AWUS036ACH / ACS / EACS) — Nothing to Install on Kernel 6.13+ (EACS 6.2+)
+### 7.3 Path B: Realtek Wi-Fi 5 Models (AWUS036ACH / ACS / EACS) — Nothing to Install on Kernel 6.14+ (EACS 6.2+)
 
 **Step 1: Insert the network card and confirm the driver loaded automatically**
 
 ```bash
-uname -r          # ACH/ACS need 6.13 or later, EACS needs 6.2 or later
+uname -r          # ACH/ACS need 6.14 or later, EACS needs 6.2 or later
 lsusb
 lsmod | grep rtw88
 ip link show
@@ -264,10 +263,10 @@ sudo aireplay-ng --test $IF
 ```
 
 - Do not run `airmon-ng check kill`: it stops NetworkManager and cuts the host off the network.
-- On the stock 6.17 kernel, `aireplay-ng --test` fails on AWUS036AXM / AXML (Found 0 APs), so deauth and handshake capture are not possible.
+- On ASUS GX10 / kernel 6.17, monitor mode, packet injection, and handshake capture for AWUS036AXM / AXML remain unverified.
 - hcxdumptool 8.x reports `failed to arm` on all 9 cards except the EACS on 2.4 GHz (the drivers do not support active monitor); use airodump-ng + aireplay-ng instead.
 
-**Steps needed only on older kernels (ACH/ACS below 6.13, EACS below 6.2)**: install `build-essential git bc dkms`, then compile a community driver, for example morrownr/8812au-20210820 for RTL8812AU (confirm `CONFIG_PLATFORM_ARM64 = y` in the Makefile). If your kernel version is new enough, simply use the in-kernel driver.
+**Steps needed only on older kernels (ACH/ACS below 6.14, EACS below 6.2)**: install `build-essential git bc dkms`, then compile a community driver, for example morrownr/8812au-20210820 for RTL8812AU (confirm `CONFIG_PLATFORM_ARM64 = y` in the Makefile). If your kernel version is new enough, simply use the in-kernel driver.
 
 ### 7.4 Path C: Wi-Fi 6 Models (AWUS036AX / AXER, RTL8832BU) — Nothing to Install on Kernel 6.17+
 
@@ -277,7 +276,7 @@ lsmod | grep rtw89_8852bu
 ip link show
 ```
 
-GX10 test results: the in-kernel `rtw89_8852bu` loads automatically, monitor reception is strong, injection works (2.4GHz: AX 96%, AXER 73%), and AP supports 80MHz. rtw89_8852bu entered mainline only in kernel 6.17, so systems running kernel 6.16 or earlier need the community DKMS driver (morrownr/rtl8852bu-20250826).
+GX10 test results: the in-kernel `rtw89_8852bu` loads automatically, monitor reception is strong, round-2 injection reached 30/30 (100%) on both 2.4 & 5 GHz (for authorized testing / owned networks only), and AP supports 5 GHz 80 MHz & WPA3. rtw89_8852bu entered mainline only in kernel 6.17, so systems running kernel 6.16 or earlier need the community DKMS driver (morrownr/rtl8852bu-20250826).
 
 ## 8. Common Errors and Troubleshooting
 
@@ -285,32 +284,32 @@ GX10 test results: the in-kernel `rtw89_8852bu` loads automatically, monitor rec
 |---|---|---|
 | lsusb does not see the ALFA network card | Faulty USB-C adapter / poor contact | Replace the USB-C to USB-A adapter; make sure the adapter supports data transfer (not charge-only); try a different USB-C port |
 | MediaTek chip shows no wlan interface after plugging in | Kernel module not loaded automatically / firmware missing | Load manually: `sudo modprobe mt76x2u`; check `dmesg \| grep mt76`; install firmware: `sudo apt install linux-firmware` |
-| Realtek card shows no wlan interface after plugging in | Kernel below that card's minimum version (EACS 6.2, ACH/ACS 6.13, AX/AXER 6.17), so the matching driver is not built in | Check the version with `uname -r`; upgrade the kernel, or install a community DKMS driver on the older kernel |
+| Realtek card shows no wlan interface after plugging in | Kernel below that card's minimum version (EACS 6.2, ACH/ACS 6.14, AX/AXER 6.17), so the matching driver is not built in | Check the version with `uname -r`; upgrade the kernel, or install a community DKMS driver on the older kernel |
 | modprobe reports Operation not permitted after installing a DKMS driver on an older kernel | Secure Boot / module signing | Sign the module or disable Secure Boot (does not occur with the in-kernel drivers) |
 | No networks visible after repeatedly switching between monitor and AP | RX stall | Unplug and replug the card so USB re-enumerates it |
 | EACS / AXML shows no wlx interface after replugging | Bluetooth + Wi-Fi composite device probe hangs | Replug into a different USB port |
 | Unstable WiFi connection / slow speed | USB-C adapter only supports USB 2.0 | Replace with an adapter that supports USB 3.2 Gen 2×2; make sure the adapter is labeled "Data" rather than "Charge Only" |
 | Built-in Wi-Fi 7 conflicts with the external ALFA card | Routing conflict between two wireless interfaces | Disable built-in WiFi: `sudo nmcli radio wifi off`, or disable it in BIOS/UEFI; or set route priorities |
-| 6GHz (Wi-Fi 6E) cannot be used | Regulatory Domain restriction | Set the regulatory region: `sudo iw reg set US` (6GHz is open in the US); AXML has been verified working on 6GHz, AXM has not been tested |
+| 6GHz (Wi-Fi 6E) cannot be used | Regulatory Domain restriction | Set the regulatory region: `sudo iw reg set US` (6GHz is open in the US); both AXML and AXM verified 6 GHz HE20 WPA3 AP in round 2 (6 GHz HE80: AP starts, client not connected — unverified) |
 | AP mode fails to start | Conflict between NetworkManager and hostapd | See the Yopitek ALFA Soft AP guide; stop NetworkManager from managing the interface, then configure hostapd manually |
 | Network card disappears after wake-up | USB autosuspend | Disable USB autosuspend: `echo 'options usbcore autosuspend=-1' \| sudo tee /etc/modprobe.d/usb.conf` |
 
 ## 9. Known Limitations
 
 - USB Type-C Adapter Requirement: All ALFA network cards except AXML require a USB-C to USB-A adapter, and the adapter quality affects performance and stability.
-- MT7921 Models Fail Injection: AWUS036AXM / AXML fail packet injection on the stock 6.17 kernel, so deauth and handshake capture are not possible; monitor, AP and WPA3 work. The main cause is a mac80211 chanctx regression in kernel 6.16 and later, and the community-patched driver is still rate-limited.
+- MT7921AUN Models (AWUS036AXM / AXML): Monitor mode, packet injection, and handshake capture remain unverified on GX10 / kernel 6.17. Both verified 2.4 / 5 / 6 GHz HE20 WPA3 AP (6G HE80: AP starts, client not connected — unverified; AXML WPA3+HE on 2.4/5/6G, AXM proven only on 6G HE20).
 - Test Scope: Tested only on the ASUS GX10 (kernel 6.17.0-1014-nvidia); the DGX Spark has not been tested individually, but the same behavior is expected.
 - hcxdumptool Not Usable: All cards except the EACS on 2.4 GHz report `failed to arm`; use airodump-ng + aireplay-ng instead.
 - Built-in Wi-Fi 7 May Conflict with External Devices: The DGX Spark has built-in Wi-Fi 7, and using built-in and external WiFi at the same time can cause routing or resource conflicts.
 - AP Mode Requires Manual Configuration: DGX OS is set up as a development environment by default; AP hotspot mode requires installing and configuring hostapd / dnsmasq manually.
 - 6GHz Regulatory Limitations: Availability of the Wi-Fi 6E 6GHz band depends on the regulatory region setting; check the latest regulations for 6GHz availability in Taiwan.
-- Older Kernels: On systems with a kernel below a card's minimum version (EACS 6.2, ACH/ACS 6.13, AX/AXER 6.17), the Realtek models need community DKMS drivers (morrownr), which must be recompiled after every kernel update.
-- Penetration Testing Differences: In the GX10 tests, the Realtek rtw88 models had the highest injection success rates (EACS and ACH 100% on both bands); the MediaTek mt76 models (ACM / ACHM) work; MT7921 (AXM / AXML) fails.
+- Older Kernels: On systems with a kernel below a card's minimum version (EACS 6.2, ACH/ACS 6.14, AX/AXER 6.17), the Realtek models need community DKMS drivers (morrownr), which must be recompiled after every kernel update.
+- Penetration Testing Differences: In round-2 GX10 tests (for authorized testing / owned networks only), six models (ACH, EACS, ACS, ACHM, AX, AXER) reached 30/30 (100%) on both 2.4 & 5 GHz, ACM measured 73% / 90%, and MT7921AUN (AXM / AXML) remains unverified on GX10 / kernel 6.17.
 - Bluetooth: Bluetooth on the AWUS036AXML and AWUS036EACS was verified working on the GX10; Bluetooth on the AWUS036AXM was not verified separately (the DGX Spark already has built-in BT 5.4).
 - RTL8832BU (AWUS036AX / AXER): Driver maintainer morrownr has publicly advised avoiding the out-of-tree drivers for the rtl8852/32au series (see Section 10 for the source). This GX10 test used the in-kernel `rtw89_8852bu`, with which monitor, injection, AP and WPA3 all work; this conclusion applies only to the in-kernel driver on kernel 6.17 and later.
-- RTL8812AU (AWUS036ACH): The mac80211-based in-kernel driver `rtw88_8812au` was merged into mainline in kernel 6.13 and has been mature since 6.14 (per morrownr's announcement). In the GX10 test on kernel 6.17 it worked as soon as it was plugged in, with 100% injection on both bands. Before answering a customer, support staff can ask them to report `uname -r` to confirm the kernel is 6.13 or later.
+- RTL8812AU (AWUS036ACH): The mac80211-based in-kernel driver `rtw88_8812au` requires mainline kernel 6.14 or later (per `Alfa_driver_project` `data/models.yaml`). In the GX10 test on kernel 6.17 it worked as soon as it was plugged in, with 30/30 (100%) injection on both bands (for authorized testing / owned networks only). Confirm `uname -r` is 6.14 or later.
 
-Counter-conditions: If a DGX OS update changes the kernel version or USB controller driver and the behavior differs, or if testing on an actual DGX Spark produces results different from the GX10, the compatibility matrix in Section 6 of this article needs to be reviewed again; if a future kernel fixes the mt7921u injection issue, the rating of AWUS036AXM / AXML can be upgraded from "Connection / AP only".
+Counter-conditions: If a DGX OS update changes the kernel version or USB controller driver and the behavior differs, or if testing on an actual DGX Spark produces results different from the GX10, the compatibility matrix in Section 6 of this article needs to be reviewed again; if future testing verifies monitor mode and packet injection on mt7921u, the AWUS036AXM / AXML status can be updated accordingly.
 
 ## 10. Reference URLs
 
@@ -323,11 +322,11 @@ Counter-conditions: If a DGX OS update changes the kernel version or USB control
 | morrownr/rtl8852bu GitHub | RTL8832BU Linux driver | https://github.com/morrownr/rtl8852bu-20250826 | ✅ Verified | 2026-09-03 |
 | Linux kernel mt76 driver documentation | MediaTek mt76 / mt7921 mainline driver notes (including the first kernel version supporting each chip) | https://wireless.wiki.kernel.org/en/users/drivers/mediatek | ✅ Verified | 2026-09-03 |
 | ALFA Soft AP WiFi Hotspot Linux Guide (Yopitek) | Guide to configuring ALFA AP mode on Linux | /en/blog/alfa-soft-ap-wifi-hotspot-linux-guide/ | ✅ Verified | 2026-09-03 |
-| ALFA 9-Card ARM64 Test Matrix (Yopitek) | Hands-on tests on ASUS GX10 + Ubuntu 24.04 ARM64 | https://yupitek.com/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/ | ✅ Tested | 2026-11-18 |
+| ALFA 9-Card ARM64 Test Matrix (Yopitek) | Hands-on tests on ASUS GX10 + Ubuntu 24.04 ARM64 | https://yupitek.com/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/ | ✅ Tested (Round 2) | 2026-12-02 |
 | ALFA Network Product Overview (Yopitek) | ALFA Current Product Specifications | /en/products/alfa/ | ✅ Verified | 2026-09-03 |
 | morrownr/USB-WiFi Issue #314 | Official statement from the driver maintainer: recommends avoiding the rtl8852/32au (RTL8832BU) chips | https://github.com/morrownr/USB-WiFi/issues/314 | ✅ Verified | 2026-09-03 |
-| morrownr/8812au-20210820 GitHub | Latest RTL8812AU driver status announcement (merged into mainline in kernel 6.13, mature from 6.14) | https://github.com/morrownr/8812au-20210820 | ✅ Verified | 2026-09-03 |
+| morrownr/8812au-20210820 GitHub | Latest RTL8812AU driver status announcement (in-kernel rtw88_8812au requires kernel ≥ 6.14) | https://github.com/morrownr/8812au-20210820 | ✅ Verified | 2026-09-03 |
 
 Related Articles: [Is ALFA Wireless Card Compatible with MSI EdgeXpert](/en/blog/alfa-msi-edgexpert-compatibility/) | [Is ALFA Wireless Card Compatible with ASUS Ascent GX10](/en/blog/alfa-asus-ascent-gx10-compatibility/) | [Is ALFA Wireless Card Compatible with ALTOS BrainSphere GB10 F1](/en/blog/alfa-altos-brainsphere-gb10-compatibility/) | [Is ALFA Wireless Card Compatible with GIGABYTE AI TOP ATOM](/en/blog/alfa-gigabyte-ai-top-atom-compatibility/) | [Is ALFA Wireless Card Compatible with NVIDIA Jetson Nano](/en/blog/alfa-nvidia-jetson-nano-compatibility/)
 
-Disclaimer: The compatibility determination in this article is based on hands-on tests performed in November 2026 on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia). The DGX Spark uses the same GB10 chip and NVIDIA kernel series as the GX10, so the same behavior is expected, but it has not been tested individually. The kernel 6.17 tested on the GX10 already includes drivers for all 9 ALFA network cards (the minimum version differs by card); community DKMS drivers are needed only when the kernel is below a card's minimum version (morrownr). The DGX Spark has built-in Wi-Fi 7, and an external ALFA network card is mainly used for penetration testing or special chipset requirements. The quality of the USB-C adapter directly affects the user experience, so choose a branded adapter labeled USB 3.2 Gen 2×2. Monitoring and injection must only be performed on networks you own or are authorized to test.
+Disclaimer: The compatibility determination in this article is based on hands-on tests performed in round 2 (2026-11-23–2026-12-02) on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia). The DGX Spark uses the same GB10 chip and NVIDIA kernel series as the GX10, so the same behavior is expected, but it has not been tested individually. The kernel 6.17 tested on the GX10 already includes drivers for all 9 ALFA network cards (the minimum version differs by card); community DKMS drivers are needed only when the kernel is below a card's minimum version (morrownr). The DGX Spark has built-in Wi-Fi 7, and an external ALFA network card is mainly used for penetration testing or special chipset requirements. The quality of the USB-C adapter directly affects the user experience, so choose a branded adapter labeled USB 3.2 Gen 2×2. Monitoring and injection must only be performed on networks you own or are authorized to test.

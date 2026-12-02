@@ -7,10 +7,10 @@ showBreadcrumbs: true
 showTableOfContents: true
 tags: ["Remote-ID", "ALFA-Network", "AWUS036ACH", "无人机侦测", "Counter-UAV", "ASTM-F3411", "EN-4709-002", "opendroneid", "unix_rid_capture", "DJI-OcuSync", "Raspberry-Pi"]
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "为什么 AWUS036ACH 是首选，而不是更新的 Wi-Fi 6/6E 网卡？"
-    answer: "Remote ID 撷取需要稳定的监听模式与原始封包注入，目前社群驱动最成熟的是 Realtek rtl88xxau 分支（RTL8812AU / RTL8814AU）。Wi-Fi 6/6E 方面，MediaTek MT7921AUN（AWUS036AXM／AXML）在 stock kernel 6.17 上注入测试未通过；Realtek RTL8832BU（AWUS036AX／AXER）在内核 6.17 以上以内置 rtw89_8852bu 可注入（GX10 实测 2.4 GHz：AX 96%、AXER 73%），但尚未与本套件验证。AWUS036ACH 是经社群与本套件双重验证的选择。"
+    answer: "Remote ID 撷取需要稳定的监听模式与原始封包注入，目前社群驱动最成熟的是 Realtek rtl88xxau 分支（RTL8812AU / RTL8814AU）。Wi-Fi 6/6E 方面，MediaTek MT7921AUN（AWUS036AXM／AXML）的监听与注入在 GX10 / kernel 6.17 上未验证；Realtek RTL8832BU（AWUS036AX／AXER）在内核 6.17 以上以内置 rtw89_8852bu 可注入（GX10 第二轮实测 AX／AXER 两频皆达 30/30＝100%），但尚未与本套件验证。AWUS036ACH 是经社群与本套件双重验证的选择。"
   - question: "nRF52840 是必要的吗？"
     answer: "若只需 Wi-Fi Remote ID（NAN / Beacon），不需要；AWUS036ACH 即可。若要同时撷取 Bluetooth 5 Long Range 广播，则需要 nRF52840（烧录 sniffer 韧体）。建议套件含此模块以达完整覆盖。"
   - question: "这套件能解码 DJI 无人机吗？"

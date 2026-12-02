@@ -3,7 +3,7 @@ title: "ALFA AWUS036ACM：在 Raspberry Pi 上啟用 IBSS Ad Hoc 與 802.11s Mes
 description: "ALFA AWUS036ACM（MT7612U）是目前唯一現行生產的 ALFA USB WiFi 無線網路卡，可在 Raspberry Pi 上完整支援 IBSS Ad Hoc 與 802.11s Mesh 網路——即插即用，無需安裝驅動程式。本文詳解設定步驟。"
 date: 2026-03-27
 author: "benny-lai"
-lastmod: 2026-07-02
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -744,7 +744,7 @@ USB WiFi 無線網路卡是否能在 Linux 上支援 IBSS 和 802.11s Mesh，完
 | 型號 | 晶片組 | 驅動程式 | IBSS | 802.11s Mesh | 備註 |
 |---|---|---|---|---|---|
 | **AWUS036ACM** | MT7612U | mt76x2u（核心內建 ≥ 4.19） | ✅ | ✅ | **唯一選擇** |
-| AWUS036ACH | RTL8812AU | rtw88（核心內建 ≥ 6.13） | ✅（僅限核心 ≥ 6.13） | ❌ | 新版核心內驅動程式；不支援 Mesh Point |
+| AWUS036ACH | RTL8812AU | rtw88（核心內建 ≥ 6.14） | ✅（僅限核心 ≥ 6.14） | ❌ | 新版核心內驅動程式；不支援 Mesh Point |
 | AWUS036ACS | RTL8811AU | rtl8812au-dkms（核心外） | ❌ | ❌ | 核心外驅動程式；不支援 IBSS/Mesh |
 | AWUS036AX | RTL8832BU | rtw88（核心內建） | ❌ | ❌ | 不支援 Raspberry Pi |
 | AWUS036AXER | RTL8832BU | rtw88（核心內建） | ❌ | ❌ | 不支援 Raspberry Pi |

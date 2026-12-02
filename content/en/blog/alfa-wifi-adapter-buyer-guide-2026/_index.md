@@ -3,12 +3,12 @@ title: "ALFA WiFi Adapter Buyer's Guide 2026: Which Model Is Right for You?"
 description: "Complete ALFA Network USB WiFi adapter buyer's guide for 2026. Compare AWUS036ACH, ACM, ACS, AX, AXER, AXM, AXML, EACS across driver support, monitor mode, OS compatibility, and price."
 date: 2026-03-24
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "What are the buying criteria for ALFA adapters?"
     answer: "Criteria include chipset driver maturity, OS compatibility, monitor mode support, and transmit power. RTL8812AU has the most mature and stable driver."
   - question: "Which ALFA adapters support Monitor Mode?"
-    answer: "ACH, ACM, ACS, AX and AXER support monitor mode and packet injection. AXM and AXML (MT7921AU) support monitor mode, AP and WPA3, but packet injection failed on stock kernel 6.17 (a mac80211 chanctx regression since kernel 6.16, not a chip limitation; community reports of working injection apply to kernels before 6.16 or patched drivers, and the firmware locks the rate to 1/6 Mbps). For injection use ACH, ACM, ACS, AX or EACS. EACS (RTL8821CU) uses the in-kernel rtw88_8821cu driver (kernel 6.2+); on the ASUS GX10 (kernel 6.17) monitor mode works on both bands and injection on 2.4 GHz and 5 GHz was 100% successful."
+    answer: "ACH, ACM, ACHM, ACS, AX, AXER, and EACS support monitor mode and packet injection on GX10 / kernel 6.17 (for authorized testing / owned networks only; 30/30 = 100% on 2.4 & 5 GHz on ACH, ACHM, ACS, AX, AXER, and EACS; 73% / 90% on ACM). AXM and AXML (MT7921AUN) support AP and WPA3 (including 6 GHz HE20; 6 GHz HE80 AP starts, client not connected — unverified), while monitor mode and packet injection remain unverified on GX10 / kernel 6.17."
   - question: "Do I need a WiFi 6E/6 adapter?"
     answer: "Only if your audit scope includes the 6 GHz band. AXML supports tri-band AX3000 and needs Linux kernel 5.18+ with firmware-misc-nonfree."
   - question: "What is the driver installation difference between RTL8812AU and MT7612U?"
@@ -51,7 +51,7 @@ Driver support is everything. Kali Linux and Ubuntu users on recent kernels have
 
 ### (b) Do you need monitor mode and packet injection?
 
-If your answer is yes — and for any penetration testing or wireless audit work it should be — you can keep the [AWUS036EACS](/en/products/alfa/awus036eacs/) on your shortlist. Its RTL8821CU chipset is driven by the in-kernel rtw88_8821cu driver (kernel 6.2+), and on the ASUS GX10 (kernel 6.17) monitor mode works on both bands, injection on 2.4 GHz and 5 GHz was 100% successful, and an end-to-end WPA handshake capture succeeded. Every model in this guide supports monitor mode and injection under Linux. Exception: AXM and AXML (MT7921AU) support monitor mode, but packet injection failed on kernel 6.16 and later (tested on 6.17); see the AXML note below.
+If your answer is yes — and for authorized testing / owned networks it should be — you can keep the [AWUS036EACS](/en/products/alfa/awus036eacs/) on your shortlist. Its RTL8821CU chipset is driven by the in-kernel `rtw88_8821cu` driver (kernel 6.2+), and on the ASUS GX10 (kernel 6.17) monitor mode works on both bands, injection on 2.4 GHz and 5 GHz was 30/30 (100%), and an end-to-end WPA handshake capture succeeded (round 1). Exception: on AXM and AXML (MT7921AUN), monitor mode and packet injection remain unverified on GX10 / kernel 6.17; see the AXML note below.
 
 ### (c) VM or bare metal?
 
@@ -77,8 +77,8 @@ The Wi-Fi 5 generation (ACH, ACM, ACS) is cheaper, has more stable drivers, and 
 | [AWUS036EACS](/en/products/alfa/awus036eacs/) | Wi-Fi 5 | RTL8821CU | AC1200 | ✅ | rtw88_8821cu (in-kernel ≥6.2) | ✅ | ⚠️ | Integrated 2dBi | General use, injection / pentesting, Bluetooth combo |
 | [AWUS036AX](/en/products/alfa/awus036ax/) | Wi-Fi 6 | RTL8832BU | AX1200 | ✅ (6.17+) | OOK (<6.17) | ✅ | ❌ | 2× RP-SMA | Windows WiFi 6 |
 | [AWUS036AXER](/en/products/alfa/awus036axer/) | Wi-Fi 6 | RTL8832BU | AX1800 | ✅ (6.17+) | OOK (<6.17) | ✅ | ❌ | Integrated nano | Compact travel adapter |
-| [AWUS036AXM](/en/products/alfa/awus036axm/) | Wi-Fi 6E | MT7921AUN | AX3000 | ✅ | mt7921u (≥5.18) | ✅ | ❌ | 2× RP-SMA | Wi-Fi 6E + dual antenna |
-| [AWUS036AXML](/en/products/alfa/awus036axml/) | Wi-Fi 6E | MT7921AUN | AX3000 | ✅ | mt7921u (≥5.18) | ✅ | ❌ | 2× RP-SMA | WiFi 6E + Linux + USB-C |
+| [AWUS036AXM](/en/products/alfa/awus036axm/) | Wi-Fi 6E | MT7921AUN | AX3000 | ⚠️ Unverified on GX10 / kernel 6.17 | mt7921u (≥5.18) | ✅ | ❌ | 2× RP-SMA | Wi-Fi 6E + dual antenna |
+| [AWUS036AXML](/en/products/alfa/awus036axml/) | Wi-Fi 6E | MT7921AUN | AX3000 | ⚠️ Unverified on GX10 / kernel 6.17 | mt7921u (≥5.18) | ✅ | ❌ | 2× RP-SMA | WiFi 6E + Linux + USB-C |
 
 </div>
 
@@ -135,7 +135,7 @@ The RTL8811AU driver shares the same `rtl8812au-dkms` package on Kali, so the in
 
 ### AWUS036EACS — Compact Dual-Band with Bluetooth, Injection-Capable on Linux 6.2+
 
-The [AWUS036EACS](/en/products/alfa/awus036eacs/) is powered by a Realtek RTL8821CU chipset. Since kernel 6.2 the RTL8821CU is supported by the in-kernel `rtw88_8821cu` driver. On the ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17) we measured monitor mode on both 2.4 GHz and 5 GHz, packet injection at 100% on both bands, an end-to-end WPA handshake capture (.22000), Bluetooth and Wi-Fi in use at the same time, and a working AP on 2.4 GHz and 5 GHz, with WPA3 tested on 2.4 GHz. It also includes Bluetooth 4.2 and works out of the box on Windows.
+The [AWUS036EACS](/en/products/alfa/awus036eacs/) is powered by a Realtek RTL8821CU chipset (USB 2.0). Since kernel 6.2 the RTL8821CU is supported by the in-kernel `rtw88_8821cu` driver. On the ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17) we measured monitor mode on both 2.4 GHz and 5 GHz, packet injection at 30/30 (100%) on both bands (for authorized testing / owned networks only), an end-to-end WPA handshake capture (.22000) (round 1), Bluetooth and Wi-Fi in use at the same time, and a working AP with WPA3 on 2.4 GHz and 5 GHz (5 GHz 80 MHz). It also includes Bluetooth 4.2 and works out of the box on Windows.
 
 {{< alert "triangle-exclamation" >}}
 **Kernel version matters.** On kernels older than 6.2 the in-kernel driver is not present and you need a community driver such as morrownr/8821cu. On kernel 6.2 or newer no driver installation is needed. Its integrated 2 dBi antenna limits range compared with the dual-antenna models, so pick ACH or ACM for long-range work.
@@ -149,7 +149,7 @@ It earns its place on this list for its Bluetooth 4.2 combo capability, Windows 
 
 Wi-Fi 6 (802.11ax) brought meaningful improvements in dense-environment performance, target-rich MU-MIMO scenarios, and BSS Coloring for network identification. The AWUS036AX and AWUS036AXER are ALFA's Wi-Fi 6 adapters, designed primarily for Windows connectivity.
 
-Both Wi-Fi 6 ALFA adapters use the Realtek RTL8832BU chipset. On Linux, the RTL8832BU is supported by the in-kernel `rtw89_8852bu` driver from kernel 6.17. In our tests on an ASUS GX10 (Ubuntu 24.04 / kernel 6.17), monitor mode works on both 2.4 and 5 GHz and packet injection works too (2.4 GHz: AX 96%, AXER 73%; 5 GHz usable). On kernels below 6.17 you need the out-of-kernel (OOK) community DKMS driver, and monitor mode may be limited with it. (Note: AXML has no working packet injection on kernel 6.16 and later; see the AXML note below.)
+Both Wi-Fi 6 ALFA adapters use the Realtek RTL8832BU chipset. On Linux, the RTL8832BU is supported by the in-kernel `rtw89_8852bu` driver from kernel 6.17. In our round-2 tests on an ASUS GX10 (Ubuntu 24.04 / kernel 6.17, USB 3 unverified — tested via USB 2.0 OTG cable), monitor mode works on both 2.4 and 5 GHz and packet injection measured 30/30 (100%) on both bands for both AX and AXER (for authorized testing / owned networks only). On kernels below 6.17 you need the out-of-kernel (OOK) community DKMS driver, and monitor mode may be limited with it. (Note: on AXM/AXML, monitor mode and packet injection remain unverified on GX10 / kernel 6.17; see the AXML note below.)
 
 ### AWUS036AX — Wi-Fi 6 Windows Adapter
 
@@ -160,10 +160,10 @@ The [AWUS036AX](/en/products/alfa/awus036ax/) is ALFA's Wi-Fi 6 adapter with two
 - Linux kernel ≥ 6.17: In-kernel RTL8832BU driver
 - Linux kernel < 6.17: Out-of-kernel driver required
 - Monitor mode: ✅ Works on kernel 6.17+ (may be limited with the community DKMS driver on older kernels)
-- Packet injection: ✅ Works on kernel 6.17+ (tested 2.4 GHz: AX 96%, AXER 73%)
+- Packet injection: ✅ Works on kernel 6.17+ (round 2: 30/30 = 100% on 2.4 & 5 GHz for AX & AXER; for authorized testing / owned networks only)
 
 {{< alert "triangle-exclamation" >}}
-**Linux penetration testing note:** The AWUS036AX uses the RTL8832BU chipset, which has working monitor mode and packet injection on Linux kernel 6.17 and later (in-kernel `rtw89_8852bu`; tested on Ubuntu 24.04 / kernel 6.17). Monitor mode may be limited only on older kernels that use the community DKMS driver, so check `uname -r` first. (Note: AXML has no working packet injection on kernel 6.16 and later; see the AXML note below.)
+**Linux security testing note (for authorized testing / owned networks only):** The AWUS036AX uses the RTL8832BU chipset, which has working monitor mode and 30/30 dual-band packet injection on Linux kernel 6.17 and later (in-kernel `rtw89_8852bu`; tested on Ubuntu 24.04 / kernel 6.17). Monitor mode may be limited only on older kernels that use the community DKMS driver, so check `uname -r` first. (Note: on AXM/AXML, monitor mode and packet injection remain unverified on GX10 / kernel 6.17; see the AXML note below.)
 {{< /alert >}}
 
 ### AWUS036AXER — Compact Travel Wi-Fi 6 Adapter
@@ -182,7 +182,7 @@ Both Wi-Fi 6E ALFA adapters require kernel ≥ 5.18 for 6 GHz support. The 6 GHz
 
 ### AWUS036AXM — Wi-Fi 6E Entry Point
 
-The [AWUS036AXM](/en/products/alfa/awus036axm/) uses the MT7921AUN chipset and supports Wi-Fi 6E tri-band per its specification (6 GHz was not tested on our bench; the AXML's 6 GHz was). It ships with two RP-SMA connectors for 2T2R dual-antenna operation.
+The [AWUS036AXM](/en/products/alfa/awus036axm/) uses the MT7921AUN chipset and verified 6 GHz HE20 WPA3 AP in round-2 testing (6 GHz HE80: AP starts, client not connected — unverified; WPA3 + HE proven only on 6 GHz HE20; USB 3 unverified, tested via USB 2.0 OTG cable). It ships with two RP-SMA connectors for 2T2R dual-antenna operation.
 
 For operators who primarily work 2.4 and 5 GHz environments but want 6 GHz capability for emerging network assessments without paying flagship prices, the AXM is the logical entry point.
 
@@ -206,7 +206,7 @@ The [AWUS036AXML](/en/products/alfa/awus036axml/) is ALFA's current flagship ada
 - The 6 GHz band in monitor mode requires your regulatory domain to permit passive scanning on 6 GHz channels
 
 {{< alert "triangle-exclamation" >}}
-**AWUS036AXML firmware note:** On kernels below 6.1, some users experience firmware crashes when switching the AXML between monitor mode and managed mode repeatedly. If your workflow requires frequent mode switching, run kernel ≥ 6.1 and install the latest `firmware-misc-nonfree` package. **Injection note:** Community reports of packet injection on AXM/AXML apply to kernels before 6.16. On stock kernel 6.16 and later (tested on 6.17, ASUS GX10, Ubuntu 24.04 ARM64), monitor mode, AP, WPA3 and VIF work, but the injection test fails (aireplay-ng --test: Found 0 APs / No Answer), so deauth and handshake capture are not possible. The cause is a mac80211 chanctx regression, not the chip itself; patched drivers can restore injection, but the firmware still locks the rate (1/6 Mbps, no HT/VHT injection). If you need injection, use ACH, ACM, ACS or AX.
+**AWUS036AXML note:** On kernels below 6.1, some users experience firmware crashes when switching the AXML between monitor mode and managed mode repeatedly; run kernel ≥ 6.1 and install the latest `firmware-misc-nonfree` package. **Round-2 GX10 status:** On ASUS GX10 (Ubuntu 24.04 ARM64 / kernel 6.17), AXML verified AP and WPA3 + HE on 2.4 GHz HE20, 5 GHz HE80, and 6 GHz HE20 (6 GHz HE80: AP starts, client not connected — unverified; USB-C 5000M measured). Monitor mode and packet injection on AXM and AXML remain **unverified on GX10 / kernel 6.17**. For authorized testing / owned networks requiring verified packet injection, use ACH, ACM, ACHM, ACS, AX, AXER, or EACS.
 {{< /alert >}}
 
 ---

@@ -18,10 +18,10 @@ showBreadcrumbs: true
 showTableOfContents: true
 categories:
   - Technical
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 ---
 
-> TL;DR: The ALFA AWUS036AXML features the MediaTek MT7921AUN chipset. On Kali Linux (kernel 5.18+), it works out-of-the-box with the **built-in `mt7921u` driver**, requiring no manual compilation. For stable active monitor mode, a kernel 6.12+ and a powered USB Hub are recommended. Packet injection has community reports on kernels before 6.16, but failed in our tests on stock kernel 6.17 (mac80211 chanctx regression, not a chip limitation); use the ACH, EACS, ACS or AX if you need injection. After plugging in, `lsusb` should show `0e8d:7961`, and you can switch to monitor mode using `airmon-ng` or `iw`.
+> TL;DR: The ALFA AWUS036AXML features the MediaTek MT7921AUN chipset. On Kali Linux (kernel 5.18+), it works out-of-the-box with the **built-in `mt7921u` driver**, requiring no manual compilation. For stable active monitor mode, a kernel 6.12+ and a powered USB Hub are recommended. On GX10 / kernel 6.17 (round 2), AP and WPA3 (2.4G HE20, 5G HE80, 6G HE20) are verified, while monitor mode and packet injection remain **unverified on GX10 / kernel 6.17**; use ACH, EACS, ACS, ACHM, AX, or AXER if you need verified injection (authorized testing / owned networks only). After plugging in, `lsusb` should show `0e8d:7961`, and you can switch to monitor mode using `airmon-ng` or `iw`.
 
 ## Why Are Wi-Fi 6E Adapters Gaining Attention in Penetration Testing?
 

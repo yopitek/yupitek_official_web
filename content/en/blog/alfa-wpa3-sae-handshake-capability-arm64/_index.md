@@ -2,7 +2,7 @@
 title: "Wireless Auditing in the WPA3-SAE Era: Handshake Capture Capability of 9 ALFA Cards, and the sae_pwe iPhone Compatibility Pitfall"
 slug: alfa-wpa3-sae-handshake-capability-arm64
 date: 2026-11-18
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 showBreadcrumbs: true
 showTableOfContents: true
 featureimage: "/images/blog/alfa-wpa3-sae-handshake-capability-arm64.webp"
@@ -20,9 +20,9 @@ tags:
 description: "A hands-on test of ALFA adapters' WPA3-SAE handshake capture capability on Ubuntu (extendable to Kali): injection rates and end-to-end .22000 capture results for 9 cards, the sae_pwe compatibility pitfall, and selection advice."
 faq:
   - question: "Can the AWUS036AXM capture a WPA handshake on Ubuntu?"
-    answer: "Not on this platform. In testing, the AWUS036AXM and AWUS036AXML (MT7921 chips) fail injection and cannot send a deauth, so the whole 4-way handshake capture chain breaks with it — unsuitable for uses needing handshake capture."
+    answer: "Unverified on GX10 / kernel 6.17. In our round-2 testing on ASUS GX10 (Ubuntu 24.04 ARM64 / kernel 6.17), monitor mode, packet injection, and handshake capture for AWUS036AXM and AWUS036AXML (MT7921AUN) remain unverified on this platform. For authorized testing / owned networks requiring verified injection or handshake capture, choose one of the 7 verified models (ACM, ACHM, ACH, ACS, EACS, AX, AXER)."
   - question: "Which ALFA adapter captures a WPA handshake most reliably?"
-    answer: "In testing the AWUS036EACS was the most solid: 100% injection on both bands, 79 ACKs after deauth, and a successfully exported hashcat-ready .22000 file — the most complete end-to-end validation in the batch."
+    answer: "In round-1 end-to-end testing (for authorized testing / owned networks only), AWUS036EACS was the most solid (79 ACKs after deauth and exported .22000), and in round-2 testing six adapters (ACH, EACS, ACS, ACHM, AX, AXER) all achieved 30/30 (100%) packet injection on both 2.4 GHz and 5 GHz."
   - question: "Why can't an old iPhone connect to a WPA3-SAE hotspot?"
     answer: "The key is hostapd's sae_pwe parameter: set to 2 (forced H2E), the iPhone 7 Plus fails to connect; switching back to sae_pwe=0 (Hunting-and-Pecking) lets it complete the 4-way handshake and connect normally."
   - question: "Can you still capture a 4-way handshake in a WPA3 environment?"
@@ -38,11 +38,11 @@ draft: false
 
 ## Summary (TL;DR)
 
-On the ASUS GX10 (ARM64 / Ubuntu 24.04 / kernel 6.17), 7 of the 9 ALFA cards tested (ACM, ACHM, ACH, ACS, EACS, AX, AXER) completed end-to-end WPA handshake capture to `.22000`; the AWUS036EACS reached 100% injection on both bands with 79 ACKs, while the MT7921-based AXM / AXML fail injection on this platform.
+On the ASUS GX10 (ARM64 / Ubuntu 24.04 / kernel 6.17), 7 of the 9 ALFA cards (ACM, ACHM, ACH, ACS, EACS, AX, AXER) completed end-to-end WPA handshake capture to `.22000` (round 1) and verified packet injection in round 2 (six cards at 30/30 = 100% on both 2.4 & 5 GHz, ACM at 73% / 90%, for authorized testing / owned networks only); monitor mode, packet injection, and handshake capture on MT7921AUN-based AXM / AXML remain unverified on GX10 / kernel 6.17.
 
 - Once WPA3-SAE is widespread, the audit focus shifts from "can it monitor" to "end-to-end handshake capture capability" and "`sae_pwe` endpoint compatibility."
-- **End-to-end `.22000` proven on 7 of 9 cards**: ACM, ACHM, ACH, ACS, EACS, AX, AXER; of these, EACS is the most solid (100% dual-band injection, 79 ACKs).
-- **AXM / AXML (MT7921) fail injection on this platform**, cannot deauth, and cannot capture a handshake — be sure to avoid them for audit use.
+- **End-to-end `.22000` (round 1) proven on 7 of 9 cards** (for authorized testing / owned networks only): ACM, ACHM, ACH, ACS, EACS, AX, AXER; in round 2, six cards (ACH, EACS, ACS, ACHM, AX, AXER) all reached 30/30 (100%) dual-band injection.
+- **AXM / AXML (MT7921AUN)**: monitor mode, packet injection, and handshake capture are **unverified on GX10 / kernel 6.17** — choose one of the 7 verified cards for authorized audit use.
 - `sae_pwe` pitfall: older iPhones need `sae_pwe=0` to connect; before 5G injection, `iw reg set US` to unlock TX.
 - Pure WPA3 enforces PMF (`ieee80211w=2`); if capture still succeeds in the field, it's usually because the target runs a WPA2/WPA3 transition mode.
 
@@ -74,22 +74,22 @@ Taking this batch's most solid card, the EACS, as an example, one successful end
 
 | # | Model | Chip / generation | Injection 2.4G | Injection 5G | WPA handshake capture capability |
 |---|---|---|---|---|---|
-| 1 | AWUS036ACM | MT7612U / Wi-Fi 5 · 2T2R | usable 63–83% | usable 76% | **End-to-end `.22000` proven** (lower injection rate) |
-| 2 | AWUS036ACHM | MT7610U / Wi-Fi 5 · 1T1R | usable 96–100% | broadcast only | **End-to-end `.22000` proven (on 5 GHz ch36)** |
-| 3 | **AWUS036ACH** | RTL8812AU / Wi-Fi 5 · 2T2R | **100%** | **100%** | **End-to-end `.22000` proven (re-tested 2026-11-19)** |
-| 4 | **AWUS036ACS** | RTL8811AU / Wi-Fi 5 · 1x1 | **100%** | 96% | **End-to-end `.22000` proven** |
-| 5 | **AWUS036EACS** | RTL8821CU / Wi-Fi 5 · 1x1 | **100%** | **100%** | **End-to-end `.22000` proven (79 ACKs)** |
-| 6 | **AWUS036AX** | RTL8832BU / Wi-Fi 6 · 2x2 | 96% | usable | **End-to-end `.22000` proven** |
-| 7 | **AWUS036AXER** | RTL8832BU / Wi-Fi 6 · 2x2 | 73% | usable | **End-to-end `.22000` proven** |
-| 8 | AWUS036AXM | MT7921AUN / Wi-Fi 6 · 2x2 | fail | fail | Unsupported: injection fails, cannot capture |
-| 9 | AWUS036AXML | MT7921AUN / Wi-Fi 6 · 2x2 | fail | fail | Unsupported: injection fails, cannot capture |
+| 1 | AWUS036ACM | MT7612U / Wi-Fi 5 · 2T2R | 73% | 90% | **End-to-end `.22000` proven (round 1)** |
+| 2 | AWUS036ACHM | MT7610U / Wi-Fi 5 · 1T1R | **30/30 (100%)** | **30/30 (100%)** | **End-to-end `.22000` proven (on 5 GHz ch36, round 1)** |
+| 3 | **AWUS036ACH** | RTL8812AU / Wi-Fi 5 · 2T2R | **30/30 (100%)** | **30/30 (100%)** | **End-to-end `.22000` proven (round 1)** |
+| 4 | **AWUS036ACS** | RTL8811AU / Wi-Fi 5 · 1x1 | **30/30 (100%)** | **30/30 (100%)** | **End-to-end `.22000` proven (round 1)** |
+| 5 | **AWUS036EACS** | RTL8821CU / Wi-Fi 5 · 1x1 | **30/30 (100%)** | **30/30 (100%)** | **End-to-end `.22000` proven (79 ACKs, round 1)** |
+| 6 | **AWUS036AX** | RTL8832BU / Wi-Fi 6 · 2x2 | **30/30 (100%)** | **30/30 (100%)** | **End-to-end `.22000` proven (round 1)** |
+| 7 | **AWUS036AXER** | RTL8832BU / Wi-Fi 6 · 2x2 | **30/30 (100%)** | **30/30 (100%)** | **End-to-end `.22000` proven (round 1)** |
+| 8 | AWUS036AXM | MT7921AUN / Wi-Fi 6E · 2x2 | Unverified on GX10 / kernel 6.17 | Unverified on GX10 / kernel 6.17 | ⚠️ Unverified on GX10 / kernel 6.17 |
+| 9 | AWUS036AXML | MT7921AUN / Wi-Fi 6E · 2x2 | Unverified on GX10 / kernel 6.17 | Unverified on GX10 / kernel 6.17 | ⚠️ Unverified on GX10 / kernel 6.17 |
 
 **Two tiers, at a glance:**
 
-- **End-to-end proven (capture → `.22000` on file, 7 of 9 cards)**: AWUS036ACM, AWUS036ACHM, AWUS036ACH, AWUS036ACS, AWUS036EACS, AWUS036AX, and AWUS036AXER. Among them EACS injects at 100% on both bands and received 79 ACKs after deauth, making it the most solid handshake performer in the batch; AWUS036ACH (RTL8812AU dual-antenna high gain) injects at 100% on both bands and, on 2026-11-19, was re-tested to export a `.22000` with 47 hashlines, placing it alongside EACS as a top pick for penetration testing. **Seven models completed end-to-end handshake capture: ACM, ACHM, ACH, ACS, EACS, AX, AXER.** The ACM injects at a lower rate (2.4G 63–83% / 5G 76%) and the ACHM completed it on 5 GHz (ch36), but both produced a `.22000`.
-- **Cannot capture (2 cards)**: AWUS036AXM and AWUS036AXML (MT7921 fails injection on this platform, cannot deauth, and naturally cannot capture a handshake).
+- **End-to-end proven (round 1, capture → `.22000` on file, 7 of 9 cards, for authorized testing / owned networks only)**: AWUS036ACM, AWUS036ACHM, AWUS036ACH, AWUS036ACS, AWUS036EACS, AWUS036AX, and AWUS036AXER. In round 2, six of these (ACH, EACS, ACS, ACHM, AX, AXER) all achieved **30/30 (100%)** injection on both 2.4 & 5 GHz, and ACM achieved **73% (2.4 GHz) / 90% (5 GHz)**. EACS received 79 ACKs (round 1) and ACH exported a `.22000` with 47 hashlines (round 1).
+- **Unverified on GX10 / kernel 6.17 (2 cards)**: monitor mode, packet injection, and handshake capture for AWUS036AXM and AWUS036AXML (MT7921AUN) remain unverified on GX10 / kernel 6.17.
 
-The ones that deserve a specific callout are the **AXM / AXML**: both are Wi-Fi 6 with normal monitor and AP, but injection simply doesn't work on this platform — the main cause is the mac80211 chanctx regression in stock kernel 6.16+ (not inherent to the chip); the community's same-model units can work with a git / patched driver but the firmware then locks the rate (see morrownr/USB-WiFi #387, morrownr/mt76 #18). Pure Internet use and running a hotspot are fine, but **for any audit use that needs injection or handshake capture, avoid them entirely on this platform**.
+A note on **AXM / AXML**: both verified 2.4 / 5 / 6 GHz HE20 WPA3 AP in round 2 (6 GHz HE80: AP starts, client not connected — unverified; AXM WPA3 + HE proven only on 6 GHz HE20, AXML measured on 2.4G HE20 / 5G HE80 / 6G HE20), while monitor mode, packet injection, and handshake capture remain **unverified on GX10 / kernel 6.17**. For authorized audits requiring verified injection or handshake capture, choose one of the 7 verified cards.
 
 ## 4. The WPA3-SAE Compatibility Pitfall: Set a Parameter Wrong and Your Own iPhone Won't Connect
 
@@ -103,7 +103,7 @@ The point of this pitfall: when you want to "reproduce" in the field a WPA3 envi
 
 ### 4-2. Before 5G Injection, `iw reg set US` to Unlock TX
 
-The second pitfall concerns the regulatory domain. The default `reg=TW` locks TX on some UNII bands, causing 5 GHz injection / deauth to "not get sent." Before doing 5G injection, this batch always `iw reg set US` to unlock TX first, then `iw reg set TW` to restore immediately after. The ACS's 5G injection went from fail to 96% after unlocking, while EACS and ACH went straight to 100%. Forget to unlock reg and you'll misjudge a card with normal injection capability as "5G unusable."
+The second pitfall concerns the regulatory domain. The default `reg=TW` locks TX on some UNII bands, causing 5 GHz injection / deauth to "not get sent." Before doing 5G injection, this batch always `iw reg set US` to unlock TX first, then `iw reg set TW` to restore immediately after. After unlocking the regulatory domain in round 2, ACS, EACS, ACH, ACHM, AX, and AXER all reached 30/30 (100%) on 5 GHz. Forget to unlock reg and you'll misjudge a card with normal injection capability as "5G unusable."
 
 ### 4-3. A Side Note: PMF Is Mandatory in WPA3
 
@@ -115,7 +115,7 @@ Beyond hardware capability, the platform toolchain affects audit efficiency just
 
 - **Always convert with `hcxpcapngtool --all`.** The default parameters are stricter and often return "not enough M1" and won't produce a file; adding `--all` lets a complete M1–M4 export a `.22000` reliably.
 - **When the office has multiple same-named APs, don't lock `--bssid`.** The Yopitek office has multiple same-named YUPITEK APs on the same channel, and the iPhone connects to whichever has the strongest signal. If you lock a single BSSID with `--bssid` during capture, you may filter out the very AP the iPhone is actually on and come up empty. The tested conclusion is to **not lock the BSSID and capture the whole channel directly**, then pick the complete handshake out of the on-file capture.
-- **`hcxdumptool` 8.x `failed to arm` on this platform, except the EACS on 2.4 GHz (5 GHz fails).** rtw88 / rtw89 / mt7921u none provide active-monitor, which hcxdumptool 8.x requires; the fix is to switch to the traditional aircrack-ng flow of `airodump-ng` + `aireplay-ng`.
+- **`hcxdumptool` 8.x (round 1):** failed to arm on tested Realtek/mt76 cards except EACS on 2.4 GHz (5 GHz failed), while AXM / AXML remain unverified on GX10 / kernel 6.17; switch to the traditional `airodump-ng` + `aireplay-ng` flow for authorized testing.
 - **If you can't scan anything after repeated mode switches, unplug/replug the card first.** rtw88 / rtw89 can hit an RX stall (scanning 0 packets) after repeatedly switching monitor / AP; USB re-enumeration recovers it, and the interface name is derived from the MAC and unchanged after a replug. Before capturing a handshake, the first thing to do is reseat the card once.
 - **BT+WiFi combo devices (EACS / AXML) have a re-plug race.** Bluetooth-bearing combo cards, when re-plugged or placed in certain USB ports, can hang during WiFi probe and fail to create the `wlx` interface; the fix is to re-plug into a different USB port — `modprobe` or manual bind is mostly ineffective.
 - **ARM64 tool-install quirks.** aircrack-ng often lacks a prebuilt package on aarch64 and must be built from source; wifite uses the git version (the apt version has a dependency conflict with the self-built aircrack-ng).
@@ -127,18 +127,18 @@ Looking at capability, compatibility and the platform toolchain together, for "W
 
 | Need scenario | Recommended model | Reason |
 |---|---|---|
-| Overall top pick (injection + end-to-end handshake) | **AWUS036EACS** | 100% dual-band injection, 79 ACKs on deauth, end-to-end `.22000` proven; the only caveat is it's a BT+WiFi combo device that occasionally needs a different USB port on re-plug |
-| High gain / long range + strong injection | **AWUS036ACH** | RTL8812AU dual antenna, 100% dual-band injection, strong reception |
-| Lightweight and portable | **AWUS036ACS** | Single stream, end-to-end `.22000` proven, 96% 5G injection |
-| Wi-Fi 6 needs | **AWUS036AX / AWUS036AXER** | 2x2 VHT80, end-to-end `.22000` proven; the AXER's embedded Nano antenna design plus chip tuning gives the widest scan coverage |
-| **Be sure to avoid** | AWUS036AXM / AWUS036AXML | MT7921 fails injection on this platform and cannot capture a handshake |
+| Overall top pick (injection + end-to-end handshake) | **AWUS036EACS** | 30/30 (100%) dual-band injection, 79 ACKs on deauth & end-to-end `.22000` (round 1); BT+WiFi combo device that occasionally needs a different USB port on re-plug |
+| High gain / long range + strong injection | **AWUS036ACH** | RTL8812AU dual antenna, 30/30 (100%) dual-band injection, USB-C direct 5000M measured, end-to-end `.22000` (round 1) |
+| Lightweight and portable | **AWUS036ACS** | Single stream, USB 2.0, 30/30 (100%) dual-band injection, end-to-end `.22000` (round 1) |
+| Wi-Fi 6 needs | **AWUS036AX / AWUS036AXER** | 2x2 80 MHz, 30/30 (100%) dual-band injection, end-to-end `.22000` (round 1) |
+| **Unverified for injection** | AWUS036AXM / AWUS036AXML | MT7921AUN monitor mode, packet injection, and handshake capture are **unverified on GX10 / kernel 6.17** |
 
-In one line: **for WPA3-related audits, favor the EACS, then the ACH / ACS; for Wi-Fi 6 pick the AX / AXER; be sure to avoid the AXM / AXML.** Of the seven cards that completed end-to-end handshake capture, all the Realtek ones (rtw88 / rtw89) can inject, and the MediaTek ACM and ACHM (mt76) also made it through; the MT7921 AXM / AXML cannot. When choosing, going by chipset is more reliable than going by model name.
+In one line: **for authorized WPA3-related audits (owned networks only), favor ACH / EACS / ACS / ACHM, or AX / AXER for Wi-Fi 6; monitor mode and injection on AXM / AXML remain unverified on GX10 / kernel 6.17.**
 
 ## Frequently Asked Questions (FAQ)
 
 **Q: Can the AWUS036AXM capture a WPA handshake on Ubuntu?**
-A: Not on this platform. In testing, the AWUS036AXM and AWUS036AXML (MT7921 chips) fail injection and cannot send a deauth, so the whole 4-way handshake capture chain breaks with it — unsuitable for uses needing handshake capture.
+A: Unverified on GX10 / kernel 6.17. In our round-2 testing, monitor mode, packet injection, and handshake capture for AWUS036AXM and AWUS036AXML (MT7921AUN) remain unverified on this platform. For authorized testing / owned networks, pick one of the 7 verified models.
 
 **Q: Which ALFA adapter captures a WPA handshake most reliably?**
 A: In testing the AWUS036EACS was the most solid: 100% injection on both bands, 79 ACKs after deauth, and a successfully exported hashcat-ready `.22000` file — the most complete end-to-end validation in the batch.
@@ -159,4 +159,4 @@ A: Not necessarily. The default regulatory domain restricts transmit power on so
 
 ---
 
-*All tests in this article were performed on Yopitek's own office Wi-Fi (SSID YUPITEK), against our own iPhone 7 Plus — a distributor's legitimate capability validation of ALFA Wi-Fi adapters. Data cited from the 2026-11-16 to 11-18 hands-on test reports. It targets no third-party network and provides no attack procedures. Testing unit: Yopitek (ALFA Network Taiwan distributor) — https://www.yupitek.com*
+*All tests in this article were performed on Yopitek's own office Wi-Fi (SSID YUPITEK), against our own iPhone 7 Plus — a distributor's legitimate capability validation of ALFA Wi-Fi adapters. Injection and AP/WPA3 data cited from round 2 (2026-11-23–2026-12-02); end-to-end `.22000` handshake results marked `(round 1)` are retained from round 1. It targets no third-party network and provides no attack procedures. Testing unit: Yopitek (ALFA Network Taiwan distributor) — https://www.yupitek.com*

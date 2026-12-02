@@ -3,7 +3,7 @@ title: "ALFA 网卡 Soft AP 完整指南 2026：Kali Linux、Ubuntu、Debian、R
 description: "深度调查 ALFA Network USB 无线网卡在 Kali Linux、Ubuntu、Debian、Raspberry Pi 4 与 Pi 5 上使用 Soft AP（WiFi Hotspot / hostapd）的完整兼容性。涵盖 AWUS036ACM、AWUS036ACH、AWUS036AXML 详细设置、社区反馈、常见疑难排解与产品选购建议。"
 date: 2026-05-21
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -96,7 +96,7 @@ iw list | grep -A 10 "Supported interface modes"
 | 型号 | 芯片组 | 驱动类型 | WiFi 标准 | Soft AP 评级 |
 |------|--------|----------|-----------|-------------|
 | **AWUS036ACM** | MediaTek MT7612U | In-kernel（kernel 4.19+） | WiFi 5 AC1200 双频 | ✅ 完整支持 |
-| AWUS036ACH | Realtek RTL8812AU | Out-of-kernel（kernel 6.13+ 纳入 in-kernel） | WiFi 5 AC1200 双频 | ⚠️ 有条件支持 |
+| AWUS036ACH | Realtek RTL8812AU | Out-of-kernel（kernel 6.14+ 纳入 in-kernel） | WiFi 5 AC1200 双频 | ⚠️ 有条件支持（kernel 6.17 内置 rtw88 实测通过 2.4/5 GHz WPA3） |
 | AWUS036AXML | MediaTek MT7921AUN | In-kernel（kernel 5.18+，AP 模式 5.19+） | WiFi 6E AX3000 三频 | ⚠️ 部分支持 |
 | AWUS036AXM | MediaTek MT7921AUN | In-kernel（同上） | WiFi 6E AX3000 三频 | ⚠️ 部分支持 |
 | AWUS036AX | Realtek RTL8832BU | 内置 rtw89_8852bu（kernel 6.17+）；较旧 kernel 需社区 DKMS 驱动 | WiFi 6 AX1800 双频 | ✅ 可用（kernel 6.17+） |
@@ -177,7 +177,7 @@ RTL8812AU 是 ALFA 最具知名度的渗透测试芯片，长期以来是 Kali L
 
 1. **WPA3 不支持**：RTL8812AU 驱动虽然在接口上显示支持 WPA3，但多名用户确认实际上无法运作，**只能使用 WPA2-PSK**
 2. **VIF 虚拟接口不支持**：无法同时在同一张卡上跑 AP + Monitor 模式。需要 AP 兼监控时，必须使用两张不同的网卡分工
-3. **Kali Linux 2025.x 驱动问题**：最新版 Kali 的 aircrack-ng/rtl8812au 驱动有兼容性问题，需回退至特定的旧版 commit（`63cf0b4`）才能正常运作。Kernel 6.13+ 的 in-kernel rtw88 驱动有望改善此问题
+3. **Kali Linux 2025.x 驱动问题**：最新版 Kali 的 aircrack-ng/rtl8812au 驱动有兼容性问题，需回退至特定的旧版 commit（`63cf0b4`）才能正常运作。Kernel 6.14+ 内置 `rtw88_8812au` 驱动于 GX10 第二轮已实测通过 2.4 GHz HT20 与 5 GHz 80 MHz AP 及 WPA3-SAE
 4. **高耗电**：最大约 800mA，在 Raspberry Pi 上若同时连接多个 USB 设备，可能导致系统不稳定，建议使用有源 USB Hub
 
 ### hostapd 设置示例（RTL8812AU）
@@ -224,7 +224,7 @@ sudo modprobe 88XXau
 
 ### Soft AP 支持状态：⚠️ 部分支持，有已知固件/驱动问题
 
-AWUS036AXML 与 AWUS036AXM 是 ALFA 的 WiFi 6E 三频旗舰，依规格能覆盖 2.4 GHz、5 GHz 和全新的 6 GHz 频段（AXML 的 6 GHz 本机实测可用，AXM 的 6 GHz 未实测）。它的 in-kernel 驱动 `mt7921u` 从 kernel 5.18 起就已内建，AP 模式支持则在 kernel 5.19 正式加入。然而，MT7921AUN 芯片同时集成了 Bluetooth 5.2，这成为了 2024–2025 年社区最头疼的问题根源。
+AWUS036AXML 与 AWUS036AXM 是 ALFA 的 WiFi 6E 三频旗舰，能覆盖 2.4 GHz、5 GHz 与 6 GHz 频段（第二轮 GX10 实测 AXML 与 AXM 皆通过 6 GHz HE20 WPA3 AP；6 GHz HE80：AP 可启动，客户端未连上／未验证）。它的 in-kernel 驱动 `mt7921u` 从 kernel 5.18 起就已内建，AP 模式支持则在 kernel 5.19 正式加入。然而，MT7921AUN 芯片同时集成了 Bluetooth 5.2，这成为了 2024–2025 年社区最头疼的问题根源。
 
 ### AP 模式支持的 kernel 版本里程碑
 
@@ -294,8 +294,8 @@ sudo reboot
 
 1. **AP 模式**：2.4 GHz（802.11n）与 5 GHz（VHT 80 MHz）均可用
 2. **VIF（STA + AP）**：可用——同一信道上同时保持客户端连接与 AP 接口
-3. **WPA3-SAE AP**：2.4 GHz 可用（iPhone 15 Pro 连入，MFP 启用；5 GHz 未实测）
-4. **Monitor／注入**：2.4 与 5 GHz 的 monitor 接收强；2.4 GHz 注入 AX 96%、AXER 73%，5 GHz 可用；端到端 WPA handshake 抓取成功
+3. **WPA3-SAE AP**：第二轮实测通过 **2.4 GHz 与 5 GHz（80 MHz）** WPA3-SAE AP
+4. **Monitor／注入**（仅限授权测试／自有网络）：2.4 与 5 GHz 的 monitor 接收强；第二轮注入 AX 与 AXER 两频皆达 **30/30（100%）**；端到端 WPA `.22000` 抓取成功（第一轮）
 5. **不支持**：IBSS、Mesh、Active monitor
 
 **注意事项：**
@@ -306,7 +306,7 @@ sudo reboot
 
 > Yopitek 实测结果（ASUS GX10、kernel 6.17）：AWUS036AX / AWUS036AXER 在内置驱动下 monitor 接收强、封包注入可用，也可用于渗透测试。monitor 受限仅限于旧 kernel 搭配社区 DKMS 驱动的情况。
 >
-> 补充：在 stock kernel 6.16 以上（实测 6.17）上，AWUS036AXML 的 monitor、AP、WPA3、VIF 均可用，但封包注入测试未通过（aireplay-ng --test 显示 Found 0 APs / No Answer），原因是 mac80211 chanctx 回归，并非芯片先天限制。需要封包注入请改用 AWUS036ACH、EACS、ACS 或 AX。
+> 补充：在 GX10 / kernel 6.17 第二轮实测中，AWUS036AXML 的 AP 与 WPA3（2.4G HE20、5G HE80、6G HE20）已通过，但监听模式与数据包注入在 **GX10 / kernel 6.17 上未验证**。需要已验证数据包注入（仅限授权测试／自有网络）请改用 AWUS036ACH、EACS、ACS、ACHM、AX 或 AXER（两频皆 30/30＝100%）。
 
 ---
 
@@ -326,7 +326,7 @@ sudo reboot
 
 | 平台 | Soft AP | 备注 |
 |------|---------|------|
-| Kali Linux 2022.x – 2025.x | ⚠️ | 需安装外部驱动；2025.x 需用旧版 commit `63cf0b4`。Kernel 6.13+ 后 in-kernel rtw88 有望改善 |
+| Kali Linux 2022.x – 2025.x | ⚠️ | 需安装外部驱动；2025.x 需用旧版 commit `63cf0b4`。Kernel 6.14+ 内置 `rtw88_8812au` 已改善 AP／WPA3 |
 | Ubuntu 22.04 / 24.04 | ⚠️ | 需手动安装 rtw88 或 aircrack-ng 社区驱动 |
 | Debian 11 / 12 | ⚠️ | 同上 |
 | Raspberry Pi 4 | ⚠️ | 可运作，但高耗电（800mA），建议有源 USB Hub |
@@ -632,7 +632,7 @@ DFS（Dynamic Frequency Selection）频道（ch100–ch140）需要 kernel 层�
 | 🥇 **首选** | **AWUS036ACM** | 所有人，尤其第一次创建 Soft AP | 全平台稳定，零烦恼 |
 | 🥈 有条件可用 | AWUS036ACH | 已拥有此型号的用户 | 需装驱动，无 WPA3 |
 | 🥉 进阶选择 | AWUS036AXML | 需要 WiFi 6E 且愿意花时间调校 | 6GHz 优势，需手动排除问题 |
-| ✅ kernel 6.17+ 可用 | AWUS036AX / AXER | Wi-Fi 6 AP，同时可用于 monitor 与注入 | 内置驱动；2.4 / 5 GHz AP、VIF 已实测，WPA3 于 2.4 GHz 实测 |
+| ✅ kernel 6.17+ 可用 | AWUS036AX / AXER | Wi-Fi 6 AP，同时可用于 monitor 与注入 | 内置驱动；第二轮实测通过 2.4 & 5 GHz（80 MHz）AP 与 WPA3，VIF 已实测（第一轮） |
 
 ### 🎯 简明决策指南
 

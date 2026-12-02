@@ -9,7 +9,7 @@ tags: ["封包注入", "aireplay-ng", "Kali-Linux", "WiFi網路卡", "RTL8812AU"
 featureimage: "/images/blog/packet-injection-guide.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "什麼是 WiFi 封包注入？"
     answer: "封包注入是網路卡將任意 802.11 訊框直接傳送至無線媒介的能力，讓 aireplay-ng 等工具能建構並發送管理訊框、控制訊框與資料訊框。"
@@ -18,7 +18,7 @@ faq:
   - question: "如何測試網路卡是否支援封包注入？"
     answer: "先啟用監聽模式，再執行 aireplay-ng --test wlan0mon。若輸出 Injection is working! 即確認支援，成功率 80% 以上為可靠。"
   - question: "哪些 ALFA 網路卡支援封包注入？"
-    answer: "AWUS036ACH（RTL8812AU）與 AWUS036ACM（MT7612U）搭配正確驅動即可在 Kali Linux 上完整支援。AWUS036AXML（MT7921AUN）在 kernel 6.16 以前有社群回報可注入，但本站在 stock kernel 6.17 實測注入測試未通過（monitor、AP、WPA3 仍可用）；需要注入請改用 ACH、EACS、ACS 或 AX。"
+    answer: "AWUS036ACH（RTL8812AU）與 AWUS036ACM（MT7612U）皆支援封包注入（GX10 / kernel 6.17 第二輪實測中，ACH、EACS、ACS、ACHM、AX、AXER 兩頻皆達 30/30＝100%，ACM 為 73%／90%，僅限授權測試／自有網路）。AWUS036AXML（MT7921AUN）的 AP 與 WPA3（2.4/5/6 GHz HE20）已驗證，而監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證。"
   - question: "封包注入測試成功率低於 50% 該如何改善？"
     answer: "靠近目標 AP、將監聽介面鎖定至相同頻道、確認 TX Power 設定，並檢查驅動程式是否為 aircrack-ng 版本而非發行版內建版本。"
 ---
@@ -71,7 +71,7 @@ faq:
 
 ### Mediatek MT7921AUN（Wi-Fi 6E）
 
-本清單中最新的晶片組，搭載於 AWUS036AXML。支援 2.4/5/6 GHz 三頻及 802.11ax。`mt7921u` 驅動程式需要 kernel 5.18 或更新版本。監聽模式、AP 模式與 WPA3 皆可用。在 kernel 6.16 以前的社群回報中封包注入可運作，但本站在 stock kernel 6.17 實測 `aireplay-ng --test` 未通過（Found 0 APs / No Answer），因此無法 deauth 或擷取 handshake。原因是 kernel 6.16 以後 mac80211 chanctx 回歸，並非晶片先天限制；社群 patched 驅動可讓注入運作，但韌體仍鎖定速率（1/6 Mbps，無法注入 HT/VHT）。需要注入請改用 ACH、EACS、ACS 或 AX。
+本清單中最新的晶片組，搭載於 AWUS036AXML。支援 2.4/5/6 GHz 三頻及 802.11ax。`mt7921u` 驅動程式需要 kernel 5.18 或更新版本。第二輪於 GX10 / kernel 6.17 實測通過 2.4G HE20、5G HE80 與 6G HE20 WPA3 AP（6G HE80：AP 可啟動，用戶端未連上／未驗證），而監聽模式與封包注入在 **GX10 / kernel 6.17 上未驗證**。需要已驗證封包注入（僅限授權測試／自有網路）請改用 AWUS036ACH、EACS、ACS、ACHM、AX 或 AXER（第二輪兩頻皆 30/30＝100%）。
 
 ---
 
@@ -150,7 +150,7 @@ sudo aireplay-ng --test wlan0mon
 | 型號 | 晶片組 | 頻段 | 封包注入支援 |
 |---|---|---|---|
 | AWUS036ACH | RTL8812AU | 2.4 / 5 GHz | ✅ 完整支援 |
-| AWUS036AXML | MT7921AUN | 2.4 / 5 / 6 GHz | ⚠️ kernel 6.16 以前有社群回報；6.17 實測失敗 |
+| AWUS036AXML | MT7921AUN | 2.4 / 5 / 6 GHz | ⚠️ GX10 / kernel 6.17 上未驗證 |
 | AWUS036ACM | MT7612U | 2.4 / 5 GHz | ✅ 完整支援 |
 
 ---

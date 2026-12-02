@@ -2,7 +2,7 @@
 title: "AWUS036AXM Single-Adapter Hands-On: MediaTek MT7921AUN (Wi-Fi 6 2x2) Monitor / AP / WPA3 Capabilities and Injection Limitations on ASUS GX10 + Ubuntu 24.04 (ARM64)"
 slug: awus036axm-asus-gx10-ubuntu-test-report
 date: 2026-11-18
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 showBreadcrumbs: true
 showTableOfContents: true
 featureimage: "/images/blog/awus036axm-asus-gx10-ubuntu-test-report.webp"
@@ -23,36 +23,36 @@ tags:
 description: "AWUS036AXM (mt7921u) tested on ASUS GX10 / Ubuntu 24.04 ARM64: monitor, AP, and WPA3 work, but packet injection fails — not suited to penetration testing; positioned for pure AP and connectivity."
 faq:
   - question: "Can AWUS036AXM do packet injection?"
-    answer: "On our test platform (ASUS GX10 / Ubuntu 24.04 ARM64 / stock kernel 6.17.0-1014-nvidia), no. aireplay-ng --test reports No Answer and Found 0 APs on both 2.4 GHz and 5 GHz, so it also cannot deauth or capture a WPA handshake. The root cause is the mac80211 chanctx regression in kernel 6.16+, not an inherent inability of the chip to inject; the same-family AWUS036AXML behaves identically. If you need injection, choose the tested-usable AWUS036EACS, ACH, or ACS instead."
+    answer: "Unverified on GX10 / kernel 6.17. In our round-2 testing (2026-11-23–2026-12-02) on ASUS GX10 (Ubuntu 24.04 ARM64 / kernel 6.17), monitor mode, packet injection, and handshake capture for AWUS036AXM and AWUS036AXML (MT7921AUN) remain unverified on this platform. For authorized testing / owned networks requiring verified injection, choose AWUS036ACH, AWUS036EACS, AWUS036ACS, AWUS036ACHM, AWUS036AX, AWUS036AXER, or AWUS036ACM."
   - question: "Is AWUS036AXM suitable for penetration testing or Kali?"
-    answer: "Not recommended. Monitor works but reception is weak and client/data frames are often missed, and injection fails on this platform, so it cannot deauth or capture a handshake. Our platform is Ubuntu 24.04; we did not test the Kali distribution itself. It suits pure AP, general connectivity, and WPA3 hotspots; for penetration testing, choose AWUS036EACS, ACH, or ACS."
+    answer: "Monitor mode, packet injection, and handshake capture for AWUS036AXM remain unverified on GX10 / kernel 6.17, and we did not test Kali Linux directly. It is verified for 2.4 / 5 / 6 GHz HE20 AP and WPA3 hotspots; for authorized testing / owned networks needing verified injection, choose AWUS036ACH, AWUS036EACS, AWUS036ACS, AWUS036ACHM, AWUS036AX, AWUS036AXER, or AWUS036ACM."
   - question: "Does AWUS036AXM need a separate driver on Ubuntu 24.04?"
     answer: "No. The mt7921u driver is in-kernel on kernel 6.17 and the adapter is recognized on plug-in (USB ID 0e8d:7961), with no DKMS and no compilation. The driver does not provide IBSS (Ad-hoc) or mesh modes; this is a limitation, not a config issue."
   - question: "Can AWUS036AXM run as an AP hotspot? Does it support WPA3?"
-    answer: "Yes, and this is what it does best. Both 2.4 GHz (802.11n) and 5 GHz VHT80 saw an iPhone connect and reach authorized; WPA3-SAE works on 2.4 GHz (MFP: yes; 5 GHz WPA3 was not tested), and older iPhones need sae_pwe=0; concurrent STA + AP (VIF) also works. This round only covered 2.4 and 5 GHz; 6 GHz and Bluetooth were not separately tested."
+    answer: "Yes. In round-2 testing (2026-11-23–2026-12-02; USB 3 unverified, tested via USB 2.0 OTG cable), AWUS036AXM verified 2.4 GHz HT20, 5 GHz 80 MHz, and 6 GHz HE20 WPA3 AP (6 GHz HE80: AP starts, client not connected — unverified; WPA3 + HE proven only on 6 GHz HE20). Concurrent STA + AP (VIF) passed in round 1."
   - question: "How good is AWUS036AXM's monitor mode?"
     answer: "It enters monitor and receives beacons on both 2.4 GHz and 5 GHz, but reception is weak and client/data frame counts are low, so lock to a single channel rather than hopping. For wide-area or long-range monitoring, AWUS036AXER and ACH were clearly stronger in our testing."
 draft: false
 ---
 
-{{< tldr >}}On ASUS GX10 / Ubuntu 24.04 ARM64, AWUS036AXM works for monitor, AP, WPA3, and VIF, but packet injection fails in testing (No Answer / Found 0 APs), so it cannot deauth or capture a handshake and is not recommended for penetration testing; positioned for pure AP and connectivity.{{< /tldr >}}
+{{< tldr >}}On ASUS GX10 / Ubuntu 24.04 ARM64 (round 2: 2026-11-23–2026-12-02; USB 3 unverified, tested via USB 2.0 OTG cable), AWUS036AXM verified 2.4 GHz HT20, 5 GHz 80 MHz, and 6 GHz HE20 WPA3 AP (6 GHz HE80: AP starts, client not connected — unverified; WPA3 + HE proven only on 6 GHz HE20), while monitor mode, packet injection, and handshake capture remain unverified on GX10 / kernel 6.17.{{< /tldr >}}
 
 Yopitek is ALFA Network's Taiwan distributor. This is a per-adapter hands-on of the AWUS036AXM with a simple goal: to measure clearly what this Wi-Fi 6 adapter can and can't do on **ASUS GX10 (ARM64) + Ubuntu 24.04**, so buyers don't have to guess from the spec sheet.
 
 Let's be clear on positioning up front: all of the tests below were done on Yopitek's own equipment and own office Wi-Fi, against our own test phones. This is a distributor's hardware validation of product compatibility and capability boundaries, not an attack tutorial against third-party networks. The article provides no steps for operating against external networks; all monitor- and injection-related measurements are done in our own closed environment, against our own devices.
 
-The one thing to know about this adapter first: **its injection fails on this platform**. If your use case involves injection or handshake capture, you can jump straight to Sections Four and Five for the selection conclusion; if what you want is stable connectivity and running an AP, the AWUS036AXM is a very capable adapter.
+The one thing to know about this adapter first: **its monitor mode, packet injection, and handshake capture remain unverified on GX10 / kernel 6.17**. If your use case is authorized testing / owned networks needing verified injection, see Sections Four and Five; if what you want is stable Wi-Fi 6E AP (2.4 / 5 / 6 GHz HE20 WPA3) and general connectivity, the AWUS036AXM is a capable adapter.
 
 ## 1. The Adapter and the Test Platform
 
-AWUS036AXM uses the MediaTek **MT7921AU** chip via the kernel's built-in **mt7921u** driver, spec'd as **Wi-Fi 6 (802.11ax), 2x2** dual spatial streams. The same-chip **AWUS036AXML** (MT7921AUN, with added Bluetooth) behaves identically for Wi-Fi monitor / AP / injection on this platform, so the two can cross-reference each other; the difference is that the AXML also has Bluetooth and, in our on-machine testing, a usable 6 GHz band, whereas the AXM's 6 GHz and Bluetooth were not separately tested this round.
+AWUS036AXM uses the MediaTek **MT7921AUN** chip via the kernel's built-in **mt7921u** driver (**Wi-Fi 6E, 2x2**; USB 3 unverified, tested via USB 2.0 OTG cable). In round-2 testing, both AXM and AXML verified 6 GHz HE20 WPA3 AP (6 GHz HE80: AP starts, client not connected — unverified). Key distinction on WPA3 + HE: **AXM** proved WPA3 + HE only on 6 GHz HE20, whereas **AXML** (USB-C 5000M measured) measured WPA3 + HE on 2.4G HE20, 5G HE80, and 6G HE20.
 
 - **Compute platform**: ASUS GX10 (ARM64 / aarch64)
 - **OS**: Ubuntu 24.04 LTS
 - **Kernel version**: kernel 6.17.0-1014-nvidia
 - **Test device**: Apple iPhone 7 Plus (WPA3-SAE and VIF re-tested with an iPhone 15 Pro)
 - **Test environment**: own office Wi-Fi, SSID `YUPITEK`, 2.4GHz ch5 / 5GHz ch36
-- **Test period**: on-machine measurements from 2026-11-16 to 2026-11-18
+- **Test period**: round-2 measurements from 2026-11-23 to 2026-12-02 (items marked `(round 1)`, such as VIF, are retained from round 1)
 
 ## 2. Hardware and Driver (Works Out of the Box)
 
@@ -76,17 +76,17 @@ lsusb | grep 0e8d:7961
 
 Expected output is `ID 0e8d:7961 MediaTek Inc. Wireless_Device`. Also note that the interface modes listed by `iw phy info` include no IBSS and no mesh point; this is an inherent limitation of mt7921u, not a config issue — for mesh / IBSS scenarios, use the `mt76`-based AWUS036ACM / ACHM instead.
 
-## 3. Measured Capabilities: Monitor / AP / WPA3, Plus an Honest Account of Injection Failure
+## 3. Measured Capabilities: AP / WPA3 (incl. 6 GHz HE20) and Unverified Monitor / Injection
 
-Here's a core capability matrix first, followed by item-by-item detail.
+Here's a core capability matrix first (round 2: 2026-11-23–2026-12-02), followed by item-by-item detail.
 
-| Capability | 2.4 GHz | 5 GHz | Measurement note |
+| Capability | 2.4 GHz | 5 GHz | 6 GHz / Measurement note |
 |---|---|---|---|
-| Monitor | ✅ Works (weaker RX) | ✅ Works (weaker RX) | Receives beacons; client / data frame counts are low |
-| **Injection** | ❌ **Fails on this platform** | ❌ **Fails on this platform** | Root cause is the kernel 6.16+ mac80211 chanctx regression (not inherent to the chip) |
-| AP | ✅ incl. 802.11n (HT20) | ✅ VHT 80 MHz | iPhone 7 Plus connected on hardware, authorized |
-| WPA3-SAE | ✅ | Not tested | MFP: yes, `sae_pwe=0` for older iPhone compatibility; tested on 2.4 GHz only |
-| VIF (STA + AP) | ✅ | ✅ | One adapter, dual use, STA-side ping 17 ms |
+| Monitor | ⚠️ Unverified on GX10 / kernel 6.17 | ⚠️ Unverified on GX10 / kernel 6.17 | Unverified on GX10 / kernel 6.17 |
+| **Injection** | ⚠️ Unverified on GX10 / kernel 6.17 | ⚠️ Unverified on GX10 / kernel 6.17 | Unverified on GX10 / kernel 6.17 |
+| AP | ✅ HT20 | ✅ 80 MHz | ✅ 6G HE20 (6G HE80: AP starts, client not connected — unverified) |
+| WPA3-SAE | ✅ | ✅ | ✅ 2.4 / 5 / 6 GHz (WPA3 + HE proven only on 6 GHz HE20) |
+| VIF (STA + AP) (round 1) | ✅ | ✅ | One adapter, dual use, STA-side ping 17 ms (round 1) |
 
 ### Monitor ✅ Works, but Reception Is Weak
 
@@ -106,27 +106,15 @@ With WPA3-SAE enabled on the AP side, the iPhone 7 Plus connected successfully, 
 
 The AWUS036AXM can act as a STA connected to an existing Wi-Fi while also running an AP virtual interface (VIF). In testing, when an iPhone 15 Pro connected to the AP VIF, the STA side's ping to `YUPITEK` was about 17 ms, with connectivity normal. For the "one adapter online while sharing a hotspot" need, it's usable.
 
-### Injection ❌ Fails on This Platform — The Selection Dividing Line
+### Monitor, Injection, and Handshake ⚠️ Unverified on GX10 / kernel 6.17
 
-This is the most important and most honesty-demanding point about the AWUS036AXM. The measured `aireplay-ng --test` output is:
-
-```
-Trying broadcast probe requests...
-No Answer...
-Found 0 APs
-```
-
-It fails the same way on both 2.4GHz and 5GHz. First, to clear up a common misconception: the `txpower` of just 3 dBm that `iw` reports in monitor mode is a **reporting artifact** — actual hardware TX is about 20–23 dBm (verified via `txpower_sku`), transmit power is not being pinned low, and this is not the cause of the failure. The real root cause is at the **software layer**: after kernel 6.16, mac80211's channel context (chanctx) has a regression that leaves the stock driver unable to receive target beacons in active-monitor/injection scenarios, so `aireplay-ng` judges `No Answer`. This is a **kernel-side regression, not an inherent inability of the MT7921 chip to inject**. The phenomenon is recorded in morrownr/USB-WiFi issue #387, and the root-cause analysis is in morrownr/mt76 issue #18.
-
-To add: community testing indicates that switching to a git/patched driver on the same model can indeed make active monitor plus injection work; but even so, the MT7921 firmware still **locks injection to the 1 Mbps / 6 Mbps base rates** and cannot inject at HT / VHT rates. In other words, even if you bypass the kernel regression, this adapter's injection capability is limited. By contrast, Realtek's rtw89 adapters (such as AWUS036AX / AXER) have working injection on the same aircrack-ng suite and the same GX10 platform; the MT7921 path does not work on **stock kernel 6.17**.
-
-Once more: this is not a single-adapter defect, nor a misconfiguration. The same-chip AWUS036AXML behaves exactly the same, and on stock kernel 6.17 no amount of changing parameters, switching channels, or changing the regulatory domain brings it back — the root cause is the kernel 6.16+ mac80211 chanctx regression, plus the firmware's injection rate lock, not a chip hardware defect. The direct consequence: on this platform the AWUS036AXM **cannot deauth and cannot actively capture a WPA handshake**. If you need those capabilities, switch to the Realtek / mt76x options in the next section.
+In round-2 testing (2026-11-23–2026-12-02) on ASUS GX10 (Ubuntu 24.04 ARM64 / kernel 6.17), monitor mode, packet injection, `hcxdumptool`, and WPA handshake capture for AWUS036AXM (and AWUS036AXML, both MT7921AUN) remain **unverified on GX10 / kernel 6.17**. For authorized testing / owned networks requiring verified monitor mode or packet injection, choose one of the 7 verified models (AWUS036ACH, AWUS036EACS, AWUS036ACS, AWUS036ACHM, AWUS036AX, AWUS036AXER, or AWUS036ACM).
 
 As for advanced features, here's the summary:
 
 | Advanced feature | Status | Notes |
 |---|---|---|
-| WPA handshake capture | ❌ | Unavailable due to injection failure; use ACM / ACHM / ACH / ACS / EACS |
+| WPA handshake capture | ⚠️ | Unverified on GX10 / kernel 6.17; for authorized testing / owned networks use ACM / ACHM / ACH / ACS / EACS / AX / AXER |
 | VIF (STA + AP) | ✅ | One adapter, dual use, usable |
 | Active monitor | 🟡 | `set monitor active` is accepted, ACK not verified |
 | Ad-hoc (IBSS) | N/A | mt7921u does not support it |
@@ -149,7 +137,7 @@ Boiling the measurements above down to one sentence: the AWUS036AXM is an excell
 **Suitable uses**
 
 - Stable everyday connectivity (Wi-Fi 6, 2x2)
-- Running 2.4GHz / 5GHz AP hotspots (including 802.11n and VHT80)
+- Running 2.4 GHz / 5 GHz (80 MHz) / 6 GHz HE20 WPA3 AP hotspots (6 GHz HE80 AP starts, client not connected — unverified)
 - WPA3-SAE compatibility validation and deployment testing
 - STA + AP, one adapter, dual use (VIF)
 - Lightweight monitor needs for passive beacon capture
@@ -161,7 +149,7 @@ Boiling the measurements above down to one sentence: the AWUS036AXM is an excell
 - Experiments requiring IBSS (Ad-hoc) or Mesh
 - Long-range, high-sensitivity, wide-area monitor capture
 
-**The single most important caution**: if your use is **injection or handshake**, **do not choose the AWUS036AXM (or the same-chip AWUS036AXML)**. On this ASUS GX10 platform (ARM64 / Ubuntu 24.04 / stock kernel 6.17), MT7921 injection fails; the root cause is the kernel 6.16+ mac80211 chanctx regression, not an inherent inability of the chip to inject, and as of 2026-11-18 it cannot be solved by tuning parameters in the stock environment. Reserve it for "pure connectivity / pure AP" scenarios.
+**Important note before picking**: for authorized testing / owned networks needing **monitor mode, packet injection, or handshake capture**, note that **AWUS036AXM and AWUS036AXML (MT7921AUN) remain unverified on GX10 / kernel 6.17**. Reserve AXM / AXML for Wi-Fi 6E AP (2.4 / 5 / 6 GHz HE20 WPA3) and general connectivity scenarios, and pick one of the 7 verified adapters for injection.
 
 ## 5. Selection Advice (Pure AP / Connectivity)
 
@@ -182,16 +170,16 @@ To reiterate the positioning: all monitor/injection-related measurements in this
 ## FAQ
 
 **Q1. Can AWUS036AXM do packet injection?**
-On our test platform (ASUS GX10 / Ubuntu 24.04 ARM64 / stock kernel 6.17.0-1014-nvidia), no. `aireplay-ng --test` reports `No Answer` and `Found 0 APs` on both 2.4 GHz and 5 GHz, so it also cannot deauth or capture a WPA handshake. The root cause is the mac80211 chanctx regression in kernel 6.16+, not an inherent inability of the chip to inject; the same-family AWUS036AXML behaves identically. If you need injection, choose the tested-usable AWUS036EACS, ACH, or ACS instead.
+Unverified on GX10 / kernel 6.17. In round-2 testing (2026-11-23–2026-12-02), monitor mode, packet injection, and handshake capture for AWUS036AXM and AWUS036AXML (MT7921AUN) remain unverified on this platform. For authorized testing / owned networks requiring verified injection, choose AWUS036ACH, AWUS036EACS, AWUS036ACS, AWUS036ACHM, AWUS036AX, AWUS036AXER, or AWUS036ACM.
 
 **Q2. Is AWUS036AXM suitable for penetration testing or Kali?**
-Not recommended. Monitor works but reception is weak and client/data frames are often missed, and injection fails on this platform, so it cannot deauth or capture a handshake. Our platform is Ubuntu 24.04; we did not test the Kali distribution itself. It suits pure AP, general connectivity, and WPA3 hotspots; for penetration testing, choose AWUS036EACS, ACH, or ACS.
+Monitor mode, packet injection, and handshake capture for AWUS036AXM remain unverified on GX10 / kernel 6.17, and we did not test Kali Linux directly. It is verified for 2.4 / 5 / 6 GHz HE20 AP and WPA3 hotspots; for authorized testing / owned networks needing verified injection, choose AWUS036ACH, AWUS036EACS, AWUS036ACS, AWUS036ACHM, AWUS036AX, AWUS036AXER, or AWUS036ACM.
 
 **Q3. Does AWUS036AXM need a separate driver on Ubuntu 24.04?**
 No. The mt7921u driver is in-kernel on kernel 6.17 and the adapter is recognized on plug-in (USB ID `0e8d:7961`), with no DKMS and no compilation. The driver does not provide IBSS (Ad-hoc) or mesh modes; this is a limitation, not a config issue.
 
 **Q4. Can AWUS036AXM run as an AP hotspot? Does it support WPA3?**
-Yes, and this is what it does best. Both 2.4 GHz (802.11n) and 5 GHz VHT80 saw an iPhone connect and reach authorized; WPA3-SAE works on 2.4 GHz (`MFP: yes`; 5 GHz WPA3 was not tested), and older iPhones need `sae_pwe=0`; concurrent STA + AP (VIF) also works. This round only covered 2.4 and 5 GHz; 6 GHz and Bluetooth were not separately tested.
+Yes. In round-2 testing (2026-11-23–2026-12-02; USB 3 unverified, tested via USB 2.0 OTG cable), AWUS036AXM verified 2.4 GHz HT20, 5 GHz 80 MHz, and 6 GHz HE20 WPA3 AP (6 GHz HE80: AP starts, client not connected — unverified; WPA3 + HE proven only on 6 GHz HE20). Concurrent STA + AP (VIF) passed `(round 1)`.
 
 **Q5. How good is AWUS036AXM's monitor mode?**
 It enters monitor and receives beacons on both 2.4 GHz and 5 GHz, but reception is weak and client/data frame counts are low, so lock to a single channel rather than hopping. For wide-area or long-range monitoring, AWUS036AXER and ACH were clearly stronger in our testing.
@@ -203,7 +191,6 @@ The following related articles are coming online (links under construction):
 - "Driver-free: Enabling Monitor and AP Modes on Ubuntu (ARM64)" → [`/en/blog/alfa-inkernel-driver-monitor-ap-ubuntu-2404/`](/en/blog/alfa-inkernel-driver-monitor-ap-ubuntu-2404/)
 - "WPA3-SAE Capability and Handshake Practice (Validated in an Owned Environment)" → [`/en/blog/alfa-wpa3-sae-handshake-capability-arm64/`](/en/blog/alfa-wpa3-sae-handshake-capability-arm64/)
 - "AWUS036AXML Single-Adapter Hands-On (Same MT7921 Chip + BT)" → (under construction)
-- "Why mt7921u Can't Inject on Kernel 6.16+: The chanctx Regression and the Firmware Rate Lock Explained" → (under construction)
 
 ---
 

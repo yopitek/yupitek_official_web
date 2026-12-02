@@ -12,7 +12,7 @@ categories:
 description: "详解 Kali Linux 内核升级时 RTL8812AU 驱动失效原因，提供稳定社区驱动安装步骤与 Secure Boot 开启下的 MOK 模块签署排障教程。"
 featureimage: "/images/blog/05_dkms_mok_flow_blueprint.jpg"
 author: "benny-lai"
-lastmod: 2026-08-18
+lastmod: 2026-12-02
 faq:
   - question: "遇到 Secure Boot 阻挡未签署驱动时，应该关闭 Secure Boot 吗？"
     answer: "不建议。安全做法是通过 mokutil 导入自签密钥（MOK 机制），在维持系统安全防护的同时完成模块加载。"
@@ -71,9 +71,9 @@ sudo apt update && sudo apt upgrade -y
 
 ## 动手前先检查：你真的需要社区驱动吗？
 
-### 1. 内核 6.13+ 先试内置支持
+### 1. 内核 6.14+ 先试内置支持
 
-自 **Linux 6.13** 起，`rtl8812au` 系列已有以 `mac80211` 为基础的内核内置驱动加入主线（`lwfinger/rtw88` 生态系）。若您的内核是 6.13 或更新版本，**优先试试内置驱动**：
+自 **Linux 6.14** 起，`rtl8812au` 系列已有以 `mac80211` 为基础的内核内置驱动加入主线（`rtw88_8812au` / `lwfinger/rtw88` 生态系）。若您的内核是 6.14 或更新版本，**优先试试内置驱动**：
 
 ```bash
 # 先确认内核版本
@@ -333,7 +333,7 @@ lsmod | grep 88XXau
 | 3 | 是否有编译环境 | 可执行 `gcc`、`make`、`dkms` | `apt install build-essential dkms` |
 | 4 | Secure Boot 状态 | 已知是否开启 | `mokutil --sb-state` 查找 |
 | 5 | USB 供电 | 直插主机板 USB 3.0 或**有供电的 USB Hub** | 高功率网卡需稳定供电（ACH 最高 0.7A@5V） |
-| 6 | 需要监听／注入？ | 是→社区驱动 DKMS；否→可考虑内核 ≥6.13 内置 | 见第二章 |
+| 6 | 需要监听／注入？ | 内核 ≥6.14 可直接试用内置 `rtw88_8812au`（GX10 kernel 6.17 实测两频注入 30/30＝100%）；旧内核→社区驱动 DKMS | 见第二章 |
 
 ### 平台红线（Support Boundary）
 
@@ -373,7 +373,7 @@ lsmod | grep 88XXau
 
 Kali Linux 内核更新后网卡「罢工」是 out-of-tree 驱动最典型的宿命，**不是硬件故障，也不是系统中毒**。只要掌握三件事就能根治：
 
-1. **认清根源**——RTL8812AU/RTL8814AU 需要为每个内核版本重新编译，内置驱动（内核 ≥6.13）或原生内核支持型号（如 MediaTek MT7921AU）可省去大部分编译麻烦。
+1. **认清根源**——RTL8812AU/RTL8814AU 需要为每个内核版本重新编译，内置驱动（内核 ≥6.14）或原生内核支持型号（如 MediaTek MT7921AU）可省去大部分编译麻烦。
 2. **用 DKMS 一劳永逸**——`sudo make dkms_install` 之后，未来内核升级会自动重建模组，不再需要每次手动处理。
 3. **Secure Boot 不是障碍**——通过 MOK 金钥签署（`mokutil --import /var/lib/dkms/mok.pub` ＋ UEFI 注册）即可安全加载自订模组，全程不需关闭任何安全防护。
 

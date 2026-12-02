@@ -18,7 +18,7 @@ categories:
 description: "6 款盤點機型中，3 款 MediaTek 晶片（MT7610U / MT7612U / MT7921AUN）在現代 kernel 已內建驅動、插上即用；3 款 Realtek 晶片（RTL8812AU / RTL8821CU / RTL8832BU）在舊 kernel 需要手動編譯 out-of-tree 驅動；其中 RTL8821CU 自 kernel 6.2 起內建 rtw88_8821cu，ACH／ACS 自 6.13、AX／AXER 自 6.17 起也已內建（GX10 kernel 6.17 全部免安裝）。想省事，先看晶片與 kernel 版本再下單。"
 featureimage: ""
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 ---
 
 > **技術支援文件 · 2026-09-03 初版（依 blog-writing-rules.md v1.0 規範撰寫）**
@@ -27,7 +27,7 @@ lastmod: 2026-11-20
 
 ## 一句話結論
 
-**6 款盤點機型中，3 款 MediaTek 晶片（MT7610U / MT7612U / MT7921AUN）在現代 kernel 已內建驅動、插上即用；3 款 Realtek 晶片（RTL8812AU / RTL8821CU / RTL8832BU）在舊 kernel 需要手動編譯 out-of-tree 驅動；其中 EACS 的 rtw88_8821cu 自 kernel 6.2 起內建，ACH／ACS 自 6.13、AX／AXER 自 6.17 起內建（GX10 kernel 6.17 全部免安裝）。** 想省事，先看晶片與 kernel 版本再下單。
+**6 款盤點機型中，3 款 MediaTek 晶片（MT7610U / MT7612U / MT7921AUN）在現代 kernel 已內建驅動、插上即用；3 款 Realtek 晶片（RTL8812AU / RTL8821CU / RTL8832BU）在舊 kernel 需要手動編譯 out-of-tree 驅動；其中 EACS 的 rtw88_8821cu 自 kernel 6.2 起內建，ACH／ACS 自 6.14、AX／AXER 自 6.17 起內建（GX10 kernel 6.17 全部免安裝）。** 想省事，先看晶片與 kernel 版本再下單。
 
 ---
 
@@ -38,7 +38,7 @@ lastmod: 2026-11-20
 - 客戶 A 把 **AWUS036ACM** 插上 Ubuntu 桌機，`lsusb` 一跑、NetworkManager 直接出現 wlan0——什麼都沒裝。
 - 客戶 B 把 **AWUS036ACH** 插上同樣的機器，網路卡完全沒反應，得上 GitHub 拉原始碼、裝 build 工具、編譯、重開機。
 
-差別不在運氣，也不在 Linux 發行版，而在**晶片組屬於哪個陣營**：MediaTek 的 USB WiFi 晶片驅動（mt76 系列）早已進入 Linux kernel mainline；Realtek 的 USB WiFi 晶片驅動在舊 kernel 上以 out-of-tree（核心之外）形式散布，要靠社群維護的驅動 repo 手動安裝；較新的 kernel 已逐步內建（EACS 自 6.2、ACH／ACS 自 6.13、AX／AXER 自 6.17）。
+差別不在運氣，也不在 Linux 發行版，而在**晶片組屬於哪個陣營**：MediaTek 的 USB WiFi 晶片驅動（mt76 系列）早已進入 Linux kernel mainline；Realtek 的 USB WiFi 晶片驅動在舊 kernel 上以 out-of-tree（核心之外）形式散布，要靠社群維護的驅動 repo 手動安裝；較新的 kernel 已逐步內建（EACS 自 6.2、ACH／ACS 自 6.14、AX／AXER 自 6.17）。
 
 ## 第二幕：機制——in-kernel 與 out-of-tree 差在哪
 
@@ -56,7 +56,7 @@ MediaTek USB 晶片的驅動由 kernel 的 **mt76** 子系統涵蓋：
 
 ### Realtek：舊 kernel 需 out-of-tree 手動編譯，新 kernel 已逐步內建
 
-Realtek USB 晶片在舊 kernel 上沒有可用的 mainline 驅動（EACS 的 rtw88_8821cu 自 kernel 6.2 起內建，ACH／ACS 自 6.13、AX／AXER 自 6.17；GX10 kernel 6.17 全部免安裝），舊 kernel 則依賴社群維護的驅動 repo。目前最活躍的維護者是 **morrownr**，本盤點 3 款晶片對應 3 個 repo：
+Realtek USB 晶片在舊 kernel 上沒有可用的 mainline 驅動（EACS 的 rtw88_8821cu 自 kernel 6.2 起內建，ACH／ACS 自 6.14、AX／AXER 自 6.17；GX10 kernel 6.17 全部免安裝），舊 kernel 則依賴社群維護的驅動 repo。目前最活躍的維護者是 **morrownr**，本盤點 3 款晶片對應 3 個 repo：
 
 | 機型 | 晶片組 | 驅動 repo（morrownr 維護） | 2026-09-03 查核 |
 |---|---|---|---|
@@ -92,7 +92,7 @@ uname -r
 判定邏輯（母體：上表 6 款機型）：
 
 1. `lsusb` 出現 **MediaTek / MT76xx** → in-kernel 陣營，kernel ≥ 5.18（MT7921AUN 機型）或任意近代 kernel，即插即用。
-2. `lsusb` 出現 **Realtek RTL88xx** → 先看 kernel 版本：EACS ≥ 6.2、ACH／ACS ≥ 6.13、AX／AXER ≥ 6.17 已內建；低於該版本才走下方 out-of-tree 安裝步驟。
+2. `lsusb` 出現 **Realtek RTL88xx** → 先看 kernel 版本：EACS ≥ 6.2、ACH／ACS ≥ 6.14、AX／AXER ≥ 6.17 已內建；低於該版本才走下方 out-of-tree 安裝步驟。
 3. `lsusb` **完全沒有**新裝置 → 先換 USB 埠／線材排除硬體問題，再確認機型是否為 Wi-Fi 6 的 RTL8832BU（部分批次需 `usb_modeswitch`，該步驟屬於個別機型問題，不在本盤點矩陣內，暫不展開）。
 
 ### Realtek 陣營通用安裝（以 AWUS036ACH 為例）
@@ -129,7 +129,7 @@ ip link   # 應出現新的 wlan 介面
 2. **非 x86/ARM64 Linux**（如某些 MIPS 路由器）：morrownr repo 未保證可編譯，需以 OpenWrt 的 kmod 優先（見 [ALFA 無線網路卡是否支援 OpenWrt](https://yupitek.com/zh-tw/blog/alfa-openwrt-router-compatibility/)）。
 3. **驅動 repo 版本演進**：morrownr repo 以日期命名（如 rtl8852bu-20250826），未來可能改版或移除；安裝前請以 repo 現況為準。
 4. **monitor mode / AP 模式能力**：同晶片不同 kernel 版本的能力有差異（例如 OpenWrt 22.03+ 的 rtl8812au-ct 在 24.10 有 crash 回報），精細的能力矩陣以各環境專文為準。
-5. **RTL8832BU（AWUS036AX/AXER）不在本文盤點的 6 款機型內，但客服常會被連帶問到**：rtw89_8852bu 驅動自 kernel 6.17 起進入 mainline，GX10（kernel 6.17）實測 monitor 可用、2.4G 注入 AX 96%、AXER 73%；僅在舊 kernel 才需要社群驅動 morrownr/rtl8852bu。回覆客戶時請先確認其 kernel 版本。
+5. **RTL8832BU（AWUS036AX/AXER）不在本文盤點的 6 款機型內，但客服常會被連帶問到**：rtw89_8852bu 驅動自 kernel 6.17 起進入 mainline，GX10（kernel 6.17）第二輪實測 monitor 可用、AX 與 AXER 在 2.4 & 5 GHz 注入皆達 30/30（100%，僅限授權測試／自有網路）；僅在舊 kernel 才需要社群驅動 morrownr/rtl8852bu。回覆客戶時請先確認其 kernel 版本。
 
 ## 參考來源
 

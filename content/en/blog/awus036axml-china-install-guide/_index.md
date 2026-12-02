@@ -3,7 +3,7 @@ title: "ALFA AWUS036AXML Driver Install Guide for China: Kali Linux, Ubuntu, Deb
 description: "Step-by-step guide to install ALFA AWUS036AXML drivers in China using domestic mirrors. MT7921AUN WiFi 6E in-kernel driver, full monitor mode and VIF support. Covers Kali Linux, Ubuntu 22/24, Debian, and Raspberry Pi. No GitHub required."
 date: 2026-04-24
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "What chipset does AWUS036AXML use? Is it the same as AWUS036AXM?"
     answer: "Same MediaTek MT7921AUN chipset, but AWUS036AXML is the flagship USB-C version."
@@ -28,10 +28,10 @@ featureimage: "/images/blog/awus036axml-china-install-guide.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 ---
 
-The AWUS036AXML is ALFA's WiFi 6E flagship — a tri-band USB-C adapter covering 2.4 GHz, 5 GHz, and the uncongested 6 GHz band. Its MT7921AUN chip uses the `mt7921u` driver, built into the Linux kernel since version 5.18. On Ubuntu 24.04 and Kali 2025 it is plug-and-play once the firmware package is installed from a domestic mirror. This guide covers the full setup — firmware, driver verification, monitor mode, VIF, and a note on packet injection (it fails on stock kernel 6.17) — without touching GitHub.
+The AWUS036AXML is ALFA's WiFi 6E flagship — a tri-band USB-C adapter covering 2.4 GHz, 5 GHz, and the uncongested 6 GHz band. Its MT7921AUN chip uses the `mt7921u` driver, built into the Linux kernel since version 5.18. On Ubuntu 24.04 and Kali 2025 it is plug-and-play once the firmware package is installed from a domestic mirror. This guide covers the full setup — firmware, driver verification, monitor mode, VIF, and a note on packet injection (unverified on GX10 / kernel 6.17) — without touching GitHub.
 
 {{< tldr >}}
-AWUS036AXML uses the MT7921AUN chipset. A WiFi 6E tri-band USB-C flagship adapter with an in-kernel driver. After installing firmware, monitor mode, AP/WPA3, and VIF are ready; packet injection failed on stock kernel 6.17 (see below).
+AWUS036AXML uses the MT7921AUN chipset. A WiFi 6E tri-band USB-C flagship adapter with an in-kernel driver. After installing firmware, round-2 GX10 testing verified 2.4G HE20, 5G HE80, and 6G HE20 WPA3 AP (6G HE80 AP starts, client not connected — unverified) and VIF `(round 1)`; monitor mode and packet injection remain unverified on GX10 / kernel 6.17 (see below).
 {{< /tldr >}}
 
 Make sure you have these ready:
@@ -170,7 +170,7 @@ Look for `Mode:Monitor` on the interface.
 
 ### Step 5: Test Packet Injection {#test-packet-injection}
 
-⚠️ **Version note:** Community reports say injection works on kernels before 6.16. On stock kernel 6.17 (ASUS GX10, Ubuntu 24.04 ARM64) our test failed — `aireplay-ng --test` shows `Found 0 APs` / `No Answer` — so deauth and handshake capture are not possible. The cause is a mac80211 chanctx regression since kernel 6.16, not a chip limitation; community patched drivers can make injection work, but the firmware still locks the rate (1/6 Mbps, no HT/VHT injection). If you need injection, use the AWUS036ACH / EACS / ACS / AX (or ACM / ACHM) instead. Monitor mode, AP, WPA3 and VIF work normally.
+⚠️ **Version note:** On GX10 / kernel 6.17 (round 2), AWUS036AXML AP and WPA3 (2.4G HE20, 5G HE80, 6G HE20) and VIF `(round 1)` are verified, while monitor mode and packet injection remain **unverified on GX10 / kernel 6.17**. If you need verified injection (for authorized testing / owned networks only), use AWUS036ACH / EACS / ACS / ACHM / AX / AXER (30/30 = 100% on both bands) or ACM (73% / 90%).
 
 ```bash
 sudo aireplay-ng --test wlan1
@@ -321,7 +321,7 @@ iwconfig
 
 ### Step 4: Test Packet Injection
 
-⚠️ On stock kernel 6.17 this test fails (see the version note above); for injection use the AWUS036ACH / EACS / ACS / AX.
+⚠️ Monitor mode and packet injection on AXML remain unverified on GX10 / kernel 6.17 (see the version note above); for verified injection (authorized testing / owned networks only), use AWUS036ACH / EACS / ACS / ACHM / AX / AXER.
 
 ```bash
 sudo aireplay-ng --test wlan1
@@ -397,7 +397,7 @@ iwconfig
 
 ### Step 6: Test Packet Injection
 
-⚠️ On stock kernel 6.17 this test fails (see the version note above); for injection use the AWUS036ACH / EACS / ACS / AX.
+⚠️ Monitor mode and packet injection on AXML remain unverified on GX10 / kernel 6.17 (see the version note above); for verified injection (authorized testing / owned networks only), use AWUS036ACH / EACS / ACS / ACHM / AX / AXER.
 
 ```bash
 sudo aireplay-ng --test wlan1
@@ -473,7 +473,7 @@ iwconfig
 | Ubuntu 22.04 doesn't load driver | Kernel 5.15 too old | Install HWE: `sudo apt install linux-generic-hwe-22.04` |
 | Interface appears but won't associate | Firmware blobs missing | Run `sudo apt install firmware-misc-nonfree` then reboot |
 | Monitor mode switch fails | Interface still up | Run `sudo ip link set wlan1 down` before the `iw dev` command |
-| Injection test says "No Answer" | AP too far or wrong interface (or kernel 6.16+: mac80211 chanctx regression) | Move closer. Verify `Mode:Monitor` with `iwconfig`. On 6.16+ use ACH / EACS / ACS / AX for injection. |
+| Injection test says "No Answer" | AP too far, wrong interface, or unverified `mt7921u` injection on GX10 / kernel 6.17 | Move closer and verify `Mode:Monitor` with `iwconfig`. For verified injection on kernel 6.17, use ACH / EACS / ACS / ACHM / AX / AXER. |
 | VIF interface creation fails | Driver not fully loaded | Unplug, then: `sudo rmmod mt7921u && sudo modprobe mt7921u` |
 
 ## China Mirror Reference

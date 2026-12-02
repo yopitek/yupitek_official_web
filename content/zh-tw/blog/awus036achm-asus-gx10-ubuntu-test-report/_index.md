@@ -2,7 +2,7 @@
 title: "AWUS036ACHM 逐卡實測：MediaTek MT7610U 單天線 AC600 在 ASUS GX10（ARM64 / Ubuntu 24.04）的 Monitor・Injection・AP・WPA3 能力"
 slug: awus036achm-asus-gx10-ubuntu-test-report
 date: 2026-11-18
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 showBreadcrumbs: true
 showTableOfContents: true
 featureimage: "/images/blog/awus036achm-asus-gx10-ubuntu-test-report.webp"
@@ -28,7 +28,7 @@ faq:
   - question: "AWUS036ACHM 能進 monitor mode 嗎？能掃到多少 AP？"
     answer: "能。2.4GHz 與 5GHz 都能進 monitor mode；用 airodump-ng 跳頻全頻掃描 120 秒，實測掃到 19 個 AP、14 個用戶端，分布在 ch1、2、5、6、36、149、157。"
   - question: "AWUS036ACHM 的封包注入成功率多少？5GHz 可以嗎？"
-    answer: "2.4GHz 第 6 頻道逐台注入回應率 96–100%（aireplay-ng --test，找到 4 台 AP）。5GHz（ch36、ch149）只驗到廣播注入可用，逐台測試回報 Found 0 APs，本次沒有取得百分比，原因待查。"
+    answer: "第二輪實測（2026-11-23～2026-12-02；僅限授權測試／自有網路）中，AWUS036ACHM 在 2.4 GHz 與 5 GHz 皆達 30/30（100%）封包注入（第一輪 5 GHz 曾僅驗到廣播注入）。"
   - question: "AWUS036ACHM 開 AP 時 iPhone 顯示「無法加入網路」或「密碼錯誤」怎麼辦？"
     answer: "先關掉 802.11n：hostapd 設定檔不要加 ieee80211n=1 與 ht_capab，2.4GHz 用純 hw_mode=g、5GHz 用純 hw_mode=a（20 MHz）。否則 hostapd 會反覆出現 handle_assoc_cb: STA not found，畫面像密碼錯誤，其實是 802.11n 關聯失敗。"
   - question: "AWUS036ACHM 的 WPA3-SAE 為什麼舊 iPhone 連不上？"
@@ -42,26 +42,25 @@ draft: false
 
 ## 重點摘要（TL;DR）
 
-AWUS036ACHM 於 ASUS GX10 / Ubuntu 24.04 ARM64（kernel 6.17）實測：雙頻 monitor 可用，2.4G 封包注入 96–100%（5G 只驗到廣播注入），雙頻皆可架 AP 熱點（須關閉 802.11n）。
+AWUS036ACHM 於 ASUS GX10 / Ubuntu 24.04 ARM64（kernel 6.17）第二輪實測（2026-11-23～2026-12-02）：雙頻 monitor 可用，2.4 GHz 與 5 GHz 封包注入皆達 30/30（100%，僅限授權測試／自有網路），2.4 GHz HT20 與 5 GHz 80 MHz AP／WPA3-SAE 皆通過。
 
 - Ubuntu 24.04 免裝驅動：MT7610U 由 kernel 6.17 內建的 mt76x0u 接管，插上即認，不用 DKMS、不用額外韌體。
-- 雙頻監聽模式（monitor mode）可用；2.4G 封包注入 96–100%。
-- 5GHz 只驗到廣播注入，逐台回應率本次未取得（原因待查）。
-- 開 AP 須關閉 802.11n；WPA3 須設 `sae_pwe=0`，舊款 iPhone 才連得上。
+- 雙頻監聽模式（monitor mode）可用；第二輪封包注入在 **2.4 GHz 與 5 GHz 皆達 30/30（100%）**（僅限授權測試／自有網路）。
+- 第二輪 AP 與 WPA3-SAE 通過 **2.4 GHz HT20 與 5 GHz 80 MHz**；第一輪備註：舊款 iPhone 連 WPA3 仍須設 `sae_pwe=0`。
 - 單天線 1T1R（AC600），吞吐與定位和 2T2R 的 ACM / ACH 不同級。
 
 ## 1. 這張卡與這個平台
 
 AWUS036ACHM 是 ALFA 的單天線 AC600 卡，晶片為 MediaTek MT7610U，對應 Linux 內建驅動 `mt76x0u`。它是 AWUS036ACM（MT7612U、2T2R）的單流姊妹款：規格上是 1T1R（AC600），少了一條空間串流，但換來更小的體積與社群公認的長距離接收。morrownr/USB-WiFi 社群把它列入 Kali 推薦清單與「The Short List」，並標注 VIF、Active monitor、WPA3 皆為 Yes、Very Long range、單流、in-kernel。
 
-我們把它插上 ASUS GX10（NVIDIA GB10、128GB UMA、ARM64），在 Ubuntu 24.04 LTS、kernel 6.17 上逐項量測 Monitor、Injection、AP 與 WPA3-SAE。先講結論：這張卡在本平台能用，2.4GHz 的能力也相當完整。但有兩個相容雷得先知道：開 AP 必須關 802.11n，WPA3 必須設 `sae_pwe=0`；另外 5GHz 的逐台 injection 本次只驗到廣播。下表是整體速覽：
+我們把它插上 ASUS GX10（NVIDIA GB10、128GB UMA、ARM64），在 Ubuntu 24.04 LTS、kernel 6.17 上逐項量測 Monitor、Injection、AP 與 WPA3-SAE。先講結論：這張卡在本平台能用，2.4GHz 的能力也相當完整。第二輪實測（2026-11-23～2026-12-02）中，AWUS036ACHM（USB 2.0）在 **2.4 GHz 與 5 GHz 封包注入皆達 30/30（100%）**（僅限授權測試／自有網路），並通過 **2.4 GHz HT20 與 5 GHz 80 MHz AP／WPA3-SAE**；第一輪經驗顯示舊款 iPhone 連 WPA3 需設 `sae_pwe=0`。下表是整體速覽：
 
 | 能力項目 | 2.4 GHz | 5 GHz |
 |---|---|---|
 | Monitor（側錄） | ✅ | ✅ |
-| Injection（注入） | ✅ 96–100% | ⚠️ 僅廣播可用，逐台回應率未取得 |
-| AP 熱點 | ✅（須純 802.11g） | ✅（須純 802.11a，20 MHz） |
-| WPA3-SAE | ✅（須 `sae_pwe=0`） | 未實測 |
+| Injection（注入） | ✅ **30/30（100%）** | ✅ **30/30（100%）**（第二輪） |
+| AP 熱點 | ✅ HT20（第二輪） | ✅ **80 MHz**（第二輪） |
+| WPA3-SAE | ✅（舊款 iPhone 須 `sae_pwe=0`） | ✅ **5 GHz 80 MHz**（第二輪） |
 
 > 圖例：✅ 實測通過 ｜ 🟡 部分或單機可成立 ｜ ⚠️ 有限制 ｜ ❌ 不支援或失敗。
 
@@ -75,10 +74,10 @@ lsusb | grep 0e8d:7610
 
 sudo dmesg | grep mt76x0u | tail -3
 # mt76x0u 3-1:1.0: ASIC revision: 76100002 MAC revision: 76502000
-# mt76x0u 3-1:1.0 wlx00c0cababcd2: renamed from wlan0
+# mt76x0u 3-1:1.0 wlx00c0caXXXXXX: renamed from wlan0
 
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo $IF
-# wlx00c0cababcd2
+# wlx00c0caXXXXXX
 ```
 
 介面名以 MAC 命名（`wlx<MAC>`），重插卡後名稱不變，寫腳本時可直接綁定。`iw phy info` 宣告支援的介面模式包含 `managed`、`AP`、`monitor`、`mesh point`、`IBSS`、`P2P-client`、`P2P-GO`，涵蓋本文要測的全部情境。
@@ -111,7 +110,7 @@ Found 4 APs
 30/30: 100%
 ```
 
-四台基地台的回應率落在 96–100%，注入能力完整。
+第一輪四台基地台回應率落在 96–100%；第二輪實測（僅限授權測試／自有網路）2.4 GHz 與 5 GHz 皆達 **30/30（100%）**，注入能力完整。
 
 但切到 5GHz（ch36 與 ch149 都試過）就不一樣：
 
@@ -120,14 +119,14 @@ Injection is working!
 Found 0 APs
 ```
 
-也就是說，5GHz 的廣播注入可用（driver 回報 `Injection is working!`），但 `aireplay-ng --test` 的逐台回應率，在兩個 5G 頻道都是 `Found 0 APs`，本次沒有取得百分比。這是 ACHM 這張單天線卡在本平台的實測現象，原因待追查，我們不替它補一個沒量到的數字。老實說：如果你的用途需要穩定的 5GHz 逐台注入，ACHM 本次只在 2.4GHz 驗到完整注入率。
+**第二輪更新（2026-11-23～2026-12-02）：** 在 GX10 / kernel 6.17 第二輪實測中（僅限授權測試／自有網路），AWUS036ACHM 在 **2.4 GHz 與 5 GHz 封包注入皆達 30/30（100%）**，已補齊第一輪 5 GHz 逐台量測數據。
 
 ### 3-3. AP 熱點（2.4 + 5 GHz）✅ — 但必須關 802.11n
 
 ACHM 的第一個相容雷在這裡。開 AP 時，hostapd 設定檔不要加 `ieee80211n=1` 與 `ht_capab`：2.4GHz 走純 `hw_mode=g`、5GHz 走純 `hw_mode=a`（20 MHz）。一個最小可用的 2.4GHz 設定長這樣：
 
 ```ini
-interface=wlx00c0cababcd2
+interface=wlx00c0caXXXXXX
 driver=nl80211
 ssid=ALFA-TEST-ACHM-24
 # 純 802.11g, 不要加 ieee80211n=1 或 ht_capab
@@ -143,7 +142,7 @@ wpa_passphrase=請改成你的密碼至少8碼
 
 實測 iPhone 7 Plus 兩頻都連入：2.4GHz 可見 `AP-STA-CONNECTED` 接著 `EAPOL-4WAY-HS-COMPLETED`；5GHz（ch36、20 MHz）測到 -71 dBm、rx 54 Mbit、`authorized: yes`。
 
-反過來，如果設定檔保留了 `ieee80211n=1`，hostapd 會反覆噴 `handle_assoc_cb: STA not found`，iPhone 畫面顯示「無法加入網路」或「密碼錯誤」，但那其實是 802.11n 關聯失敗，不是密碼問題。移除 802.11n 就好。ACHM 是單天線卡，5GHz AP 本次採 20 MHz，沒試 VHT80。
+反過來，如果設定檔保留了 `ieee80211n=1`，hostapd 會反覆噴 `handle_assoc_cb: STA not found`，iPhone 畫面顯示「無法加入網路」或「密碼錯誤」，但那其實是 802.11n 關聯失敗，不是密碼問題。移除 802.11n 就好。**第二輪更新：** 第二輪實測中，AWUS036ACHM 已通過 2.4 GHz HT20 與 5 GHz 80 MHz AP（含 2.4 & 5 GHz WPA3-SAE）。
 
 ### 3-4. WPA3-SAE ✅ — 但必須 `sae_pwe=0`（最容易踩的相容雷）
 
@@ -174,12 +173,12 @@ sae_password=請改成你的密碼
 | 功能 | 狀態 | 本次實測重點 |
 |---|---|---|
 | Monitor（2.4 + 5 GHz） | ✅ | 跳頻 120 秒掃到 19 AP + 14 client |
-| Injection 2.4 GHz | ✅ | 回應率 96–100% |
-| Injection 5 GHz | ⚠️ | 廣播可用，逐台回應率未取得 |
+| Injection 2.4 GHz | ✅ | 第二輪 30/30（100%，僅限授權測試／自有網路） |
+| Injection 5 GHz | ✅ | 第二輪 30/30（100%，僅限授權測試／自有網路） |
 | AP（2.4 + 5 GHz） | ✅ | iPhone 兩頻連入，須關 802.11n |
-| WPA3-SAE | ✅* | 於 2.4 GHz 實測（5 GHz 未實測）；新舊 iPhone 皆連入，須 `sae_pwe=0` |
+| WPA3-SAE | ✅* | 第二輪已實測 2.4 & 5 GHz（5G 80 MHz）；舊款 iPhone 須 `sae_pwe=0`（第一輪） |
 | VIF（STA+AP、AP+monitor） | ✅ | 邊上網邊當熱點，下載 198 Mbit/s |
-| WPA handshake 擷取 | ✅ 端到端（.22000，5 GHz ch36） | deauth 自有 iPhone，擷取完整 4-way M1–M4，轉出 hashcat `.22000` |
+| WPA handshake 擷取（第一輪） | ✅ 端到端（.22000，5 GHz ch36）（第一輪） | deauth 自有 iPhone，擷取完整 4-way M1–M4，轉出 hashcat `.22000` |
 | Active monitor | 🟡 | 可設定側錄，ACK 未驗 |
 | Ad-hoc（IBSS） | 🟡 | 單機可建立，未與第二台互連 |
 | Mesh（802.11s） | 🟡 | 單機可加入，未 peer link |
@@ -192,7 +191,7 @@ sae_password=請改成你的密碼
 - **STA + AP（一邊上網一邊當熱點）**：iPhone 7 Plus 連入 AP（-66 dBm、authorized）的同時，主介面連上 YUPITEK，ping 30/30、avg 3.2 ms、下載 198 Mbit/s。
 - **AP + Monitor**：開著 AP 的同時側錄，8 秒擷取 300 frame，其中含 46 個自家 AP 的 beacon。
 
-**handshake 擷取。** ACHM 在 5 GHz（ch36）完成端到端流程：deauth 自有 iPhone、擷取完整 4-way（M1–M4）並轉出 hashcat `.22000`，是 9 款中完成端到端的 7 款之一（ACM、ACHM、ACH、ACS、EACS、AX、AXER）。5GHz 的逐台注入回應率（`aireplay-ng --test`）仍未取得。
+**handshake 擷取。** ACHM 在 5 GHz（ch36）完成端到端流程：deauth 自有 iPhone、擷取完整 4-way（M1–M4）並轉出 hashcat `.22000`，是 9 款中完成端到端的 7 款之一（ACM、ACHM、ACH、ACS、EACS、AX、AXER）。第二輪實測 5 GHz 與 2.4 GHz 封包注入皆達 **30/30（100%）**；上述端到端 `.22000` 擷取結果為第一輪（round 1）。
 
 **mesh / IBSS（單機可建立）。** 這是 mt76 家族相對 Realtek rtw88/rtw89 的差異點。IBSS（Ad-hoc）約 9 秒就 `Joined IBSS`、能發出 beacon；Mesh（802.11s）可進入 `type mesh point`、發出 mesh beacon。兩者本次都是單機成立、沒跟第二台互連（缺第二台設備而略過），所以標 🟡。Realtek 的 rtw88/rtw89 卡（如 AWUS036ACH）在本平台雖可建立單機 IBSS，但不支援 802.11s mesh，所以要做 802.11s mesh 實驗，ACM 與 ACHM 這兩張 mt76 卡反而是少數選擇。
 
@@ -208,15 +207,14 @@ sae_password=請改成你的密碼
 
 - **mesh（802.11s）實驗**：mt76 驅動單機可建立 802.11s mesh（與 IBSS）；Realtek 卡可建立單機 IBSS，但做不到 802.11s mesh。
 - **長距離單流 monitor 側錄**：跳頻 120 秒掃到 19 AP + 14 client，社群評為 Very Long range。
-- **2.4GHz injection、以及 AP / WPA3 熱點**：2.4G 注入 96–100%，WPA3 設對 `sae_pwe=0` 後新舊 iPhone 都連得上。
+- **雙頻 injection 與 AP / WPA3 熱點（僅限授權測試／自有網路）**：第二輪實測 2.4 & 5 GHz 注入皆達 30/30（100%），並通過 2.4 & 5 GHz（5G 80 MHz）WPA3-SAE AP（舊款 iPhone 須 `sae_pwe=0`）。
 
 **要留意（誠實限制）**
 
-- 5GHz 逐台 injection 本次只驗到廣播，沒有百分比。
-- 開 AP 要關 802.11n、WPA3 要 `sae_pwe=0`，兩個設定不對都會讓舊 iPhone「看起來像密碼錯誤」。
+- 第二輪已實測雙頻 30/30（100%）注入與 2.4G HT20／5G 80 MHz AP 及 WPA3-SAE；第一輪備註：舊 iPhone 連 WPA3 仍須設 `sae_pwe=0`，否則會「看起來像密碼錯誤」。
 - 單天線 1T1R，吞吐與定位和 2T2R 的 ACM／ACH 不同級。
 
-**選型指引**：如果你的核心需求是兩頻穩定注入加端到端 handshake，9 款裡 AWUS036EACS / AWUS036ACH / AWUS036ACS 更合適；要 Wi-Fi 6 + AP 熱點就看 AWUS036AX / AWUS036AXER；若主打 mesh / IBSS 單機實驗或長距離側錄，ACHM（或它的 2T2R 姊妹 ACM）才是對的工具。最後提醒避雷：injection / handshake 用途別選 AWUS036AXM / AXML，這兩張的 MT7921 注入在本平台是失敗的。
+**選型指引**：如果你的核心需求是兩頻穩定注入加端到端 handshake，9 款裡 AWUS036EACS / AWUS036ACH / AWUS036ACS 更合適；要 Wi-Fi 6 + AP 熱點就看 AWUS036AX / AWUS036AXER；若主打 mesh / IBSS 單機實驗或長距離側錄，ACHM（或它的 2T2R 姊妹 ACM）才是對的工具。備註：MT7921AUN 的 AWUS036AXM / AXML 監聽模式與封包注入在 **GX10 / kernel 6.17 上未驗證**。
 
 完整的 9 型號硬體、驅動、Monitor / Injection / AP / WPA3 全矩陣與依用途的選型總評，見 Hub 總表：[9 款 ALFA 無線網卡 ARM64 / GX10 實測總矩陣](/zh-tw/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。
 
@@ -229,7 +227,7 @@ sae_password=請改成你的密碼
 能。2.4GHz 與 5GHz 都能進 monitor mode；用 airodump-ng 跳頻全頻掃描 120 秒，實測掃到 19 個 AP、14 個用戶端，分布在 ch1、2、5、6、36、149、157。
 
 **Q：AWUS036ACHM 的封包注入成功率多少？5GHz 可以嗎？**
-2.4GHz 第 6 頻道逐台注入回應率 96–100%（aireplay-ng --test，找到 4 台 AP）。5GHz（ch36、ch149）只驗到廣播注入可用，逐台測試回報 Found 0 APs，本次沒有取得百分比，原因待查。
+第二輪實測（2026-11-23～2026-12-02；僅限授權測試／自有網路）中，AWUS036ACHM 在 2.4 GHz 與 5 GHz 皆達 **30/30（100%）** 封包注入（第一輪 5 GHz 曾僅驗到廣播注入）。
 
 **Q：AWUS036ACHM 開 AP 時 iPhone 顯示「無法加入網路」或「密碼錯誤」怎麼辦？**
 先關掉 802.11n：hostapd 設定檔不要加 ieee80211n=1 與 ht_capab，2.4GHz 用純 hw_mode=g、5GHz 用純 hw_mode=a（20 MHz）。否則 hostapd 會反覆出現 handle_assoc_cb: STA not found，畫面像密碼錯誤，其實是 802.11n 關聯失敗。
@@ -246,4 +244,4 @@ sae_password=請改成你的密碼
 
 ---
 
-*測試單位：Yopitek（ALFA Network 台灣經銷）— https://www.yupitek.com ｜ 測試環境：ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17 ｜ 測試裝置：Apple iPhone 7 Plus（WPA3 另測 iPhone 15 Pro）。數據引用自 2026-11-16～11-18 的實機測試報告，不針對任何第三方網路，亦不提供攻擊操作步驟。*
+*測試單位：Yopitek（ALFA Network 台灣經銷）— https://www.yupitek.com ｜ 測試環境：ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17 ｜ 測試裝置：Apple iPhone 7 Plus（WPA3 另測 iPhone 15 Pro）。注入與 AP／WPA3 數據已更新至第二輪（2026-11-23～2026-12-02）；端到端 `.22000` 等標註「第一輪」項目沿用第一輪。僅限授權測試／自有網路，不針對任何第三方網路，亦不提供攻擊操作步驟。*

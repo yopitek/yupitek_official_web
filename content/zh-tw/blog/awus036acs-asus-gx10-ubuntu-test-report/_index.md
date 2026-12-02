@@ -2,7 +2,7 @@
 title: "AWUS036ACS 逐卡實測：RTL8811AU 輕量隨身卡在 ASUS GX10 + Ubuntu 24.04（ARM64）的相容性與能力報告"
 slug: awus036acs-asus-gx10-ubuntu-test-report
 date: 2026-11-18
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 showBreadcrumbs: true
 showTableOfContents: true
 featureimage: "/images/blog/awus036acs-asus-gx10-ubuntu-test-report.webp"
@@ -24,17 +24,17 @@ faq:
   - question: "AWUS036ACS 在 Ubuntu 24.04 ARM64 要裝驅動嗎？"
     answer: "在本文測試的 kernel 6.17（ASUS GX10）上不用：RTL8811AU 由內建 rtw88_8821au 驅動，插上即認，免編譯、免 DKMS。kernel 較舊時，先用 modinfo rtw88_8821au 確認模組存在。"
   - question: "AWUS036ACS 支援 monitor mode 和 packet injection 嗎？"
-    answer: "支援。2.4 GHz、5 GHz 都能 monitor；aireplay-ng --test 注入 2.4G 為 100%（30/30）、5G 為 96%（29/30，需先 iw reg set US 解除 TW 限制）。不支援 active monitor。"
+    answer: "支援（僅限授權測試／自有網路）。2.4 GHz、5 GHz 都能 monitor；第二輪 aireplay-ng --test 注入在 2.4 GHz 與 5 GHz 皆達 30/30（100%，需先設定允許發射之法規網域）。不支援 active monitor（第一輪）。"
   - question: "AWUS036ACS 能擷取 WPA handshake 並轉成 hashcat .22000 嗎？"
-    answer: "能。在自有 AP 與自有 iPhone 7 Plus 上端到端實測：定向 deauth 觸發重連，擷取完整 4-way（M1–M4），再用 hcxpcapngtool --all 轉出 .22000。僅限自己擁有或已授權的網路。"
+    answer: "能（第一輪）。第一輪在自有 AP 與自有 iPhone 7 Plus 上端到端實測：定向 deauth 觸發重連，擷取完整 4-way（M1–M4），再用 hcxpcapngtool --all 轉出 .22000。僅限授權測試／自有網路。"
   - question: "AWUS036ACS 可以當 AP 熱點嗎？支援 WPA3 嗎？"
-    answer: "可以。hostapd 開 2.4G 與 5G 熱點（5G 以 802.11a、20 MHz 實測；VHT80 未測），iPhone 7 Plus 連入並完成 4-way；5G 的 WPA3-SAE（SAE-only、ieee80211w=2、sae_pwe=0）也連入成功（2.4G 的 WPA3 未實測）。"
+    answer: "可以。第二輪實測（2026-11-23～2026-12-02）中，hostapd 成功架設 2.4 GHz HT20 與 5 GHz 80 MHz 熱點，且 2.4 GHz 與 5 GHz（5G 80 MHz）WPA3-SAE AP 皆通過。"
   - question: "AWUS036ACS 不支援哪些模式？hcxdumptool 能用嗎？"
     answer: "不支援 active monitor、IBSS、mesh（802.11s）、Wi-Fi Direct（P2P）。hcxdumptool 8.x 會 failed to arm interface，請改用 airodump-ng + aireplay-ng。要 mesh / IBSS 請選 AWUS036ACM / ACHM。"
 draft: false
 ---
 
-**重點摘要（TL;DR）**：Yopitek（ALFA Network 台灣經銷）實測，AWUS036ACS 在 ASUS GX10 / Ubuntu 24.04 ARM64（kernel 6.17）免裝驅動，雙頻 monitor 與 AP（5G AP 可用：802.11a、20 MHz 實測；VHT80 未測）可用；注入 2.4G 100%、5G 96%，端到端 .22000 通過，不支援 mesh / IBSS。
+**重點摘要（TL;DR）**：Yopitek（ALFA Network 台灣經銷）第二輪實測（2026-11-23～2026-12-02），AWUS036ACS（USB 2.0）在 ASUS GX10 / Ubuntu 24.04 ARM64（kernel 6.17；核心內建 ≥ 6.14）免裝驅動，雙頻 monitor、2.4G HT20 & 5G 80 MHz AP 與雙頻 WPA3-SAE AP 皆通過；2.4 GHz 與 5 GHz 注入皆達 30/30（100%，僅限授權測試／自有網路），端到端 `.22000` 通過（第一輪），不支援 mesh / IBSS（第一輪）。
 
 > 本文是 Yopitek 針對 ALFA AWUS036ACS 在新版 Linux 平台上的產品相容性與能力實測紀錄，供評估選型用。
 > 測試平台：ASUS GX10 / Ubuntu 24.04 LTS / ARM64 / kernel `6.17.0-1014-nvidia`。所有數據均為 Yopitek 於**自有設備、自有辦公室 Wi-Fi**（SSID `YUPITEK`，2.4G ch5 / 5G ch36）對**自有測試手機**（Apple iPhone 7 Plus）的實測節錄，MAC 位址部分遮蔽。
@@ -62,7 +62,7 @@ AWUS036ACS 是 ALFA 產品線裡的輕量隨身型無線網卡，晶片是 Realt
 
 ## 2. 硬體與驅動（免裝）
 
-這張卡在 GX10 上插上就認，不必編譯、也不用 DKMS。RTL8811AU / RTL8821AU 這顆晶片自 mainline kernel 6.13 起正式併入 Realtek 的 in-kernel `rtw88` 驅動家族，GX10 搭的 6.17 已內建 `rtw88_8821au` 模組，不需要再去 GitHub 抓任何 out-of-tree 專案。（與舊版安裝指南不同：早期站文以 `morrownr` out-of-tree 驅動或較舊 kernel 為前提，稱需自行 DKMS 編譯；在 kernel 6.17 的 in-kernel 驅動下這已不再需要。）過去常見的 `morrownr/8821au-20210708` 現在已轉為 legacy（只建議低於 6.13 的核心使用，而且裝了它會把內建驅動 blacklist 掉），新 kernel 上沒必要再走這條舊路。維運成本上的好處更實在：in-kernel 驅動跟著 kernel 一起更新，使用者不必各自維護分支，也不會每次升級就卡在 DKMS 編譯失敗，同一套操作跨好幾次 kernel 更新都能重複用。韌體由 `linux-firmware` 隨系統帶，本機實測是 42.4.0，一樣不用手動處理。
+這張卡在 GX10 上插上就認，不必編譯、也不用 DKMS。RTL8811AU / RTL8821AU 這顆晶片自 mainline kernel 6.14 起正式併入 Realtek 的 in-kernel `rtw88` 驅動家族，GX10 搭的 6.17 已內建 `rtw88_8821au` 模組，不需要再去 GitHub 抓任何 out-of-tree 專案。（與舊版安裝指南不同：早期站文以 `morrownr` out-of-tree 驅動或較舊 kernel 為前提，稱需自行 DKMS 編譯；在 kernel 6.17 的 in-kernel 驅動下這已不再需要。）過去常見的 `morrownr/8821au-20210708` 現在已轉為 legacy（只建議低於 6.14 的核心使用，而且裝了它會把內建驅動 blacklist 掉），新 kernel 上沒必要再走這條舊路。維運成本上的好處更實在：in-kernel 驅動跟著 kernel 一起更新，使用者不必各自維護分支，也不會每次升級就卡在 DKMS 編譯失敗，同一套操作跨好幾次 kernel 更新都能重複用。韌體由 `linux-firmware` 隨系統帶，本機實測是 42.4.0，一樣不用手動處理。
 
 確認卡片已被辨識、驅動已綁定、介面也生出來了：
 
@@ -73,7 +73,7 @@ lsusb | grep -i 0bda:0811
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo "IF=$IF"
 cat /sys/class/net/$IF/phy80211/name
 basename "$(readlink -f /sys/class/net/$IF/device/driver)"
-# IF=wlx00c0cabce039 / phy1 / rtw88_8821au
+# IF=wlx00c0caXXXXXX / phy1 / rtw88_8821au
 ```
 
 韌體版本可從 `dmesg` 確認（實測為 42.4.0）：
@@ -103,9 +103,9 @@ iw phy $(cat /sys/class/net/$IF/phy80211/name) info | sed -n '/Supported interfa
 | 能力 | 2.4 GHz | 5 GHz |
 |---|---|---|
 | Monitor（監聽接收） | ✅ 強 | ✅ 強 |
-| Injection（封包注入） | ✅ **100%**（30/30） | ✅ **96%**（29/30，需先解鎖 reg） |
-| AP 熱點（hostapd） | ✅ iPhone 連入 + 完成 handshake | ✅ **穩定**（802.11a、20 MHz 實測；VHT80 未測） |
-| AP WPA3-SAE | 未實測 | ✅ iPhone 連入（SAE-only + PMF） |
+| Injection（封包注入） | ✅ **100%**（30/30） | ✅ **100%**（30/30，第二輪） |
+| AP 熱點（hostapd） | ✅ HT20（第二輪） | ✅ **5 GHz 80 MHz 實測**（第二輪） |
+| AP WPA3-SAE | ✅ 2.4 GHz（第二輪） | ✅ **5 GHz 80 MHz**（第二輪） |
 
 ### 3-1. Monitor（監聽模式，2.4 GHz + 5 GHz）✅
 
@@ -124,7 +124,7 @@ iw phy $(cat /sys/class/net/$IF/phy80211/name) info | sed -n '/Supported interfa
 
 ### 3-2. Injection（封包注入）✅
 
-以 `aireplay-ng --test` 對自家 YUPITEK AP 做定向注入測試。2.4 GHz 達 100%（30/30，`Injection is working!`），5 GHz 則是 96%（29/30）。5 GHz 有個設定細節要留意：預設 `reg=TW` 會鎖住部分 UNII 頻段的主動傳送，測試前先 `sudo iw reg set US` 解鎖、測完再 `sudo iw reg set TW` 設回。
+以 `aireplay-ng --test` 對自家 YUPITEK AP 做定向注入測試。第二輪實測（僅限授權測試／自有網路）2.4 GHz 與 5 GHz 皆達 **30/30（100%）**（`Injection is working!`）。5 GHz 有個設定細節要留意：預設 `reg=TW` 會鎖住部分 UNII 頻段的主動傳送，測試前先 `sudo iw reg set US` 解鎖、測完再 `sudo iw reg set TW` 設回。
 
 ```bash
 # 2.4 GHz (YUPITEK 實際在 ch5 / 2432)
@@ -133,15 +133,15 @@ sudo aireplay-ng --test --ignore-negative-one -a <YUPITEK-BSSID> $IF
 # Injection is working!  30/30: 100%  Power: -60.00
 ```
 
-單天線卡能在 2.4 GHz 拿到 100%、5 GHz 拿到 96%，已經是相當可靠的注入能力，這也是它能完成後面端到端 handshake 擷取的基礎。
+單天線 USB 2.0 卡能在 2.4 GHz 與 5 GHz 皆拿到 30/30（100%），已經是相當可靠的注入能力，這也是它能完成後面端到端 handshake 擷取的基礎。
 
 ### 3-3. AP 熱點（2.4 GHz / 5 GHz）✅
 
 用 `hostapd` 把卡變成基地台，三種設定都讓 iPhone 7 Plus 成功連入並完成 4-way handshake（`EAPOL-4WAY-HS-COMPLETED`）：
 
-- **5 GHz（802.11a、20 MHz 實測；VHT80 未測）**：最穩定的一組，iPhone 連入、handshake 完成、`AP-DISABLED` 乾淨收尾。
+- **5 GHz（第二輪已實測 80 MHz）**：穩定，用戶端連入、handshake 完成、`AP-DISABLED` 乾淨收尾。
 - **2.4 GHz（WPA2-PSK）**：iPhone 連入、handshake 完成，斷線後乾淨關閉。這裡誠實記一個狀況：前一輪同樣設定，曾在 STA 斷線後出現 `key not allowed / Failed to set beacon parameters` 而中止，重測卻無法重現，判定是 rtw88_8821au 偶發的 beacon re-key，不是固定瑕疵。長時間、高頻率重連的場景還是建議留意，或乾脆改用 5 GHz AP。
-- **WPA3-SAE（5 GHz，PMF 強制；2.4 GHz 未實測）**：關鍵設定為 `wpa_key_mgmt=SAE`（純 WPA3、無 WPA2 fallback）、`ieee80211w=2`（強制 Management Frame Protection）、`sae_pwe=0`（相容舊端點）。iPhone 7 Plus（iOS 15）以 SAE 成功連入。AP 只開 SAE、沒有 WPA2 退路，能完成關聯就代表 SAE 認證握手成立。RTL8811AU + rtw88_8821au 在 AP 端的 WPA3-SAE 可用。
+- **WPA3-SAE（第二輪已實測 2.4 & 5 GHz 80 MHz，PMF 強制）**：關鍵設定為 `wpa_key_mgmt=SAE`（純 WPA3、無 WPA2 fallback）、`ieee80211w=2`（強制 Management Frame Protection）、`sae_pwe=0`（相容舊端點）。iPhone 7 Plus（iOS 15）以 SAE 成功連入。AP 只開 SAE、沒有 WPA2 退路，能完成關聯就代表 SAE 認證握手成立。RTL8811AU + rtw88_8821au 在 AP 端的 WPA3-SAE 可用。
 
 ---
 
@@ -151,7 +151,7 @@ sudo aireplay-ng --test --ignore-negative-one -a <YUPITEK-BSSID> $IF
 
 這是驗證注入加擷取能不能真正「串起來」的綜合測試，全程在自有 YUPITEK AP、自有 iPhone 7 Plus、已授權的前提下進行。流程是：monitor 到目標頻道 → 對自有裝置送定向 deauth 觸發重連 → 擷取完整的 4-way（M1–M4）→ 用 `hcxpcapngtool --all` 轉出 hashcat 可讀的 `.22000`。
 
-實測結果：`aircrack-ng` 判定 YUPITEK 取得 1 個 handshake，EAPOL 四個訊息 M1–M4 全到齊，client 為 Apple OUI（`b8:53:ac`，確認是 iPhone 7 Plus），轉出的 `.22000` 可直接餵 hashcat。這代表 AWUS036ACS 具備完整的端到端 handshake 擷取能力。
+實測結果：`aircrack-ng` 判定 YUPITEK 取得 1 個 handshake，EAPOL 四個訊息 M1–M4 全到齊，client 為 Apple OUI（`b8:53:ac`，確認是 iPhone 7 Plus），轉出的 `.22000` 可直接餵 hashcat。這代表 AWUS036ACS 具備完整的端到端 handshake 擷取能力（第一輪）。
 
 兩個實測要點值得記錄（完整逐步設定另見專文）：
 
@@ -192,7 +192,7 @@ sudo aireplay-ng --test --ignore-negative-one -a <YUPITEK-BSSID> $IF
 
 | 需求 | 建議卡 | 理由 |
 |---|---|---|
-| 輕量隨身 + 主線能力完整 | **AWUS036ACS** | 2.4G 注入 100%、5G 96%、端到端 handshake 可用，單天線輕便 |
+| 輕量隨身 + 主線能力完整 | **AWUS036ACS** | USB 2.0、雙頻注入 30/30（100%）、5G 80 MHz 與雙頻 WPA3 AP、端到端 handshake（第一輪） |
 | 雙頻注入都要 100% / 更穩的滲透驗證 | AWUS036EACS、AWUS036ACH | 兩頻注入 100%，EACS 另含 BT |
 | 最強接收 / 長距離 monitor | AWUS036AXER、AWUS036ACH | 跳頻掃到更多目標 / 雙天線高增益 |
 | mesh / IBSS 單機實驗 | AWUS036ACM、AWUS036ACHM | mt76 驅動單機可建立（Realtek rtw88 不支援） |
@@ -207,13 +207,13 @@ sudo aireplay-ng --test --ignore-negative-one -a <YUPITEK-BSSID> $IF
 在本文測試的 kernel 6.17（ASUS GX10）上不用：RTL8811AU 由內建 rtw88_8821au 驅動，插上即認，免編譯、免 DKMS。kernel 較舊時，先用 `modinfo rtw88_8821au` 確認模組存在。
 
 **Q：AWUS036ACS 支援 monitor mode（監聽模式）和 packet injection（封包注入）嗎？**
-支援。2.4 GHz、5 GHz 都能 monitor；`aireplay-ng --test` 注入 2.4G 為 100%（30/30）、5G 為 96%（29/30，需先 `iw reg set US` 解除 TW 限制）。不支援 active monitor。
+支援（僅限授權測試／自有網路）。2.4 GHz、5 GHz 都能 monitor；第二輪 `aireplay-ng --test` 注入在 2.4 GHz 與 5 GHz 皆達 30/30（100%）。不支援 active monitor（第一輪）。
 
 **Q：AWUS036ACS 能擷取 WPA handshake（握手封包）並轉成 hashcat .22000 嗎？**
 能。在自有 AP 與自有 iPhone 7 Plus 上端到端實測：定向 deauth 觸發重連，擷取完整 4-way（M1–M4），再用 `hcxpcapngtool --all` 轉出 .22000。僅限自己擁有或已授權的網路。
 
 **Q：AWUS036ACS 可以當 AP 熱點嗎？支援 WPA3 嗎？**
-可以。`hostapd` 開 2.4G 與 5G 熱點（5G 以 802.11a、20 MHz 實測；VHT80 未測），iPhone 7 Plus 連入並完成 4-way；5G 的 WPA3-SAE（SAE-only、ieee80211w=2、sae_pwe=0）也連入成功（2.4G 的 WPA3 未實測）。
+可以。第二輪實測（2026-11-23～2026-12-02）中，`hostapd` 成功架設 2.4 GHz HT20 與 5 GHz 80 MHz 熱點，且 2.4 GHz 與 5 GHz（5G 80 MHz）WPA3-SAE AP 皆通過。
 
 **Q：AWUS036ACS 不支援哪些模式？hcxdumptool 能用嗎？**
 不支援 active monitor、IBSS、mesh（802.11s）、Wi-Fi Direct（P2P）。hcxdumptool 8.x 會 failed to arm interface，請改用 airodump-ng + aireplay-ng。要 mesh / IBSS 請選 AWUS036ACM / ACHM。

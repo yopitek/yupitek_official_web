@@ -3,7 +3,7 @@ title: "Stop Recompiling Drivers: Why MT7921AU Wins on Linux & Kali"
 description: "MT7921AUN ships in the Linux kernel (mt7921u); RTL8812AU needs DKMS builds. See why the AWUS036AXML is plug-and-play on Kali Linux."
 date: 2026-08-31
 author: benny-lai
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -148,7 +148,7 @@ Next, test packet injection:
 sudo aireplay-ng --test wlan1
 ```
 
-On kernel 6.16 and earlier, community reports show `Injection is working!` (or equivalent output) on the native `mt7921u` driver. On stock kernel 6.16 and later (tested on ASUS GX10, Ubuntu 24.04 ARM64, kernel 6.17), however, the injection test fails: `aireplay-ng --test` shows Found 0 APs / No Answer, so deauth and handshake capture are not possible. The cause is a mac80211 chanctx regression since kernel 6.16, not a limitation of the chip itself; community patched drivers make injection work, but the firmware still locks the rate (1/6 Mbps, no HT/VHT injection). If you need injection, use the AWUS036ACH, EACS or ACS instead.
+In Yopitek's round-2 GX10 testing (Ubuntu 24.04 ARM64, kernel 6.17), AWUS036AXML (`mt7921u`) passed AP and WPA3-SAE on 2.4G HE20, 5G HE80, and 6G HE20 (6G HE80 AP starts, client not connected — unverified), while monitor mode and packet injection remain **unverified on GX10 / kernel 6.17**. If you need verified injection (for authorized testing / owned networks only), use AWUS036ACH, EACS, ACS, ACHM, AX, or AXER (all 30/30 = 100% on both 2.4 & 5 GHz in round 2).
 
 ### 3.3 Fusion Mode (VIF): Manage and Monitor at the Same Time
 
@@ -179,7 +179,7 @@ To keep post-purchase support costs low, run this quick evaluation before decidi
 | Installation difficulty | Just add firmware | Toolchain + compilation + (with Secure Boot) signing |
 | Kernel upgrade impact | None | Recompile after every upgrade |
 | Monitor mode | Native support | Supported |
-| Packet injection | ⚠️ Community reports before kernel 6.16; failed on 6.17 in testing | Supported |
+| Packet injection | ⚠️ Unverified on GX10 / kernel 6.17 | Supported (30/30 dual-band) |
 | macOS | Not supported | Not supported |
 | Best for | Modern Linux / Kali / embedded | Older systems or 2.4/5 GHz scenarios |
 
@@ -191,7 +191,7 @@ The more boxes you tick, **the more the AWUS036AXML is the right pick**:
 - [ ] I want it to **work right out of the box** — no `dkms`, no `github clone`, no build toolchain.
 - [ ] I want native `mt76`-family support, and kernel upgrades must not affect the adapter.
 - [ ] I need the **6 GHz band** (Wi-Fi 6E router environment).
-- [ ] Primary uses: monitoring, Soft AP, fusion mode (VIF). (Packet injection does not work on kernel 6.16 and later, see section 3.2.)
+- [ ] Primary uses: monitoring, Soft AP, fusion mode (VIF). (Monitor mode & packet injection remain unverified on GX10 / kernel 6.17, see section 3.2.)
 - [ ] I will use the included USB-C / USB-A 2-in-1 cable with a laptop or single-board computer.
 
 Conversely, if you have no 6 GHz need, your system runs an older kernel below 5.18, and you are comfortable with the DKMS maintenance workflow, the AWUS036ACH still has its place. Just be mentally prepared: every kernel update means recompiling the driver.
@@ -200,7 +200,7 @@ Conversely, if you have no 6 GHz need, your system runs an older kernel below 5.
 
 ## 5. Conclusion
 
-For modern Linux and Kali developers, time is the biggest cost. **The MediaTek MT7921AUN (AWUS036AXML) lifts the endless burden of driver maintenance off your shoulders**. The driver lives in the kernel, firmware comes in one package, monitoring works out of the box (packet injection fails on stock kernel 6.16 and later; use ACH, EACS or ACS if you need injection) — rolling kernel updates are nothing to fear.
+For modern Linux and Kali developers, time is the biggest cost. **The MediaTek MT7921AUN (AWUS036AXML) lifts the endless burden of driver maintenance off your shoulders**. The driver lives in the kernel, firmware comes in one package, AP/WPA3 works out of the box across 2.4/5/6 GHz HE20 (monitor mode & packet injection remain unverified on GX10 / kernel 6.17; use ACH, EACS, ACS, ACHM, AX, or AXER if you need verified injection) — rolling kernel updates are nothing to fear.
 
 Before buying, confirm just two things: **kernel ≥ 5.18** and **not macOS**. The native driver handles the rest.
 

@@ -17,7 +17,7 @@ categories:
 description: "Jetson Nano 可使用多数 ALFA 网卡，但关键限制在于 JetPack 4.x 的 Linux kernel 4.9 版本较旧（判定母体：ALFA 现役 9 款 USB 网卡，其中 3 款成熟可用、2 款需进阶编译、2 款未验证、2 款不可用）。Realtek 晶片机型（AWUS036ACH / ACS / EACS）可直接编译 out-of-tree 驱动，是 Jetson Nano 上的实用选择；MediaTek MT7612U / MT7610U 需 backport 或自行编译 mt76 驱动；Wi-Fi 6E 的 MT7921AUN 机型（AWUS036AXML / AXM）因需要 kernel 5.18+，在 Jetson Nano 上实际不可用。"
 featureimage: ""
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 ---
 
 ## 1. 问题摘要
@@ -62,10 +62,10 @@ Jetson Nano 的 kernel 4.9 是相容性判定的核心变数：
 |---|---|---|
 | mt76x2u（MT7612U） | 4.19 | ❌ 需 backport / 自行编译 |
 | mt76x0u（MT7610U） | 4.19 | ❌ 需 backport / 自行编译 |
-| mt7921u（MT7921AUN） | 5.18 | ❌ 无法实用（差距过大）；GX10（kernel 6.17）实测 monitor 可用，但注入失败（主因是 kernel 6.16 起 mac80211 chanctx 回归，另有固件锁速率，非芯片本身限制） |
-| rtl8812au（RTL8812AU） | 6.13（rtw88_8812au） | ✅ kernel 4.9 无内置驱动，需编译 out-of-tree 驱动；GX10（kernel 6.17）以内置驱动实测双频注入均为 100% |
+| mt7921u（MT7921AUN） | 5.18 | ❌ 无法实用（差距过大）；GX10（kernel 6.17）实测 AP 与 WPA3（含 6 GHz HE20）可用，监听与注入在 GX10 / kernel 6.17 上未验证 |
+| rtl8812au（RTL8812AU） | 6.14（rtw88_8812au） | ✅ kernel 4.9 无内置驱动，需编译 out-of-tree 驱动；GX10（kernel 6.17）以内置驱动实测双频注入均为 30/30（100%） |
 | rtw88_8821cu（RTL8821CU） | 6.2 | ✅ Jetson Nano kernel 4.9 低于 6.2，需编译 out-of-tree 驱动（morrownr/8821cu） |
-| rtw89（RTL8832BU） | 6.17（rtw89_8852bu） | ❌ kernel 4.9 无内置，需自行编译，兼容性未知；GX10（kernel 6.17）实测 monitor 可用，2.4G 注入：AX 96%、AXER 73% |
+| rtw89（RTL8832BU） | 6.17（rtw89_8852bu） | ❌ kernel 4.9 无内置，需自行编译，兼容性未知；GX10（kernel 6.17）第二轮实测 monitor 可用，AX 与 AXER 两频注入皆达 30/30（100%） |
 
 ### 2.4 USB 供电限制
 
@@ -326,7 +326,7 @@ ip link show
 ### 7.4 路径 C：Wi-Fi 6 / 6E 机型（AWUS036AX / AXER / AXML / AXM）
 
 - AWUS036AXML / AXM（MT7921AUN）：不可用。Jetson Nano 的 kernel 4.9 无法升级至 5.18+，mt7921u 驱动无法 backport（差距过大，依赖现代 kernel 基础设施）。
-- AWUS036AX / AXER（RTL8832BU）：Jetson Nano 上不建议。kernel 4.9 无内置驱动，需自行编译 morrownr/rtl8852bu，兼容性未经社区验证。rtw89_8852bu 自 kernel 6.17 起进入 mainline，GX10（kernel 6.17）实测 monitor 可用、2.4G 注入 AX 96%、AXER 73%；若需要 Wi-Fi 6，建议改用 kernel 6.17 以上的平台。
+- AWUS036AX / AXER（RTL8832BU）：Jetson Nano 上不建议。kernel 4.9 无内置驱动，需自行编译 morrownr/rtl8852bu，兼容性未经社区验证。rtw89_8852bu 自 kernel 6.17 起进入 mainline，GX10（kernel 6.17）第二轮实测 monitor 可用、AX 与 AXER 在 2.4 & 5 GHz 注入皆达 30/30（100%）；若需要 Wi-Fi 6，建议改用 kernel 6.17 以上的平台。
 
 ## 8. 常见错误与排解
 
@@ -347,7 +347,7 @@ ip link show
 - Kernel 版本冻结在 4.9：Jetson Nano 不支持 JetPack 5.x，无法升级 kernel，这是所有相容性问题的根源
 - MT7921AUN（Wi-Fi 6E）完全不可用：需要 kernel 5.18+，无法 backport 到 4.9
 - MediaTek mt76 晶片需手动 backport：AWUS036ACM / ACHM 的使用者需自行编译 kernel module，技术门槛高
-- ℹ️ **Wi-Fi 6（RTL8832BU）**：rtw89_8852bu 自 kernel 6.17 起进入 mainline，旧 kernel（如 Jetson Nano 的 4.9）才需要社区驱动 morrownr/rtl8852bu，且该社区驱动在 kernel 4.9 上未经验证。GX10（kernel 6.17）实测 monitor 可用，2.4G 注入：AX 96%、AXER 73%。
+- ℹ️ **Wi-Fi 6（RTL8832BU）**：rtw89_8852bu 自 kernel 6.17 起进入 mainline，旧 kernel（如 Jetson Nano 的 4.9）才需要社区驱动 morrownr/rtl8852bu，且该社区驱动在 kernel 4.9 上未经验证。GX10（kernel 6.17）第二轮实测 monitor 可用，AX 与 AXER 两频注入皆达 30/30（100%）。
 - USB 供电限制：4 个 USB 埠共用约 1.5A（DC 供电时），高功率网卡需使用有电源 Hub
 - AP 模式效能：Jetson Nano 的 CPU 效能有限，USB WiFi 做 AP 时吞吐量可能低于预期
 - 监听 / 注入功能差异：RTL8812AU 支持最佳；MediaTek 晶片在 kernel 4.9 backport 后的注入功能可能不稳定

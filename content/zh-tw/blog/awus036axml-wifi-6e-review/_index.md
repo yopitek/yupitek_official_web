@@ -3,7 +3,7 @@ title: "ALFA AWUS036AXML WiFi 6E 深度評測：2026 實際滲透測試效能"
 description: "深入評測 ALFA AWUS036AXML WiFi 6E USB 網路卡：規格、Kali Linux 驅動安裝、監聽模式效能、6 GHz 頻段掃描，以及與 AWUS036ACH 的詳細比較。"
 date: 2026-03-23
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -18,15 +18,15 @@ faq:
   - question: "AWUS036AXML 與 AWUS036ACH 的主要差異是什麼？"
     answer: "AWUS036AXML 採用 MT7921AUN 支援 6 GHz 與 Wi-Fi 6E，AWUS036ACH 採用 RTL8812AU 僅支援雙頻 Wi-Fi 5，但後者驅動程式更成熟、相容性更廣。"
   - question: "AWUS036AXML 支援封包注入嗎？"
-    answer: "不穩定。kernel 6.16 以前有社群回報可注入，但本站在 stock kernel 6.17 實測注入測試未通過（aireplay-ng --test 顯示 Found 0 APs / No Answer），原因是 mac80211 chanctx 回歸而非晶片先天限制；需要注入請改用 ACH、EACS、ACS 或 AX。監聽模式、AP、WPA3 可用，建議使用被動監聽模式。"
+    answer: "在 GX10 / kernel 6.17 上未驗證。第二輪 GX10 實測中，AWUS036AXML 通過 2.4G HE20、5G HE80 與 6G HE20 WPA3 AP（6G HE80：AP 可啟動，用戶端未連上／未驗證），監聽模式與封包注入則在 GX10 / kernel 6.17 上未驗證。需要已驗證注入（僅限授權測試／自有網路）請改用 ACH、EACS、ACS、ACHM、AX 或 AXER（兩頻皆 30/30＝100%）。"
   - question: "誰適合購買 AWUS036AXML？"
     answer: "針對已部署 Wi-Fi 6E 的企業環境進行評估的資安研究人員、資安訓練實驗室，以及從事 6 GHz 協定分析的研究人員最為適合。"
 ---
 
-ALFA AWUS036AXML 搭載 MediaTek MT7921AUN 晶片組，是少數能讓資安研究人員在 6 GHz 頻段進行操作的 USB 無線網路卡，支援監聽模式、AP 模式與 WPA3，需 Linux 核心 5.18 以上；封包注入在 kernel 6.16 以前有社群回報，但本站在 stock kernel 6.17 實測未通過（詳見下文）。
+ALFA AWUS036AXML 搭載 MediaTek MT7921AUN 晶片組，是少數能讓資安研究人員在 6 GHz 頻段進行操作的 USB 無線網路卡，支援監聽模式、AP 模式與 WPA3，需 Linux 核心 5.18 以上；監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證（詳見下文）。
 
 {{< tldr >}}
-AWUS036AXML 是 Wi-Fi 6E USB 網路卡，支援三頻 2.4/5/6 GHz、監聽模式（封包注入：kernel 6.16 以前有社群回報，stock kernel 6.17 實測失敗）。本文涵蓋規格、Kali Linux 驅動安裝、6 GHz 掃描實測，以及與 AWUS036ACH 的詳細比較。
+AWUS036AXML 是 Wi-Fi 6E USB 網路卡，支援三頻 2.4/5/6 GHz、監聽模式（2.4/5/6 GHz HE20 AP 與 WPA3 已驗證；監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證）。本文涵蓋規格、Kali Linux 驅動安裝、6 GHz 掃描實測，以及與 AWUS036ACH 的詳細比較。
 {{< /tldr >}}
 
 ## 產品概述
@@ -55,7 +55,7 @@ AWUS036AXML 是 Wi-Fi 6E USB 網路卡，支援三頻 2.4/5/6 GHz、監聽模式
 | 工作溫度 | 0°C 至 50°C |
 | 作業系統支援 | Linux（核心 5.18+）、Windows 10/11 |
 | 監聽模式 | ✅ 支援 |
-| 封包注入 | ⚠️ kernel 6.16 以前有社群回報；6.17 實測失敗 |
+| 封包注入 | ⚠️ GX10 / kernel 6.17 上未驗證 |
 
 ---
 
@@ -209,7 +209,7 @@ wlan0mon  IEEE 802.11  Mode:Monitor  Frequency:2.457 GHz  Tx-Power=20 dBm
 sudo aireplay-ng --test wlan0mon
 ```
 
-在 kernel 6.16 以前的社群回報中，此網卡可以注入封包。但本站在 stock kernel 6.17 實測 `aireplay-ng --test` 未通過（Found 0 APs / No Answer），因此無法 deauth 或擷取 handshake。原因是 kernel 6.16 以後 mac80211 chanctx 回歸，並非晶片先天限制；社群 patched 驅動可讓注入運作，但韌體仍鎖定速率（1/6 Mbps，無法注入 HT/VHT）。需要注入請改用 ACH、EACS、ACS 或 AX。
+在 Yopitek 第二輪 GX10 實測（Ubuntu 24.04 ARM64、kernel 6.17）中，AWUS036AXML（`mt7921u`）的監聽模式與封包注入在 **GX10 / kernel 6.17 上未驗證**，而 AP 與 WPA3-SAE 已通過 2.4G HE20、5G HE80 與 6G HE20（6G HE80：AP 可啟動，用戶端未連上／未驗證）。需要已驗證封包注入（僅限授權測試／自有網路）請改用 AWUS036ACH、EACS、ACS、ACHM、AX 或 AXER（第二輪兩頻皆 30/30＝100%）。
 
 ---
 
@@ -282,7 +282,7 @@ sudo iw dev wlan0mon scan | grep -E "BSS|SSID|freq|signal"
 | 優點 | 缺點 |
 |---|---|
 | 目前唯一在 Kali Linux 上可靠支援 6 GHz 的 USB 網路卡 | 需要核心 5.18+（舊版 Kali 須先升級） |
-| 完整支援監聽模式、AP 與 WPA3 | MT7921AUN 驅動程式較新，邊緣案例仍可能存在；stock kernel 6.17 實測注入未通過 |
+| 已驗證 2.4/5/6 GHz AP 與 WPA3（含 6G HE20） | MT7921AUN 驅動程式較新；監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證 |
 | MT76 驅動程式已納入 Linux 核心主線 | 隨附天線增益僅 2 dBi |
 | 在 Kali 2024.x / 2025.x 核心上穩定運作 | 不換高增益天線的話，6 GHz 有效距離不如 5 GHz |
 | USB-A 3.0，與測試用筆電廣泛相容 | 單天線設計，無法提供 MIMO 擷取多樣性 |
@@ -298,7 +298,7 @@ sudo iw dev wlan0mon scan | grep -E "BSS|SSID|freq|signal"
 | Wi-Fi 標準 | 802.11ax（Wi-Fi 6E） | 802.11ac（Wi-Fi 5） |
 | 頻段 | 2.4 / 5 / 6 GHz | 2.4 / 5 GHz |
 | 監聽模式 | ✅ | ✅ |
-| 封包注入 | ⚠️ kernel 6.17 實測失敗 | ✅ |
+| 封包注入 | ⚠️ GX10 / kernel 6.17 上未驗證 | ✅（兩頻 30/30） |
 | 核心驅動程式 | mt7921u（核心內建，5.18+） | rtl8812au（核心外掛，極為穩定） |
 | 驅動程式成熟度 | 較新，持續積極開發 | 成熟，自 2017 年起歷經實戰考驗 |
 | 6 GHz 支援 | ✅ | ❌ |
@@ -317,7 +317,7 @@ sudo iw dev wlan0mon scan | grep -E "BSS|SSID|freq|signal"
 
 **資安訓練實驗室與教育機構。** 若您在教授無線安全課程，希望學員熟悉包含 6 GHz 頻段操作在內的現代 Wi-Fi 技術現況，AWUS036AXML 是最合適的教學工具。
 
-**從事 Wi-Fi 6E 協定分析的研究人員。** 監聽模式與 6 GHz 存取的組合（stock kernel 6.17 上無法注入），使 AWUS036AXML 成為研究 6 GHz 網路上 WPA3-SAE 行為、6 GHz BSS Coloring，以及多連結操作（MLO）幀分析的唯一實用 USB 選項。
+**從事 Wi-Fi 6E 協定分析的研究人員。** 監聽模式與 6 GHz 存取的組合（監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證），使 AWUS036AXML 成為研究 6 GHz 網路上 WPA3-SAE 行為、6 GHz BSS Coloring，以及多連結操作（MLO）幀分析的唯一實用 USB 選項。
 
 **著眼未來的投資。** 若您正在為 2026 年的無線安全研究採購網路卡，並希望它隨著 Wi-Fi 6E 持續普及而保持長遠競爭力，AWUS036AXML 是最具前瞻性的選擇。
 

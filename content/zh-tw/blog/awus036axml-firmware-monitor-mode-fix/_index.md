@@ -3,7 +3,7 @@ title: "AWUS036AXML 監控模式韌體修復：解決主動模式當機問題"
 description: "如何修復 AWUS036AXML 在 Kali Linux 上的監控模式韌體當機問題。涵蓋 MT7921AUN 韌體更新、核心版本需求、主動與被動模式的解決方案，以及 hcxdumptool 替代方案。"
 date: 2026-03-24
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -49,7 +49,7 @@ AWUS036AXML 的 mt7921u 驅動程式在主動封包注入時會觸發韌體當�
 
 **MT7921AUN 晶片組**採用韌體式 MAC 架構。Linux 核心的 `mt7921u` 驅動程式依賴晶片組內嵌韌體來處理某些底層操作，包括監控模式下的封包注入。目前的韌體與驅動程式組合未完整實作 Linux 主動注入監控模式所需的指令路徑。
 
-補充：在 ASUS GX10（stock kernel 6.17）上實測，注入失敗的主因是 kernel 6.16 以後 mac80211 chanctx 回歸，並非晶片本身的限制；社群 patched 驅動可讓注入運作，但韌體仍鎖定速率（1/6 Mbps，無法注入 HT/VHT）。
+補充：在 Yopitek 第二輪 GX10 實測（Ubuntu 24.04 ARM64、kernel 6.17）中，AWUS036AXML 通過 2.4G HE20、5G HE80 與 6G HE20 WPA3 AP，而監聽模式與封包注入在 **GX10 / kernel 6.17 上未驗證**。
 
 相較之下，**被動監聽**（嗅探空中已有的封包）不需要韌體傳送任何內容，不會觸發當機。問題僅限於傳送路徑操作：取消驗證封包、探測請求、關聯洪水等主動操作。
 

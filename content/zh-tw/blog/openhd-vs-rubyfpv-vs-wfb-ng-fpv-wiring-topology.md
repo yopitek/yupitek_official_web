@@ -12,7 +12,7 @@ categories:
 description: "解析開源數位圖傳監聽模式 Raw 封包廣播原理，對比 OpenHD、RubyFPV 與 WFB-ng 架構，揭密 AWUS036ACH 瞬間抽載與獨立 BEC 供電拓撲。"
 featureimage: "/images/blog/03_fpv_wiring_topology.jpg"
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "為什麼不能直接用樹莓派 USB 埠供電給 AWUS036ACH？"
     answer: "高功率發射時瞬間電流抽載可能突破 1.5A–2A，會拉低樹莓派 5V 軌道電壓導致重開機或圖傳中斷，必須使用獨立 BEC (5V/3A) 供電。"
@@ -292,6 +292,6 @@ sudo reboot
 
 開源數位圖傳的「天花板」不只在協定：<strong>底層選對了（Monitor Mode 廣播 + FEC），介面選對了（OpenHD / RubyFPV / WFB-ng 三選一），硬體選對了（RTL8812AU 雙天線）、供電做對了（獨立 BEC）</strong>——整套系統才能真正穩定飛行。
 
-<strong>推薦硬體</strong>：ALFA AWUS036ACH（Realtek RTL8812AU，AC1200 雙頻、2×2 MIMO、高功率放大器、雙 RP-SMA 5dBi 可拆天線、USB 3.0）。它是開源圖傳社群驗證最充分、文件最齊的 USB 網路卡之一；若要輕裝 / 免編譯驅動，同門的 AWUS036AXML（MT7921AUN）與 AWUS036ACHM（RTL8812AU 的 USB-C 版本）也是值得瀏覽的選項（但圖傳仰賴封包注入，而 AXML 的注入在 stock kernel 6.17 實測失敗，建議以 ACH 為主）——<strong>請記得，無論哪張，高功率網路卡「獨立 BEC 供電」這一步都不能省</strong>。
+<strong>推薦硬體</strong>：ALFA AWUS036ACH（Realtek RTL8812AU，AC1200 雙頻、2×2 MIMO、高功率放大器、雙 RP-SMA 5dBi 可拆天線、USB 3.0）。它是開源圖傳社群驗證最充分、文件最齊的 USB 網路卡之一；若要輕裝 / 免編譯驅動，同門的 AWUS036AXML（MT7921AUN）與 AWUS036ACHM（RTL8812AU 的 USB-C 版本）也是值得瀏覽的選項（但圖傳仰賴封包注入，而 AXML 的監聽與注入在 GX10 / kernel 6.17 上未驗證，建議以 ACH 為主）——<strong>請記得，無論哪張，高功率網路卡「獨立 BEC 供電」這一步都不能省</strong>。
 
 > 延伸閱讀：驅動安裝與核心更新排障的部分，我們在另一篇〈Kali Linux 核心更新後網路卡罷工？RTL8812AU 驅動 DKMS 編譯失敗與 Secure Boot 排障〉中有完整拆解。

@@ -2,7 +2,7 @@
 title: "免裝驅動：Ubuntu 24.04 + kernel 6.17 用 in-kernel 驅動啟用 ALFA 網卡 Monitor 與 AP 模式（rtw88 / rtw89 / mt76 實測）"
 slug: alfa-inkernel-driver-monitor-ap-ubuntu-2404
 date: 2026-11-18
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 showBreadcrumbs: true
 showTableOfContents: true
 featureimage: "/images/blog/alfa-inkernel-driver-monitor-ap-ubuntu-2404.webp"
@@ -64,8 +64,8 @@ draft: false
 | **MediaTek mt76** | MT7612U | `mt76x2u` | 4.19 | Wi-Fi 5 / 2T2R | AWUS036ACM |
 | **MediaTek mt76** | MT7610U | `mt76x0u` | 4.19 | Wi-Fi 5 / 1T1R | AWUS036ACHM |
 | **MediaTek mt76** | MT7921AUN | `mt7921u` | 5.18 | Wi-Fi 6 / 2x2 | AWUS036AXM / AXML |
-| **Realtek rtw88** | RTL8812AU | `rtw88_8812au` | 6.13 | Wi-Fi 5 / 2T2R | AWUS036ACH |
-| **Realtek rtw88** | RTL8811AU | `rtw88_8821au` | 6.13 | Wi-Fi 5 / 1x1 | AWUS036ACS |
+| **Realtek rtw88** | RTL8812AU | `rtw88_8812au` | 6.14 | Wi-Fi 5 / 2T2R | AWUS036ACH |
+| **Realtek rtw88** | RTL8811AU | `rtw88_8821au` | 6.14 | Wi-Fi 5 / 1x1 | AWUS036ACS |
 | **Realtek rtw88** | RTL8821CU | `rtw88_8821cu` | 6.2 | Wi-Fi 5 / 1x1（+BT） | AWUS036EACS |
 | **Realtek rtw89** | RTL8832BU | `rtw89_8852bu` | 6.17 | Wi-Fi 6 / 2x2 | AWUS036AX / AXER |
 
@@ -233,7 +233,7 @@ mt76 家族支援用一張卡同時連上現有 Wi-Fi、又另建一個 AP VIF �
 | Active monitor | 🟡 可設定 | ❌ `-95` 不支援 | N/A |
 | Wi-Fi Direct（P2P） | 需第二台裝置 | ❌ `-95` 不支援 | N/A |
 
-**MediaTek mt76（ACM / ACHM / AXM / AXML）** 是進階模式最完整的一家。`iw phy info` 就宣告了 `mesh point`、`IBSS`、`P2P-client/GO`。實測單機即可 `Joined IBSS`、`type mesh point` 並發出對應 beacon（與第二台 peer link 因缺第二台設備未驗）。如果你的用途是 mesh 或 IBSS 單機實驗，mt76 家族是首選。要特別注意的是 Wi-Fi 6 的 MT7921（AXM/AXML）雖然模式齊全、AP 穩定，但在本平台無法做 frame injection（主因是 stock kernel 6.16+ 的 mac80211 chanctx 回歸，非晶片先天；社群同型號改用 git／patched 驅動雖可運作但 firmware 鎖速率，對應 morrownr/USB-WiFi #387、morrownr/mt76 #18），不適合需要注入的進階測試。
+**MediaTek mt76（ACM / ACHM / AXM / AXML）** 是進階模式最完整的一家。`iw phy info` 就宣告了 `mesh point`、`IBSS`、`P2P-client/GO`。實測單機即可 `Joined IBSS`、`type mesh point` 並發出對應 beacon（與第二台 peer link 因缺第二台設備未驗）。如果你的用途是 mesh 或 IBSS 單機實驗，mt76 家族是首選。要特別注意的是 Wi-Fi 6E 的 MT7921AUN（AXM/AXML）雖然 AP 與 WPA3（含 6 GHz HE20）已在本平台實測通過，但其監聽模式與封包注入在 **GX10 / kernel 6.17 上未驗證**——若授權測試需要已驗證的封包注入，請改用其餘 7 款已驗證機型（ACH、EACS、ACS、ACHM、AX、AXER 兩頻皆 30/30＝100%，ACM 為 73%／90%）。
 
 **Realtek rtw88（ACH / ACS / EACS）** 支援 `IBSS / managed / AP / AP/VLAN / monitor`。IBSS 單機可建立（`Joined IBSS`，以 ACH 實測為準；EACS 雖列出 iftype 但實測 join 無效），但 **mesh（802.11s）、active monitor、Wi-Fi Direct 三者實測皆回 `Operation not supported (-95)`**。另一個 rtw88 專屬特性是 VIF：`iw phy` 旗標雖寫「interface combinations are not supported」，但 ACH 實測 managed + monitor 兩介面可同時 up、monitor VIF 抓到 100 個 frame，「邊上網邊側錄」可行；不過 phy 未保證此組合，重負載長跑仍建議用 mt76 家族。
 

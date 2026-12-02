@@ -2,7 +2,7 @@
 title: "No Driver Install: Enabling ALFA Monitor and AP Mode with In-Kernel Drivers on Ubuntu 24.04 + kernel 6.17 (rtw88 / rtw89 / mt76 tested)"
 slug: alfa-inkernel-driver-monitor-ap-ubuntu-2404
 date: 2026-11-18
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 showBreadcrumbs: true
 showTableOfContents: true
 featureimage: "/images/blog/alfa-inkernel-driver-monitor-ap-ubuntu-2404.webp"
@@ -64,8 +64,8 @@ The chips and their corresponding in-kernel driver modules covered in this test 
 | **MediaTek mt76** | MT7612U | `mt76x2u` | 4.19 | Wi-Fi 5 / 2T2R | AWUS036ACM |
 | **MediaTek mt76** | MT7610U | `mt76x0u` | 4.19 | Wi-Fi 5 / 1T1R | AWUS036ACHM |
 | **MediaTek mt76** | MT7921AUN | `mt7921u` | 5.18 | Wi-Fi 6 / 2x2 | AWUS036AXM / AXML |
-| **Realtek rtw88** | RTL8812AU | `rtw88_8812au` | 6.13 | Wi-Fi 5 / 2T2R | AWUS036ACH |
-| **Realtek rtw88** | RTL8811AU | `rtw88_8821au` | 6.13 | Wi-Fi 5 / 1x1 | AWUS036ACS |
+| **Realtek rtw88** | RTL8812AU | `rtw88_8812au` | 6.14 | Wi-Fi 5 / 2T2R | AWUS036ACH |
+| **Realtek rtw88** | RTL8811AU | `rtw88_8821au` | 6.14 | Wi-Fi 5 / 1x1 | AWUS036ACS |
 | **Realtek rtw88** | RTL8821CU | `rtw88_8821cu` | 6.2 | Wi-Fi 5 / 1x1 (+BT) | AWUS036EACS |
 | **Realtek rtw89** | RTL8832BU | `rtw89_8852bu` | 6.17 | Wi-Fi 6 / 2x2 | AWUS036AX / AXER |
 
@@ -233,7 +233,7 @@ For the basic managed / monitor / AP trio of modes, all three families support t
 | Active monitor | 🟡 configurable | ❌ `-95` unsupported | N/A |
 | Wi-Fi Direct (P2P) | needs a second device | ❌ `-95` unsupported | N/A |
 
-**MediaTek mt76 (ACM / ACHM / AXM / AXML)** is the most complete family for advanced modes. `iw phy info` declares `mesh point`, `IBSS`, `P2P-client/GO`. In testing it could `Joined IBSS` and `type mesh point` single-node and send the corresponding beacons (the peer link with a second device was unverified due to the missing second device). If your use case is mesh or IBSS single-node experiments, the mt76 family is the top pick. Note especially that the Wi-Fi 6 MT7921 (AXM/AXML), though complete in modes and stable as an AP, cannot do frame injection on this platform (the main cause is the mac80211 chanctx regression in stock kernel 6.16+, not inherent to the chip; the community's same-model units can work with a git / patched driver but the firmware locks the rate — see morrownr/USB-WiFi #387, morrownr/mt76 #18), making it unsuitable for advanced testing that needs injection.
+**MediaTek mt76 (ACM / ACHM / AXM / AXML)** is the most complete family for advanced modes. `iw phy info` declares `mesh point`, `IBSS`, `P2P-client/GO`. In testing it could `Joined IBSS` and `type mesh point` single-node and send the corresponding beacons (the peer link with a second device was unverified due to the missing second device). If your use case is mesh or IBSS single-node experiments, the mt76 family is the top pick. Note especially that for the Wi-Fi 6E MT7921AUN models (AXM/AXML), while AP and WPA3 (including 6 GHz HE20) are verified on this platform, monitor mode and packet injection remain **unverified on GX10 / kernel 6.17** — for authorized security testing that needs verified packet injection, choose one of the 7 verified cards (ACH, EACS, ACS, ACHM, AX, AXER at 30/30 = 100%, or ACM at 73% / 90%).
 
 **Realtek rtw88 (ACH / ACS / EACS)** supports `IBSS / managed / AP / AP/VLAN / monitor`. IBSS can be established single-node (`Joined IBSS`, per the ACH test; EACS lists the iftype but its join is ineffective in testing), but **mesh (802.11s), active monitor, and Wi-Fi Direct all return `Operation not supported (-95)` in testing**. Another rtw88-specific trait is VIF: although the `iw phy` flag says "interface combinations are not supported," the ACH test brought up managed + monitor on two interfaces at once, with the monitor VIF capturing 100 frames — so "online while side-capturing" is feasible; however the phy doesn't guarantee this combination, so for heavy, long-running loads still prefer the mt76 family.
 

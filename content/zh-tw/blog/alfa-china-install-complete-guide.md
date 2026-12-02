@@ -10,7 +10,7 @@ series_order: 9
 description: "終極 Alfa USB WiFi 網路卡 Linux 安裝指南，適用於中國大陸使用者。涵蓋 Kali Linux、Ubuntu 22/24、Debian、Raspberry Pi，系統套件使用境內映像站，驅動原始碼取自已驗證的 GitHub 儲存庫。"
 featureimage: "/images/blog/alfa-china-install-complete-guide.webp"
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "在中國安裝 Alfa WiFi 網路卡需要翻牆嗎？"
     answer: "不一定。系統套件使用國內映像站（中科大、阿里雲、清華等）安裝；未內建於核心的驅動則從 morrownr 已驗證的 GitHub 儲存庫複製原始碼。若 GitHub 速度較慢，請使用你信任的代理或映像站。"
@@ -19,7 +19,7 @@ faq:
   - question: "哪款 Alfa 網路卡支援 WiFi 6？"
     answer: "AWUS036AX 和 AWUS036AXER 採用 RTL8832BU 晶片支援 WiFi 6，Ubuntu 24.04 免驅即用。"
   - question: "哪款 Alfa 網路卡支援 WiFi 6E？"
-    answer: "AWUS036AXML 採用 MT7921AUN 晶片，6 GHz 已於本機實測可用；AWUS036AXM 依規格支援 Wi-Fi 6E，但 6 GHz 未實測。"
+    answer: "AWUS036AXM 與 AWUS036AXML 均採用 MT7921AUN 晶片，第二輪於 GX10 實測皆通過 6 GHz HE20 WPA3 AP（6 GHz HE80：AP 可啟動，用戶端未連上／未驗證）。"
   - question: "樹莓派上使用 Alfa 網路卡需要注意什麼？"
     answer: "務必搭配外接供電 USB Hub 供電，並刷 Kali ARM64 版本以獲得最佳驅動支援。"
 ---

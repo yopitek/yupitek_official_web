@@ -3,7 +3,7 @@ title: "ALFA AWUS036AXM 中国安装指南：Kali Linux, Ubuntu, Debian 和 树�
 description: "专为国内用户准备的 ALFA AWUS036AXM 安装教程。使用国内镜像源，涵盖 MT7921AUN WiFi 6 驱动配置，支持监听模式与 VIF（注意：此卡不支持数据包注入）。适用于 Kali Linux, Ubuntu, Debian 以及树莓派。无需访问 GitHub。"
 date: 2026-04-24
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -17,7 +17,7 @@ featureimage: "/images/blog/awus036axm-china-install-guide.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 faq:
   - question: "AWUS036AXM 用什么芯片？支持 WiFi 6 吗？"
-    answer: "采用 MediaTek MT7921AUN 芯片，支持 WiFi 6（双频 2.4G/5G Hz）。我们实测 2.4/5GHz；未实测 6GHz。"
+    answer: "采用 MediaTek MT7921AUN 芯片（Wi-Fi 6E 三频 2.4/5/6 GHz）。第二轮于 GX10 实测通过 2.4 GHz、5 GHz（80 MHz）与 6 GHz HE20 WPA3 AP（6 GHz HE80：AP 可启动，客户端未连上／未验证）。"
   - question: "AWUS036AXM 的驱动需要手动安装吗？"
     answer: "不需要，mt7921u 驱动自 Linux 核心 5.18 起已内置，仅需安装固件软件包。"
   - question: "AWUS036AXM 支持 VIF 虚拟接口吗？"
@@ -34,11 +34,11 @@ faq:
 想要体验 WiFi 6 的高速连线？AWUS036AXM 是个不错的选择，而且它那个节省空间的 L 型接口设计真的很贴心，不会挡住笔记本相邻的 USB 口。
 
 {{< tldr >}}
-AWUS036AXM 采用 MT7921AUN 芯片，支持 WiFi 6（2.4/5GHz）。mt7921u 驱动核心内置、免编译，安装固件软件包后监听模式、AP/WPA3 与 VIF 实测可用；但数据包注入在 stock kernel 6.17 实测失败，因此 AXM 不适合注入/渗透测试用途（需要注入请改用 AWUS036ACM / ACS / AX 等）。
+AWUS036AXM 采用 MT7921AUN 芯片（Wi-Fi 6E 三频 2.4/5/6 GHz）。mt7921u 驱动核心内置、免编译，安装固件后第二轮于 GX10 实测通过 2.4 GHz、5 GHz（80 MHz）与 6 GHz HE20 WPA3 AP（6 GHz HE80：AP 可启动，客户端未连上／未验证）及 VIF（第一轮），而监听模式与数据包注入在 GX10 / kernel 6.17 上未验证（需要已验证注入请改用 AWUS036ACH / EACS / ACS / ACHM / AX / AXER 或 ACM）。
 {{< /tldr >}}
 
 
-它的 MT7921AUN 芯片其实已经内置在 5.18 以上版本的 Linux 内核里了，但国内的小伙伴在实际使用中往往会卡在“固件下载”这一步。本指南将带你避开所有网络坑，全程使用国内镜像源，手把手教你搞定监听模式、AP 热点和好用的 VIF 功能（注意：数据包注入在此卡实测失败，详见下文说明）。
+它的 MT7921AUN 芯片其实已经内置在 5.18 以上版本的 Linux 内核里了，但国内的小伙伴在实际使用中往往会卡在“固件下载”这一步。本指南将带你避开所有网络坑，全程使用国内镜像源，手把手教你搞定监听模式、AP 热点和好用的 VIF 功能（注意：监听与数据包注入在 GX10 / kernel 6.17 上未验证，详见下文说明）。
 
 ## 动手前的准备
 
@@ -146,9 +146,9 @@ sudo ip link set wlan1 up
 
 ### 5. 关于数据包注入 {#test-packet-injection}
 
-⚠️ **AWUS036AXM 不支持数据包注入。** 在 stock kernel 6.17 上实测，`sudo aireplay-ng --test wlan1` 会失败——主因是 kernel 6.16 以后 mac80211 chanctx 回归（并非芯片先天限制）；社区 patched 驱动可让注入运作，但固件仍锁定速率（1/6 Mbps），无法注入 HT/VHT 帧。
+⚠️ **AWUS036AXM 的监听模式与数据包注入在 GX10 / kernel 6.17 上未验证**（第二轮）。切勿默认在 kernel 6.17 上可直接注入；若授权测试（仅限授权测试／自有网络）需要已验证的双频 30/30（100%）注入，请改用 AWUS036ACH / EACS / ACS / ACHM / AX / AXER。
 
-因此 AXM 适合纯连线、AP 热点与监听抓包，但**不适合数据包注入或渗透测试**。如果你需要注入，请改用 AWUS036ACM / ACHM / ACS / ACH / AX / EACS。请仅在你自有或已获授权的网络上操作。
+因此 AXM 已实测验证适合纯连线与 AP／WPA3 热点（2.4 GHz、5 GHz 80 MHz、6 GHz HE20），而监听模式与数据包注入在 **GX10 / kernel 6.17 上未验证**。如果你需要注入，请改用 AWUS036ACM / ACHM / ACS / ACH / AX / EACS。请仅在你自有或已获授权的网络上操作。
 
 ---
 
@@ -267,7 +267,7 @@ sudo ip link set mon0 up
 |---------|-------------|-----|
 | `lsusb` 刷不出网卡 | 没插紧或供电不足 | 换个口，树莓派务必加有源 Hub |
 | `lsmod` 看不到 mt7921u | 固件没装或内核太老 | 跑一遍固件安装命令，Ubuntu 22.04 记得升 HWE 内核 |
-| 数据包注入测试失败 | stock kernel 6.17 上 AXM 注入失败（kernel 6.16 以后 mac80211 chanctx 回归；patched 驱动可注入但固件锁速率 1/6 Mbps） | 需要注入请改用 AWUS036ACM / ACS / AX |
+| 数据包注入测试未验证／失败 | AXM（`mt7921u`）的监听与数据包注入在 GX10 / kernel 6.17 上未验证 | 需要已验证注入（仅限授权测试／自有网络）请改用 AWUS036ACH / EACS / ACS / ACHM / AX / AXER |
 | 无法创建 VIF 接口 | 驱动没加载好 | 试试重启，或者手动 `modprobe mt7921u` |
 
 ## 国内常用资源汇总

@@ -3,7 +3,7 @@ title: "ALFA Network Soft AP Complete Guide 2026: Building WiFi Hotspots on Kali
 description: "In-depth investigation of ALFA Network USB WiFi adapters' Soft AP (hostapd/WiFi Hotspot) support on Kali Linux, Ubuntu, Debian, and Raspberry Pi 4/5. Covers AWUS036ACM, AWUS036ACH, AWUS036AXML with complete setup guides, community feedback, and real-world troubleshooting."
 date: 2026-05-21
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "Can ALFA USB adapters work as WiFi hotspots on Linux?"
     answer: "It depends on the chipset. AWUS036ACM (MT7612U) fully supports it and is plug-and-play. AWUS036ACH (RTL8812AU) has conditional support. AWUS036AXML has partial support requiring tuning."
@@ -98,7 +98,7 @@ Here is the current ALFA product line sold by Yopitek, with chipsets and prelimi
 | Model | Chipset | Driver Type | WiFi Standard | Soft AP Rating |
 |-------|---------|-------------|---------------|----------------|
 | **AWUS036ACM** | MediaTek MT7612U | In-kernel (kernel 4.19+) | WiFi 5 AC1200 Dual-band | ✅ Full Support |
-| AWUS036ACH | Realtek RTL8812AU | Out-of-kernel (in-kernel from 6.13+) | WiFi 5 AC1200 Dual-band | ⚠️ Conditional |
+| AWUS036ACH | Realtek RTL8812AU | Out-of-kernel (in-kernel from 6.14+) | WiFi 5 AC1200 Dual-band | ⚠️ Conditional (in-kernel rtw88 on 6.17 passed 2.4/5 GHz WPA3) |
 | AWUS036AXML | MediaTek MT7921AUN | In-kernel (5.18+, AP mode 5.19+) | WiFi 6E AX3000 Tri-band | ⚠️ Partial |
 | AWUS036AXM | MediaTek MT7921AUN | In-kernel (same as above) | WiFi 6E AX3000 Tri-band | ⚠️ Partial |
 | AWUS036AX | Realtek RTL8832BU | In-kernel rtw89_8852bu (kernel 6.17+); community DKMS driver on older kernels | WiFi 6 AX1800 Dual-band | ✅ Works (kernel 6.17+) |
@@ -179,7 +179,7 @@ The RTL8812AU is ALFA's most iconic penetration testing chipset and a long-time 
 
 1. **No WPA3 Support**: Although the RTL8812AU driver claims to support WPA3, multiple users have confirmed it doesn't actually work. **WPA2-PSK only.**
 2. **No VIF Support**: Cannot run AP + Monitor mode on the same card simultaneously. If you need AP plus monitoring, you must use two separate adapters.
-3. **Kali Linux 2025.x Driver Issues**: The latest aircrack-ng/rtl8812au driver on the newest Kali has compatibility problems — you need to roll back to a specific old commit (`63cf0b4`). The situation may improve with kernel 6.13+'s in-kernel rtw88 driver.
+3. **Kali Linux 2025.x Driver Issues**: The latest aircrack-ng/rtl8812au driver on the newest Kali has compatibility problems — you need to roll back to a specific old commit (`63cf0b4`). On kernel 6.14+ with the in-kernel `rtw88_8812au` driver, round-2 GX10 testing passed both 2.4 GHz HT20 and 5 GHz 80 MHz AP & WPA3-SAE.
 4. **High Power Draw**: Maximum ~800mA — on Raspberry Pi with multiple USB devices connected, this can cause system instability. Use a powered USB hub.
 
 ### hostapd Configuration (RTL8812AU)
@@ -226,7 +226,7 @@ If you already own an AWUS036ACH, it can serve as a Soft AP (basic hotspot funct
 
 ### Soft AP Status: ⚠️ Partial Support — Known Firmware/Driver Issues
 
-The AWUS036AXML and AWUS036AXM are ALFA's WiFi 6E tri-band flagships, covering 2.4 GHz, 5 GHz, and the new 6 GHz band by specification (6 GHz was tested working on the AXML; not tested on the AXM). Their in-kernel driver `mt7921u` has been in the kernel since version 5.18, with AP mode support officially added in 5.19. However, the MT7921AUN chip also integrates Bluetooth 5.2 — which became the #1 community headache in 2024–2025.
+The AWUS036AXML and AWUS036AXM are ALFA's WiFi 6E tri-band flagships, covering 2.4 GHz, 5 GHz, and the 6 GHz band (both AXML and AXM passed 6 GHz HE20 WPA3 AP in round-2 GX10 testing; 6 GHz HE80 AP starts, client not connected — unverified). Their in-kernel driver `mt7921u` has been in the kernel since version 5.18, with AP mode support officially added in 5.19. However, the MT7921AUN chip also integrates Bluetooth 5.2 — which became the #1 community headache in 2024–2025.
 
 ### AP Mode Kernel Version Milestones
 
@@ -296,8 +296,8 @@ In our tests on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17) with the in-kerne
 
 1. **AP mode**: 2.4 GHz (802.11n) and 5 GHz (VHT 80 MHz) both work
 2. **VIF (STA + AP)**: works — a client connection and an AP interface run in parallel on the same channel
-3. **WPA3-SAE AP**: works on 2.4 GHz (iPhone 15 Pro connected, MFP on; 5 GHz not tested)
-4. **Monitor / injection**: strong monitor reception on 2.4 and 5 GHz; 2.4 GHz injection AX 96% / AXER 73%, 5 GHz usable; an end-to-end WPA handshake capture succeeded
+3. **WPA3-SAE AP**: round 2 verified both **2.4 GHz and 5 GHz (80 MHz)** WPA3-SAE AP
+4. **Monitor / injection** (for authorized testing / owned networks only): strong monitor reception on 2.4 and 5 GHz; round-2 injection reached **30/30 (100%) on both 2.4 & 5 GHz** for both AX and AXER; end-to-end WPA `.22000` capture verified `(round 1)`
 5. **Not supported**: IBSS, Mesh, active monitor
 
 **Caveats:**
@@ -308,7 +308,7 @@ In our tests on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17) with the in-kerne
 
 > Yopitek test result (ASUS GX10, kernel 6.17): with the in-kernel driver, AWUS036AX / AWUS036AXER have strong monitor reception and working packet injection, so they are also usable for penetration testing. Limited monitor support applies only to older kernels using the community DKMS driver.
 >
-> Update: on stock kernel 6.16 and later (6.17 tested), AWUS036AXML monitor mode, AP, WPA3 and VIF work, but the packet injection test failed (aireplay-ng --test: Found 0 APs / No Answer). The cause is a mac80211 chanctx regression, not the chip itself. If you need injection, use AWUS036ACH, EACS, ACS or AX instead.
+> Update: on GX10 / kernel 6.17 (round 2), AWUS036AXML AP and WPA3 (2.4G HE20, 5G HE80, 6G HE20) are verified, while monitor mode and packet injection remain **unverified on GX10 / kernel 6.17**. If you need verified injection (for authorized testing / owned networks only), use AWUS036ACH, EACS, ACS, ACHM, AX, or AXER (all 30/30 = 100% on both bands).
 
 ---
 
@@ -328,7 +328,7 @@ In our tests on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17) with the in-kerne
 
 | Platform | Soft AP | Notes |
 |----------|---------|-------|
-| Kali Linux 2022.x – 2025.x | ⚠️ | Needs external driver; 2025.x requires commit `63cf0b4`. Kernel 6.13+ rtw88 may improve |
+| Kali Linux 2022.x – 2025.x | ⚠️ | Needs external driver; 2025.x requires commit `63cf0b4`. Kernel 6.14+ in-kernel `rtw88_8812au` improves AP/WPA3 |
 | Ubuntu 22.04 / 24.04 | ⚠️ | May need manual rtw88 or aircrack-ng driver installation |
 | Debian 11 / 12 | ⚠️ | Same as above |
 | Raspberry Pi 4 | ⚠️ | Works but high power (800mA); use powered USB hub |
@@ -631,7 +631,7 @@ DFS (Dynamic Frequency Selection) channels (ch100–ch140) require kernel-level 
 | 🥇 **Top Pick** | **AWUS036ACM** | Everyone, especially first-time Soft AP builders | All-platform stable, zero hassle |
 | 🥈 Usable | AWUS036ACH | Users who already own this model | Needs driver, no WPA3 |
 | 🥉 Advanced | AWUS036AXML | Users needing WiFi 6E willing to tinker | 6GHz advantage, manual fixes needed |
-| ✅ Works on kernel 6.17+ | AWUS036AX / AXER | Wi-Fi 6 AP; monitor and injection also work | In-kernel driver; 2.4 / 5 GHz AP and VIF tested, WPA3 tested on 2.4 GHz |
+| ✅ Works on kernel 6.17+ | AWUS036AX / AXER | Wi-Fi 6 AP; monitor and injection also work | In-kernel driver; round 2 verified 2.4 & 5 GHz (80 MHz) AP & WPA3, plus VIF `(round 1)` |
 
 ### 🎯 Decision Guide
 

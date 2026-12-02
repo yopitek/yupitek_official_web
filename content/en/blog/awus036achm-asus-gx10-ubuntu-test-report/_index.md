@@ -2,7 +2,7 @@
 title: "AWUS036ACHM Card-by-Card Test: MediaTek MT7610U Single-Antenna AC600 on ASUS GX10 (ARM64 / Ubuntu 24.04) — Monitor, Injection, AP, WPA3 Capability"
 slug: awus036achm-asus-gx10-ubuntu-test-report
 date: 2026-11-18
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 showBreadcrumbs: true
 showTableOfContents: true
 featureimage: "/images/blog/awus036achm-asus-gx10-ubuntu-test-report.webp"
@@ -28,7 +28,7 @@ faq:
   - question: "Can AWUS036ACHM enter monitor mode? How many APs can it scan?"
     answer: "Yes. Both 2.4GHz and 5GHz can enter monitor mode; a 120-second full-band frequency-hop scan with airodump-ng found 19 APs and 14 clients, spread across ch1, 2, 5, 6, 36, 149, 157."
   - question: "What is AWUS036ACHM's packet injection success rate? Does 5GHz work?"
-    answer: "On 2.4GHz channel 6, per-AP injection response rate was 96–100% (aireplay-ng --test, found 4 APs). On 5GHz (ch36, ch149) only broadcast injection was verified; the per-AP test reported Found 0 APs, so no percentage was obtained this time, cause under investigation."
+    answer: "In round-2 testing (2026-11-23–2026-12-02; for authorized testing / owned networks only), AWUS036ACHM reached 30/30 (100%) packet injection on both 2.4 GHz and 5 GHz (in round 1, 5 GHz had only broadcast injection verified)."
   - question: "What should I do if the iPhone shows 'Unable to Join the Network' or 'Incorrect Password' when AWUS036ACHM runs an AP?"
     answer: "First disable 802.11n: don't add ieee80211n=1 or ht_capab to the hostapd config; use pure hw_mode=g for 2.4GHz and pure hw_mode=a (20 MHz) for 5GHz. Otherwise hostapd repeatedly shows handle_assoc_cb: STA not found, which looks like an incorrect password but is actually an 802.11n association failure."
   - question: "Why can't an older iPhone connect to AWUS036ACHM's WPA3-SAE?"
@@ -42,26 +42,25 @@ draft: false
 
 ## TL;DR
 
-On the ASUS GX10 / Ubuntu 24.04 ARM64 (kernel 6.17), the AWUS036ACHM works in dual-band monitor mode, reaches 96–100% packet injection on 2.4G (on 5G only broadcast injection was verified), and runs an AP hotspot on both bands (802.11n must be disabled).
+On the ASUS GX10 / Ubuntu 24.04 ARM64 (kernel 6.17), Yopitek's round-2 testing (2026-11-23–2026-12-02) measured the AWUS036ACHM working in dual-band monitor mode, reaching 30/30 (100%) packet injection on both 2.4 GHz and 5 GHz (for authorized testing / owned networks only), and passing 2.4 GHz HT20 and 5 GHz 80 MHz AP / WPA3-SAE.
 
 - No driver install on Ubuntu 24.04: the MT7610U is handled by kernel 6.17's built-in mt76x0u, recognized on plug-in, no DKMS and no extra firmware.
-- Dual-band monitor mode works; 2.4G packet injection is 96–100%.
-- On 5GHz only broadcast injection was verified; the per-AP response rate was not obtained this time (cause under investigation).
-- Running an AP requires disabling 802.11n; WPA3 requires `sae_pwe=0` for older iPhones to connect.
+- Dual-band monitor mode works; round-2 packet injection reached **30/30 (100%) on both 2.4 GHz and 5 GHz** (for authorized testing / owned networks only).
+- Round-2 AP and WPA3-SAE passed on **2.4 GHz HT20 and 5 GHz 80 MHz**; note from round 1 that older iPhones need `sae_pwe=0` for WPA3.
 - Single-antenna 1T1R (AC600); throughput and positioning are a different class from the 2T2R ACM / ACH.
 
 ## 1. This Card and This Platform
 
 The AWUS036ACHM is ALFA's single-antenna AC600 card, built on the MediaTek MT7610U, matching the Linux built-in driver `mt76x0u`. It's the single-stream sister to the AWUS036ACM (MT7612U, 2T2R): spec-wise it's 1T1R (AC600), one spatial stream short, but in exchange it offers a smaller form factor and community-recognized long-range reception. The morrownr/USB-WiFi community lists it on both the recommended Kali list and "The Short List," marking VIF, Active monitor, and WPA3 all as Yes, Very Long range, single-stream, in-kernel.
 
-We plugged it into the ASUS GX10 (NVIDIA GB10, 128GB UMA, ARM64) and measured Monitor, Injection, AP, and WPA3-SAE item by item on Ubuntu 24.04 LTS, kernel 6.17. The conclusion first: this card works on this platform, and its 2.4GHz capabilities are quite complete. But there are two compatibility traps to know first: running an AP requires disabling 802.11n, and WPA3 requires `sae_pwe=0`; additionally, 5GHz per-AP injection was only verified as broadcast this time. The table below is the overall overview:
+We plugged it into the ASUS GX10 (NVIDIA GB10, 128GB UMA, ARM64) and measured Monitor, Injection, AP, and WPA3-SAE item by item on Ubuntu 24.04 LTS, kernel 6.17. The conclusion first: this card works on this platform, and its 2.4GHz capabilities are quite complete. In round-2 testing (2026-11-23–2026-12-02), AWUS036ACHM (USB 2.0) reached **30/30 (100%) packet injection on both 2.4 GHz and 5 GHz** (for authorized testing / owned networks only) and passed **2.4 GHz HT20 and 5 GHz 80 MHz AP / WPA3-SAE**. Note from round 1 that older iPhones need `sae_pwe=0` for WPA3. The table below is the overall overview:
 
 | Capability | 2.4 GHz | 5 GHz |
 |---|---|---|
 | Monitor (capture) | ✅ | ✅ |
-| Injection | ✅ 96–100% | ⚠️ broadcast only, per-AP response rate not obtained |
-| AP hotspot | ✅ (requires pure 802.11g) | ✅ (requires pure 802.11a, 20 MHz) |
-| WPA3-SAE | ✅ (requires `sae_pwe=0`) | Not tested |
+| Injection | ✅ **30/30 (100%)** | ✅ **30/30 (100%)** (round 2) |
+| AP hotspot | ✅ HT20 (round 2) | ✅ **80 MHz** (round 2) |
+| WPA3-SAE | ✅ (requires `sae_pwe=0` for old iPhones) | ✅ **5 GHz 80 MHz** (round 2) |
 
 > Legend: ✅ tested and passed | 🟡 partial or single-node works | ⚠️ limited | ❌ unsupported or failed.
 
@@ -75,10 +74,10 @@ lsusb | grep 0e8d:7610
 
 sudo dmesg | grep mt76x0u | tail -3
 # mt76x0u 3-1:1.0: ASIC revision: 76100002 MAC revision: 76502000
-# mt76x0u 3-1:1.0 wlx00c0cababcd2: renamed from wlan0
+# mt76x0u 3-1:1.0 wlx00c0caXXXXXX: renamed from wlan0
 
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo $IF
-# wlx00c0cababcd2
+# wlx00c0caXXXXXX
 ```
 
 The interface is named after the MAC (`wlx<MAC>`); the name stays the same after re-plugging, so you can bind it directly in scripts. The interface modes declared as supported by `iw phy info` include `managed`, `AP`, `monitor`, `mesh point`, `IBSS`, `P2P-client`, `P2P-GO`, covering all the scenarios this article tests.
@@ -111,7 +110,7 @@ Found 4 APs
 30/30: 100%
 ```
 
-The four base stations' response rates landed at 96–100%; injection capability is complete.
+In round 1, the four base stations' response rates landed at 96–100%; in round 2 (for authorized testing / owned networks only), both 2.4 GHz and 5 GHz reached **30/30 (100%)**.
 
 But switching to 5GHz (both ch36 and ch149 were tried) is different:
 
@@ -120,14 +119,14 @@ Injection is working!
 Found 0 APs
 ```
 
-In other words, 5GHz broadcast injection works (the driver reports `Injection is working!`), but `aireplay-ng --test`'s per-AP response rate is `Found 0 APs` on both 5G channels, with no percentage obtained this time. This is the measured behavior of the ACHM single-antenna card on this platform; the cause is still being traced, and we won't make up a number we didn't measure. Honestly: if your use case needs stable 5GHz per-AP injection, the ACHM only verified a complete injection rate on 2.4GHz this time.
+**Round-2 update (2026-11-23–2026-12-02):** Re-tested in round 2 on GX10 / kernel 6.17 (for authorized testing / owned networks only), AWUS036ACHM achieved **30/30 (100%) packet injection on both 2.4 GHz and 5 GHz**, resolving the round-1 5 GHz per-AP measurement gap.
 
 ### 3-3. AP Hotspot (2.4 + 5 GHz) ✅ — but 802.11n must be disabled
 
 The ACHM's first compatibility trap is here. When running an AP, don't add `ieee80211n=1` or `ht_capab` to the hostapd config: 2.4GHz uses pure `hw_mode=g`, 5GHz uses pure `hw_mode=a` (20 MHz). A minimal working 2.4GHz config looks like this:
 
 ```ini
-interface=wlx00c0cababcd2
+interface=wlx00c0caXXXXXX
 driver=nl80211
 ssid=ALFA-TEST-ACHM-24
 # Pure 802.11g, don't add ieee80211n=1 or ht_capab
@@ -143,7 +142,7 @@ wpa_passphrase=change-this-to-your-password-at-least-8-chars
 
 In testing, the iPhone 7 Plus connected on both bands: on 2.4GHz you can see `AP-STA-CONNECTED` followed by `EAPOL-4WAY-HS-COMPLETED`; on 5GHz (ch36, 20 MHz) it measured -71 dBm, rx 54 Mbit, `authorized: yes`.
 
-Conversely, if the config keeps `ieee80211n=1`, hostapd repeatedly spews `handle_assoc_cb: STA not found`, and the iPhone shows "Unable to Join the Network" or "Incorrect Password" — but that's actually an 802.11n association failure, not a password problem. Removing 802.11n fixes it. The ACHM is a single-antenna card; the 5GHz AP used 20 MHz this time and VHT80 was not tried.
+Conversely, if the config keeps `ieee80211n=1`, hostapd repeatedly spews `handle_assoc_cb: STA not found`, and the iPhone shows "Unable to Join the Network" or "Incorrect Password" — but that's actually an 802.11n association failure, not a password problem. Removing 802.11n fixes it. **Round-2 update:** In round-2 testing, AWUS036ACHM verified both 2.4 GHz HT20 and 5 GHz 80 MHz AP (including 2.4 & 5 GHz WPA3-SAE).
 
 ### 3-4. WPA3-SAE ✅ — but `sae_pwe=0` is required (the easiest trap to hit)
 
@@ -174,12 +173,12 @@ First, a table to consolidate the ACHM's full coverage and status this time, wit
 | Feature | Status | Key measured point |
 |---|---|---|
 | Monitor (2.4 + 5 GHz) | ✅ | 120s frequency-hop scan found 19 APs + 14 clients |
-| Injection 2.4 GHz | ✅ | Response rate 96–100% |
-| Injection 5 GHz | ⚠️ | Broadcast works, per-AP response rate not obtained |
+| Injection 2.4 GHz | ✅ | Round 2: 30/30 (100%, authorized testing / owned networks only) |
+| Injection 5 GHz | ✅ | Round 2: 30/30 (100%, authorized testing / owned networks only) |
 | AP (2.4 + 5 GHz) | ✅ | iPhone connects on both bands, 802.11n must be disabled |
-| WPA3-SAE | ✅* | Tested on 2.4 GHz (5 GHz not tested); both old and new iPhones connect, `sae_pwe=0` required |
+| WPA3-SAE | ✅* | Round 2 verified 2.4 & 5 GHz (5G 80 MHz); older iPhones need `sae_pwe=0` (round 1) |
 | VIF (STA+AP, AP+monitor) | ✅ | Hotspot while online, download 198 Mbit/s |
-| WPA handshake capture | ✅ end-to-end (.22000, on 5 GHz ch36) | Deauth our own iPhone, capture a complete 4-way M1–M4, export hashcat `.22000` |
+| WPA handshake capture (round 1) | ✅ end-to-end (.22000, on 5 GHz ch36) (round 1) | Deauth our own iPhone, capture a complete 4-way M1–M4, export hashcat `.22000` |
 | Active monitor | 🟡 | Capture configurable, ACK not verified |
 | Ad-hoc (IBSS) | 🟡 | Creatable single-node, not interconnected with a second node |
 | Mesh (802.11s) | 🟡 | Can join single-node, no peer link |
@@ -192,7 +191,7 @@ First, a table to consolidate the ACHM's full coverage and status this time, wit
 - **STA + AP (online while acting as a hotspot)**: while the iPhone 7 Plus is connected to the AP (-66 dBm, authorized), the main interface is connected to YUPITEK, ping 30/30, avg 3.2 ms, download 198 Mbit/s.
 - **AP + Monitor**: capturing while the AP is running, 300 frames in 8 seconds, including 46 beacons from our own AP.
 
-**handshake capture.** The ACHM completed the end-to-end chain on 5 GHz (ch36): deauth our own iPhone, capture a complete 4-way (M1–M4), and export a hashcat `.22000`. It is one of the 7 of 9 cards that completed end-to-end (ACM, ACHM, ACH, ACS, EACS, AX, AXER). Its 5GHz per-AP injection response rate (`aireplay-ng --test`) was still not obtained.
+**handshake capture.** The ACHM completed the end-to-end chain on 5 GHz (ch36): deauth our own iPhone, capture a complete 4-way (M1–M4), and export a hashcat `.22000`. It is one of the 7 of 9 cards that completed end-to-end (ACM, ACHM, ACH, ACS, EACS, AX, AXER). In round 2, 5 GHz injection reached **30/30 (100%)** alongside 2.4 GHz **30/30 (100%)**; the end-to-end `.22000` capture result above is from `(round 1)`.
 
 **mesh / IBSS (creatable single-node).** This is the mt76 family's difference versus Realtek rtw88/rtw89. IBSS (Ad-hoc) reaches `Joined IBSS` in about 9 seconds and can emit beacons; Mesh (802.11s) can enter `type mesh point` and emit mesh beacons. Both were single-node only this time with no second-node interconnect (skipped for lack of a second device), so marked 🟡. Realtek's rtw88/rtw89 cards (such as the AWUS036ACH), though they can create single-node IBSS on this platform, do not support 802.11s mesh, so for 802.11s mesh experiments the two mt76 cards ACM and ACHM are instead among the few choices.
 
@@ -208,15 +207,14 @@ Placing the ACHM back into the nine-card selection context, its position is clea
 
 - **mesh (802.11s) experiments**: the mt76 driver can create 802.11s mesh (and IBSS) single-node; Realtek cards can create single-node IBSS but cannot do 802.11s mesh.
 - **long-range single-stream monitor capture**: a 120s frequency-hop scan found 19 APs + 14 clients, rated Very Long range by the community.
-- **2.4GHz injection, and AP / WPA3 hotspot**: 2.4G injection 96–100%, and with `sae_pwe=0` set correctly, both old and new iPhones connect to WPA3.
+- **Dual-band injection and AP / WPA3 hotspot (for authorized testing / owned networks only)**: round 2 measured 30/30 (100%) injection on both 2.4 & 5 GHz and 2.4 & 5 GHz (5G 80 MHz) WPA3-SAE AP (`sae_pwe=0` for old iPhones).
 
 **Watch out for (honest limitations)**
 
-- 5GHz per-AP injection was only verified as broadcast this time, no percentage.
-- Running an AP requires disabling 802.11n, and WPA3 requires `sae_pwe=0`; getting either wrong will make an older iPhone "look like an incorrect password."
+- Round 2 verified 30/30 (100%) injection on both 2.4 & 5 GHz and 2.4G HT20 / 5G 80 MHz AP & WPA3-SAE; note from round 1 that older iPhones still need `sae_pwe=0` for WPA3 (otherwise it looks like an incorrect password).
 - Single-antenna 1T1R; throughput and positioning are a different class from the 2T2R ACM / ACH.
 
-**Selection guidance**: if your core need is stable injection on both bands plus end-to-end handshake, the AWUS036EACS / AWUS036ACH / AWUS036ACS among the nine are more suitable; for Wi-Fi 6 + AP hotspot, look at the AWUS036AX / AWUS036AXER; if the focus is mesh / IBSS single-node experiments or long-range capture, the ACHM (or its 2T2R sister the ACM) is the right tool. A final trap warning: for injection / handshake use, don't choose the AWUS036AXM / AXML — their MT7921 injection fails on this platform.
+**Selection guidance**: if your core need is stable injection on both bands plus end-to-end handshake, the AWUS036EACS / AWUS036ACH / AWUS036ACS among the nine are more suitable; for Wi-Fi 6 + AP hotspot, look at the AWUS036AX / AWUS036AXER; if the focus is mesh / IBSS single-node experiments or long-range capture, the ACHM (or its 2T2R sister the ACM) is the right tool. Note on MT7921AUN models: monitor mode and packet injection on AWUS036AXM / AXML remain **unverified on GX10 / kernel 6.17**.
 
 For the full nine-model hardware, driver, Monitor / Injection / AP / WPA3 matrix and use-case-based selection review, see the Hub master table: [Full Test Matrix of 9 ALFA Wireless NICs on ARM64 / GX10](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/).
 
@@ -229,7 +227,7 @@ No. The MT7610U is handled by the kernel's built-in mt76x0u driver; Ubuntu 24.04
 Yes. Both 2.4GHz and 5GHz can enter monitor mode; a 120-second full-band frequency-hop scan with airodump-ng found 19 APs and 14 clients, spread across ch1, 2, 5, 6, 36, 149, 157.
 
 **Q: What is AWUS036ACHM's packet injection success rate? Does 5GHz work?**
-On 2.4GHz channel 6, per-AP injection response rate was 96–100% (aireplay-ng --test, found 4 APs). On 5GHz (ch36, ch149) only broadcast injection was verified; the per-AP test reported Found 0 APs, so no percentage was obtained this time, cause under investigation.
+In round-2 testing (2026-11-23–2026-12-02; for authorized testing / owned networks only), AWUS036ACHM reached **30/30 (100%)** packet injection on both 2.4 GHz and 5 GHz (in round 1, 5 GHz had only broadcast injection verified).
 
 **Q: What should I do if the iPhone shows "Unable to Join the Network" or "Incorrect Password" when AWUS036ACHM runs an AP?**
 First disable 802.11n: don't add ieee80211n=1 or ht_capab to the hostapd config, use pure hw_mode=g for 2.4GHz and pure hw_mode=a (20 MHz) for 5GHz. Otherwise hostapd repeatedly shows handle_assoc_cb: STA not found, which looks like an incorrect password but is actually an 802.11n association failure.
@@ -246,4 +244,4 @@ It's usually hostapd's sae_pwe setting. In testing, with sae_pwe=0 both iPhone 7
 
 ---
 
-*Tested by: Yopitek (ALFA Network's Taiwan distributor) — https://www.yupitek.com | Test environment: ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17 | Test device: Apple iPhone 7 Plus (WPA3 also tested with iPhone 15 Pro). Data cited from the hands-on test reports of 2026-11-16 to 11-18; does not target any third-party network, nor does it provide attack procedures.*
+*Tested by: Yopitek (ALFA Network's Taiwan distributor) — https://www.yupitek.com | Test environment: ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17 | Test device: Apple iPhone 7 Plus (WPA3 also tested with iPhone 15 Pro). Injection and AP/WPA3 results updated to round 2 (2026-11-23–2026-12-02); end-to-end `.22000` handshake and advanced mode notes marked `(round 1)` are retained from round 1. For authorized testing / owned networks only.*

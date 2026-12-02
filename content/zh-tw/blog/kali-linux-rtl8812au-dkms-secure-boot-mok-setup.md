@@ -12,7 +12,7 @@ categories:
 description: "詳解 Kali Linux 核心升級時 RTL8812AU 驅動失效成因，提供穩定社群驅動安裝步驟與 Secure Boot 開啟下的 MOK 模組簽署排障教學。"
 featureimage: "/images/blog/05_dkms_mok_flow_blueprint.jpg"
 author: "benny-lai"
-lastmod: 2026-08-18
+lastmod: 2026-12-02
 faq:
   - question: "遇到 Secure Boot 阻擋未簽署驅動時，應該關閉 Secure Boot 嗎？"
     answer: "不建議。安全作法是透過 mokutil 匯入自簽金鑰（MOK 機制），在維持系統安全防護的同時完成模組載入。"
@@ -71,9 +71,9 @@ sudo apt update && sudo apt upgrade -y
 
 ## 動手前先檢查：你真的需要社群驅動嗎？
 
-### 1. 核心 6.13+ 先試內建支援
+### 1. 核心 6.14+ 先試內建支援
 
-自 **Linux 6.13** 起，`rtl8812au` 系列已有以 `mac80211` 為基礎的核心內建驅動加入主線（`lwfinger/rtw88` 生態系）。若您的核心是 6.13 或更新版本，**優先試試內建驅動**：
+自 **Linux 6.14** 起，`rtl8812au` 系列已有以 `mac80211` 為基礎的核心內建驅動加入主線（`rtw88_8812au` / `lwfinger/rtw88` 生態系）。若您的核心是 6.14 或更新版本，**優先試試內建驅動**：
 
 ```bash
 # 先確認核心版本
@@ -333,7 +333,7 @@ lsmod | grep 88XXau
 | 3 | 是否有編譯環境 | 可執行 `gcc`、`make`、`dkms` | `apt install build-essential dkms` |
 | 4 | Secure Boot 狀態 | 已知是否開啟 | `mokutil --sb-state` 查詢 |
 | 5 | USB 供電 | 直插主機板 USB 3.0 或**有供電的 USB Hub** | 高功率網路卡需穩定供電（ACH 最高 0.7A@5V） |
-| 6 | 需要監聽／注入？ | 是→社群驅動 DKMS；否→可考慮核心 ≥6.13 內建 | 見第二章 |
+| 6 | 需要監聽／注入？ | 核心 ≥6.14 可直接試用內建 `rtw88_8812au`（GX10 kernel 6.17 實測兩頻注入 30/30＝100%）；舊核心→社群驅動 DKMS | 見第二章 |
 
 ### 平台紅線（Support Boundary）
 
@@ -373,7 +373,7 @@ lsmod | grep 88XXau
 
 Kali Linux 核心更新後網路卡「罷工」是 out-of-tree 驅動最典型的宿命，**不是硬體故障，也不是系統中毒**。只要掌握三件事就能根治：
 
-1. **認清根源**——RTL8812AU/RTL8814AU 需要為每個核心版本重新編譯，內建驅動（核心 ≥6.13）或原生核心支援型號（如 MediaTek MT7921AU）可省去大部分編譯麻煩。
+1. **認清根源**——RTL8812AU/RTL8814AU 需要為每個核心版本重新編譯，內建驅動（核心 ≥6.14）或原生核心支援型號（如 MediaTek MT7921AU）可省去大部分編譯麻煩。
 2. **用 DKMS 一勞永逸**——`sudo make dkms_install` 之後，未來核心升級會自動重建模組，不再需要每次手動處理。
 3. **Secure Boot 不是障礙**——透過 MOK 金鑰簽署（`mokutil --import /var/lib/dkms/mok.pub` ＋ UEFI 註冊）即可安全載入自訂模組，全程不需關閉任何安全防護。
 

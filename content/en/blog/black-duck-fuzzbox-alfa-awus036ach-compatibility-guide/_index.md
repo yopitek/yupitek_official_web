@@ -3,12 +3,12 @@ title: "Black Duck FuzzBox WLAN Adapter Compatibility Guide: Finding the Right A
 description: "Comprehensive hardware assessment and compatibility guide for selecting the best ALFA Network USB WiFi adapter for Black Duck FuzzBox OS. Learn how to configure and deploy the ALFA AWUS036ACH (RTL8812AU) for wireless protocol fuzzing."
 date: 2026-06-04
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "What is Black Duck FuzzBox used for?"
     answer: "Black Duck FuzzBox is a dedicated wireless protocol fuzzing environment that injects malformed 802.11 frames to test the protocol stack robustness of embedded wireless devices and access points."
   - question: "Can Wi-Fi 6/6E adapters be used with FuzzBox?"
-    answer: "The FuzzBox injection engine is optimized only for the Realtek rtl88xxau driver. Other chipsets do not use this branch and are ignored by the daemon, so they are not verified on FuzzBox. In our GX10 tests (Ubuntu 24.04, kernel 6.17), injection works on AWUS036AX and AXER (RTL8832BU); AWUS036AXM and AXML (MT7921AU) fail injection because of the mac80211 chanctx regression in kernel 6.16 and later, not because of a chip limitation."
+    answer: "The FuzzBox injection engine is optimized only for the Realtek rtl88xxau driver. Other chipsets do not use this branch and are ignored by the daemon, so they are not verified on FuzzBox. In our round-2 GX10 tests (Ubuntu 24.04, kernel 6.17; for authorized testing / owned networks only), AWUS036AX and AXER (RTL8832BU) reached 30/30 (100%) injection on both 2.4 & 5 GHz, while AWUS036AXM and AXML (MT7921AUN) remain unverified on GX10 / kernel 6.17 for monitor mode and injection."
   - question: "Why is ALFA AWUS036ACH the preferred adapter for FuzzBox?"
     answer: "AWUS036ACH uses the RTL8812AU chipset with a community-optimized injection driver that can bypass the OS network stack for zero-loss raw frame transmission."
   - question: "What Linux version is FuzzBox OS based on?"
@@ -26,7 +26,7 @@ hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過�
 WLAN protocol fuzzing—often referred to as wireless negative testing—is one of the most critical steps in validating the security and robustness of embedded wireless devices, smart home appliances, and enterprise access points. However, attempting to transmit malformed 802.11 management, control, or data frames over-the-air requires low-level control of the media access control (MAC) layer that standard operating systems and commercial WiFi drivers simply do not allow.
 
 {{< tldr >}}
-ALFA AWUS036ACH is the only preferred adapter for Black Duck FuzzBox protocol fuzzing. The RTL8812AU driver supports raw packet injection and monitor mode. Wi-Fi 6/6E adapters are not verified on FuzzBox, and AXM/AXML fail injection on kernel 6.17 (chanctx regression, not a chip limitation).
+ALFA AWUS036ACH is the only preferred adapter for Black Duck FuzzBox protocol fuzzing. The RTL8812AU driver supports raw packet injection and monitor mode. Wi-Fi 6/6E adapters are not verified on FuzzBox (on GX10 / kernel 6.17, AX/AXER reached 30/30 dual-band injection, while AXM/AXML monitor & injection remain unverified).
 {{< /tldr >}}
 
 
@@ -87,8 +87,8 @@ ALFA Network manufactures adapters using different chipsets. Only specific chips
 |------------|---------|-------------|-----------|------------------------------|
 | **AWUS036ACH** | **Realtek RTL8812AU** | **USB 3.0** | **Wi-Fi 5** | **✅ 100% Compatible (Primary Pick)** |
 | **AWUS036ACS** | **Realtek RTL8811AU** | **USB 2.0** | **Wi-Fi 5** | **✅ Compatible (Backup / Compact)** |
-| **AWUS036AXML** | MediaTek MT7921AUN | USB-C 3.2 | Wi-Fi 6E | ❌ Injection fails on kernel 6.17 (mac80211 chanctx regression + firmware rate lock); not verified on FuzzBox |
-| **AWUS036AXM** | MediaTek MT7921AUN | USB 3.2 | Wi-Fi 6E | ❌ Injection fails on kernel 6.17 (mac80211 chanctx regression + firmware rate lock); not verified on FuzzBox |
+| **AWUS036AXML** | MediaTek MT7921AUN | USB-C 3.2 | Wi-Fi 6E | ⚠️ Monitor & injection unverified on GX10 / kernel 6.17; not verified on FuzzBox |
+| **AWUS036AXM** | MediaTek MT7921AUN | USB 3.2 | Wi-Fi 6E | ⚠️ Monitor & injection unverified on GX10 / kernel 6.17; not verified on FuzzBox |
 | **AWUS036AX** | Realtek RTL8832BU | USB 3.2 | Wi-Fi 6 | ⚠️ Injection works on GX10 (kernel 6.17); not verified on FuzzBox |
 | **AWUS036AXER** | Realtek RTL8832BU | USB 3.2 | Wi-Fi 6 | ⚠️ Injection works on GX10 (kernel 6.17); not verified on FuzzBox |
 | **AWUS036ACM** | MediaTek MT7612U | USB 3.0 | Wi-Fi 5 | ⚠️ Injection works on GX10 (kernel 6.17); not verified on FuzzBox |
@@ -122,7 +122,7 @@ The core of FuzzBox's packet transmission lies in its proprietary `80211socket` 
 ### Why Newer Wi-Fi 6/6E Chipsets Are Not Supported on FuzzBox
 Many testers assume that buying a newer, faster adapter (like the Wi-Fi 6E AWUS036AXML using the MT7921AUN chipset) will improve performance. However, FuzzBox is designed for protocol vulnerability testing, not internet throughput. 
 
-The `80211socket` injector interfaces directly with the wireless driver at the MAC-sublayer level. To accomplish this, the driver must support specialized raw injection extensions. Currently, FuzzBox OS's injection engine is optimized for the mature **Realtek `rtl88xxau`** driver tree (specifically RTL8812AU/RTL8814AU). MediaTek chipsets (MT7921AUN, MT7612U) and newer Realtek Wi-Fi 6 chipsets (RTL8832BU) do not utilize this injection driver tree and are therefore ignored by the FuzzBox daemon and not verified on FuzzBox. This is a platform limitation, not an inability of these chips to inject: in our GX10 tests (Ubuntu 24.04 ARM64, kernel 6.17), injection works on ACM (mt76x2u), AX and AXER (rtw89_8852bu), while AXM and AXML (mt7921u) fail on stock kernel 6.17 because of the mac80211 chanctx regression in kernel 6.16 and later, plus firmware that locks the rate (1/6 Mbps), which is likewise not a chip limitation.
+The `80211socket` injector interfaces directly with the wireless driver at the MAC-sublayer level. To accomplish this, the driver must support specialized raw injection extensions. Currently, FuzzBox OS's injection engine is optimized for the mature **Realtek `rtl88xxau`** driver tree (specifically RTL8812AU/RTL8814AU). MediaTek chipsets (MT7921AUN, MT7612U) and newer Realtek Wi-Fi 6 chipsets (RTL8832BU) do not utilize this injection driver tree and are therefore ignored by the FuzzBox daemon and not verified on FuzzBox. This is a platform limitation, not an inability of these chips to inject: in our GX10 tests (Ubuntu 24.04 ARM64, kernel 6.17), injection works on ACM (mt76x2u), AX and AXER (rtw89_8852bu), while monitor mode and packet injection on AXM and AXML (`mt7921u`) remain **unverified on GX10 / kernel 6.17**.
 
 ### Stability Under Kernel 6.1.x
 The RTL8812AU driver has been backported and extensively patched for the Linux 6.1.x kernel. It supports stable channel-locking, guards against buffer overflows under massive packet stress, and prevents kernel panics during high-speed de-authentication fuzzing campaigns.

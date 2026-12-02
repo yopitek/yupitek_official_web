@@ -2,7 +2,7 @@
 title: "ALFA AWUS036EACS Single-Card Test: RTL8821CU (BT + WiFi Combo) on ASUS GX10 (ARM64 / Ubuntu 24.04) — Monitor, Injection, AP, End-to-End Handshake"
 slug: awus036eacs-asus-gx10-ubuntu-test-report
 date: 2026-11-18
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 showBreadcrumbs: true
 showTableOfContents: true
 featureimage: "/images/blog/awus036eacs-asus-gx10-ubuntu-test-report.webp"
@@ -27,7 +27,7 @@ faq:
   - question: "How do monitor mode and packet injection perform on the AWUS036EACS?"
     answer: "Monitor is steady on both 2.4G and 5G, with most channels receiving a full 300 frames; aireplay-ng --test is 30/30 (100%) on both bands. Before 5G injection, run iw reg set US to lift the TW restriction on TX."
   - question: "Can the AWUS036EACS capture a WPA handshake?"
-    answer: "Yes. Tested end-to-end with our own AP plus our own iPhone 7 Plus: the deauth received 79 ACKs, the full M1-M4 was captured, and hcxpcapngtool --all exported the .22000 (784 bytes, 2 EAPOL pairs). Only on networks you own or are authorized to test."
+    answer: "Yes (round 1). Tested end-to-end in round 1 with our own AP plus our own iPhone 7 Plus: the deauth received 79 ACKs, the full M1-M4 was captured, and hcxpcapngtool --all exported the .22000 (784 bytes, 2 EAPOL pairs). For authorized testing / owned networks only."
   - question: "The AWUS036EACS shows up in lsusb after plug-in but has no wlx network interface — what do I do?"
     answer: "This is the probe race of a BT+Wi-Fi combo device: Bluetooth has bound to btusb while the Wi-Fi rtw88_8821cu is stuck. In practice, reloading the module or manually binding usually fails; the reliable fix is to unplug the card and re-insert it into a different USB port."
   - question: "Does the AWUS036EACS support mesh, IBSS, or hcxdumptool?"
@@ -39,7 +39,7 @@ draft: false
 >
 > This article is a single-card capability and compatibility test of the AWUS036EACS. All Monitor / Injection / handshake capture was performed on Yopitek's own equipment, our own office Wi-Fi, against our own test phone — a legitimate hardware capability verification by the distributor. It targets no third-party network and provides no attack procedures.
 
-**TL;DR**: The AWUS036EACS needs no driver install on the GX10 / Ubuntu 24.04 (kernel 6.17); injection is 100% on both bands, end-to-end .22000 passes (79 ACKs); as a BT+Wi-Fi combo card, watch out for re-plugging.
+**TL;DR**: The AWUS036EACS (USB 2.0) needs no driver install on the GX10 / Ubuntu 24.04 (kernel 6.17); round-2 injection is 30/30 (100%) on both bands (for authorized testing / owned networks only), 5 GHz 80 MHz AP & 2.4/5 GHz WPA3-SAE AP pass, and end-to-end `.22000` passed `(round 1, 79 ACKs)`; as a BT+Wi-Fi combo card, watch out for re-plugging.
 
 ## 1. This Card and the Test Platform
 
@@ -81,7 +81,7 @@ sudo dmesg | grep -i 8821cu
 # rtw88_8821cu ...: Firmware version 24.11.0, H2C version 12 -> renamed from wlan0
 ```
 
-After loading, the Wi-Fi interface is named `wlx` + MAC (e.g. `wlx00c0cab3a52e`) rather than `wlan0`; the name does not change across re-plugs, so it can be referenced stably in scripts.
+After loading, the Wi-Fi interface is named `wlx` + MAC (e.g. `wlx00c0caXXXXXX`) rather than `wlan0`; the name does not change across re-plugs, so it can be referenced stably in scripts.
 
 What really needs attention is the "combo device" fact. Inspecting with `lsusb -t`, you'll see multiple USB interfaces under the same RTL8821CU: the Bluetooth function binds `btusb`, while the Wi-Fi function separately binds `rtw88_8821cu`.
 
@@ -98,21 +98,21 @@ What really needs attention is the "combo device" fact. Inspecting with `lsusb -
 
 ## 3. Measured Capabilities: Monitor / Injection / AP / WPA3
 
-The table below is the summary of the AWUS036EACS's core capability tests, each run on the physical GX10 on 2026-11-18:
+The table below is the summary of the AWUS036EACS's core capability tests on the physical GX10 (round 2: 2026-11-23–2026-12-02; end-to-end `.22000` retained from round 1):
 
 | Capability | 2.4 GHz | 5 GHz | Measured highlight |
 |---|---|---|---|
 | Monitor | ✅ Strong | ✅ Strong | Most channels at a full 300 frames; community #453 "ch1 stuck" not reproduced |
 | Injection | ✅ 100% (30/30) | ✅ 100% (30/30) | Power 2.4G -38.27 / 5G -76.10; strongest injection among the ac cards in this batch |
-| AP hotspot | ✅ clean shutdown | ✅ 802.11a, 20 MHz (VHT80 not tested) | `hostapd` brings up the station, iPhone 7 Plus associates and completes the 4-way |
-| WPA3-SAE (AP side) | ✅ iPhone associates | Not tested | SAE-only + enforced PMF (`ieee80211w=2`, `sae_pwe=0`) |
-| WPA handshake capture | — | ✅ end-to-end | M1–M4 complete, deauth received 79 ACKs, exported `.22000` |
+| AP hotspot | ✅ HT20 (round 2) | ✅ **5 GHz 80 MHz measured** (round 2) | `hostapd` brings up 2.4G HT20 and 5G 80 MHz AP |
+| WPA3-SAE (AP side) | ✅ 2.4 GHz (round 2) | ✅ **5 GHz 80 MHz** (round 2) | SAE-only + enforced PMF (`ieee80211w=2`, `sae_pwe=0`) |
+| WPA handshake capture (round 1) | — | ✅ end-to-end (round 1) | M1–M4 complete, deauth received 79 ACKs, exported `.22000` |
 
 Monitor (monitor mode) is steady on both 2.4 and 5 GHz. Capturing on each of six channels, most received a full 300 frames. For the 8821cu there is an important positive result here: GitHub #453, long tracked by the rtw88 community ("8821cu monitor stuck on ch1 when STA is up on kernel ≥6.9"), was not reproduced in this GX10 environment — 5 GHz ch36, ch149, and ch157 all steadily filled 300 frames. For cross-band 2.4 / 5 GHz spectrum surveys or packet analysis, this card's monitor can be used with confidence.
 
-Injection (packet injection) is the standout. Measured with `aireplay-ng --test`, both 2.4 GHz and 5 GHz are 30/30, 100% — the strongest injection among the ac cards in this batch (the AWUS036ACS, also 1x1, is only 96% on 5G). There is a Taiwan-local detail here: 5 GHz TX is locked when the regulatory domain is set to TW, so run `iw reg set US` to unlock before measuring and `iw reg set TW` to restore afterward.
+Injection (packet injection) is the standout. Measured with `aireplay-ng --test`, both 2.4 GHz and 5 GHz are 30/30, 100% — the strongest injection among the ac cards in this batch (in round 2, ACH, ACS, ACHM, AX, and AXER also reached 30/30 = 100% on both bands; for authorized testing / owned networks only). There is a Taiwan-local detail here: 5 GHz TX is locked when the regulatory domain is set to TW, so run `iw reg set US` to unlock before measuring and `iw reg set TW` to restore afterward.
 
-On the AP hotspot side, using `hostapd` to set up 2.4 GHz (WPA2), 5 GHz (802.11a, 20 MHz; VHT80 not tested), and WPA3-SAE separately, the iPhone 7 Plus could associate and complete the 4-way handshake in all cases, with clean shutdowns (`AP-DISABLED` / `TERMINATING`). There was none of the beacon re-key issue some cards exhibit, so on 2.4G this is steadier than its sister card the ACS. WPA3 uses SAE-only with enforced PMF (`ieee80211w=2`, `sae_pwe=0`), and the iPhone 15 Pro associated successfully, confirming that RTL8821CU's WPA3-SAE on the AP side is usable.
+On the AP hotspot side (round 2), using `hostapd` to set up 2.4 GHz HT20, 5 GHz 80 MHz, and 2.4 & 5 GHz WPA3-SAE, clients associated cleanly with clean shutdowns (`AP-DISABLED` / `TERMINATING`). There was none of the beacon re-key issue some cards exhibit, so on 2.4G this is steadier than its sister card the ACS. WPA3 uses SAE-only with enforced PMF (`ieee80211w=2`, `sae_pwe=0`), and the iPhone 15 Pro associated successfully, confirming that RTL8821CU's WPA3-SAE on the AP side is usable.
 
 The Kali toolchain (platform layer) also comes up fine on this card: `airmon-ng` detects the EACS (`rtw88_8821cu`), but again don't use `check kill`; `kismet` started successfully with this card as a data source and produced a `.kismet` log of about 733 KB; `bettercap` 2.32's `wifi.recon on` works normally (the txpower warning can be ignored); `wifite` (git 3.0.0) scanned 10+ APs including our own YUPITEK (ch5, PWR 84) — this version has no `--band` flag, so use `-c 1,6,11,36,149,157` to specify channels; `Wireshark` / `tshark` 4.x captured and parsed 325 frames in monitor ch6; and `macchanger`'s random MAC spoofing also works. This tool-layer section is consistent with the other cards in this batch; the differences lie mainly in the injection and monitor hardware capabilities above.
 
@@ -138,7 +138,7 @@ When to pick a different card instead:
 - **Frequent on-site re-plugging, or chassis USB ports of uneven quality** → the combo device's probe race adds friction; consider the non-combo AWUS036ACS (RTL8811AU, also 1x1 ac, without the Bluetooth variable).
 - **Doing mesh / IBSS experiments** → `rtw88` doesn't support them; switch to MediaTek's AWUS036ACM / ACHM.
 - **Seeking strongest reception or long-range monitor** → the dual-antenna AWUS036ACH or the Wi-Fi 6 AWUS036AXER is more suitable.
-- **Pitfall to avoid**: if your purpose is injection / handshake, do not choose the MT7921-based AWUS036AXM / AXML — injection outright fails on this platform.
+- **Note on MT7921AUN models**: monitor mode and packet injection on AWUS036AXM / AXML remain **unverified on GX10 / kernel 6.17**; choose a verified model for authorized testing / owned networks.
 
 To see the full cross-comparison of Monitor / Injection / AP / WPA3 and the complete selection matrix for all 9 ALFA cards in one place, go back to the master table: [The most complete 2026 test: 9 ALFA wireless adapters on the ASUS GX10, full matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/).
 
@@ -151,7 +151,7 @@ Not on the kernel 6.17 (ASUS GX10) tested here: RTL8821CU is driven by the in-ke
 Monitor is steady on both 2.4G and 5G, with most channels receiving a full 300 frames; `aireplay-ng --test` is 30/30 (100%) on both bands. Before 5G injection, run `iw reg set US` to lift the TW restriction on TX.
 
 **Q: Can the AWUS036EACS capture a WPA handshake?**
-Yes. Tested end-to-end with our own AP plus our own iPhone 7 Plus: the deauth received 79 ACKs, the full M1–M4 was captured, and `hcxpcapngtool --all` exported the .22000 (784 bytes, 2 EAPOL pairs). Only on networks you own or are authorized to test.
+Yes `(round 1)`. Tested end-to-end in round 1 with our own AP plus our own iPhone 7 Plus: the deauth received 79 ACKs, the full M1–M4 was captured, and `hcxpcapngtool --all` exported the `.22000` (784 bytes, 2 EAPOL pairs). For authorized testing / owned networks only.
 
 **Q: The AWUS036EACS shows up in lsusb after plug-in but has no wlx network interface — what do I do?**
 This is the probe race of a BT+Wi-Fi combo device: Bluetooth has bound btusb while the Wi-Fi rtw88_8821cu is stuck. In practice, reloading the module or manually binding usually fails; the reliable fix is to unplug the card and re-insert it into a different USB port.

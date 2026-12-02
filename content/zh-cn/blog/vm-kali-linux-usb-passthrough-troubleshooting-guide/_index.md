@@ -3,7 +3,7 @@ title: "虚拟机 Kali Linux 抓不到外接网卡？VirtualBox/VMware USB 穿�
 description: "标准化 USB 穿透排障手册：VirtualBox Extension Pack、USB 3.0 (xHCI) 控制器、vboxusers 群组、VMware USB 仲裁服务、lsusb→iwconfig→dmesg 诊断流程与 FAQ。"
 date: 2026-08-31
 author: benny-lai
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -367,7 +367,7 @@ sudo dmesg | grep -iE "usb|wlan|8812|mt7921|rtl" | tail -30
 3. <strong>USB 控制器设为 USB 3.0 (xHCI)</strong>，并用 USB 过滤器让网卡自动挂载。
 4. <strong>Guest 内依 `lsusb → iwconfig / ip link → dmesg` 定位层次</strong>，缺驱动补驱动，别再猜网卡坏了。
 
-<strong>推荐硬体</strong>：ALFA AWUS036AXML（MediaTek MT7921AUN）在较新核心的 Kali 上<strong>核心内建驱动、随插即用</strong>，虚拟机穿透后最省心。ALFA AWUS036ACH（Realtek RTL8812AU）同样堪用，但要记得在 Guest 内以 DKMS 编译社群驱动并处理 Secure Boot 签署（可参考本站关于 RTL8812AU DKMS 排障的文章）。两者皆建议在主机端使用有独立供电的 USB 连接埠／Hub，把「掉卡」的变数一次排除。但注入需视内核版本而定：kernel 6.16 以前的社区反馈中注入可用；在 stock kernel 6.16 以上（实测 6.17）上，AXML 的封包注入测试未通过（`aireplay-ng --test` 显示 Found 0 APs / No Answer），因此无法 deauth 或抓取 handshake。原因是 mac80211 chanctx 回归，并非芯片先天限制；社区 patched 驱动可让注入运作，但固件仍锁定速率（1/6 Mbps，无法注入 HT/VHT）。monitor、AP、WPA3 不受影响。需要注入请改用 AWUS036ACH 或 AWUS036EACS。
+<strong>推荐硬体</strong>：ALFA AWUS036AXML（MediaTek MT7921AUN）在较新核心的 Kali 上<strong>核心内建驱动、随插即用</strong>，虚拟机穿透后最省心。ALFA AWUS036ACH（Realtek RTL8812AU）同样堪用，但要记得在 Guest 内以 DKMS 编译社群驱动并处理 Secure Boot 签署（可参考本站关于 RTL8812AU DKMS 排障的文章）。两者皆建议在主机端使用有独立供电的 USB 连接埠／Hub，把「掉卡」的变数一次排除。另请注意：在 GX10 / kernel 6.17 上，AWUS036AXML 的 AP 与 WPA3（2.4G HE20、5G HE80、6G HE20）已实测通过，但监听模式与数据包注入在 **GX10 / kernel 6.17 上未验证**（仅限授权测试／自有网络）。若在 kernel 6.17 上需要已验证的数据包注入，请改用 AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX 或 AWUS036AXER（第二轮两频皆 30/30＝100%）。
 
 <strong>下一步</strong>：把第六章的排障工作表存一份在你的 Kali 虚拟机桌面；每次「抓不到网卡」就先整份跑完，再决定要不要开技术支援单——照表操课，资料治百病。
 

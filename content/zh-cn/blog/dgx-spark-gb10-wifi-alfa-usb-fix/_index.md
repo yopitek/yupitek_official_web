@@ -3,7 +3,7 @@ title: "DGX Spark Wi-Fi 连不上？只要十分钟，这张 ALFA USB 无线网�
 description: "NVIDIA DGX Spark 内置 Wi-Fi 连接问题有解！免驱动 USB 无线网卡十分钟搞定。ASUS ASCENT GX10、MSI EdgeXpert、HP ZGX Nano、ALTOS BrainSphere GB10 F1、GIGABYTE AI TOP ATOM 全适用。"
 date: 2026-05-20
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -20,10 +20,10 @@ faq:
   - question: "ALFA USB 网卡修复 Wi-Fi 问题需要多久？"
     answer: "十分钟以内。通过 USB-C 转 USB-A 转接器接上 GX10 的 USB-C 端口后，系统自动加载驱动，通过 nmcli 指令扫描并连接 WiFi 即可完成，不需编译驱动或重开机。"
   - question: "可以在 DGX Spark 上用其他 ALFA 网卡吗？"
-    answer: "可以。我们在 ASUS GX10（GB10、Ubuntu 24.04 ARM64、kernel 6.17）实测 ALFA 现役 9 款网卡，全部使用 kernel 内置驱动，插上即可用，不需 DKMS；AWUS036ACH 使用内置 rtw88_8812au。但 AWUS036AXM / AXML 在 stock kernel 6.17 上数据包注入失败，只适合连接与 AP。其他 GB10 机型未逐台测试。"
+    answer: "可以。我们在 ASUS GX10（GB10、Ubuntu 24.04 ARM64、kernel 6.17）实测 ALFA 现役 9 款网卡，全部使用 kernel 内置驱动，插上即可用，不需 DKMS；AWUS036ACH 使用内置 rtw88_8812au。但 AWUS036AXM / AXML 的监听模式与数据包注入在 GX10 / kernel 6.17 上未验证（两款皆实测通过 6 GHz HE20 WPA3 AP）。其他 GB10 机型未逐台测试。"
 ---
 
-> 📌 本文已依 2026-11 GX10 实测更新：在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）上，ALFA 现役 9 款网卡全部使用 kernel 内置驱动，插上即可用，不需 DKMS。完整数据见 [ALFA 9 款网卡 ARM64 实测总表](/zh-cn/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。仅在 GX10 实测，其他 GB10 机型未逐台测试。
+> 📌 本文已依第二轮（2026-11-23～2026-12-02）GX10 实测更新：在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）上，ALFA 现役 9 款网卡全部使用 kernel 内置驱动，插上即可用，不需 DKMS。完整数据见 [ALFA 9 款网卡 ARM64 实测总表](/zh-cn/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。仅在 GX10 实测，其他 GB10 机型未逐台测试。
 
 你期待已久的 **NVIDIA DGX Spark**（代号 Project DIGITS）终于到货了。
 
@@ -160,7 +160,7 @@ mt76 驱动已在主线多年，DGX OS 更新 Kernel 后，ACM 依然即插即�
 
 **4. 支持监听模式与数据包注入**
 
-如果你打算在 DGX Spark 上跑 Kali Linux VM 进行安全研究，ACM 支持监听模式（Monitor Mode）、数据包注入（Packet Injection）和虚拟接口（VIF）。GX10 实测注入成功率为 2.4GHz 63–83%、5GHz 76%；若以注入为主要用途，AWUS036EACS、ACH（双频 100%）表现更好。
+如果你打算在 DGX Spark 上跑 Kali Linux VM 进行安全研究，ACM 支持监听模式（Monitor Mode）、数据包注入（Packet Injection）和虚拟接口（VIF）。GX10 第二轮实测（仅限授权测试／自有网络）注入成功率为 2.4 GHz 73%、5 GHz 90%；ACH、EACS、ACS、ACHM、AX、AXER 则在两频皆达 30/30（100%）。
 
 **5. 可换天线**
 
@@ -317,17 +317,17 @@ A：当然。MT7612U 的驱动是 Linux Kernel 主线的一部分，Ubuntu、Deb
 
 | 型号 | 芯片 | 内置驱动 | 数据包注入（GX10 实测） | 适合用途 |
 |------|------|----------|----------------------|----------|
-| AWUS036ACM | MediaTek MT7612U | mt76x2u | ✅ 2.4G 63–83%／5G 76% | 管理网络、AP、渗透测试 |
-| AWUS036ACHM | MediaTek MT7610U | mt76x0u | ⚠️ 2.4G 96–100%／5G 仅广播 | 管理网络、AP |
-| AWUS036ACH | Realtek RTL8812AU | rtw88_8812au | ✅ 双频 100% | 渗透测试、远距离接收 |
-| AWUS036ACS | Realtek RTL8811AU | rtw88_8821au | ✅ 2.4G 100%／5G 96% | 渗透测试、随身携带 |
-| AWUS036EACS | Realtek RTL8821CU（含蓝牙） | rtw88_8821cu | ✅ 双频 100% | 渗透测试 |
-| AWUS036AX | Realtek RTL8832BU | rtw89_8852bu | ✅ 2.4G 96% | Wi-Fi 6 连接、AP |
-| AWUS036AXER | Realtek RTL8832BU | rtw89_8852bu | ✅ 2.4G 73% | Wi-Fi 6 连接、AP、监听接收 |
-| AWUS036AXM | MediaTek MT7921AUN | mt7921u | ❌ 失败 | 仅连接、AP |
-| AWUS036AXML | MediaTek MT7921AUN | mt7921u | ❌ 失败 | 仅连接、AP（6GHz 实测可用） |
+| AWUS036ACM | MediaTek MT7612U | mt76x2u | ✅ 2.4G 73%／5G 90% | 管理网络、AP、授权测试 |
+| AWUS036ACHM | MediaTek MT7610U | mt76x0u | ✅ 双频 30/30（100%） | 管理网络、AP、授权测试 |
+| AWUS036ACH | Realtek RTL8812AU | rtw88_8812au | ✅ 双频 30/30（100%） | 授权测试、远距离接收 |
+| AWUS036ACS | Realtek RTL8811AU | rtw88_8821au | ✅ 双频 30/30（100%） | 授权测试、随身携带 |
+| AWUS036EACS | Realtek RTL8821CU（含蓝牙） | rtw88_8821cu | ✅ 双频 30/30（100%） | 授权测试 |
+| AWUS036AX | Realtek RTL8832BU | rtw89_8852bu | ✅ 双频 30/30（100%） | Wi-Fi 6 连接、AP、授权测试 |
+| AWUS036AXER | Realtek RTL8832BU | rtw89_8852bu | ✅ 双频 30/30（100%） | Wi-Fi 6 连接、AP、授权测试 |
+| AWUS036AXM | MediaTek MT7921AUN | mt7921u | ⚠️ GX10 / kernel 6.17 上未验证 | Wi-Fi 6E AP（6G HE20 WPA3 实测） |
+| AWUS036AXML | MediaTek MT7921AUN | mt7921u | ⚠️ GX10 / kernel 6.17 上未验证 | Wi-Fi 6E AP（2.4/5/6G HE20 WPA3+HE 实测） |
 
-AWUS036AXM / AXML 在 stock kernel 6.17 上数据包注入失败（monitor、AP、WPA3 可用），不适合渗透测试。各卡驱动进入主线的最低 kernel 版本不同（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.13、AX／AXER 6.17），低于该版本才需要社区 DKMS 驱动。完整数据见 [ALFA 9 款网卡 ARM64 实测总表](/zh-cn/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。
+AWUS036AXM / AXML 的监听模式与数据包注入在 GX10 / kernel 6.17 上未验证（两款皆实测通过 2.4 / 5 / 6 GHz HE20 WPA3 AP，6G HE80 为 AP 可启动、客户端未连上／未验证）。监听与注入仅限授权测试／自有网络。各卡驱动进入主线的最低 kernel 版本：ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17，低于该版本才需要社区 DKMS 驱动。完整数据见 [ALFA 9 款网卡 ARM64 实测总表](/zh-cn/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。
 
 ---
 

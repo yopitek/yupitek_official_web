@@ -3,7 +3,7 @@ title: "ALFA WiFi 网卡购买指南 2026：哪款型号最适合你？"
 description: "2026年完整ALFA Network USB WiFi网卡购买指南。比较AWUS036ACH、ACM、ACS、AX、AXER、AXM、AXML、EACS的驱动支持、监控模式、操作系统兼容性与价格。"
 date: 2026-03-24
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -14,7 +14,7 @@ faq:
   - question: "ALFA 网卡选购标准是什么？"
     answer: "选购标准包含芯片组驱动成熟度、操作系统兼容性、Monitor Mode 支持与发射功率，RTL8812AU 驱动最成熟稳定。"
   - question: "哪些 ALFA 网卡支持 Monitor Mode？"
-    answer: "ACH、ACM、ACS、AX、AXER 支持监听模式与数据包注入；AXM、AXML（MT7921AUN）支持监听、AP 与 WPA3，但数据包注入在 stock 内核 6.17 实测失败（内核 6.16 以后 mac80211 chanctx 回归所致，并非芯片先天限制；社区反馈可注入的情况为内核 6.16 以前或 patched 驱动，且固件锁速率 1/6 Mbps）。需要注入请改用 ACH、ACM、ACS、AX 或 EACS。EACS（RTL8821CU）在内核 6.2 以上使用内置的 rtw88_8821cu 驱动，GX10（内核 6.17）实测 monitor 与注入皆可用。"
+    answer: "ACH、ACM、ACHM、ACS、AX、AXER 与 EACS 在 GX10 / kernel 6.17 实测皆支持监听模式与数据包注入（仅限授权测试／自有网络；其中 ACH、ACHM、ACS、AX、AXER、EACS 两频皆达 30/30＝100%，ACM 为 73%／90%）。AXM 与 AXML（MT7921AUN）支持 AP 与 WPA3（含 6 GHz HE20；6 GHz HE80：AP 可启动，客户端未连上／未验证），其监听模式与数据包注入在 GX10 / kernel 6.17 上未验证。"
   - question: "WiFi 6E/6 网卡有必要吗？"
     answer: "若审计范围含 6 GHz 频段则有必要。AXML 支持三频 AX3000，需 Linux 核心 ≥ 5.18 与 firmware-misc-nonfree。"
   - question: "RTL8812AU 和 MT7612U 驱动安装差异？"
@@ -52,7 +52,7 @@ AWUS036ACH 是 2026 年红队首选：500 mW 双天线 AC1200，RTL8812AU 驱动
 
 ### (b) 你需要监控模式与数据包注入吗？
 
-如果答案是肯定的——任何渗透测试或无线审计工作都应如此——无需将[AWUS036EACS](/zh-cn/products/alfa/awus036eacs/)从清单中划掉。其RTL8821CU芯片在内核 6.2 以上由内置的 rtw88_8821cu 驱动支持，GX10（内核 6.17）实测监控模式与注入（2.4G 与 5G）皆可用，因此可用于渗透测试。本指南中的其他所有型号也均支持。例外：AXM 与 AXML（MT7921AUN）支持监听模式，但数据包注入在内核 6.16 以上（实测 6.17）失败，详见下方 AXML 说明。
+如果答案是肯定的（仅限授权测试／自有网络）——无需将[AWUS036EACS](/zh-cn/products/alfa/awus036eacs/)从清单中划掉。其RTL8821CU芯片（USB 2.0）在内核 6.2 以上由内置的 rtw88_8821cu 驱动支持，GX10（内核 6.17）实测监控模式与两频 30/30（100%）注入皆可用。例外：AXM 与 AXML（MT7921AUN）的监听模式与数据包注入在 GX10 / kernel 6.17 上未验证，详见下方 AXML 说明。
 
 ### (c) 虚拟机还是裸机？
 
@@ -78,8 +78,8 @@ Wi-Fi 5世代（ACH、ACM、ACS）价格较低、驱动更稳定，如果预算�
 | [AWUS036EACS](/zh-cn/products/alfa/awus036eacs/) | Wi-Fi 5 | RTL8821CU | AC1200 | ✅ | rtw88_8821cu（内核 ≥ 6.2） | ✅ | ✅ | 1× RP-SMA | 一般使用、注入／渗透测试与蓝牙复合 |
 | [AWUS036AX](/zh-cn/products/alfa/awus036ax/) | Wi-Fi 6 | RTL8832BU | AX1800 | ✅ | OOK (<6.17) | ✅ | ❌ | 2× RP-SMA | Wi-Fi 6审计 |
 | [AWUS036AXER](/zh-cn/products/alfa/awus036axer/) | Wi-Fi 6 | RTL8832BU | AX1800 | ✅ | OOK (<6.17) | ✅ | ❌ | Integrated nano | 延伸范围Wi-Fi 6 |
-| [AWUS036AXM](/zh-cn/products/alfa/awus036axm/) | Wi-Fi 6E | MT7921AUN | AX1800 | ✅ | mt7921u (≥5.18) | ✅ | ❌ | 2× RP-SMA | Wi-Fi 6E入门 |
-| [AWUS036AXML](/zh-cn/products/alfa/awus036axml/) | Wi-Fi 6E | MT7921AUN | AX3000 | ✅ | mt7921u (≥5.18) | ✅ | ❌ | 2× RP-SMA | 旗舰6E |
+| [AWUS036AXM](/zh-cn/products/alfa/awus036axm/) | Wi-Fi 6E | MT7921AUN | AX1800 | ⚠️ GX10 / kernel 6.17 上未验证 | mt7921u (≥5.18) | ✅ | ❌ | 2× RP-SMA | Wi-Fi 6E入门 |
+| [AWUS036AXML](/zh-cn/products/alfa/awus036axml/) | Wi-Fi 6E | MT7921AUN | AX3000 | ⚠️ GX10 / kernel 6.17 上未验证 | mt7921u (≥5.18) | ✅ | ❌ | 2× RP-SMA | 旗舰6E |
 
 </div>
 
@@ -136,7 +136,7 @@ RTL8811AU驱动在Kali上使用相同的`rtl8812au-dkms`包，安装流程完全
 
 ### AWUS036EACS — 一般使用，也可用于监控与注入（内核 ≥ 6.2）
 
-[AWUS036EACS](/zh-cn/products/alfa/awus036eacs/)采用Realtek RTL8821CU芯片组。RTL8821CU 自内核 6.2 起由内置的 rtw88_8821cu 驱动支持：在 GX10（Ubuntu 24.04 ARM64、内核 6.17）上，监控模式（2.4G／5G）可用、2.4G 与 5G 注入皆为 100%、端到端 WPA handshake 抓取成功（.22000），并且蓝牙与 Wi-Fi 可同时使用。此网卡原本为Windows客户端连接设计，并包含蓝牙4.2；在内核 6.2 之前的旧版本才需要 morrownr/8821cu 等社区驱动。
+[AWUS036EACS](/zh-cn/products/alfa/awus036eacs/)采用Realtek RTL8821CU芯片组（USB 2.0）。RTL8821CU 自内核 6.2 起由内置的 rtw88_8821cu 驱动支持：在 GX10（Ubuntu 24.04 ARM64、内核 6.17）上，监控模式（2.4G／5G）可用、2.4G 与 5G 注入皆为 30/30（100%，仅限授权测试／自有网络）、第一轮端到端 WPA handshake 抓取成功（.22000），并实测通过 2.4 & 5 GHz（5G 80 MHz）AP 与 WPA3，且蓝牙与 Wi-Fi 可同时使用。此网卡原本为Windows客户端连接设计，并包含蓝牙4.2；在内核 6.2 之前的旧版本才需要 morrownr/8821cu 等社区驱动。
 
 {{< alert "triangle-exclamation" >}}
 **内核 ≥ 6.2 时，AWUS036EACS 可用于监控模式与数据包注入。** 它同样适合一般无线连接、DJI无人机控制器距离延伸（常见配对用途），以及需要蓝牙与 Wi-Fi 同时使用的场景；低于内核 6.2 的系统则需自行安装社区驱动。
@@ -148,7 +148,7 @@ RTL8811AU驱动在Kali上使用相同的`rtl8812au-dkms`包，安装流程完全
 
 Wi-Fi 6（802.11ax）在密集环境性能、目标丰富的MU-MIMO场景与用于网络识别的BSS着色方面带来了显著改进。AWUS036AX与AWUS036AXER是ALFA的Wi-Fi 6网卡，主要针对Windows连接设计。
 
-两款Wi-Fi 6 ALFA网卡均使用Realtek RTL8832BU芯片组。在Linux上，RTL8832BU自内核6.17起由内核内置的rtw89_8852bu驱动支持；在ASUS GX10（Ubuntu 24.04 / kernel 6.17）实测中，监控模式在2.4与5 GHz均可用，数据包注入也可用（2.4 GHz：AX 96%、AXER 73%，5 GHz可用）。内核6.17以下需使用核外（OOK）的社区DKMS驱动，该驱动下的监控模式可能受限。（注意：AXML 在内核 6.16 以上无法注入，详见下方 AXML 说明。）
+两款Wi-Fi 6 ALFA网卡均使用Realtek RTL8832BU芯片组。在Linux上，RTL8832BU自内核6.17起由内核内置的rtw89_8852bu驱动支持；在ASUS GX10（Ubuntu 24.04 / kernel 6.17，USB 3 未验证，经 USB 2.0 OTG 线测试）第二轮实测中，监控模式在2.4与5 GHz均可用，AX 与 AXER 两频数据包注入皆达 30/30（100%，仅限授权测试／自有网络）。内核6.17以下需使用核外（OOK）的社区DKMS驱动，该驱动下的监控模式可能受限。（注意：AXM／AXML 的监听与注入在 GX10 / kernel 6.17 上未验证，详见下方 AXML 说明。）
 
 ### AWUS036AX — Wi-Fi 6 Windows网卡
 
@@ -159,10 +159,10 @@ Wi-Fi 6（802.11ax）在密集环境性能、目标丰富的MU-MIMO场景与用�
 - Linux内核 ≥ 6.17：内核内置RTL8832BU驱动
 - Linux内核 < 6.17：需要核外驱动
 - 监控模式：✅ 内核6.17及以上可用（旧内核的社区DKMS驱动可能受限）
-- 数据包注入：✅ 内核6.17及以上可用（实测2.4 GHz：AX 96%、AXER 73%）
+- 数据包注入：✅ 内核6.17及以上可用（第二轮实测：AX 与 AXER 两频皆 30/30＝100%，仅限授权测试／自有网络）
 
 {{< alert "triangle-exclamation" >}}
-**Linux渗透测试注意事项：** AWUS036AX使用RTL8832BU芯片组，在Linux内核6.17及以上（内核内置rtw89_8852bu，Ubuntu 24.04 / kernel 6.17实测）的监控模式与数据包注入均可用；仅在旧内核改用社区DKMS驱动时，监控模式可能受限，请先用`uname -r`确认内核版本。（注意：AXML 在内核 6.16 以上无法注入，详见下方 AXML 说明。）
+**Linux安全测试注意事项（仅限授权测试／自有网络）：** AWUS036AX使用RTL8832BU芯片组，在Linux内核6.17及以上（内核内置rtw89_8852bu，Ubuntu 24.04 / kernel 6.17第二轮实测）的监控模式与 30/30 两频数据包注入均可用；仅在旧内核改用社区DKMS驱动时，监控模式可能受限，请先用`uname -r`确认内核版本。（注意：AXM／AXML 的监听与注入在 GX10 / kernel 6.17 上未验证，详见下方 AXML 说明。）
 {{< /alert >}}
 
 ### AWUS036AXER — 轻巧旅行Wi-Fi 6网卡
@@ -181,7 +181,7 @@ Wi-Fi 6E将802.11ax扩展至6 GHz频段，提供对新5.925–7.125 GHz频谱的
 
 ### AWUS036AXM — Wi-Fi 6E入门款
 
-[AWUS036AXM](/zh-cn/products/alfa/awus036axm/)使用MT7921AUN芯片组，依规格支持三频包含6 GHz（本站尚未实测AXM的6 GHz；AXML的6 GHz已实测可用）。出厂配备两个RP-SMA接口，支持2T2R双天线操作。
+[AWUS036AXM](/zh-cn/products/alfa/awus036axm/)使用MT7921AUN芯片组，第二轮已实测通过 6 GHz HE20 WPA3 AP（6 GHz HE80：AP 可启动，客户端未连上／未验证；仅 6 GHz HE20 证实 WPA3 + HE；USB 3 未验证，经 USB 2.0 OTG 线测试）。出厂配备两个RP-SMA接口，支持2T2R双天线操作。
 
 对于主要在2.4和5 GHz环境工作，但希望在不支付旗舰价格的情况下具备6 GHz能力以应对新兴网络评估的操作人员，AXM是合乎逻辑的入门点。
 
@@ -200,7 +200,7 @@ Wi-Fi 6E将802.11ax扩展至6 GHz频段，提供对新5.925–7.125 GHz频谱的
 - USB-C 3.2——比USB-A更快的主机总线带宽
 
 {{< alert "triangle-exclamation" >}}
-**AWUS036AXML固件注意事项：** 在内核6.1以下，部分用户在AXML的监控模式与管理模式之间重复切换时会遇到固件崩溃。如果你的工作流程需要频繁切换模式，请使用内核 ≥ 6.1并安装最新的`firmware-misc-nonfree`包。**注入说明：** AXM／AXML 的数据包注入社区反馈仅适用于内核 6.16 以前。在 stock 内核 6.16 以上（实测 6.17，ASUS GX10、Ubuntu 24.04 ARM64），监听、AP、WPA3、VIF 可用，但注入测试失败（aireplay-ng --test 显示 Found 0 APs / No Answer），因此无法 deauth 或抓取 handshake。原因是 mac80211 chanctx 回归，并非芯片先天限制；patched 驱动可让注入运作，但固件仍锁速率（1/6 Mbps，不可注入 HT/VHT）。需要注入请改用 ACH、ACM、ACS、AX 或 EACS。
+**AWUS036AXML注意事项：** 在内核6.1以下，部分用户在AXML的监控模式与管理模式之间重复切换时会遇到固件崩溃；请使用内核 ≥ 6.1并安装最新的`firmware-misc-nonfree`包。**GX10 第二轮实测状态：** 在 ASUS GX10（Ubuntu 24.04 ARM64 / kernel 6.17）上，AXML 已实测 2.4G HE20、5G HE80、6G HE20 之 AP 与 WPA3 + HE（6 GHz HE80：AP 可启动，客户端未连上／未验证；USB-C 实测 5000M）。AXM／AXML 的监听模式与数据包注入在 **GX10 / kernel 6.17 上未验证**。若在授权测试／自有网络需要已验证的数据包注入，请改用 ACH、ACM、ACHM、ACS、AX、AXER 或 EACS。
 {{< /alert >}}
 
 ---

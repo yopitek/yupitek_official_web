@@ -165,9 +165,9 @@ lsmod | grep mt76x2u
 sudo modprobe mt76x2u
 ```
 
-**AC600 Dual-Band**
+**AC1200 Dual-Band**
 
-The AWUS036ACM delivers up to 200 Mbps on 2.4 GHz and 433 Mbps on 5 GHz. For capture-focused work (handshake grabbing, PMKID attacks, passive monitoring), this is more than sufficient.
+The AWUS036ACM delivers up to 300 Mbps on 2.4 GHz and 867 Mbps on 5 GHz. For capture-focused work (handshake grabbing, PMKID attacks, passive monitoring), this is more than sufficient.
 
 **Compact Dual-Band with In-Kernel Driver**
 
@@ -175,7 +175,7 @@ With two RP-SMA antennas and a compact body, the AWUS036ACM supports dual-antenn
 
 **Limitations**
 
-The AC600 standard means lower maximum throughput compared to the ACH. For high-density environments or scenarios where you're running multiple concurrent attacks, the ACH's AC1200 provides more headroom.
+Same AC1200 class as the AWUS036ACH, but the RTL8812AU-based ACH has a larger body of community documentation and tooling. For high-density environments or multiple concurrent attacks, the ACH remains the first choice in this guide.
 
 **Who Should Choose the AWUS036ACM?**
 

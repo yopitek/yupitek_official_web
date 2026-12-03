@@ -281,3 +281,98 @@ def test_powered_usb_hub_sentence_no_model_or_wattage(loc):
     for snippet in hub_texts:
         assert not MODEL_RE.search(snippet), f"{loc} USB hub 句不可含型號：{snippet!r}"
         assert not WATT_RE.search(snippet), f"{loc} USB hub 句不可含瓦數或電流：{snippet!r}"
+
+
+T57_TARGET_PAIRS = [
+    ("zh-tw", "🔴 Kali Linux / Pentesting"),
+    ("zh-tw", "🔵 WiFi 6E (Tri-Band) Power User"),
+    ("zh-tw", "🌐 Soft-AP / Hotspot Emulation"),
+    ("zh-tw", "🟢 Linux Daily Driver (Plug & Play)"),
+    ("zh-tw", "🟣 Raspberry Pi / Embedded"),
+    ("zh-tw", "🟡 Budget / Beginner Security"),
+    ("zh-tw", "⚡ Compact Travel Adapter"),
+    ("zh-tw", "🏠 Windows Home User + Bluetooth"),
+    ("zh-tw", "🍎 macOS Compatibility"),
+    (
+        "zh-tw",
+        "MT7612U — in-kernel since kernel 4.19, zero driver setup on Ubuntu / Debian / Fedora. Most hassle-free Linux experience.",
+    ),
+    (
+        "zh-tw",
+        "ACH has good macOS support via third-party driver. AXML's MT7921AUN has community macOS support. Always verify macOS version compatibility. Intel Macs have better driver legacy support than M-series.",
+    ),
+    ("zh-tw", "MT7612U in-kernel since 4.19; MT7921AUN since 5.18"),
+    ("zh-tw", "WiFi 6 performance; EACS adds Bluetooth combo"),
+    (
+        "zh-tw",
+        "Third-party drivers available; verify macOS version. Intel Macs have legacy drivers; Apple Silicon (M1/M2/M3) has restricted experimental support.",
+    ),
+    (
+        "zh-tw",
+        "RTL8812AU & RTL8811AU have NetHunter support; OTG adapter & custom kernel compilation required.",
+    ),
+    ("de", "Monitor Mode"),
+    ("de", "🔴 Kali Linux / Pentesting"),
+    ("de", "🟣 Raspberry Pi / Embedded"),
+    ("fr", "Chipset"),
+    ("fr", "Monitor Mode"),
+    ("fr", "Linux plug & play"),
+    ("fr", "✅ 2.4 & 5 GHz (incl. WPA3 + HE)"),
+    ("es", "Chipset"),
+    ("es", "Monitor Mode"),
+    ("es", "Linux plug & play"),
+    ("es", "🔴 Kali Linux / Pentesting"),
+    ("es", "✅ 2.4 & 5 GHz (incl. WPA3 + HE)"),
+    ("pt", "Chipset"),
+    ("pt", "✅ 2.4 & 5 GHz (incl. WPA3 + HE)"),
+]
+
+T57_KEPT_CHIPSET_PAIRS = {
+    ("fr", "Chipset"),
+    ("es", "Chipset"),
+    ("pt", "Chipset"),
+}
+
+T57_GLOSSARY = {
+    ("fr", "Monitor Mode"): "mode moniteur",
+    ("es", "Monitor Mode"): "modo monitor",
+    ("de", "Monitor Mode"): "Monitor-Modus",
+    ("pt", "Monitor Mode"): "modo monitor",
+    ("de", "Chipset"): "Chipsatz",
+    ("fr", "Chipset"): "Chipset",
+    ("es", "Chipset"): "Chipset",
+    ("pt", "Chipset"): "Chipset",
+}
+
+
+def test_t57_untranslated_pairs_are_translated():
+    """29 組中除了 3 個依術語表保留的 Chipset 外，其餘 26 組皆不可仍等於英文值。"""
+    i18n = gen.load_i18n(REPO / "data" / "alfa_compare_i18n.yaml")
+    assert len(T57_TARGET_PAIRS) == 29
+    for loc, key in T57_TARGET_PAIRS:
+        val = i18n[loc][key]
+        if (loc, key) in T57_KEPT_CHIPSET_PAIRS:
+            assert val == "Chipset", f"{loc} {key!r} 依術語表應保留 'Chipset'，實得 {val!r}"
+        else:
+            en_val = i18n["en"][key]
+            assert val != en_val and val != key, f"{loc} {key!r} 仍未翻譯：{val!r}"
+
+
+def test_t57_glossary_values_in_i18n_and_generated_pages():
+    """術語表指定值必須存在於 i18n 與產出的規格表標頭中。"""
+    i18n = gen.load_i18n(REPO / "data" / "alfa_compare_i18n.yaml")
+    for (loc, key), expected in T57_GLOSSARY.items():
+        assert i18n[loc][key] == expected, f"{loc} {key!r} 應為 {expected!r}，實得 {i18n[loc][key]!r}"
+        text = (REPO / "content" / loc / "alfa_compare.md").read_text(encoding="utf-8")
+        header_line = next(ln for ln in text.splitlines() if ln.startswith("| ") and "|---" not in ln)
+        header_cells = [c.strip() for c in header_line.strip().strip("|").split("|")]
+        assert expected in header_cells, f"{loc} 規格表標頭缺少術語表值 {expected!r}：{header_cells!r}"
+    pt_text = (REPO / "content" / "pt" / "alfa_compare.md").read_text(encoding="utf-8")
+    assert "| Modo Monitor |" not in pt_text, "pt 規格表標頭不應再使用舊大小寫 'Modo Monitor'"
+
+
+def test_zh_tw_uses_taiwan_terms_not_mainland_terms():
+    """zh-tw 頁面不可混用大陸用語或簡體詞彙。"""
+    text = (REPO / "content" / "zh-tw" / "alfa_compare.md").read_text(encoding="utf-8")
+    for bad in ("支持", "驱动", "兼容", "内核", "社区", "性能", "转接器", "台式机", "硬件", "默认", "适配器"):
+        assert bad not in text, f"zh-tw 頁面不可出現非台灣用語：{bad!r}"

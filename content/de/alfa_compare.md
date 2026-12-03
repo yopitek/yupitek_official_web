@@ -13,7 +13,7 @@ Die folgende Tabelle vergleicht alle 9 ALFA Network USB-WLAN-Adapter. Die Spalte
 
 Auf Mobilgeräten die Tabelle seitlich scrollen; auf einen Modellnamen tippen, um die Produktseite zu öffnen.
 
-| Modell | WiFi-Generation | Chipsatz | Frequenzbänder | Max. Geschwindigkeit | USB | Antennen | MIMO | Monitor Mode | Packet Injection | Handshake (GX10-Test) | Linux-Treiber | Treibertyp | AP-Modus | WPA3-AP | Max. Leistung | Bluetooth | Einsatzbereich |
+| Modell | WiFi-Generation | Chipsatz | Frequenzbänder | Max. Geschwindigkeit | USB | Antennen | MIMO | Monitor-Modus | Packet Injection | Handshake (GX10-Test) | Linux-Treiber | Treibertyp | AP-Modus | WPA3-AP | Max. Leistung | Bluetooth | Einsatzbereich |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [AWUS036AXML](/de/products/alfa/awus036axml/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz | 600 / 1200 / 1200 Mbps | USB-C 3.2 (5000M gemessen) | 2× RP-SMA 5dBi | 2×2 MIMO | ⚠️ Auf GX10 / Kernel 6.17 nicht verifiziert | ⚠️ Auf GX10 / Kernel 6.17 nicht verifiziert | ⚠️ Auf GX10 / Kernel 6.17 nicht verifiziert | Im Kernel ≥5.18 | Im Kernel (Plug & Play) | ✅ Nativ (2.4G HT20, 5G HE80, 6G HE20; 6G HE80: AP startet, Client nicht verbunden — nicht verifiziert) | ✅ 2.4 / 5 / 6 GHz (WPA3 + HE auf 2.4G HE20, 5G HE80, 6G HE20 gemessen) | 2.7 W | BT 5.2 | WiFi 6E + Linux + USB-C |
 | [AWUS036AXM](/de/products/alfa/awus036axm/) | WiFi 6E | MT7921AUN | 2.4 + 5 + 6 GHz | 600 / 1200 / 1200 Mbps | USB-A 3.2 L (USB 3 nicht verifiziert; über USB 2.0 OTG-Kabel getestet) | 2× RP-SMA 5dBi | 2×2 MIMO | ⚠️ Auf GX10 / Kernel 6.17 nicht verifiziert | ⚠️ Auf GX10 / Kernel 6.17 nicht verifiziert | ⚠️ Auf GX10 / Kernel 6.17 nicht verifiziert | Im Kernel ≥5.18 | Im Kernel (Plug & Play) | ✅ Nativ (2.4G HT20, 5G 80 MHz, 6G HE20; 6G HE80: AP startet, Client nicht verbunden — nicht verifiziert) | ✅ 2.4 / 5 / 6 GHz (WPA3 + HE nur auf 6 GHz HE20 nachgewiesen) | 2.7 W | BT 5.2 | WiFi 6E + Dualantenne |
@@ -27,7 +27,7 @@ Auf Mobilgeräten die Tabelle seitlich scrollen; auf einen Modellnamen tippen, u
 
 ## Kurzer Kaufratgeber — nach Anwendungsfall
 
-**🔴 Kali Linux / Pentesting** — Empfohlen: AWUS036ACH
+**🔴 Kali Linux / Penetrationstests** — Empfohlen: AWUS036ACH
 
 RTL8812AU — ausgereifter Monitor Mode & Packet Injection unter Kali (nur für autorisierte Tests / eigene Netzwerke); 30/30 (100%) Injection auf 2.4 & 5 GHz am GX10 (Kernel 6.17), USB-C direkt 5000M gemessen. Treiber rtw88_8812au im Kernel seit 6.14. Tipp: Bei älteren Kernels den aircrack-ng-DKMS-Treiber auf dem stabilen Commit 63cf0b4 verwenden.
 
@@ -43,7 +43,7 @@ MT7612U — Treiber im Kernel seit 4.19 mit nativem hostapd-AP-Modus (5 GHz 80 M
 
 MT7612U — im Kernel seit Kernel 4.19, keine Treiberinstallation unter Ubuntu / Debian / Fedora. Die unkomplizierteste Linux-Erfahrung.
 
-**🟣 Raspberry Pi / Embedded** — Empfohlen: AWUS036ACM
+**🟣 Raspberry Pi / Eingebettete Systeme** — Empfohlen: AWUS036ACM
 
 Treiber im Kernel (seit 4.19) ohne manuelles Kompilieren machen ihn praktisch für den Raspberry Pi. Hinweis: Leistungsstarke Adapter benötigen am Raspberry Pi möglicherweise einen aktiven USB-Hub.
 

@@ -13,7 +13,7 @@ tags:
   - "Compatibility"
 categories:
   - "ハードウェアガイド"
-description: "ALFAの現役モデルはTomato（FreshTomato / AdvancedTomatoなどの派生版を含む）でドライバーサポートがなく、使用は推奨しません。ルーターでUSB WiFiを使うならOpenWrtへの変更を推奨します。"
+description: "Yupitekが取り扱うALFAモデルはTomato（FreshTomato / AdvancedTomatoなどの派生版を含む）でドライバーサポートがなく、使用は推奨しません。ルーターでUSB WiFiを使うならOpenWrtへの変更を推奨します。"
 featureimage: ""
 author: "benny-lai"
 lastmod: 2026-11-20
@@ -23,9 +23,9 @@ lastmod: 2026-11-20
 
 お客様の質問：「ALFAシリーズのUSBワイヤレスネットワークアダプターが、Tomato（FreshTomato / AdvancedTomatoを含む派生バージョンを含む）にアップグレードされたルーターで使用できるか？」
 
-簡潔な結論：現在、ALFA全シリーズの現役モデルは、Tomato（FreshTomato / AdvancedTomatoなどの派生バージョンを含む）においてドライバーサポートがなく、使用を全く推奨しません。Tomatoは、三大第三者製ルーターソフトウェアのうち、USB WiFiのサポートが最も弱いプラットフォームであり、開発の中心はBroadcomチップセットの内蔵WiFiに集中しています。ルーターの上でUSB WiFiネットワークアダプターを使用する必要がある場合は、OpenWrtに変更することをお勧めします。
+簡潔な結論：現在、Yupitekが取り扱うALFA全シリーズのモデルは、Tomato（FreshTomato / AdvancedTomatoなどの派生バージョンを含む）においてドライバーサポートがなく、使用を全く推奨しません。Tomatoは、三大第三者製ルーターソフトウェアのうち、USB WiFiのサポートが最も弱いプラットフォームであり、開発の中心はBroadcomチップセットの内蔵WiFiに集中しています。ルーターの上でUSB WiFiネットワークアダプターを使用する必要がある場合は、OpenWrtに変更することをお勧めします。
 
-判定対象：ALFAの現役9モデルのUSBネットワークアダプター（AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM）。
+判定対象：Yupitekが取り扱うALFA 9モデルのUSBネットワークアダプター（AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM）。
 
 ## 2. 目標ソフトウェアの規格と要件の分析
 
@@ -63,7 +63,7 @@ Tomatoのカーネルは、Broadcomルーター内蔵のWiFiの閉源ドライ�
 
 ## 3. 現在のALFAネットワークカード規格およびチップセットの分析
 
-2026年9月現在、ALFA Networkの現役USB無線ネットワークカード製品ラインは以下の通りです（判定基準：9モデル）：
+2026年9月現在、Yupitekが取り扱うALFA NetworkのUSB無線ネットワークカード製品ラインは以下の通りです（判定基準：9モデル）：
 
 | 機種 | Wi-Fi レベル | チップセット | インターフェース | Tomato ドライバー状態 |
 |---|---|---|---|---|
@@ -97,7 +97,7 @@ Tomatoのカーネルは、Broadcomルーター内蔵のWiFiの閉源ドライ�
 
 ## 5. 環境要求
 
-現役のALFAモデルがTomato上で利用不可能であるため、本節では「どうしても試したい」お客様向けに、必要となる極端な条件を以下に示します：
+Yupitekが取り扱うALFAモデルがTomato上で利用不可能であるため、本節では「どうしても試したい」お客様向けに、必要となる極端な条件を以下に示します：
 
 | 項目 | 要件 |
 |---|---|
@@ -112,7 +112,7 @@ Tomatoのカーネルは、Broadcomルーター内蔵のWiFiの閉源ドライ�
 
 ## 6. 互換性判定
 
-### ALFA 現役モデル × Tomato 互換性マトリックス
+### Yupitekが取り扱うALFAモデル × Tomato 互換性マトリックス
 
 | 機種 | チップセット | USB コアサポート | USB デテクション | STA ネットワーク | AP モード | モニターモード | 総合評価 |
 |---|---|---|---|---|---|---|---|
@@ -130,7 +130,7 @@ Tomatoのカーネルは、Broadcomルーター内蔵のWiFiの閉源ドライ�
 
 ## 7. 超詳細 Step by Step 設定手順
 
-現役のALFAモデルがTomato上で使用できないため、本節では確認手順と代替案を提供します。
+Yupitekが取り扱うALFAモデルがTomato上で使用できないため、本節では確認手順と代替案を提供します。
 
 ### 7.1 チェック：TomatoルーターがUSB WiFiをサポートしているか（デバッグ手順）
 

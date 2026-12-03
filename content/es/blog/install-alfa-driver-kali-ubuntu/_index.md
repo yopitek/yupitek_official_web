@@ -215,7 +215,7 @@ lsmod | grep 88XXau
 
 ---
 
-## Controlador MT7612U (AWUS036ACM, AWUS036ACX)
+## Controlador MT7612U (AWUS036ACM)
 
 El chipset MT7612U es el más fácil de los cuatro para hacer funcionar porque su controlador ha sido parte del kernel principal de Linux desde la versión **4.19**. En Kali Linux 2022+ y Ubuntu 20.04+, no se necesita instalar ningún controlador en absoluto.
 

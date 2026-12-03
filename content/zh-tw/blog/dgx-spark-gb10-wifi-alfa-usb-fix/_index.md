@@ -20,12 +20,12 @@ faq:
   - question: "ALFA USB 網路卡修復 Wi-Fi 問題需要多久？"
     answer: "十分鐘以內。透過 USB-C 轉 USB-A 轉接器接上 GX10 的 USB-C 埠後，系統自動載入驅動，透過 nmcli 指令掃描並連線 WiFi 即可完成，不需編譯驅動或重開機。"
   - question: "可以在 DGX Spark 上用其他 ALFA 網路卡嗎？"
-    answer: "可以。我們在 ASUS GX10（GB10、Ubuntu 24.04 ARM64、kernel 6.17）實測 ALFA 現役 9 款網路卡，全部使用 kernel 內建驅動，插上即可用，不需 DKMS；AWUS036ACH 使用內建 rtw88_8812au。但 AWUS036AXM / AXML 的監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證（兩款皆實測通過 6 GHz HE20 WPA3 AP）。其他 GB10 機型未逐台測試。"
+    answer: "可以。我們在 ASUS GX10（GB10、Ubuntu 24.04 ARM64、kernel 6.17）實測 Yupitek 代理的 9 款 ALFA 網路卡，全部使用 kernel 內建驅動，插上即可用，不需 DKMS；AWUS036ACH 使用內建 rtw88_8812au。但 AWUS036AXM / AXML 的監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證（兩款皆實測通過 6 GHz HE20 WPA3 AP）。其他 GB10 機型未逐台測試。"
 ---
 
 DGX Spark 內建 Wi-Fi 因 MT7925 驅動與 wpa_supplicant 限制而無法可靠連線，解法是插入 ALFA AWUS036ACM USB 網路卡，Kernel 內建驅動即插即用，十分鐘搞定。
 
-> 📌 本文已依第二輪（2026-11-23～2026-12-02）GX10 實測更新：在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）上，ALFA 現役 9 款網路卡全部使用 kernel 內建驅動，插上即可用，不需 DKMS。完整數據見 [ALFA 9 款網路卡 ARM64 實測總表](/zh-tw/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。僅在 GX10 實測，其他 GB10 機型未逐台測試。
+> 📌 本文已依第二輪（2026-11-23～2026-12-02）GX10 實測更新：在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）上，Yupitek 代理的 9 款 ALFA 網路卡全部使用 kernel 內建驅動，插上即可用，不需 DKMS。完整數據見 [ALFA 9 款網路卡 ARM64 實測總表](/zh-tw/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。僅在 GX10 實測，其他 GB10 機型未逐台測試。
 
 {{< tldr >}}
 NVIDIA DGX Spark 及所有 GB10 AI Server 的內建 MT7925 Wi-Fi 7 晶片存在已知連線缺陷。解法是插入 ALFA AWUS036ACM USB 網路卡，mt76 驅動自 Kernel 4.19 內建核心，DGX OS Kernel 6.17+ 即插即用，十分鐘完成連線。
@@ -130,7 +130,7 @@ NVIDIA 官方僅測試 DGX OS（基於 Ubuntu 24.04），**所有 GB10 平台皆
 2. ✅ **ARM64 (aarch64) 完整支援**——能在 GB10 上即插即用
 3. ✅ **成熟穩定**——經過社群廣泛驗證
 
-ALFA 現役 9 款 USB 網路卡在 GX10 實測的 kernel 6.17 上都符合這三點（GX10 實測，見文末「其他 ALFA 網路卡」）。本文以最適合當作管理網路的 AWUS036ACM 為例。
+Yupitek 代理的 9 款 ALFA USB 網路卡在 GX10 實測的 kernel 6.17 上都符合這三點（GX10 實測，見文末「其他 ALFA 網路卡」）。本文以最適合當作管理網路的 AWUS036ACM 為例。
 
 ### 🥇 推薦：ALFA AWUS036ACM
 
@@ -314,7 +314,7 @@ A：當然。MT7612U 的驅動是 Linux Kernel 主線的一部分，Ubuntu、Deb
 
 ## 其他 ALFA 網路卡：GX10 實測結果
 
-我們在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）實測 ALFA 現役 9 款網路卡，全部使用 kernel 內建驅動，插上即可用，不需 DKMS。其他 GB10 機型（DGX Spark、MSI EdgeXpert、GIGABYTE AI TOP ATOM、ALTOS BrainSphere、HP ZGX Nano）使用同一款 GB10 與 NVIDIA kernel 系列，預期行為相同，但未逐台測試。
+我們在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）實測 Yupitek 代理的 9 款 ALFA 網路卡，全部使用 kernel 內建驅動，插上即可用，不需 DKMS。其他 GB10 機型（DGX Spark、MSI EdgeXpert、GIGABYTE AI TOP ATOM、ALTOS BrainSphere、HP ZGX Nano）使用同一款 GB10 與 NVIDIA kernel 系列，預期行為相同，但未逐台測試。
 
 | 機型 | 晶片 | 內建驅動 | 封包注入（GX10 實測） | 適合用途 |
 |------|------|----------|----------------------|----------|

@@ -24,7 +24,7 @@ lastmod: 2026-11-20
 
 顧客の質問：「ALFAシリーズのUSBワイヤレスネットワークアダプターがNVIDIA Jetson Nano開発板上で使用可能か？」
 
-簡潔な結論：Jetson Nanoは多くのALFAネットワークアダプターを使用可能ですが、主要な制約はJetPack 4.xのLinuxカーネルのバージョンが古いことです（評価基準：ALFAの現役9モデルのUSBネットワークアダプターのうち、3モデルが成熟して使用可能、2モデルが高度なコンパイルが必要、2モデルが未検証、2モデルが使用不可能）。Realtekチップセットモデル（AWUS036ACH / ACS / EACS）は、カーネル4.9のような古い環境ではout-of-treeドライバーを直接コンパイルすることができ（EACSのrtw88_8821cuはkernel 6.2からmainline内蔵）、Jetson Nano上での実用的な選択肢です；MediaTek MT7612U / MT7610Uはbackportまたは独自のmt76ドライバーのコンパイルが必要です；Wi-Fi 6EのMT7921AUNモデル（AWUS036AXML / AXM）はkernel 5.18+が必要で、実際にはJetson Nano上で使用不可能です。ペネトレーションテストのシーンではAWUS036ACH（RTL8812AU）が最適で、一般的なオンラインシーンではAWUS036ACH（安定）またはAWUS036ACM（コンパイルが必要）が最適です。
+簡潔な結論：Jetson Nanoは多くのALFAネットワークアダプターを使用可能ですが、主要な制約はJetPack 4.xのLinuxカーネルのバージョンが古いことです（評価基準：Yupitekが取り扱うALFA 9モデルのUSBネットワークアダプターのうち、3モデルが成熟して使用可能、2モデルが高度なコンパイルが必要、2モデルが未検証、2モデルが使用不可能）。Realtekチップセットモデル（AWUS036ACH / ACS / EACS）は、カーネル4.9のような古い環境ではout-of-treeドライバーを直接コンパイルすることができ（EACSのrtw88_8821cuはkernel 6.2からmainline内蔵）、Jetson Nano上での実用的な選択肢です；MediaTek MT7612U / MT7610Uはbackportまたは独自のmt76ドライバーのコンパイルが必要です；Wi-Fi 6EのMT7921AUNモデル（AWUS036AXML / AXM）はkernel 5.18+が必要で、実際にはJetson Nano上で使用不可能です。ペネトレーションテストのシーンではAWUS036ACH（RTL8812AU）が最適で、一般的なオンラインシーンではAWUS036ACH（安定）またはAWUS036ACM（コンパイルが必要）が最適です。
 
 ## 2. 目標ハードウェアのスペック構造の分析
 

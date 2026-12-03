@@ -23,7 +23,7 @@ lastmod: 2026-11-20
 
 お客様の質問：「ALFA シリーズのUSBワイヤレスネットワークアダプターがDD-WRTファームウェアが適用されたルーターで使用できるかどうか？」
 
-簡易結論：現在のALFA全シリーズの現役モデル（AWUS036ACH / ACM / ACHM / ACS / EACS / AX / AXER / AXML / AXM、合計9モデル）は、DD-WRT上で公式ドライバーサポートが提供されていないため、使用を推奨しません。（判定基準：ALFAの現役9モデルのUSBネットワークアダプター）DD-WRTのUSBWiFiサポートは、非常に限られた旧型のAtheros / Ralinkチップセットに限られており、特定のコンパイルバージョンが必要です。ルーターでUSBWiFiネットワークアダプターを使用する必要がある場合は、OpenWrt（[ALFA無線ネットワークアダプターがOpenWrtをサポートするかどうか](/ja/blog/alfa-openwrt-router-compatibility/)を参照してください）を使用することをお勧めします。
+簡易結論：現在のYupitekが取り扱うALFA全シリーズのモデル（AWUS036ACH / ACM / ACHM / ACS / EACS / AX / AXER / AXML / AXM、合計9モデル）は、DD-WRT上で公式ドライバーサポートが提供されていないため、使用を推奨しません。（判定基準：Yupitekが取り扱うALFA 9モデルのUSBネットワークアダプター）DD-WRTのUSBWiFiサポートは、非常に限られた旧型のAtheros / Ralinkチップセットに限られており、特定のコンパイルバージョンが必要です。ルーターでUSBWiFiネットワークアダプターを使用する必要がある場合は、OpenWrt（[ALFA無線ネットワークアダプターがOpenWrtをサポートするかどうか](/ja/blog/alfa-openwrt-router-compatibility/)を参照してください）を使用することをお勧めします。
 
 ## 2. 目標ソフトウェアの規格と要求の分析
 
@@ -53,7 +53,7 @@ DD-WRTはipkgパッケージ管理システムを通じて追加ドライバを�
 
 ## 3. 現在のALFAネットワークカード規格およびチップセットの分析
 
-2026年9月現在、ALFA Networkの現役USB無線ネットワークカード製品ラインは以下の通りです：
+2026年9月現在、Yupitekが取り扱うALFA NetworkのUSB無線ネットワークカード製品ラインは以下の通りです：
 
 | 機種 | Wi-Fi レベル | チップセット | インターフェース | Linux ドライバー状態 |
 |---|---|---|---|---|
@@ -99,7 +99,7 @@ DD-WRTはipkgパッケージ管理システムを通じて追加ドライバを�
 
 ## 6. 互換性判定
 
-### ALFA 現役モデル × DD-WRT 互換性マトリックス
+### Yupitekが取り扱うALFAモデル × DD-WRT 互換性マトリックス
 
 | 機種 | チップセット | USB ポートスキャン | ドライバのインストール | STA ネットワーク | AP モード | モニターモード | 総合判定 |
 |---|---|---|---|---|---|---|---|
@@ -117,7 +117,7 @@ DD-WRTはipkgパッケージ管理システムを通じて追加ドライバを�
 
 ## 7. 超詳細 Step by Step 設定手順
 
-現役のALFAモデルがDD-WRT上で使用できないため、以下の2つの代替経路を提供します：
+Yupitekが取り扱うALFAモデルがDD-WRT上で使用できないため、以下の2つの代替経路を提供します：
 
 ### 経路 A：DD-WRTルーターが実際にサポートしていないか確認する（デバッグ手順）
 
@@ -183,7 +183,7 @@ ipkg list | grep -i "wifi\|wireless\|8812\|mt76"
 
 ## 9. 既存の制約
 
-- ドライバーの欠如：DD-WRTの公式では、ALFAの現役モデルのUSB WiFiのドライバを提供していないため、これは最も基本的な制約となります。
+- ドライバーの欠如：DD-WRTの公式では、Yupitekが取り扱うALFAモデルのUSB WiFiのドライバを提供していないため、これは最も基本的な制約となります。
 - ハードウェアリソース：多くのDD-WRT対応ルーターのFlash（4-16MB）とRAM（32-128MB）は限られており、ドライバが提供されていてもインストールできない可能性があります。
 - 監視/注入のサポートが無い：DD-WRTのUSB WiFiアーキテクチャは、ペネトレーションテストに必要なMonitor ModeとPacket Injectionをサポートしていません。
 - APモードの不安定：古いRalinkチップセットが動作する場合でも、USB WiFiのAPモードはDD-WRT上で常時切断や性能問題が発生します。
@@ -200,7 +200,7 @@ ipkg list | grep -i "wifi\|wireless\|8812\|mt76"
 | DD-WRT 公式 Wiki — インストール | インストール説明（USB サポート含む） | https://wiki.dd-wrt.com/wiki/Installation | ✅ メインページリンクで確認済み | 2026年9月3日 |
 | OpenWrt 公式文書 | USB WiFi 比較参考 | https://openwrt.org/docs/start | ✅ 検証済み | 2026年9月3日 |
 | morrownr/8812au GitHub | RTL8812AU Linux ドライバ（DD-WRT 未統合） | https://github.com/morrownr/8812au-20210820 | ✅ 検証済み | 2026年9月3日 |
-| ALFA Network 製品一覧（Yopitek） | ALFA 現役製品仕様 | /ja/products/alfa/ | ✅ 検証済み | 2026年9月3日 |
+| ALFA Network 製品一覧（Yopitek） | Yupitekが取り扱うALFA製品仕様 | /ja/products/alfa/ | ✅ 検証済み | 2026年9月3日 |
 
 関連記事：[ALFA 無線ネットワークカードが OpenWrt に対応しているか](/ja/blog/alfa-openwrt-router-compatibility/)｜[ALFA 無線ネットワークカードが Tomato に対応しているか](/ja/blog/alfa-tomato-router-compatibility/)
 

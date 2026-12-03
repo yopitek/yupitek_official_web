@@ -217,7 +217,7 @@ lsmod | grep 88XXau
 
 ---
 
-## MT7612U 驱动（AWUS036ACM、AWUS036ACX）
+## MT7612U 驱动（AWUS036ACM）
 
 MT7612U 芯片组是四款中最容易上手的，因为它的驱动程序自 Linux **内核 4.19 版本**起已进入主线。在 Kali Linux 2022+ 和 Ubuntu 20.04+ 上，完全不需要安装任何驱动程序。
 

@@ -25,7 +25,7 @@ lastmod: 2026-11-20
 
 简短结论：OpenWrt 是三大第三方路由器韧体（DD-WRT / OpenWrt / Tomato）中对 ALFA USB WiFi 网卡支持最好的平台。MediaTek 晶片机型（AWUS036ACM / ACHM / AXML / AXM）透过官方 kmod-mt76 系列套件可直接支持；Realtek 晶片机型（AWUS036ACH / ACS / EACS / AX / AXER）需使用社群维护的 out-of-tree 驱动套件，可用性因 OpenWrt 版本而异。首选 AWUS036ACM（MT7612U），驱动成熟、稳定、支持监听与注入。
 
-判定母体：ALFA 现役 9 款 USB 网卡（AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM）。
+判定母体：Yupitek 代理的 9 款 ALFA USB 网卡（AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM）。
 
 ## 2. 分析目标软体规格与需求
 
@@ -59,7 +59,7 @@ opkg install kmod-usb-core kmod-usb2 kmod-usb3 usbutils
 
 ## 3. 分析目前 ALFA 网路卡规格和晶片组
 
-截至 2026 年 9 月，ALFA Network 现役 USB 无线网卡产品线如下（判定母体：9 款）：
+截至 2026 年 9 月，Yupitek 代理的 ALFA Network USB 无线网卡产品线如下（判定母体：9 款）：
 
 | 机型 | Wi-Fi 等级 | 晶片组 | 介面 | OpenWrt 驱动套件 |
 |---|---|---|---|---|
@@ -112,7 +112,7 @@ opkg install kmod-usb-core kmod-usb2 kmod-usb3 usbutils
 
 ## 6. 相容性判定
 
-### ALFA 现役机型 × OpenWrt 相容性矩阵
+### Yupitek 代理的 ALFA 机型 × OpenWrt 相容性矩阵
 
 | 机型 | 晶片组 | 驱动方式 | USB 侦测 | STA 上网 | AP 模式 | Monitor | 最低版本 | 综合评价 |
 |---|---|---|---|---|---|---|---|---|
@@ -341,7 +341,7 @@ opkg list | grep rtw89
 | OpenWrt 官方文档 | OpenWrt 官方文件入口（无线设定 / 套件管理） | https://openwrt.org/docs/start | ✅ 已查核 | 2026-09-03 |
 | OpenWrt 官方论坛 | USB WiFi 驱动讨论入口 | https://forum.openwrt.org/ | ✅ 已查核 | 2026-09-03 |
 | morrownr/8812au GitHub | RTL8812AU Linux 驱动上游 | https://github.com/morrownr/8812au-20210820 | ✅ 已查核 | 2026-09-03 |
-| ALFA Network 产品总览（Yopitek） | ALFA 现役产品规格 | /zh-cn/products/alfa/ | ✅ 已查核 | 2026-09-03 |
+| ALFA Network 产品总览（Yopitek） | Yupitek 代理的 ALFA 产品规格 | /zh-cn/products/alfa/ | ✅ 已查核 | 2026-09-03 |
 | morrownr/USB-WiFi Issue #314 | 驱动维护者官方声明：建议避开 rtl8852/32au（RTL8832BU）晶片 | https://github.com/morrownr/USB-WiFi/issues/314 | ✅ 已查核 | 2026-09-03 |
 | morrownr/USB-WiFi Discussion #292 | mt7921u.ko 需 kernel 5.19+ 才会出现于核心（驱动维护者原话） | https://github.com/morrownr/USB-WiFi/discussions/292 | ✅ 已查核 | 2026-09-03 |
 | OpenWrt 官方论坛 — Best USB WiFi dongle for Raspberry Pi 4B | 使用者回报 OpenWrt 23.05.0 成功安装 kmod-mt7921u | https://forum.openwrt.org/t/best-usb-wifi-dongle-for-raspberry-pi-4b/160103 | ✅ 已查核 | 2026-09-03 |

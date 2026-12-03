@@ -22,7 +22,7 @@ lastmod: 2026-12-02
 ---
 
 > **技术支持文件 · 2026-09-03 初版（依 blog-writing-rules.md v1.0 规范撰写）**
-> 判定母体：Yopitek 现役 ALFA USB 网卡中本次技术文件矩阵已收录的 6 款机型（3 款 MediaTek、3 款 Realtek）。
+> 判定母体：Yupitek 代理的 ALFA USB 网卡中本次技术文件矩阵已收录的 6 款机型（3 款 MediaTek、3 款 Realtek）。
 > 相关文章：[ALFA 无线网卡是否支持 NVIDIA DGX Spark](/zh-cn/blog/alfa-nvidia-dgx-spark-compatibility/)｜[ALFA 无线网卡是否支持 OpenWrt](/zh-cn/blog/alfa-openwrt-router-compatibility/)｜[ALFA 无线网卡是否支持 NVIDIA Jetson Nano](/zh-cn/blog/alfa-nvidia-jetson-nano-compatibility/)｜[ALFA 无线网卡是否支持 Tomato](/zh-cn/blog/alfa-tomato-router-compatibility/)｜[ALFA 无线网卡是否支持 DD-WRT](/zh-cn/blog/alfa-ddwrt-router-compatibility/)
 
 ## 一句话结论
@@ -138,7 +138,7 @@ ip link   # 应出现新的 wlan 介面
 | morrownr/8812au GitHub | RTL8812AU Linux 驱动 | https://github.com/morrownr/8812au-20210820 | ✅ 已查核 | 2026-09-03 |
 | morrownr/8821cu GitHub | RTL8821CU Linux 驱动（kernel 6.2 以前才需要） | https://github.com/morrownr/8821cu-20210916 | ✅ 已查核 | 2026-09-03 |
 | morrownr/rtl8852bu GitHub | RTL8832BU Linux 驱动 | https://github.com/morrownr/rtl8852bu-20250826 | ✅ 已查核 | 2026-09-03 |
-| Yopitek ALFA 产品总览 | 现役机型与规格 | /zh-cn/products/alfa/ | ✅ 已查核 | 2026-09-03 |
+| Yopitek ALFA 产品总览 | 代理机型与规格 | /zh-cn/products/alfa/ | ✅ 已查核 | 2026-09-03 |
 | Yopitek Blog：Soft AP 指南 | AP 模式实作验证文 | /zh-cn/blog/alfa-soft-ap-wifi-hotspot-linux-guide/ | ✅ 已查核 | 2026-09-03 |
 | 本站技术文件 9 篇 | 判定矩阵与环境验证基础 | 相对连结（见文首「相关文章」） | ✅ 已查核 | 2026-09-03 |
 

@@ -75,7 +75,7 @@ faq:
 
 **RTL8812AU** — Realtek 的 AC1200 双频芯片组。自 2015 年起久经考验，拥有维护完善的社区驱动程序（`aircrack-ng/rtl8812au`）。AWUS036ACH 正是基于此芯片，被广泛认为是渗透测试的黄金标准。
 
-**MT7612U** — MediaTek 的 AC1200 芯片组。最大亮点在于自 Linux 内核 4.19 版本起已进入主线（`mt76x2u`），通常无需安装驱动程序。AWUS036ACM 和 AWUS036ACX 均采用此芯片。
+**MT7612U** — MediaTek 的 AC1200 芯片组。最大亮点在于自 Linux 内核 4.19 版本起已进入主线（`mt76x2u`），通常无需安装驱动程序。AWUS036ACM 采用此芯片。
 
 
 **MT7921AUN** — MediaTek 的 AX1800 Wi-Fi 6E 芯片组。四款中最新的一款，内核 5.18 起提供支持，AWUS036AXML 采用此芯片。随着 6 GHz 网络逐渐普及，该芯片组具备良好的前瞻性。

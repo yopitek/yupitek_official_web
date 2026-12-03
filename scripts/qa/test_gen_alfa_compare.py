@@ -334,10 +334,10 @@ T57_KEPT_CHIPSET_PAIRS = {
 }
 
 T57_GLOSSARY = {
-    ("fr", "Monitor Mode"): "mode moniteur",
-    ("es", "Monitor Mode"): "modo monitor",
+    ("fr", "Monitor Mode"): "Mode moniteur",
+    ("es", "Monitor Mode"): "Modo monitor",
     ("de", "Monitor Mode"): "Monitor-Modus",
-    ("pt", "Monitor Mode"): "modo monitor",
+    ("pt", "Monitor Mode"): "Modo monitor",
     ("de", "Chipset"): "Chipsatz",
     ("fr", "Chipset"): "Chipset",
     ("es", "Chipset"): "Chipset",
@@ -359,7 +359,7 @@ def test_t57_untranslated_pairs_are_translated():
 
 
 def test_t57_glossary_values_in_i18n_and_generated_pages():
-    """術語表指定值必須存在於 i18n 與產出的規格表標頭中。"""
+    """術語表指定值必須存在於 i18n 與產出的規格表標頭中（欄名首字大寫）。"""
     i18n = gen.load_i18n(REPO / "data" / "alfa_compare_i18n.yaml")
     for (loc, key), expected in T57_GLOSSARY.items():
         assert i18n[loc][key] == expected, f"{loc} {key!r} 應為 {expected!r}，實得 {i18n[loc][key]!r}"
@@ -369,6 +369,13 @@ def test_t57_glossary_values_in_i18n_and_generated_pages():
         assert expected in header_cells, f"{loc} 規格表標頭缺少術語表值 {expected!r}：{header_cells!r}"
     pt_text = (REPO / "content" / "pt" / "alfa_compare.md").read_text(encoding="utf-8")
     assert "| Modo Monitor |" not in pt_text, "pt 規格表標頭不應再使用舊大小寫 'Modo Monitor'"
+
+
+def test_de_has_no_english_monitor_mode():
+    """content/de/alfa_compare.md 不得殘留任何英文 'Monitor Mode'，須統一使用 'Monitor-Modus'。"""
+    text = (REPO / "content" / "de" / "alfa_compare.md").read_text(encoding="utf-8")
+    assert not re.search(r"monitor mode", text, re.I), "de 頁面仍殘留英文 'Monitor Mode'"
+    assert "Monitor-Modus" in text, "de 頁面缺少 'Monitor-Modus'"
 
 
 def test_zh_tw_uses_taiwan_terms_not_mainland_terms():

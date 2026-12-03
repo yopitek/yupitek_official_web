@@ -9,7 +9,7 @@ tags: ["ALFA-Network", "Soft-AP", "WiFi-Hotspot", "hostapd", "Kali-Linux", "Ubun
 featureimage: "/images/blog/alfa-soft-ap-wifi-hotspot-linux-guide.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "ALFA USB 網路卡可以在 Linux 上當 WiFi 熱點用嗎？"
     answer: "視晶片組而定。AWUS036ACM（MT7612U）完整支援且即插即用，AWUS036ACH（RTL8812AU）有條件支援，AWUS036AXML 部分支援需調校。"
@@ -93,9 +93,9 @@ iw list | grep -A 10 "Supported interface modes"
 | 型號 | 晶片組 | 驅動類型 | WiFi 標準 | Soft AP 評級 |
 |------|--------|----------|-----------|-------------|
 | **AWUS036ACM** | MediaTek MT7612U | In-kernel（kernel 4.19+） | WiFi 5 AC1200 雙頻 | ✅ 完整支援 |
-| AWUS036ACH | Realtek RTL8812AU | Out-of-kernel（kernel 6.13+ 納入 in-kernel） | WiFi 5 AC1200 雙頻 | ⚠️ 有條件支援 |
+| AWUS036ACH | Realtek RTL8812AU | Out-of-kernel（kernel 6.14+ 納入 in-kernel） | WiFi 5 AC1200 雙頻 | ⚠️ 有條件支援（kernel 6.17 內建 rtw88 實測通過 2.4/5 GHz WPA3） |
 | AWUS036AXML | MediaTek MT7921AUN | In-kernel（kernel 5.18+，AP 模式 5.19+） | WiFi 6E AX3000 三頻 | ⚠️ 部分支援 |
-| AWUS036AXM | MediaTek MT7921AUN | In-kernel（同上） | WiFi 6E AX3000 三頻（依規格；6 GHz 未實測）| ⚠️ 部分支援 |
+| AWUS036AXM | MediaTek MT7921AUN | In-kernel（同上） | WiFi 6E AX3000 三頻（第二輪實測通過 6 GHz HE20 WPA3 AP）| ⚠️ 部分支援 |
 | AWUS036AX | Realtek RTL8832BU | 內建 rtw89_8852bu（kernel 6.17+）；較舊 kernel 需社群 DKMS 驅動 | WiFi 6 AX1800 雙頻 | ✅ 可用（kernel 6.17+） |
 | AWUS036AXER | Realtek RTL8832BU | 內建 rtw89_8852bu（kernel 6.17+，同 AX） | WiFi 6 AX1800 雙頻 | ✅ 可用（kernel 6.17+） |
 
@@ -174,7 +174,7 @@ RTL8812AU 是 ALFA 最具知名度的滲透測試晶片，長期以來是 Kali L
 
 1. **WPA3 不支援**：RTL8812AU 驅動雖然在介面上顯示支援 WPA3，但多名使用者確認實際上無法運作，**只能使用 WPA2-PSK**
 2. **VIF 虛擬介面不支援**：無法同時在同一張卡上跑 AP + Monitor 模式。需要 AP 兼監控時，必須使用兩張不同的網路卡分工
-3. **Kali Linux 2025.x 驅動問題**：最新版 Kali 的 aircrack-ng/rtl8812au 驅動有相容性問題，需回退至特定的舊版 commit（`63cf0b4`）才能正常運作。Kernel 6.13+ 的 in-kernel rtw88 驅動有望改善此問題
+3. **Kali Linux 2025.x 驅動問題**：最新版 Kali 的 aircrack-ng/rtl8812au 驅動有相容性問題，需回退至特定的舊版 commit（`63cf0b4`）才能正常運作。Kernel 6.14+ 內建 `rtw88_8812au` 驅動於 GX10 第二輪已實測通過 2.4 GHz HT20 與 5 GHz 80 MHz AP 及 WPA3-SAE
 4. **高耗電**：最大約 800mA，在 Raspberry Pi 上若同時連接多個 USB 裝置，可能導致系統不穩定，建議使用外接供電 USB Hub
 
 ### hostapd 設定範例（RTL8812AU）
@@ -221,7 +221,7 @@ sudo modprobe 88XXau
 
 ### Soft AP 支援狀態：⚠️ 部分支援，有已知韌體/驅動問題
 
-AWUS036AXML 與 AWUS036AXM 是 ALFA 的 WiFi 6E 三頻旗艦，依規格能覆蓋 2.4 GHz、5 GHz 和全新的 6 GHz 頻段（本機實測 AXML 的 6 GHz 可用，AXM 的 6 GHz 未實測）。它的 in-kernel 驅動 `mt7921u` 從 kernel 5.18 起就已內建，AP 模式支援則在 kernel 5.19 正式加入。然而，MT7921AUN 晶片同時整合了 Bluetooth 5.2，這成為了 2024–2025 年社群最頭疼的問題根源。
+AWUS036AXML 與 AWUS036AXM 是 ALFA 的 WiFi 6E 三頻旗艦，能覆蓋 2.4 GHz、5 GHz 與 6 GHz 頻段（第二輪 GX10 實測 AXML 與 AXM 皆通過 6 GHz HE20 WPA3 AP；6 GHz HE80：AP 可啟動，用戶端未連上／未驗證）。它的 in-kernel 驅動 `mt7921u` 從 kernel 5.18 起就已內建，AP 模式支援則在 kernel 5.19 正式加入。然而，MT7921AUN 晶片同時整合了 Bluetooth 5.2，這成為了 2024–2025 年社群最頭疼的問題根源。
 
 ### AP 模式支援的 kernel 版本里程碑
 
@@ -291,8 +291,8 @@ sudo reboot
 
 1. **AP 模式**：2.4 GHz（802.11n）與 5 GHz（VHT 80 MHz）皆可用
 2. **VIF（STA + AP）**：可用——同一頻道上同時維持用戶端連線與 AP 介面
-3. **WPA3-SAE AP**：2.4 GHz 可用（iPhone 15 Pro 連入，MFP 啟用；5 GHz 未實測）
-4. **Monitor／注入**：2.4 與 5 GHz 的 monitor 接收強；2.4 GHz 注入 AX 96%、AXER 73%，5 GHz 可用；端到端 WPA handshake 擷取成功
+3. **WPA3-SAE AP**：第二輪實測通過 **2.4 GHz 與 5 GHz（80 MHz）** WPA3-SAE AP
+4. **Monitor／注入**（僅限授權測試／自有網路）：2.4 與 5 GHz 的 monitor 接收強；第二輪注入 AX 與 AXER 兩頻皆達 **30/30（100%）**；端到端 WPA `.22000` 擷取成功（第一輪）
 5. **不支援**：IBSS、Mesh、Active monitor
 
 **注意事項：**
@@ -303,7 +303,7 @@ sudo reboot
 
 > Yopitek 實測結果（ASUS GX10、kernel 6.17）：AWUS036AX / AWUS036AXER 在內建驅動下 monitor 接收強、封包注入可用，也可用於滲透測試。monitor 受限僅限於舊 kernel 搭配社群 DKMS 驅動的情況。
 >
-> 補充：在 stock kernel 6.16 以上（實測 6.17）上，AWUS036AXML 的 monitor、AP、WPA3、VIF 皆可用，但封包注入測試未通過（aireplay-ng --test 顯示 Found 0 APs / No Answer），原因是 mac80211 chanctx 回歸，並非晶片先天限制。需要封包注入請改用 AWUS036ACH、EACS、ACS 或 AX。
+> 補充：在 GX10 / kernel 6.17 第二輪實測中，AWUS036AXML 的 AP 與 WPA3（2.4G HE20、5G HE80、6G HE20）已通過，但監聽模式與封包注入在 **GX10 / kernel 6.17 上未驗證**。需要已驗證封包注入（僅限授權測試／自有網路）請改用 AWUS036ACH、EACS、ACS、ACHM、AX 或 AXER（兩頻皆 30/30＝100%）。
 
 ---
 
@@ -323,7 +323,7 @@ sudo reboot
 
 | 平台 | Soft AP | 備註 |
 |------|---------|------|
-| Kali Linux 2022.x – 2025.x | ⚠️ | 需安裝外部驅動；2025.x 需用舊版 commit `63cf0b4`。Kernel 6.13+ 後 in-kernel rtw88 有望改善 |
+| Kali Linux 2022.x – 2025.x | ⚠️ | 需安裝外部驅動；2025.x 需用舊版 commit `63cf0b4`。Kernel 6.14+ 內建 `rtw88_8812au` 已改善 AP／WPA3 |
 | Ubuntu 22.04 / 24.04 | ⚠️ | 需手動安裝 rtw88 或 aircrack-ng 社群驅動 |
 | Debian 11 / 12 | ⚠️ | 同上 |
 | Raspberry Pi 4 | ⚠️ | 可運作，但高耗電（800mA），建議外接供電 USB Hub |
@@ -363,7 +363,7 @@ lsusb | grep MediaTek
 
 # 檢查驅動已載入
 dmesg | grep mt76
-# 預期輸出: mt76x2u 1-1.4:1.0 wlx00c0ca9821a5: renamed from wlan0
+# 預期輸出: mt76x2u 1-1.4:1.0 wlx00c0caXXXXXX: renamed from wlan0
 
 # 確認 AP 模式支援
 iw list | grep -A 10 "Supported interface modes"
@@ -626,7 +626,7 @@ DFS（Dynamic Frequency Selection）頻道（ch100–ch140）需要 kernel 層�
 | 🥇 **首選** | **AWUS036ACM** | 所有人，尤其第一次建立 Soft AP | 全平台穩定，零煩惱 |
 | 🥈 有條件可用 | AWUS036ACH | 已擁有此型號的使用者 | 需裝驅動，無 WPA3 |
 | 🥉 進階選擇 | AWUS036AXML | 需要 WiFi 6E 且願意花時間調校 | 6GHz 優勢，需手動排除問題 |
-| ✅ kernel 6.17+ 可用 | AWUS036AX / AXER | Wi-Fi 6 AP，同時可用於 monitor 與注入 | 內建驅動；2.4 / 5 GHz AP、VIF 已實測，WPA3 於 2.4 GHz 實測 |
+| ✅ kernel 6.17+ 可用 | AWUS036AX / AXER | Wi-Fi 6 AP，同時可用於 monitor 與注入 | 內建驅動；第二輪實測通過 2.4 & 5 GHz（80 MHz）AP 與 WPA3，VIF 已實測（第一輪） |
 
 ### 🎯 簡明決策指南
 

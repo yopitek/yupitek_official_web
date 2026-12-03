@@ -1,8 +1,8 @@
 ---
-title: "AWUS036AXML 實測：Wi-Fi 6 + 藍牙複合卡在 ASUS GX10（ARM64 / Ubuntu 24.04）——AP 穩定、注入失敗的誠實報告"
+title: "AWUS036AXML 實測：Wi-Fi 6E + 藍牙複合卡在 ASUS GX10（ARM64 / Ubuntu 24.04）——AP 已驗證、注入未驗證的誠實報告"
 slug: awus036axml-asus-gx10-ubuntu-test-report
 date: 2026-11-18
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 showBreadcrumbs: true
 showTableOfContents: true
 featureimage: "/images/blog/awus036axml-asus-gx10-ubuntu-test-report.webp"
@@ -22,24 +22,24 @@ tags:
   - ap-mode
   - wpa3-sae
   - bluetooth-combo
-description: "AWUS036AXML（Wi-Fi＋藍牙）在 ASUS GX10／Ubuntu 24.04 ARM64 實測：AP、WPA3、monitor 可用，但 injection 失敗、無法擷取 handshake，不建議滲透測試。"
+description: "AWUS036AXML（Wi-Fi 6E＋藍牙）在 ASUS GX10／Ubuntu 24.04 ARM64 實測：2.4G HE20、5G HE80 與 6G HE20 WPA3 AP 通過；監聽模式與注入在 GX10 / kernel 6.17 上未驗證。"
 faq:
   - question: "AWUS036AXML 能做封包注入（packet injection）嗎？"
-    answer: "在我們的測試平台（ASUS GX10／Ubuntu 24.04 ARM64／stock kernel 6.17.0-1014-nvidia）不能。aireplay-ng --test 回報 No Answer、Found 0 APs；指定 AP 逐台測也只得到 No such BSSID available。即使一般掃描看得到該 AP（約 -54 dBm），注入工具情境下仍收不到它的 beacon，所以 deauth 與 handshake 擷取（0 筆）都無法使用。根因是 kernel 6.16+ 的 mac80211 chanctx 回歸，非晶片先天不能注入；AWUS036AXM 結果相同。需要注入請改選 AWUS036EACS、ACH 或 ACS。"
+    answer: "在 GX10 / kernel 6.17 上未驗證。第二輪實測（2026-11-23～2026-12-02，ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17）中，AWUS036AXML 與 AWUS036AXM（MT7921AUN）的監聽模式、封包注入與 handshake 擷取皆列為未驗證。若在授權測試／自有網路需要已驗證的注入，請改選 AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX、AWUS036AXER 或 AWUS036ACM。"
   - question: "AWUS036AXML 的藍牙在 Ubuntu 上能用嗎？"
     answer: "本機實測藍牙可用：以 bluetoothctl／hciconfig 確認 hci 控制器為 UP，可掃到 BLE 與經典藍牙裝置，且 Wi-Fi 與藍牙能同時使用（共存）。它是 Wi-Fi＋藍牙複合裝置；提醒：重插偶爾會卡在 WiFi probe、生不出 wlx 介面，換一個 USB 孔重插即可恢復。"
   - question: "AWUS036AXML 在 Ubuntu 24.04 要另外裝驅動嗎？"
     answer: "不用。mt7921u 驅動在 kernel 6.17 內建，插上後 dmesg 會看到 mt7921u 把介面改名為 wlx 加 MAC（USB ID 0e8d:7961），免 DKMS、免編譯。驅動不提供 IBSS 與 mesh 模式。"
   - question: "AWUS036AXML 可以開 AP、支援 WPA3 嗎？"
-    answer: "可以，這是它最穩的用途。2.4 GHz（802.11n，MCS 10）與 5 GHz VHT80（VHT-NSS2）都有 iPhone 連入並 authorized；WPA3-SAE 以 sae_pwe=0 讓 iPhone 15 Pro 連入（MFP: yes；於 2.4 GHz 與 6 GHz 實測，5 GHz 未實測）；STA＋AP 並行時 STA 端 ping 約 4.4 ms。雖然定位為 Wi-Fi 6 晶片，本機另實測 6 GHz band 可用（自架 6135 MHz AP，iPhone 15 Pro 以 802.11ax 連上並取得 IP）。"
+    answer: "可以。第二輪實測（2026-11-23～2026-12-02；USB-C 實測 5000M）中，AWUS036AXML 於 2.4 GHz HE20、5 GHz HE80 與 6 GHz HE20 皆實測通過 AP 與 WPA3 + HE（6 GHz HE80：AP 可啟動，用戶端未連上／未驗證）；STA＋AP 並行（VIF）於第一輪通過。"
   - question: "AWUS036AXML 和 AWUS036AXM 差在哪、該選哪張？"
-    answer: "在本平台兩張的 Wi-Fi 行為相同：同用 mt7921u、injection 同樣失敗、monitor 接收同樣偏弱，AP、WPA3、VIF 同樣可用。差別是 AXML 另有藍牙（本機實測可用）且本機實測 6 GHz band 可用，而 AXM 的藍牙與 6 GHz 本輪未單獨實測。純 AP 或一般連線選哪張都可以；要 injection 或 handshake，兩張都不要選。"
+    answer: "兩張同用 MT7921AUN（mt7921u），第二輪皆通過 6 GHz HE20 WPA3 AP（6 GHz HE80：AP 可啟動，用戶端未連上／未驗證），且監聽與注入在 GX10 / kernel 6.17 上皆未驗證。差別在於 AXML 另有藍牙、USB-C 實測 5000M，並於 2.4G HE20、5G HE80、6G HE20 三頻實測 WPA3 + HE；AXM 為 USB 3 未驗證（經 USB 2.0 OTG 線測試），且僅在 6 GHz HE20 證實 WPA3 + HE。"
 draft: false
 ---
 
-{{< tldr >}}AWUS036AXML 在 ASUS GX10／Ubuntu 24.04 ARM64 上 AP、WPA3、VIF 與被動 monitor 可用，藍牙與 6 GHz band 本機實測亦可用，但 injection 實測失敗（No Answer／Found 0 APs），無法 deauth 或擷取 handshake，不建議用於滲透測試；定位純 AP 與一般連線。{{< /tldr >}}
+{{< tldr >}}AWUS036AXML 在 ASUS GX10／Ubuntu 24.04 ARM64（第二輪 2026-11-23～2026-12-02；USB-C 實測 5000M）於 2.4 GHz HE20、5 GHz HE80 與 6 GHz HE20 皆實測通過 AP 與 WPA3 + HE（6 GHz HE80：AP 可啟動，用戶端未連上／未驗證）並支援藍牙；監聽模式、封包注入與 handshake 擷取在 GX10 / kernel 6.17 上未驗證。{{< /tldr >}}
 
-ALFA AWUS036AXML 是這批 9 款網卡裡唯一「MediaTek Wi-Fi 6 + 藍牙」的複合型號。它和不帶藍牙的 AWUS036AXM 是同一世代晶片（MT7921，走 `mt7921u` 驅動），差別就在多了一組藍牙。客戶最常問的還是那三題：monitor 進得去嗎？能不能 injection？能不能架 AP？這篇把 AWUS036AXML 單獨拉出來，在 ASUS GX10（ARM64）搭配 Ubuntu 24.04 逐項實測，做得到、做不到的一次講清楚，尤其是最關鍵的那條限制：**injection 在這個平台上失敗**。
+ALFA AWUS036AXML 是這批 9 款網卡裡唯一「MediaTek Wi-Fi 6 + 藍牙」的複合型號。它和不帶藍牙的 AWUS036AXM 是同一世代晶片（MT7921，走 `mt7921u` 驅動），差別就在多了一組藍牙。客戶最常問的還是那三題：monitor 進得去嗎？能不能 injection？能不能架 AP？這篇把 AWUS036AXML 單獨拉出來，在 ASUS GX10（ARM64）搭配 Ubuntu 24.04 逐項實測，做得到、做不到的一次講清楚，尤其是第二輪最重要的實測邊界：**監聽模式、封包注入與 handshake 擷取在 GX10 / kernel 6.17 上未驗證**。
 
 先把定位講明白：以下所有量測都在 Yopitek 自有設備、自有辦公室 Wi-Fi（SSID `YUPITEK`）、對自有測試手機（iPhone 7 Plus，WPA3 另以 iPhone 15 Pro 複測）上完成。這是經銷商對產品相容性與能力邊界的硬體驗證，不是針對第三方網路的操作教學。文中的 monitor、AP、injection 自我測試，全部在自有封閉環境、對自有裝置進行。
 
@@ -51,7 +51,7 @@ ALFA AWUS036AXML 是這批 9 款網卡裡唯一「MediaTek Wi-Fi 6 + 藍牙」�
 - **受測網卡**：ALFA AWUS036AXML（MediaTek MT7921AUN，Wi-Fi 6 / 2x2 / +BT）
 - **測試裝置**：Apple iPhone 7 Plus（WPA3-SAE 另以 iPhone 15 Pro 複測）
 - **測試環境**：自有辦公室 Wi-Fi，SSID `YUPITEK`，2.4GHz ch5 / 5GHz ch36、ch157
-- **測試期間**：2026-11-16 至 2026-11-18 實機量測
+- **測試期間**：第二輪 2026-11-23 至 2026-12-02 實機量測（標註「第一輪」項目如 VIF 沿用第一輪）
 
 所有結果都以實際量到的數字或狀態記錄，不以規格書推測；MAC 位址於輸出中以 `xx` 遮蔽。
 
@@ -65,8 +65,8 @@ ALFA AWUS036AXML 是這批 9 款網卡裡唯一「MediaTek Wi-Fi 6 + 藍牙」�
 | in-kernel 驅動 | `mt7921u` |
 | 世代 / 串流 | Wi-Fi 6 / 2x2（2T2R） |
 | 藍牙 | 有（BT + WiFi 複合裝置；本機實測 hci 控制器 UP、可掃到 BLE 與經典藍牙裝置、WiFi+BT 共存） |
-| USB 列舉 | USB 3 |
-| 介面命名 | `wlx<MAC>`（例：`wlx00c0cabd65b9`） |
+| USB 列舉 | USB-C 3.2（實測 5000M） |
+| 介面命名 | `wlx<MAC>`（例：`wlx00c0caXXXXXX`） |
 
 辨識方式很直接：插上後用 `lsusb` 看到 MediaTek 的 USB ID，`dmesg` 看到 `mt7921u` 掛載、把介面改名：
 
@@ -75,7 +75,7 @@ lsusb | grep 0e8d:7961
 # Bus 004 Device 002: ID 0e8d:7961 MediaTek Inc. Wireless_Device
 
 sudo dmesg | grep mt7921u | tail -1
-# mt7921u 4-1:1.3 wlx00c0cabd65b9: renamed from wlan0
+# mt7921u 4-1:1.3 wlx00c0caXXXXXX: renamed from wlan0
 ```
 
 兩個重點。第一是免編譯：AWUS036AXML 走 kernel 6.17 內建的 `mt7921u` 驅動，插上即辨識，不必在 aarch64 上處理任何 out-of-tree DKMS 模組，這在 ARM64 平台特別省事。第二是它以 USB 3 列舉（前代部分型號的 OTG 線只有 USB 2.0），傳輸頻寬不是瓶頸。
@@ -98,16 +98,16 @@ Supported interface modes:
 
 也就是說，managed、AP、monitor、P2P 都有，但 ad-hoc（IBSS）與 802.11s mesh 這兩種模式，`mt7921u` 驅動根本不提供。要做 mesh / IBSS 實驗的客戶，這張直接排除（改看 `mt76` 的 ACM / ACHM）。
 
-## 三、實測能力：Monitor / AP / WPA3，以及 injection 的誠實限制
+## 三、實測能力：AP / WPA3 + HE（2.4 / 5 / 6 GHz）與監聽／注入未驗證說明
 
 核心能力一次看完：
 
 | 能力 | 2.4GHz | 5GHz | 說明 |
 |---|---|---|---|
-| Monitor | ✅（弱） | ✅（弱） | 可側錄 beacon；client / data 封包常漏接 |
-| **Injection** | ❌ **失敗** | ❌ **失敗** | `aireplay-ng` 注入 / deauth 無法運作；根因為 kernel 6.16+ mac80211 chanctx 回歸（非晶片先天） |
-| AP 熱點 | ✅ 含 802.11n | ✅ VHT80（80MHz） | iPhone 7 Plus 連入，`authorized: yes` |
-| WPA3-SAE | ✅ | 未實測 | iPhone 15 Pro 連入，`MFP: yes`（`sae_pwe=0`）；6 GHz 亦已實測（ch37、6135 MHz） |
+| Monitor | ⚠️ GX10 / kernel 6.17 上未驗證 | ⚠️ GX10 / kernel 6.17 上未驗證 | GX10 / kernel 6.17 上未驗證 |
+| **Injection** | ⚠️ GX10 / kernel 6.17 上未驗證 | ⚠️ GX10 / kernel 6.17 上未驗證 | GX10 / kernel 6.17 上未驗證 |
+| AP 熱點 | ✅ HT20 / HE20 | ✅ HE80（80 MHz） | ✅ 6G HE20（6G HE80：AP 可啟動，用戶端未連上／未驗證） |
+| WPA3-SAE | ✅（2.4G HE20） | ✅（5G HE80） | ✅ 2.4 / 5 / 6 GHz（2.4G HE20、5G HE80、6G HE20 皆實測 WPA3 + HE） |
 
 ### Monitor：兩頻都進得去，但收訊偏弱
 
@@ -144,37 +144,22 @@ vht_capab=[SHORT-GI-80]
 
 ### WPA3-SAE：可用，記得 sae_pwe=0
 
-把 AP 的 `wpa_key_mgmt` 換成 `SAE`、加上 `ieee80211w=2` 與 `sae_pwe=0`，就能開 WPA3-SAE。實測 iPhone 15 Pro 於 2.4 GHz 連入（6 GHz 亦連入；5 GHz 未實測）、`authorized: yes`、`MFP: yes`。`sae_pwe=0` 是為了相容舊款 iPhone，這點和 ACHM 的雷一樣，`sae_pwe=2` 時舊機常常連不上。
+把 AP 的 `wpa_key_mgmt` 換成 `SAE`、加上 `ieee80211w=2` 與 `sae_pwe=0`，就能開 WPA3-SAE。第二輪實測於 2.4 GHz HE20、5 GHz HE80 與 6 GHz HE20 皆通過 WPA3 + HE（6 GHz HE80：AP 可啟動，用戶端未連上／未驗證）。`sae_pwe=0` 是為了相容舊款 iPhone，這點和 ACHM 的雷一樣，`sae_pwe=2` 時舊機常常連不上。
 
 ### VIF：一邊上網一邊當熱點，可行
 
 AWUS036AXML 支援多介面並存。建一個 AP VIF（不同 MAC、unmanage）、主介面連上 Wi-Fi、同頻道開 AP，實測 iPhone 7 Plus 連入 AP VIF 時，STA 對 `YUPITEK` 的 ping 是 4.4 ms。對「一張卡同時上網 + 分享熱點」的需求是成立的。
 
-### 誠實限制：injection 在本平台失敗
+### Monitor、Injection 與 Handshake：GX10 / kernel 6.17 上未驗證
 
-這是 AWUS036AXML（以及它的無藍牙雙胞胎 AXM）最需要講清楚的一條。在 ASUS GX10 + kernel 6.17 上，我們對自有測試環境做 injection 自我測試，結果是失敗：
-
-```bash
-sudo aireplay-ng --test $IF
-```
-```
-Trying broadcast probe requests...
-No Answer...
-Found 0 APs
-```
-
-就算指定自家 AP 的 BSSID 逐台測，也只回 `No such BSSID available`。關鍵在於：一般掃描明明看得到該 AP（訊號 -54 dBm），但一進到注入工具的情境，這張卡就「聽不到」目標的 beacon，deauth 送不出去，4-way handshake 擷取數為 0。
-
-這不是參數沒調好，也不是單張網卡故障。真正的根因在**軟體層**：kernel 6.16 之後 mac80211 的 channel context（chanctx）出現回歸，讓 stock 驅動在注入情境下收不到目標 beacon，`aireplay-ng` 因此判定 `No Answer`，並**不是 MT7921 晶片先天不能注入**。現象記錄在 morrownr/USB-WiFi issue #387，根因分析在 morrownr/mt76 issue #18。社群實測指出，在同型號上以 git／patched 驅動可讓 active monitor 加注入運作，但 MT7921 firmware 仍把注入鎖在 1 Mbps／6 Mbps 基礎速率、無法以 HT／VHT 注入；AXM 與 AXML 兩款在 **stock kernel 6.17** 上同樣中獎，截至 2026-11-18 無法靠調參解決。
-
-因此，凡是牽涉 injection 的能力，像 deauth、WPA handshake 擷取、以注入為前提的滲透測試，AWUS036AXML 在本平台都做不到。這類用途請改用實測注入可用的型號（見下方選型）。
+在第二輪實測（2026-11-23～2026-12-02，ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17）中，AWUS036AXML（與同為 MT7921AUN 的 AWUS036AXM）的監聽模式、封包注入、`hcxdumptool` 與 WPA handshake 擷取皆列為 **GX10 / kernel 6.17 上未驗證**。若在授權測試／自有網路需要已驗證的監聽或封包注入，請改用其餘 7 款已驗證機型（AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX、AWUS036AXER 或 AWUS036ACM）。
 
 ### 其他進階模式一覽
 
 | 進階功能 | 狀態 | 說明 |
 |---|---|---|
 | VIF（STA + AP 並存） | ✅ | 同頻道 ch36；iPhone 連入時 STA ping 4.4 ms |
-| WPA handshake 擷取 | ❌ | 注入失敗 → deauth 送不出、handshake 0 |
+| WPA handshake 擷取 | ⚠️ | GX10 / kernel 6.17 上未驗證 |
 | Active monitor | 🟡 | `set monitor active` 被接受，ACK 未驗證 |
 | Ad-hoc（IBSS） | N/A | `mt7921u` 驅動不具此模式 |
 | Mesh（802.11s） | N/A | `mt7921u` 驅動不具此模式 |
@@ -191,14 +176,14 @@ AWUS036AXML 內含藍牙，是這批裡兩款複合裝置之一（另一款是 R
 ### 平台安全守則
 
 - 絕對不要執行 `airmon-ng check kill`：它會關掉 NetworkManager，讓整台 GX10 斷網。操作時只動外接的 `wlx*` 介面，不要碰內建的對外上網主線。
-- `hcxdumptool 8.x` 在這台機器上會 `failed to arm`（AWUS036EACS 在 2.4 GHz 除外；GX10 三頻內建卡列舉衝突 + 驅動無 active-monitor），這是全平台通病、與 AXML 無關；需要類似功能時改用 `airodump-ng` 搭配其他 aircrack-ng 工具。
+- `hcxdumptool` 被動掃描在 AWUS036AXML 上第二輪為 **GX10 / kernel 6.17 上未驗證**（25 封包、0 beacon，與監聽模式相同），而 ACM、ACHM、ACH、AX、AXER（`README.md`）與 ACS（`matrix.yaml` r2）剛重插後均通過。
 - ARM64 補充：`aircrack-ng` 需自原始碼編譯，`wifite` 建議用 git 版以繞過 apt 依賴衝突。
 
 ### 適用 / 不適用一覽
 
 | 適用情境 | 不適用情境 |
 |---|---|
-| 純 AP / 熱點（2.4G 含 HT、5G VHT80） | injection / deauth |
+| 純 AP / 熱點（2.4G HE20、5G HE80、6G HE20 WPA3） | 監聽／注入（GX10 / kernel 6.17 上未驗證） |
 | WPA3-SAE 熱點 | WPA handshake 擷取 |
 | 一般 managed 連線 | 以注入為前提的滲透測試主力卡 |
 | 被動 monitor / 頻譜盤點（鎖單一頻道） | mesh / IBSS 實驗 |
@@ -206,7 +191,7 @@ AWUS036AXML 內含藍牙，是這批裡兩款複合裝置之一（另一款是 R
 
 ## 五、選型建議（連回總表）
 
-把 AWUS036AXML 放回 9 款的全貌來看，它的定位很清楚：MediaTek 的連線穩定、免編譯、兩頻 AP 都上得了 VHT80，是一張稱職的「純連線 / 純 AP」卡；只要沾到 injection，就不是它的場子。
+把 AWUS036AXML 放回 9 款的全貌來看，它的定位很清楚：MediaTek 的連線穩定、免編譯，第二輪實測通過 2.4G HE20、5G HE80 與 6G HE20 WPA3 AP，是一張稱職的「純連線 / 純 AP」卡；監聽模式與封包注入在 **GX10 / kernel 6.17 上未驗證**。
 
 | 需求 | 建議型號 |
 |---|---|
@@ -224,7 +209,7 @@ AWUS036AXML 內含藍牙，是這批裡兩款複合裝置之一（另一款是 R
 ## 常見問題（FAQ）
 
 **Q1. AWUS036AXML 能做封包注入（packet injection）嗎？**
-在我們的測試平台（ASUS GX10／Ubuntu 24.04 ARM64／stock kernel 6.17.0-1014-nvidia）不能。`aireplay-ng --test` 回報 `No Answer`、`Found 0 APs`；指定 AP 逐台測也只得到 `No such BSSID available`。即使一般掃描看得到該 AP（約 -54 dBm），注入工具情境下仍收不到它的 beacon，所以 deauth 與 handshake 擷取（0 筆）都無法使用。根因是 kernel 6.16+ 的 mac80211 chanctx 回歸，非晶片先天不能注入；AWUS036AXM 結果相同。需要注入請改選 AWUS036EACS、ACH 或 ACS。
+在 GX10 / kernel 6.17 上未驗證。第二輪實測（2026-11-23～2026-12-02）中，AWUS036AXML 與 AWUS036AXM（MT7921AUN）的監聽模式、封包注入與 handshake 擷取皆列為未驗證。授權測試／自有網路若需已驗證注入，請選 AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX、AWUS036AXER 或 AWUS036ACM。
 
 **Q2. AWUS036AXML 的藍牙在 Ubuntu 上能用嗎？**
 本機實測藍牙可用：以 `bluetoothctl`／`hciconfig` 確認 hci 控制器為 UP，可掃到 BLE 與經典藍牙裝置，且 Wi-Fi 與藍牙能同時使用（共存）。它是 Wi-Fi＋藍牙複合裝置；提醒：重插偶爾會卡在 WiFi probe、生不出 `wlx` 介面，換一個 USB 孔重插即可恢復。
@@ -233,10 +218,10 @@ AWUS036AXML 內含藍牙，是這批裡兩款複合裝置之一（另一款是 R
 不用。mt7921u 驅動在 kernel 6.17 內建，插上後 dmesg 會看到 mt7921u 把介面改名為 `wlx` 加 MAC（USB ID `0e8d:7961`），免 DKMS、免編譯。驅動不提供 IBSS 與 mesh 模式。
 
 **Q4. AWUS036AXML 可以開 AP、支援 WPA3 嗎？**
-可以，這是它最穩的用途。2.4 GHz（802.11n，MCS 10）與 5 GHz VHT80（VHT-NSS2）都有 iPhone 連入並 authorized；WPA3-SAE 以 `sae_pwe=0` 讓 iPhone 15 Pro 連入（`MFP: yes`；於 2.4 GHz 與 6 GHz 實測，5 GHz 未實測）；STA＋AP 並行時 STA 端 ping 約 4.4 ms。雖然定位為 Wi-Fi 6 晶片，本機另實測 6 GHz band 可用（自架 6135 MHz AP，iPhone 15 Pro 以 802.11ax 連上並取得 IP）。
+可以。第二輪實測（2026-11-23～2026-12-02；USB-C 實測 5000M）中，AWUS036AXML 於 2.4 GHz HE20、5 GHz HE80 與 6 GHz HE20 皆實測通過 AP 與 WPA3 + HE（6 GHz HE80：AP 可啟動，用戶端未連上／未驗證）；STA＋AP 並行（VIF）於第一輪通過。
 
 **Q5. AWUS036AXML 和 AWUS036AXM 差在哪、該選哪張？**
-在本平台兩張的 Wi-Fi 行為相同：同用 mt7921u、injection 同樣失敗、monitor 接收同樣偏弱，AP、WPA3、VIF 同樣可用。差別是 AXML 另有藍牙（本機實測可用）且本機實測 6 GHz band 可用，而 AXM 的藍牙與 6 GHz 本輪未單獨實測。純 AP 或一般連線選哪張都可以；要 injection 或 handshake，兩張都不要選。
+兩張同用 MT7921AUN（`mt7921u`），第二輪皆通過 6 GHz HE20 WPA3 AP（6 GHz HE80：AP 可啟動，用戶端未連上／未驗證），且監聽與注入在 GX10 / kernel 6.17 上皆未驗證。差別在於 AXML 另有藍牙、USB-C 實測 5000M，並於 2.4G HE20、5G HE80、6G HE20 三頻實測 WPA3 + HE；AXM 為 USB 3 未驗證（經 USB 2.0 OTG 線測試），且僅在 6 GHz HE20 證實 WPA3 + HE。
 
 ## 延伸閱讀
 

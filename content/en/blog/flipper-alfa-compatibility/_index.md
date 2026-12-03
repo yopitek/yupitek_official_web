@@ -3,7 +3,7 @@ title: "Flipper Zero & Flipper One with ALFA WiFi Adapters: Complete Compatibili
 description: "Can Flipper Zero use ALFA USB WiFi adapters for packet injection? No — here's why. Flipper One supports ALFA AWUS036AXML for monitor mode (packet injection depends on the kernel version). Complete guide with chipset analysis, driver compatibility, and setup instructions."
 date: 2026-06-10
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "Can Flipper Zero connect to ALFA USB wireless adapters?"
     answer: "No. The Flipper Zero STM32WB55 microcontroller only supports USB device mode. It cannot act as a USB host to drive external adapters."
@@ -182,7 +182,7 @@ Not all ALFA adapters work equally well for wireless security testing. The key f
 | **DKMS Required** | ❌ No |
 | **Antenna** | Dual RP-SMA (replaceable) + Bluetooth 5.2 |
 
-> **Why it's the best:** This is the adapter Flipper One's creator specifically tested with. The `mt7921u` driver is in the mainline kernel with zero vendor patches required. It supports all three WiFi bands (2.4/5/6 GHz), making it future-proof for Wi-Fi 6E security assessments. Monitor mode is stable and well-tested. Packet injection is reported to work on kernels before 6.16, but failed in our test on stock kernel 6.17 (aireplay-ng --test: Found 0 APs / No Answer) because of a mac80211 chanctx regression since kernel 6.16, not a chip limitation; patched drivers can restore injection, but the firmware still locks the rate (1/6 Mbps). If you need injection, use the AWUS036ACM or ACH instead.
+> **Why it's the best:** This is the adapter Flipper One's creator specifically tested with. The `mt7921u` driver is in the mainline kernel with zero vendor patches required. It supports all three WiFi bands (2.4/5/6 GHz), making it future-proof for Wi-Fi 6E security assessments. On GX10 / kernel 6.17 (round 2), AP and WPA3 (2.4G HE20, 5G HE80, 6G HE20) passed, while monitor mode and packet injection remain **unverified on GX10 / kernel 6.17**. If you need verified injection (for authorized testing / owned networks only), use AWUS036ACH, EACS, ACS, ACHM, AX, AXER (all 30/30 = 100%), or AWUS036ACM (73% / 90%).
 
 ### ⭐⭐⭐⭐⭐ Best Value: AWUS036ACM (Wi-Fi 5 AC1200)
 
@@ -233,9 +233,9 @@ The following ALFA models have not been tested on Flipper One itself. On our ASU
 
 | Model | Chipset | Issue |
 |-------|---------|-------|
-| AWUS036AX | RTL8832BU | The rtw89_8852bu driver has been in mainline since kernel 6.17; GX10 test: monitor works, injection 2.4 GHz 96%, 5 GHz usable; older kernels need a community driver |
-| AWUS036AXER | RTL8832BU | Same RTL8832BU; GX10 test: monitor works, injection 2.4 GHz 73%, 5 GHz usable |
-| AWUS036ACS | RTL8811AU | The rtw88_8821au driver has been in mainline since kernel 6.13; GX10 test: monitor works, injection 2.4 GHz 100%, 5 GHz 96% |
+| AWUS036AX | RTL8832BU | The rtw89_8852bu driver has been in mainline since kernel 6.17; GX10 round-2 test: monitor works, injection 30/30 (100%) on both 2.4 & 5 GHz; older kernels need a community driver |
+| AWUS036AXER | RTL8832BU | Same RTL8832BU; GX10 round-2 test: monitor works, injection 30/30 (100%) on both 2.4 & 5 GHz |
+| AWUS036ACS | RTL8811AU | The rtw88_8821au driver has been in mainline since kernel 6.14; GX10 round-2 test: monitor works, injection 30/30 (100%) on both 2.4 & 5 GHz |
 
 ---
 
@@ -308,7 +308,7 @@ sudo ip link set wlan0 up
 # Test injection capability
 sudo aireplay-ng --test wlan0mon
 # Look for: "Injection is working!"
-# Note: AXML/AXM fail on kernel 6.16+ (tested on 6.17): Found 0 APs / No Answer. Use ACM/ACH for injection.
+# Note: AXML/AXM monitor & injection remain unverified on GX10 / kernel 6.17. Use ACH/EACS/ACS/ACHM/AX/AXER or ACM for verified injection.
 
 # Perform a basic scan
 sudo airodump-ng wlan0mon

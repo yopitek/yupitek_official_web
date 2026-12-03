@@ -9,7 +9,7 @@ tags: ["dgx-spark", "gb10", "ai-server", "wifi", "alfa-network", "tutorial", "as
 featureimage: "/images/blog/dgx-spark-gb10-wifi-alfa-usb-fix.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "DGX Spark 的 Wi-Fi 為什麼連不上？"
     answer: "DGX Spark 內建 MediaTek MT7925 Wi-Fi 7 晶片，但 OOBE 階段的 wpa_supplicant 過度精簡，與特定品牌 AP（特別是 UniFi）不相容，WPA2-Enterprise 幾乎確定無法連線。"
@@ -20,12 +20,12 @@ faq:
   - question: "ALFA USB 網路卡修復 Wi-Fi 問題需要多久？"
     answer: "十分鐘以內。透過 USB-C 轉 USB-A 轉接器接上 GX10 的 USB-C 埠後，系統自動載入驅動，透過 nmcli 指令掃描並連線 WiFi 即可完成，不需編譯驅動或重開機。"
   - question: "可以在 DGX Spark 上用其他 ALFA 網路卡嗎？"
-    answer: "可以。我們在 ASUS GX10（GB10、Ubuntu 24.04 ARM64、kernel 6.17）實測 ALFA 現役 9 款網路卡，全部使用 kernel 內建驅動，插上即可用，不需 DKMS；AWUS036ACH 使用內建 rtw88_8812au。但 AWUS036AXM / AXML 在 stock kernel 6.17 上封包注入失敗，只適合連線與 AP。其他 GB10 機型未逐台測試。"
+    answer: "可以。我們在 ASUS GX10（GB10、Ubuntu 24.04 ARM64、kernel 6.17）實測 ALFA 現役 9 款網路卡，全部使用 kernel 內建驅動，插上即可用，不需 DKMS；AWUS036ACH 使用內建 rtw88_8812au。但 AWUS036AXM / AXML 的監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證（兩款皆實測通過 6 GHz HE20 WPA3 AP）。其他 GB10 機型未逐台測試。"
 ---
 
 DGX Spark 內建 Wi-Fi 因 MT7925 驅動與 wpa_supplicant 限制而無法可靠連線，解法是插入 ALFA AWUS036ACM USB 網路卡，Kernel 內建驅動即插即用，十分鐘搞定。
 
-> 📌 本文已依 2026-11 GX10 實測更新：在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）上，ALFA 現役 9 款網路卡全部使用 kernel 內建驅動，插上即可用，不需 DKMS。完整數據見 [ALFA 9 款網路卡 ARM64 實測總表](/zh-tw/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。僅在 GX10 實測，其他 GB10 機型未逐台測試。
+> 📌 本文已依第二輪（2026-11-23～2026-12-02）GX10 實測更新：在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）上，ALFA 現役 9 款網路卡全部使用 kernel 內建驅動，插上即可用，不需 DKMS。完整數據見 [ALFA 9 款網路卡 ARM64 實測總表](/zh-tw/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。僅在 GX10 實測，其他 GB10 機型未逐台測試。
 
 {{< tldr >}}
 NVIDIA DGX Spark 及所有 GB10 AI Server 的內建 MT7925 Wi-Fi 7 晶片存在已知連線缺陷。解法是插入 ALFA AWUS036ACM USB 網路卡，mt76 驅動自 Kernel 4.19 內建核心，DGX OS Kernel 6.17+ 即插即用，十分鐘完成連線。
@@ -161,7 +161,7 @@ mt76 驅動已在主線多年，DGX OS 更新 Kernel 後，ACM 依然即插即�
 
 **4. 支援監聽模式與封包注入**
 
-如果你打算在 DGX Spark 上跑 Kali Linux VM 進行安全研究，ACM 支援監聽模式（Monitor Mode）、封包注入（Packet Injection）和虛擬介面（VIF）。GX10 實測注入成功率為 2.4GHz 63–83%、5GHz 76%；若以注入為主要用途，AWUS036EACS、ACH（兩頻 100%）表現更好。
+如果你打算在 DGX Spark 上跑 Kali Linux VM 進行安全研究，ACM 支援監聽模式（Monitor Mode）、封包注入（Packet Injection）和虛擬介面（VIF）。GX10 第二輪實測（僅限授權測試／自有網路）注入成功率為 2.4 GHz 73%、5 GHz 90%；ACH、EACS、ACS、ACHM、AX、AXER 則在兩頻皆達 30/30（100%）。
 
 **5. 可換天線**
 
@@ -318,17 +318,17 @@ A：當然。MT7612U 的驅動是 Linux Kernel 主線的一部分，Ubuntu、Deb
 
 | 機型 | 晶片 | 內建驅動 | 封包注入（GX10 實測） | 適合用途 |
 |------|------|----------|----------------------|----------|
-| AWUS036ACM | MediaTek MT7612U | mt76x2u | ✅ 2.4G 63–83%／5G 76% | 管理網路、AP、滲透測試 |
-| AWUS036ACHM | MediaTek MT7610U | mt76x0u | ⚠️ 2.4G 96–100%／5G 僅廣播 | 管理網路、AP |
-| AWUS036ACH | Realtek RTL8812AU | rtw88_8812au | ✅ 兩頻 100% | 滲透測試、長距離收訊 |
-| AWUS036ACS | Realtek RTL8811AU | rtw88_8821au | ✅ 2.4G 100%／5G 96% | 滲透測試、隨身攜帶 |
-| AWUS036EACS | Realtek RTL8821CU（含藍牙） | rtw88_8821cu | ✅ 兩頻 100% | 滲透測試 |
-| AWUS036AX | Realtek RTL8832BU | rtw89_8852bu | ✅ 2.4G 96% | Wi-Fi 6 連線、AP |
-| AWUS036AXER | Realtek RTL8832BU | rtw89_8852bu | ✅ 2.4G 73% | Wi-Fi 6 連線、AP、監聽收訊 |
-| AWUS036AXM | MediaTek MT7921AUN | mt7921u | ❌ 失敗 | 僅連線、AP |
-| AWUS036AXML | MediaTek MT7921AUN | mt7921u | ❌ 失敗 | 僅連線、AP（6GHz 實測可用） |
+| AWUS036ACM | MediaTek MT7612U | mt76x2u | ✅ 2.4G 73%／5G 90% | 管理網路、AP、授權測試 |
+| AWUS036ACHM | MediaTek MT7610U | mt76x0u | ✅ 兩頻 30/30（100%） | 管理網路、AP、授權測試 |
+| AWUS036ACH | Realtek RTL8812AU | rtw88_8812au | ✅ 兩頻 30/30（100%） | 授權測試、長距離收訊 |
+| AWUS036ACS | Realtek RTL8811AU | rtw88_8821au | ✅ 兩頻 30/30（100%） | 授權測試、隨身攜帶 |
+| AWUS036EACS | Realtek RTL8821CU（含藍牙） | rtw88_8821cu | ✅ 兩頻 30/30（100%） | 授權測試 |
+| AWUS036AX | Realtek RTL8832BU | rtw89_8852bu | ✅ 兩頻 30/30（100%） | Wi-Fi 6 連線、AP、授權測試 |
+| AWUS036AXER | Realtek RTL8832BU | rtw89_8852bu | ✅ 兩頻 30/30（100%） | Wi-Fi 6 連線、AP、授權測試 |
+| AWUS036AXM | MediaTek MT7921AUN | mt7921u | ⚠️ GX10 / kernel 6.17 上未驗證 | Wi-Fi 6E AP（6G HE20 WPA3 實測） |
+| AWUS036AXML | MediaTek MT7921AUN | mt7921u | ⚠️ GX10 / kernel 6.17 上未驗證 | Wi-Fi 6E AP（2.4/5/6G HE20 WPA3+HE 實測） |
 
-AWUS036AXM / AXML 在 stock kernel 6.17 上封包注入失敗（monitor、AP、WPA3 可用），不適合滲透測試。各卡驅動進入主線的最低 kernel 版本不同（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.13、AX／AXER 6.17），低於該版本才需要社群 DKMS 驅動。完整數據見 [ALFA 9 款網路卡 ARM64 實測總表](/zh-tw/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。
+AWUS036AXM / AXML 的監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證（兩款皆實測通過 2.4 / 5 / 6 GHz HE20 WPA3 AP，6G HE80 為 AP 可啟動、用戶端未連上／未驗證）。監聽與注入僅限授權測試／自有網路。各卡驅動進入主線的最低 kernel 版本：ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17，低於該版本才需要社群 DKMS 驅動。完整數據見 [ALFA 9 款網路卡 ARM64 實測總表](/zh-tw/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。
 
 ---
 

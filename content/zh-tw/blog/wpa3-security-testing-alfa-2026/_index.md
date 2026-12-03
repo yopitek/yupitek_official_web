@@ -9,7 +9,7 @@ tags: ["WPA3", "SAE", "dragonblood", "transition-mode", "PMF", "kali-linux", "AL
 featureimage: "/images/blog/wpa3-security-testing-alfa-2026.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "WPA3 與 WPA2 在安全測試上有何不同？"
     answer: "WPA3 採用 SAE 握手取代 PSK，具備前向保密且無法離線字典攻擊。PMF 為強制要求，但轉換模式引入了降級攻擊面。"
@@ -67,7 +67,7 @@ WPA3-Enterprise 強制要求使用 GCMP-256 與 HMAC-SHA-384 的 192 位元安�
 
 WPA3 測試需要具備可靠監聽模式、封包注入支援，以及——針對 6 GHz WPA3 網路——三頻段能力的網路卡：
 
-- **AWUS036AXML** — Wi-Fi 6E (6 GHz) WPA3 網路的必要選擇。採用 Mediatek MT7921AUN 晶片組。在 Kali Linux 搭配 kernel 5.18+ 環境下，監聽模式、AP 與 WPA3 可用；封包注入在 kernel 6.16 以前有社群回報可用，但 stock kernel 6.17 實測未通過（主因是 mac80211 chanctx 回歸，非晶片先天限制），需要注入請改用 AWUS036ACH。這是唯一涵蓋 6 GHz 頻道的 ALFA 網路卡，而純 WPA3 部署在該頻段日益普遍。
+- **AWUS036AXML** — 適用於 Wi-Fi 6E（6 GHz）WPA3 網路（與 AWUS036AXM 同為 MT7921AUN，需 kernel 5.18+）。在 GX10 / kernel 6.17 第二輪實測中，AXML 已實測 2.4G HE20、5G HE80、6G HE20 之 AP 與 WPA3 + HE（6 GHz HE80：AP 可啟動，用戶端未連上／未驗證；AXM 僅在 6 GHz HE20 證實 WPA3 + HE）。AXM／AXML 的監聽模式、封包注入與 `hcxdumptool` 在 **GX10 / kernel 6.17 上未驗證**；若在授權測試／自有網路需要已驗證的封包注入，請改用 AWUS036ACH（或其他已驗證的 2.4／5 GHz 機型）。
 - **AWUS036ACH** — 適用於 2.4/5 GHz WPA3 測試。採用 RTL8812AU 晶片組。與 aircrack-ng 工具鏈相容性最佳，跨 Kali Linux 版本的驅動程式支援最廣泛。
 
 ### 啟用監聽模式
@@ -341,7 +341,7 @@ sudo hostapd-wpe /etc/hostapd-wpe/hostapd-wpe.conf
 | 工具 | 用途 | 網路卡 | 關鍵指令 |
 |---|---|---|---|
 | airodump-ng | WPA3 網路探索、SAE 幀擷取 | AWUS036AXML / AWUS036ACH | `sudo airodump-ng wlan0mon --band abg` |
-| hcxdumptool | PMKID/SAE 擷取、轉換模式偵測 | AWUS036AXML | `sudo hcxdumptool -i wlan0mon -o out.pcapng --enable_status=3` |
+| hcxdumptool | PMKID/SAE 擷取、轉換模式偵測 | AWUS036ACH（AXML 在 GX10 / kernel 6.17 上未驗證） | `sudo hcxdumptool -i wlan0mon -o out.pcapng --enable_status=3` |
 | hcxpcapngtool | 轉換擷取內容、偵測轉換模式中的 WPA2 暴露 | N/A（後處理） | `hcxpcapngtool -o hash.hc22000 cap.pcapng` |
 | Wireshark / tshark | RSN IE 分析、PMF 能力、SAE 幀檢查 | 任意（透過擷取檔案） | `tshark -i wlan0mon -T fields -e wlan_mgt.rsn.capabilities.mfpr` |
 | aireplay-ng | PMF 強制執行測試（去認證） | AWUS036ACH | `sudo aireplay-ng --deauth 10 -a BSSID wlan0mon` |

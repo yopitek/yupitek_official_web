@@ -3,18 +3,18 @@ title: "ALFA AWUS036ACS Driver Install Guide for China: Kali Linux, Ubuntu, Debi
 description: "Step-by-step guide to install ALFA AWUS036ACS drivers in China using domestic mirrors. RTL8811AU DKMS driver, full monitor mode and packet injection. Covers Kali Linux, Ubuntu 22/24, Debian, and Raspberry Pi."
 date: 2026-04-24
 author: "benny-lai"
-lastmod: 2026-07-02
+lastmod: 2026-12-02
 faq:
   - question: "What chipset does AWUS036ACS use? Is it the same as AWUS036ACH?"
-    answer: "It uses the Realtek RTL8811AU chipset. Driver support depends on your kernel: Linux kernel 6.13+ (e.g. Ubuntu 24.04 HWE / kernel 6.17) ships the built-in rtw88_8821au driver, so it works plug-and-play with no DKMS. Only on older kernels (below 6.13) do you need the community 8821au driver (morrownr/8821au-20210708, module name `8821au`). It does not share the RTL8812AU driver. Check your kernel with uname -r."
+    answer: "It uses the Realtek RTL8811AU chipset. Driver support depends on your kernel: Linux kernel 6.14+ (e.g. Ubuntu 24.04 HWE / kernel 6.17) ships the built-in rtw88_8821au driver, so it works plug-and-play with no DKMS. Only on older kernels (below 6.14) do you need the community 8821au driver (morrownr/8821au-20210708, module name `8821au`). It does not share the RTL8812AU driver. Check your kernel with uname -r."
   - question: "Does AWUS036ACS support monitor mode?"
-    answer: "Yes. RTL8811AU fully supports monitor mode and packet injection, making it a budget-friendly choice for security research (we tested injection at 2.4GHz 100% and 5GHz 96% under the built-in rtw88_8821au driver on kernel 6.17, with an end-to-end WPA .22000 capture). Only on networks you own or are authorized to test."
+    answer: "Yes. RTL8811AU fully supports monitor mode and packet injection, making it a budget-friendly choice for security research (round-2 testing measured 30/30 = 100% injection on both 2.4 GHz and 5 GHz under the built-in rtw88_8821au driver on kernel 6.17, with an end-to-end WPA .22000 capture in round 1). Only on networks you own or are authorized to test."
   - question: "Do I need a VPN to install AWUS036ACS in China?"
     answer: "Not necessarily. Clone the driver from the verified GitHub repository (morrownr/8821au-20210708); if GitHub is slow, use a proxy or mirror you trust. Build tools can still be installed from domestic mirrors."
   - question: "What is the USB ID of AWUS036ACS?"
     answer: "The Realtek RTL8811AU USB ID is 0bda:0811. Confirm with lsusb."
   - question: "What is the Kali Linux command to install AWUS036ACS drivers?"
-    answer: "Check your kernel first with uname -r. Kernel 6.13+ already ships the built-in rtw88_8821au driver, so it works plug-and-play with no install needed. Only on older kernels do you install build tools, clone the 8821au driver (morrownr/8821au-20210708 on GitHub), and run sudo sh install-driver.sh. The apt package realtek-rtl88xxau-dkms is the RTL8812AU driver, not for this adapter."
+    answer: "Check your kernel first with uname -r. Kernel 6.14+ already ships the built-in rtw88_8821au driver, so it works plug-and-play with no install needed. Only on older kernels do you install build tools, clone the 8821au driver (morrownr/8821au-20210708 on GitHub), and run sudo sh install-driver.sh. The apt package realtek-rtl88xxau-dkms is the RTL8812AU driver, not for this adapter."
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -28,12 +28,12 @@ featureimage: "/images/blog/awus036acs-china-install-guide.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 ---
 
-The AWUS036ACS is ALFA's compact dual-band security research adapter. Its RTL8811AU chip supports full monitor mode and packet injection on Kali Linux. On **Linux kernel 6.13+** (e.g. Ubuntu 24.04 HWE / kernel 6.17) the kernel already ships the built-in rtw88_8821au driver, so it works plug-and-play with no DKMS. Only on **older kernels** (below 6.13) do you need to compile the community 8821au driver from source. In China GitHub can be slow, so for that case this guide installs build tools from domestic mirrors and clones the driver from the verified GitHub repository; if GitHub is slow, use a proxy or mirror you trust.
+The AWUS036ACS is ALFA's compact dual-band security research adapter. Its RTL8811AU chip supports full monitor mode and packet injection on Kali Linux. On **Linux kernel 6.14+** (e.g. Ubuntu 24.04 HWE / kernel 6.17) the kernel already ships the built-in rtw88_8821au driver, so it works plug-and-play with no DKMS. Only on **older kernels** (below 6.14) do you need to compile the community 8821au driver from source. In China GitHub can be slow, so for that case this guide installs build tools from domestic mirrors and clones the driver from the verified GitHub repository; if GitHub is slow, use a proxy or mirror you trust.
 
-> **Check your kernel first:** Run `uname -r`. Kernel 6.13+ (e.g. Ubuntu 24.04 HWE / kernel 6.17) ships the built-in rtw88_8821au driver — plug-and-play, no DKMS, with monitor mode and injection tested working (2.4GHz 100%, 5GHz 96%, end-to-end WPA .22000). The compile-and-install steps below are only needed on older kernels (below 6.13). Only on networks you own or are authorized to test.
+> **Check your kernel first:** Run `uname -r`. Kernel 6.14+ (e.g. Ubuntu 24.04 HWE / kernel 6.17) ships the built-in rtw88_8821au driver — plug-and-play, no DKMS, with monitor mode and round-2 injection at 30/30 (100%) on both 2.4 & 5 GHz (plus end-to-end WPA .22000 in round 1). The compile-and-install steps below are only needed on older kernels (below 6.14). Only on networks you own or are authorized to test.
 
 {{< tldr >}}
-AWUS036ACS uses the RTL8811AU chipset. Kernel 6.13+ (including Ubuntu 24.04 HWE / kernel 6.17) ships the built-in rtw88_8821au driver — no DKMS, plug-and-play, with monitor mode and injection tested working (2.4GHz 100%, 5GHz 96%, end-to-end WPA .22000). Only on older kernels do you build the community 8821au DKMS driver with install-driver.sh from the GitHub repository morrownr/8821au-20210708.
+AWUS036ACS uses the RTL8811AU chipset. Kernel 6.14+ (including Ubuntu 24.04 HWE / kernel 6.17) ships the built-in rtw88_8821au driver — no DKMS, plug-and-play, with monitor mode and round-2 injection at 30/30 (100%) on both 2.4 & 5 GHz (plus end-to-end WPA .22000 in round 1). Only on older kernels do you build the community 8821au DKMS driver with install-driver.sh from the GitHub repository morrownr/8821au-20210708.
 {{< /tldr >}}
 
 Make sure you have these ready:

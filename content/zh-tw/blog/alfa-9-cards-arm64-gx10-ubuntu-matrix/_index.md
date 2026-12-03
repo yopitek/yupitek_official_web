@@ -2,7 +2,7 @@
 title: "2026 最完整實測：9 款 ALFA 無線網卡在 ASUS GX10（ARM64 / Ubuntu 24.04）的 Monitor・Injection・AP 全矩陣"
 slug: alfa-9-cards-arm64-gx10-ubuntu-matrix
 date: 2026-11-18
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 showBreadcrumbs: true
 showTableOfContents: true
 featureimage: "/images/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix.webp"
@@ -22,13 +22,13 @@ tags:
 description: "實測 9 款 ALFA Wi-Fi USB 網卡在 Ubuntu 24.04 ARM64（GX10）的 Monitor、Injection、AP 與 WPA3-SAE 表現，含 Kali 常用工具相容性與選型建議，AWUS036ACH / EACS 注入達 100%。"
 faq:
   - question: "AWUS036AXM 在 Ubuntu 能注入（injection）嗎？"
-    answer: "在本平台不能。實測中 AWUS036AXM 與 AWUS036AXML（皆為 MT7921 晶片）在 2.4GHz 與 5GHz 的 injection 皆失敗，主因是 stock kernel 6.16+ 的 mac80211 chanctx 回歸（非晶片先天），因此不建議在本平台用於需要注入或 handshake 擷取的用途。"
+    answer: "在 GX10 / kernel 6.17 上未驗證。第二輪實測（ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17）中，AWUS036AXM 與 AWUS036AXML（MT7921AUN）的監聽模式、封包注入與 handshake 擷取皆列為未驗證。若在授權測試／自有網路需要已驗證的封包注入，請選 AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX、AWUS036AXER 或 AWUS036ACM。"
   - question: "哪一款 ALFA 網卡在 Ubuntu 上 injection 成功率最高？"
-    answer: "實測中 AWUS036ACH 與 AWUS036EACS 在 2.4GHz 與 5GHz 的 injection 成功率皆達 100%，是本批 9 款中表現最好的兩款。"
+    answer: "第二輪實測（僅限授權測試／自有網路）中，AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX、AWUS036AXER 共 6 款在 2.4 GHz 與 5 GHz 皆達 30/30（100%）封包注入；AWUS036ACM 實測 73%（2.4 GHz）／90%（5 GHz）。"
   - question: "9 款 ALFA 網卡在 Ubuntu 24.04 需要另外裝驅動嗎？"
     answer: "不需要。9 款在 kernel 6.17 上全部走 kernel 內建（in-kernel）驅動（rtw88 / rtw89 / mt76 家族），插上即被辨識，不需編譯 DKMS 模組。"
   - question: "ALFA 網卡在 Ubuntu 可以架 WPA3-SAE 的熱點嗎？"
-    answer: "可以，9 款實測都能成功架設 WPA3-SAE 熱點並讓裝置連入（除 ACS 於 5 GHz 實測外，其餘皆於 2.4 GHz 實測；AXML 另於 6 GHz 實測）；唯 AWUS036ACHM 需把 hostapd 的 sae_pwe 設為 0，否則舊款 iPhone 7 Plus 會連線失敗。"
+    answer: "可以。第二輪實測中 9 款皆完成 2.4 GHz 與 5 GHz（含 5G 80 MHz）WPA3-SAE AP 連線，AWUS036AXM 與 AWUS036AXML 另實測通過 6 GHz HE20 WPA3 AP（6 GHz HE80：AP 可啟動，用戶端未連上／未驗證；AXM 僅在 6 GHz HE20 證實 WPA3 + HE，AXML 則於 2.4G HE20、5G HE80、6G HE20 皆有實測）。AWUS036ACHM 對舊款 iPhone 7 Plus 仍需 sae_pwe=0（第一輪）。"
   - question: "這份 Ubuntu 的測試結果，Kali Linux 使用者可以參考嗎？"
     answer: "Kali Linux 基於 Debian/Ubuntu 體系，使用同一套 rtw88 / rtw89 / mt76 in-kernel 驅動，因此本文的驅動相容性與能力矩陣原則上可作為 Kali 使用者的參考依據；但本文實測平台為 Ubuntu 24.04，尚未在 Kali 上正式複測，結果請以日後複測為準。"
 draft: false
@@ -36,12 +36,12 @@ draft: false
 
 ## 重點摘要（TL;DR）
 
-Yopitek（ALFA Network 台灣經銷）在 ASUS GX10（ARM64 / Ubuntu 24.04 / kernel 6.17）實測 9 款 ALFA USB 無線網卡：9 款都能進 monitor mode 並當 AP，AWUS036ACH 與 AWUS036EACS 兩頻注入達 100%，MT7921 的 AWUS036AXM / AWUS036AXML 在本平台注入失敗。
+Yopitek（ALFA Network 台灣經銷）在 ASUS GX10（ARM64 / Ubuntu 24.04 / kernel 6.17）完成第二輪（2026-11-23～2026-12-02）9 款 ALFA USB 無線網卡實測：9 款皆通過 2.4／5 GHz AP 與 WPA3-SAE（AXM／AXML 含 6 GHz HE20），7 款驗證監聽與封包注入（其中 6 款兩頻皆達 30/30＝100%，僅限授權測試／自有網路），MT7921AUN 的 AWUS036AXM／AWUS036AXML 監聽與注入在 GX10 / kernel 6.17 上未驗證。
 
-- **Monitor 全員可用**：9 款都能進 monitor mode，差別只在收訊強弱。
-- **Injection 是分水嶺**：Realtek `rtw88` 的 ACH、EACS 兩頻注入達 100%，ACS 次之；MT7921 的 AXM / AXML 在本平台注入失敗。
-- **端到端 handshake（擷取 → 轉出 `.22000`）已實證，9 款中共 7 款**：ACM、ACHM、ACH、ACS、EACS、AX、AXER。
-- **AP 與 WPA3-SAE 幾乎全員過關**：僅 AWUS036ACHM 需設 `sae_pwe=0` 以相容舊款 iPhone。
+- **Monitor 與 Injection 7 款已驗證**（僅限授權測試／自有網路）：ACH、EACS、ACS、ACHM、AX、AXER 共 6 款在 2.4 & 5 GHz 皆達 **30/30（100%）**；ACM 實測 **73%（2.4 GHz）／90%（5 GHz）**。
+- **MT7921AUN（AXM / AXML）**：監聽模式、封包注入與 handshake 擷取在 **GX10 / kernel 6.17 上未驗證**。
+- **端到端 handshake（擷取 → 轉出 `.22000`）（第一輪 / round 1）已實證 7 款**：ACM、ACHM、ACH、ACS、EACS、AX、AXER。
+- **AP 與 WPA3-SAE 9 款全員過關**：9 款皆完成 2.4 & 5 GHz（5G 80 MHz）WPA3-SAE AP（ACM 2.4G 僅 WPA3，WPA2 用戶端未連上；AXM / AXML 另實測 6 GHz HE20 WPA3 AP，6 GHz HE80 為 AP 可啟動、用戶端未連上／未驗證）。
 - **ARM64 免編譯**：9 款全走 kernel 6.17 內建驅動，插上即用、免 DKMS。
 
 Yopitek 是 ALFA Network 的台灣經銷商。客戶選購 USB 無線網卡時，最常問的三個問題幾乎都一樣：「這張卡在我的 Linux 環境能不能進 monitor mode？能不能做 injection？能不能架 AP？」與其憑規格表回答，我們直接把 9 款現役 ALFA 網卡搬上自家實驗桌，在 **ASUS GX10（ARM64）** 搭配 **Ubuntu 24.04 LTS** 的環境逐張實測，把 Monitor、Injection、AP、WPA3-SAE 四條能力線一次拉出來比較，並且誠實標注哪幾張「在這個平台做不到什麼」。
@@ -58,7 +58,7 @@ Yopitek 是 ALFA Network 的台灣經銷商。客戶選購 USB 無線網卡時�
 - **驅動策略**：9 款全部使用 kernel 內建（in-kernel）驅動，插上即辨識，不安裝任何第三方 DKMS 模組
 - **測試裝置**：Apple iPhone 7 Plus（WPA3-SAE 相容性另以 iPhone 15 Pro 複測）
 - **測試環境**：自有辦公室 Wi-Fi，SSID `YUPITEK`，2.4GHz ch5 / 5GHz ch36、ch157
-- **測試期間**：2026-11-16 至 2026-11-18 實機量測
+- **測試期間**：第二輪 2026-11-23 至 2026-12-02 實機量測（標註「第一輪／round 1」之端到端 `.22000` handshake、VIF、active monitor、IBSS、Mesh 與工具矩陣沿用第一輪結果）
 
 方法上，我們對每張卡都跑同一組流程：先確認驅動載入與介面生成（`wlx*`），再依序驗證 2.4GHz / 5GHz 的 monitor、injection、AP 與 WPA3-SAE 連線，最後對自有測試手機做端到端 handshake 擷取鏈路的驗收。每一項結果都以實際量到的數字或狀態記錄，不以規格書推測。
 
@@ -72,15 +72,15 @@ Yopitek 是 ALFA Network 的台灣經銷商。客戶選購 USB 無線網卡時�
 
 | # | 型號 | 晶片 | USB ID | 驅動（in-kernel） | 韌體 | 世代 / 串流 | 備註 |
 |---|---|---|---|---|---|---|---|
-| 1 | **AWUS036ACM** | MediaTek MT7612U | — | `mt76x2u` | — | Wi-Fi 5 / 2T2R | morrownr 推薦 Kali 卡 |
-| 2 | **AWUS036ACHM** | MediaTek MT7610U | — | `mt76x0u` | — | Wi-Fi 5 / 1T1R（AC600） | 單天線 |
-| 3 | **AWUS036ACH** | Realtek RTL8812AU | `0bda:8812` | `rtw88_8812au` | — | Wi-Fi 5 / 2T2R（AC1200） | 雙天線高增益 |
-| 4 | **AWUS036ACS** | Realtek RTL8811AU | `0bda:0811` | `rtw88_8821au` | 42.4.0 | Wi-Fi 5 / 1x1 | 輕量隨身 |
-| 5 | **AWUS036EACS** | Realtek RTL8821CU | `0bda:c820` | `rtw88_8821cu` | 24.11.0 | Wi-Fi 5 / 1x1 | BT + WiFi 複合 |
-| 6 | **AWUS036AX** | Realtek RTL8832BU | — | `rtw89_8852bu` | rtw8852b | Wi-Fi 6 / 2x2 | — |
-| 7 | **AWUS036AXER** | Realtek RTL8832BU | — | `rtw89_8852bu` | rtw8852b | Wi-Fi 6 / 2x2 | 同晶片，內嵌天線（Nano） |
-| 8 | **AWUS036AXM** | MediaTek MT7921AUN | — | `mt7921u` | — | Wi-Fi 6 / 2x2 | — |
-| 9 | **AWUS036AXML** | MediaTek MT7921AUN | — | `mt7921u` | — | Wi-Fi 6 / 2x2 | + BT |
+| 1 | **AWUS036ACM** | MediaTek MT7612U | — | `mt76x2u`（≥4.19） | — | Wi-Fi 5 / 2T2R | USB 3 未驗證（經 A 轉 C 轉接頭測試） |
+| 2 | **AWUS036ACHM** | MediaTek MT7610U | — | `mt76x0u`（≥4.19） | — | Wi-Fi 5 / 1T1R（AC600） | USB 2.0，單天線 |
+| 3 | **AWUS036ACH** | Realtek RTL8812AU | `0bda:8812` | `rtw88_8812au`（≥6.14） | — | Wi-Fi 5 / 2T2R（AC1200） | USB-C 直插實測 5000M，雙天線高增益 |
+| 4 | **AWUS036ACS** | Realtek RTL8811AU | `0bda:0811` | `rtw88_8821au`（≥6.14） | 42.4.0 | Wi-Fi 5 / 1x1 | USB 2.0，輕量隨身 |
+| 5 | **AWUS036EACS** | Realtek RTL8821CU | `0bda:c820` | `rtw88_8821cu`（≥6.2） | 24.11.0 | Wi-Fi 5 / 1x1 | USB 2.0，BT + WiFi 複合 |
+| 6 | **AWUS036AX** | Realtek RTL8832BU | — | `rtw89_8852bu`（≥6.17） | rtw8852b | Wi-Fi 6 / 2x2 | USB 3 未驗證（經 USB 2.0 OTG 線測試） |
+| 7 | **AWUS036AXER** | Realtek RTL8832BU | — | `rtw89_8852bu`（≥6.17） | rtw8852b | Wi-Fi 6 / 2x2 | USB 3 未驗證（經 USB 2.0 OTG 線測試），內嵌天線（Nano） |
+| 8 | **AWUS036AXM** | MediaTek MT7921AUN | — | `mt7921u`（≥5.18） | — | Wi-Fi 6E / 2x2 | USB 3 未驗證（經 USB 2.0 OTG 線測試） |
+| 9 | **AWUS036AXML** | MediaTek MT7921AUN | — | `mt7921u`（≥5.18） | — | Wi-Fi 6E / 2x2 | USB-C 實測 5000M，+ BT |
 
 幾個重點：
 
@@ -98,50 +98,50 @@ Yopitek 是 ALFA Network 的台灣經銷商。客戶選購 USB 無線網卡時�
 
 | # | 型號 | Monitor 2.4G | Monitor 5G | **Injection 2.4G** | **Injection 5G** | AP 2.4G | AP 5G | WPA3-SAE |
 |---|---|---|---|---|---|---|---|---|
-| 1 | AWUS036ACM | ✅ | ✅ | ✅ 63–83% | ✅ 76% | ✅ | ✅ 80MHz | ✅ 2.4G |
-| 2 | AWUS036ACHM | ✅ | ✅ | ✅ 96–100% | ⚠️ 僅廣播 | ✅ | ✅ | ✅* 2.4G |
-| 3 | AWUS036ACH | ✅ | ✅ | ✅ **100%** | ✅ **100%** | ✅ | ✅ | ✅ 2.4G |
-| 4 | AWUS036ACS | ✅ | ✅ | ✅ **100%** | ✅ 96% | ✅ | ✅（802.11a、20 MHz 實測；VHT80 未測） | ✅ 5G |
-| 5 | AWUS036EACS | ✅ | ✅ | ✅ **100%** | ✅ **100%** | ✅ | ✅（802.11a、20 MHz 實測；VHT80 未測） | ✅ 2.4G |
-| 6 | AWUS036AX | ✅ 強 | ✅ 強 | ✅ 96% | ✅ | ✅ | ✅ 80MHz | ✅ 2.4G |
-| 7 | AWUS036AXER | ✅ 強 | ✅ 強 | ✅ 73% | ✅ | ✅ | ✅ 80MHz | ✅ 2.4G |
-| 8 | AWUS036AXM | ✅ 弱 | ✅ 弱 | ❌ **失敗** | ❌ **失敗** | ✅ | ✅ 80MHz | ✅ 2.4G |
-| 9 | AWUS036AXML | ✅ 弱 | ✅ 弱 | ❌ **失敗** | ❌ **失敗** | ✅ | ✅ 80MHz | ✅ 2.4G / 6G |
+| 1 | AWUS036ACM | ✅ | ✅ | ✅ 73% | ✅ 90% | ⚠️ 僅 WPA3（WPA2 用戶端未連上） | ✅ 80 MHz | ✅ 2.4 & 5 GHz（5G 80 MHz） |
+| 2 | AWUS036ACHM | ✅ | ✅ | ✅ **30/30（100%）** | ✅ **30/30（100%）** | ✅ HT20 | ✅ 80 MHz | ✅* 2.4 & 5 GHz（5G 80 MHz） |
+| 3 | AWUS036ACH | ✅ | ✅ | ✅ **30/30（100%）** | ✅ **30/30（100%）** | ✅ HT20 | ✅ 80 MHz | ✅ 2.4 & 5 GHz（5G 80 MHz） |
+| 4 | AWUS036ACS | ✅ | ✅ | ✅ **30/30（100%）** | ✅ **30/30（100%）** | ✅ HT20 | ✅ **80 MHz** | ✅ 2.4 & 5 GHz（5G 80 MHz） |
+| 5 | AWUS036EACS | ✅ | ✅ | ✅ **30/30（100%）** | ✅ **30/30（100%）** | ✅ HT20 | ✅ **80 MHz** | ✅ 2.4 & 5 GHz（5G 80 MHz） |
+| 6 | AWUS036AX | ✅ | ✅ | ✅ **30/30（100%）** | ✅ **30/30（100%）** | ✅ HT20/HE | ✅ 80 MHz（HE） | ✅ 2.4 & 5 GHz（含 WPA3 + HE） |
+| 7 | AWUS036AXER | ✅ | ✅ | ✅ **30/30（100%）** | ✅ **30/30（100%）** | ✅ HT20/HE | ✅ 80 MHz（5G HE 用戶端未驗證） | ✅ 2.4 & 5 GHz（5G 80 MHz） |
+| 8 | AWUS036AXM | ⚠️ GX10 / kernel 6.17 上未驗證 | ⚠️ GX10 / kernel 6.17 上未驗證 | ⚠️ GX10 / kernel 6.17 上未驗證 | ⚠️ GX10 / kernel 6.17 上未驗證 | ✅ HT20 | ✅ 80 MHz / 6G HE20（6G HE80：AP 可啟動，用戶端未連上／未驗證） | ✅ 2.4 / 5 / 6 GHz（僅 6 GHz HE20 證實 WPA3 + HE） |
+| 9 | AWUS036AXML | ⚠️ GX10 / kernel 6.17 上未驗證 | ⚠️ GX10 / kernel 6.17 上未驗證 | ⚠️ GX10 / kernel 6.17 上未驗證 | ⚠️ GX10 / kernel 6.17 上未驗證 | ✅ HT20/HE20 | ✅ HE80 / 6G HE20（6G HE80：AP 可啟動，用戶端未連上／未驗證） | ✅ 2.4 / 5 / 6 GHz（2.4G HE20、5G HE80、6G HE20 皆實測 WPA3 + HE） |
 
-> \* AWUS036ACHM 的 WPA3 需設 `sae_pwe=0`；在 `sae_pwe=2` 時 iPhone 7 Plus 連不上。
+> \* AWUS036ACHM 的 WPA3 對舊款 iPhone 7 Plus 需設 `sae_pwe=0`（第一輪）；`sae_pwe=2` 時 iPhone 7 Plus 連不上。
 >
-> WPA3-SAE 欄所標頻段為實際測過的頻段（除 ACS 於 5G 實測外，其餘皆為 2.4G；AXML 另於 6G 實測），其他頻段未實測。
+> 第二輪實測（2026-11-23～2026-12-02）：9 款皆通過 2.4 & 5 GHz（5G 80 MHz）WPA3-SAE AP，AXM／AXML 另通過 6 GHz HE20 WPA3 AP。監聽與封包注入僅限授權測試／自有網路。
 
 逐項解讀：
 
-**Monitor：9 款全數可用，差在收訊強弱。** 不論 2.4GHz 或 5GHz，9 款都能進 monitor mode，沒有例外。差別在掃描的積極度與收訊靈敏度：Wi-Fi 6 的 AX / AXER 收訊最強、掃描最積極；MT7921 的 AXM / AXML 可進 monitor，但相對弱。只需要被動側錄或頻譜盤點的話，9 款都能用。
+**Monitor：7 款已驗證（僅限授權測試／自有網路）。** 在 2.4 GHz 與 5 GHz，ACM、ACHM、ACH、ACS、EACS、AX、AXER 共 7 款皆通過監聽模式驗證；MT7921AUN 的 AXM / AXML 在 **GX10 / kernel 6.17 上未驗證**。
 
-**Injection：差距從這裡開始拉開。** Realtek `rtw88` 系列表現最好：ACH 與 EACS 在 2.4GHz / 5GHz 都達 **100%**，ACS 也有 2.4GHz 100% / 5GHz 96%。MediaTek `mt76` 的 ACM 可用但數字落在中段（2.4GHz 63–83%、5GHz 76%）；ACHM 的 5GHz 只能廣播、無法對特定目標注入。`rtw89` 的 AX / AXER 可注入，其中 AXER 的 2.4GHz 注入率（73%）比 AX（96%）低一截。
+**Injection：第二輪共 6 款兩頻皆達 30/30（100%）。** Realtek `rtw88`（ACH、ACS、EACS）、Realtek `rtw89`（AX、AXER）以及 MediaTek `mt76x0u`（ACHM）在 2.4 GHz 與 5 GHz 皆實測達 **30/30（100%）**；MediaTek `mt76x2u`（ACM）則為 **73%（2.4 GHz）／90%（5 GHz）**。
 
-**最重要的誠實限制：MT7921（AXM / AXML）injection 在本平台失敗。** 這不是參數沒調好，也不是晶片先天不能注入——主因是 kernel 6.16+ 的 mac80211 chanctx 回歸；社群同型號改用 git／patched 驅動雖可運作，但 firmware 會鎖速率（對應 morrownr/USB-WiFi #387、morrownr/mt76 #18）。在本平台因注入失敗，這兩款無法 deauth，也就無法走完 handshake 擷取鏈路。需要 injection 的用途，這兩張在本平台請直接排除。
+**MT7921AUN（AXM / AXML）實測邊界：GX10 / kernel 6.17 上未驗證。** 第二輪實測中，AWUS036AXM 與 AWUS036AXML 的監聽模式、封包注入與 handshake 擷取皆標記為 **GX10 / kernel 6.17 上未驗證**。若在授權測試／自有網路需要已驗證的封包注入或 handshake 擷取，請從上述 7 款已驗證機型挑選。
 
-**AP 與 WPA3：幾乎全數過關。** 9 款都能當 AP，多數支援 5GHz VHT80（80MHz）；WPA3-SAE 連線在已實測的頻段上也全數可成立（見表下註記）。唯一要注意的是 AWUS036ACHM，WPA3 需把 hostapd 的 `sae_pwe` 設為 0，否則舊款 iPhone 7 Plus 會連不上（以 iPhone 15 Pro 複測可連，屬相容性設定差異）。
+**AP 與 WPA3：9 款全數過關（含 5G 80 MHz 與 AXM／AXML 的 6 GHz HE20）。** 9 款皆完成 5 GHz 80 MHz AP 與 2.4 & 5 GHz WPA3-SAE AP（ACM 2.4G 僅 WPA3，WPA2 用戶端未連上；AXER 5G HE 用戶端未驗證）。6 GHz 方面，AXM 與 AXML 皆通過 6 GHz HE20 WPA3 AP，而 **6 GHz HE80** 皆為 **AP 可啟動，用戶端未連上（未驗證）**。WPA3 + HE 亦須區分：**AXM** 僅在 6 GHz HE20 證實 WPA3 + HE，**AXML** 則於 2.4G HE20、5G HE80、6G HE20 三頻皆有實測。AWUS036ACHM 對舊款 iPhone 7 Plus 仍需 `sae_pwe=0`（第一輪）。
 
 ## 三、進階功能與 handshake 能力摘要
 
-把範圍再拉深一層，看 handshake 端到端、虛擬介面（VIF）、active monitor 與 mesh / IBSS。
+把範圍再拉深一層，看 handshake 端到端、虛擬介面（VIF）、active monitor 與 mesh / IBSS——**本節項目皆為第一輪（round 1）實測結果，第二輪未重測**。
 
-| # | 型號 | WPA handshake 擷取 | VIF | Active monitor | Ad-hoc（IBSS） | Mesh（802.11s） |
+| # | 型號 | WPA handshake 擷取（第一輪） | VIF（第一輪） | Active monitor（第一輪） | Ad-hoc（IBSS）（第一輪） | Mesh（802.11s）（第一輪） |
 |---|---|---|---|---|---|---|
-| 1 | AWUS036ACM | ✅ **端到端**（.22000） | ✅ STA+AP / AP+mon | 🟡 可設定，ACK 未驗 | 🟡 單機 | 🟡 單機 |
-| 2 | AWUS036ACHM | ✅ **端到端**（.22000，5 GHz ch36） | ✅ | 🟡 | 🟡 單機 | 🟡 單機 |
-| 3 | AWUS036ACH | ✅ **端到端**（.22000） | ✅ STA+mon | ❌ -95 | 🟡 單機 | ❌ -95 |
-| 4 | AWUS036ACS | ✅ **端到端**（.22000） | ✅ | ❌ -95 | ❌ | ❌ -95 |
-| 5 | AWUS036EACS | ✅ **端到端**（.22000，79 ACKs） | 🟡 被動 monitor 與 managed 同頻道並存（software monitor）；不支援獨立雙 VIF | ❌ -95 | ❌ | ❌ -95 |
-| 6 | AWUS036AX | ✅ **端到端**（.22000） | ✅ STA+AP | N/A | N/A | N/A |
-| 7 | AWUS036AXER | ✅ **端到端**（.22000） | ✅ STA+AP | N/A | N/A | N/A |
-| 8 | AWUS036AXM | ❌ 注入失敗 | ✅ | 🟡 | N/A | N/A |
-| 9 | AWUS036AXML | ❌ 注入失敗 | ✅ | 🟡 | N/A | N/A |
+| 1 | AWUS036ACM | ✅ **端到端**（.22000）（第一輪） | ✅ STA+AP / AP+mon | 🟡 可設定，ACK 未驗 | 🟡 單機 | 🟡 單機 |
+| 2 | AWUS036ACHM | ✅ **端到端**（.22000，5 GHz ch36）（第一輪） | ✅ | 🟡 | 🟡 單機 | 🟡 單機 |
+| 3 | AWUS036ACH | ✅ **端到端**（.22000）（第一輪） | ✅ STA+mon | ❌ -95 | 🟡 單機 | ❌ -95 |
+| 4 | AWUS036ACS | ✅ **端到端**（.22000）（第一輪） | ✅ | ❌ -95 | ❌ | ❌ -95 |
+| 5 | AWUS036EACS | ✅ **端到端**（.22000，79 ACKs）（第一輪） | 🟡 被動 monitor 與 managed 同頻道並存（software monitor）；不支援獨立雙 VIF | ❌ -95 | ❌ | ❌ -95 |
+| 6 | AWUS036AX | ✅ **端到端**（.22000）（第一輪） | ✅ STA+AP | N/A | N/A | N/A |
+| 7 | AWUS036AXER | ✅ **端到端**（.22000）（第一輪） | ✅ STA+AP | N/A | N/A | N/A |
+| 8 | AWUS036AXM | ⚠️ GX10 / kernel 6.17 上未驗證 | ✅ | 🟡 | N/A | N/A |
+| 9 | AWUS036AXML | ⚠️ GX10 / kernel 6.17 上未驗證 | ✅ | 🟡 | N/A | N/A |
 
 這裡的「端到端」有明確定義：用該卡對 **Yopitek 自有的 iPhone 7 Plus**（連在自家 `YUPITEK` SSID 上）執行 injection，擷取完整的 4-way handshake（M1–M4），再用 `hcxpcapngtool --all` 轉成 hashcat 的 `.22000` 格式。整條鏈路能不能跑通，才是「滲透測試能力」的驗收點，不是「能進 monitor」就算。
 
-- **端到端通過（9 款中共 7 款）**：ACM、ACHM、ACH、ACS、EACS、AX、AXER 都能產出 `.22000`，其中 EACS 收到 79 個 ACK，訊號回饋最紮實；ACH 兩頻注入 100%，已於 2026-11-19 補測轉出 47 行 hashline 的 `.22000`。ACHM 在 5GHz（ch36）完成；ACM 雖注入成功率較低，仍完成端到端。
-- **端到端斷鏈**：AXM / AXML 因 injection 失敗，整條 handshake 跟著斷。這再次印證：MT7921 在本平台不適合滲透測試用途。
+- **端到端通過（第一輪，9 款中共 7 款，僅限授權測試／自有網路）**：ACM、ACHM、ACH、ACS、EACS、AX、AXER 在第一輪實測皆成功產出 `.22000`，其中 EACS 收到 79 個 ACK，ACH 轉出 47 行 hashline（第一輪），ACHM 在 5 GHz（ch36）完成，ACM 亦完成端到端。
+- **GX10 / kernel 6.17 上未驗證**：AXM / AXML 的監聽模式、封包注入與 handshake 擷取在 GX10 / kernel 6.17 上未驗證。
 - **VIF（虛擬介面並存）**：9 款都支援某種形式的多介面並存；Realtek rtw89 可同時跑 STA + AP，EACS 則只支援被動 monitor 與 managed 同頻道並存（software monitor），不支援獨立雙 VIF。
 - **Active monitor（帶 ACK 回報）**：`rtw88` 的 ACH / ACS / EACS 回報 -95（不支援）；`rtw89` 的 AX / AXER 驅動不具此模式（N/A）；`mt76` / `mt7921u` 為部分可（🟡）。
 - **Mesh（802.11s）**：只有 `mt76` 的 ACM / ACHM 能在單機建立（🟡，需第二台卡才能完整互連驗證）；Realtek `rtw88` 回 -95 不支援、`rtw89` 與 `mt7921u` 的驅動不具此模式。做 mesh 實驗，MediaTek `mt76` 是這批裡唯一的選項。
@@ -158,7 +158,7 @@ Yopitek 是 ALFA Network 的台灣經銷商。客戶選購 USB 無線網卡時�
 | bettercap | ✅ | `wifi.recon` 與 channel hopper 正常 |
 | wifite（git 3.0.0） | ✅ | 可掃描建目標清單（須用 git 版，apt 版與自編 aircrack-ng 衝突） |
 | Wireshark / tshark | ✅ | monitor 擷取與解析正常 |
-| **hcxdumptool 8.x** | ⚠️ | **全卡 failed to arm，唯 EACS 在 2.4 GHz 可 arm（5 GHz 失敗）**：需要 active-monitor，而 `rtw88` / `rtw89` / `mt7921u` 皆不支援 → 改用 `airodump-ng` + `aireplay-ng` |
+| **hcxdumptool**（第二輪） | ✅ 被動掃描（6 款） | **第二輪：剛重插後於 ACM、ACHM、ACH、AX、AXER（`README.md`）及 ACS（`matrix.yaml` r2）被動掃描通過**；多輪監聽／AP 後重插可恢復。EACS、AXM、AXML 第二輪未驗證。端到端 `.22000`（第一輪）使用 `airodump-ng` + `aireplay-ng`。 |
 
 ARM64 補充：`aircrack-ng` 需自原始碼編譯，`wifite` 建議用 git 3.0.0 版，以繞開 apt 套件與自編版本之間的依賴衝突。
 
@@ -166,23 +166,23 @@ ARM64 補充：`aircrack-ng` 需自原始碼編譯，`wifite` 建議用 git 3.0.
 
 把上面三張表收斂成「照用途直接選」。
 
-| 用途 | 首選 | 說明 |
+| 用途 | 已驗證機型 | 說明 |
 |---|---|---|
-| **滲透測試（injection + handshake）** | **AWUS036EACS** / AWUS036ACS / AWUS036ACH | 兩頻注入最佳（EACS、ACH 達 100%）；端到端 `.22000` 以 EACS、ACS、ACH 佐證（ACH 於 2026-11-19 補測） |
-| **最強接收 / 長距離 monitor** | **AWUS036AXER** / AWUS036ACH | AXER 跳頻一次掃到 63 個 AP + 12 個 client；ACH 雙天線高增益 |
-| **Wi-Fi 6 + AP 熱點** | AWUS036AX / AWUS036AXER | 2x2 VHT80，AP 穩定且注入可用 |
-| **純 AP / 一般連線（不需注入）** | AWUS036AXM / AWUS036AXML | MediaTek 連線穩定，但**注入失敗**，不適合滲透用途 |
+| **授權安全測試（injection + handshake）** | AWUS036ACH / AWUS036EACS / AWUS036ACS / AWUS036ACHM / AWUS036AX / AWUS036AXER | 6 款於第二輪兩頻注入皆達 30/30（100%）（ACM 為 73%／90%）；7 款具端到端 `.22000`（第一輪）；僅限授權測試／自有網路 |
+| **最強接收 / 長距離 monitor** | **AWUS036AXER** / AWUS036ACH | AXER 跳頻一次掃到 63 個 AP + 12 個 client（第一輪）；ACH 雙天線高增益 |
+| **Wi-Fi 6 + AP 熱點** | AWUS036AX / AWUS036AXER | 2x2 80 MHz，AP 穩定（AX 含 WPA3 + HE）且兩頻注入 30/30 |
+| **Wi-Fi 6E AP / 一般連線（不需注入）** | AWUS036AXM / AWUS036AXML | 實測 6 GHz HE20 WPA3 AP（6G HE80：AP 可啟動、用戶端未連上／未驗證）；監聽與注入在 **GX10 / kernel 6.17 上未驗證** |
 | **mesh / IBSS 實驗** | AWUS036ACM / AWUS036ACHM | `mt76` 驅動單機可建立 mesh 與 IBSS（`rtw88` 的 ACH 僅 IBSS 單機可 join、不支援 mesh；`rtw89` 兩者皆未宣告） |
 
 幾句白話總結：
 
-- **要做滲透測試、要擷取 handshake**：端到端 `.22000` 已落檔實證的 9 款中共 7 款——**AWUS036EACS**（最紮實，79 ACKs）、**AWUS036ACS**，Wi-Fi 6 的 AWUS036AX / AWUS036AXER、**AWUS036ACM** 與 **AWUS036ACHM**（5 GHz），以及 **AWUS036ACH**（兩頻注入 100%，於 2026-11-19 補測轉出 47 行 hashline 的 `.22000`）。
+- **授權安全測試與 handshake 擷取（僅限授權測試／自有網路）**：7 款於第一輪已有端到端 `.22000` 落檔實證——**AWUS036ACH**（兩頻 30/30 注入，第一輪 47 行 hashline）、**AWUS036EACS**（30/30，第一輪 79 ACKs）、**AWUS036ACS**（30/30）、**AWUS036ACHM**（30/30）、Wi-Fi 6 的 **AWUS036AX / AWUS036AXER**（30/30）與 **AWUS036ACM**（73% / 90%）。
 - **要最遠的接收距離、最廣的側錄**：AWUS036AXER（Wi-Fi 6，內嵌天線 Nano 設計＋晶片調校，跳頻掃描最積極）或雙天線高增益的 AWUS036ACH。
 - **要架 Wi-Fi 6 熱點**：AWUS036AX / AWUS036AXER，2x2 VHT80 且同時支援注入。
 - **只要穩定連線 / 單純當 AP**：AWUS036AXM / AWUS036AXML 的 MediaTek 方案連線穩定，日常使用沒問題。
 - **要玩 mesh**：這批裡只有 `mt76` 的 AWUS036ACM / AWUS036ACHM 做得到（IBSS 單機另有 `rtw88` 的 AWUS036ACH 可 join）。
 
-**避雷（最重要的一條）**：如果你的用途是 **injection 或 handshake**，**請勿選 AWUS036AXM / AWUS036AXML**。MT7921 在 ASUS GX10（ARM64 / Ubuntu 24.04 / stock kernel 6.17）這個平台上注入失敗，主因是 kernel 6.16+ 的 mac80211 chanctx 回歸（非晶片先天），不是設定問題；社群同型號改用 git／patched 驅動雖可運作，但 firmware 會鎖速率，本平台 stock kernel 下仍無法注入。把它們留給「純連線 / 純 AP」的場景即可。
+**選購前重要提醒**：若用途涉及 **監聽模式、封包注入或 handshake 擷取（僅限授權測試／自有網路）**，請留意 **AWUS036AXM 與 AWUS036AXML（MT7921AUN）在 GX10 / kernel 6.17 上未驗證**。請從上述 7 款已驗證機型（ACH、EACS、ACS、ACHM、AX、AXER、ACM）挑選，AXM / AXML 建議用於 Wi-Fi 6E AP 與一般連線場景。
 
 ## 五、平台注意事項（GX10 ARM64 實務）
 
@@ -193,28 +193,28 @@ ARM64 補充：`aircrack-ng` 需自原始碼編譯，`wifite` 建議用 git 3.0.
 3. **BT + WiFi 複合裝置**：EACS 與 AXML 同時帶藍牙，重插時偶爾會卡在 WiFi probe、生不出 `wlx` 介面；換一個 USB 孔通常就能解決。
 4. **5GHz 的 TX 解鎖**：在自有環境做 5GHz injection 前，需先設定正確的法規網域（regulatory domain）以解鎖 TX 功率，測試結束後再設回在地網域。這是 5GHz 能否正常發射的前提。
 5. **handshake 擷取的小技巧**：辦公室內常有多台同名 AP，實務上不鎖定單一 BSSID、改擷取整個頻道較穩，轉檔時用 `hcxpcapngtool --all`。
-6. **hcxdumptool 全平台 failed to arm（EACS 在 2.4 GHz 為例外）**：三頻內建卡與上述驅動都不支援 active-monitor，直接改用 aircrack-ng 套件（`airodump-ng` + `aireplay-ng`）。
+6. **hcxdumptool（第二輪）**：剛重插後於 **ACM、ACHM、ACH、AX、AXER**（`README.md`）與 **ACS**（`matrix.yaml` r2）被動掃描實測通過；同一插拔週期經多輪監聽／AP 後重插可恢復。**EACS、AXM、AXML** 第二輪未驗證。端到端 `.22000`（第一輪）請使用 `airodump-ng` + `aireplay-ng`。
 7. **ARM64 的編譯細節**：`aircrack-ng` 需自原始碼編譯，`wifite` 用 git 版繞過 apt 依賴衝突。
 
 再次強調定位：上述 injection / deauth / handshake 的能力，全部在 Yopitek 自有封閉環境、對自有測試裝置量測，用途是驗證產品能力與相容性邊界。本文不提供、也不建議對任何第三方網路進行上述操作。
 
 ## 小結
 
-在 ASUS GX10（ARM64 / Ubuntu 24.04 / kernel 6.17）這個平台上，9 款 ALFA 卡的總評可以濃縮成三句話：**Monitor 全員可用、AP 與 WPA3 幾乎全員過關、分水嶺在 Injection。** 需要注入與 handshake 的專業用途，Realtek `rtw88` 的 EACS / ACH / ACS 是最穩的選擇；要收訊與 Wi-Fi 6，看 AXER / AX；MT7921 的 AXM / AXML 留給純連線場景。全數免編譯、插上即用，是這批卡在 ARM64 上最大的共同優點。
+在 ASUS GX10（ARM64 / Ubuntu 24.04 / kernel 6.17）第二輪實測（2026-11-23～2026-12-02）中，9 款 ALFA 卡的總評為：**AP 與 WPA3-SAE 9 款全員過關（含全系列 5G 80 MHz 與 AXM／AXML 的 6 GHz HE20），7 款完成監聽與封包注入驗證**（其中 6 款兩頻皆達 30/30＝100%，僅限授權測試／自有網路）；MT7921AUN 的 AXM / AXML 監聽與注入則在 GX10 / kernel 6.17 上未驗證。全數免編譯、插上即用，是這批卡在 ARM64 上最大的共同優點。
 
 ## 常見問題（FAQ）
 
 **Q：AWUS036AXM 在 Ubuntu 能注入（injection）嗎？**
-A：在本平台不能。實測中 AWUS036AXM 與 AWUS036AXML（皆為 MT7921 晶片）在 2.4GHz 與 5GHz 的 injection 皆失敗，主因是 stock kernel 6.16+ 的 mac80211 chanctx 回歸（非晶片先天），因此不建議在本平台用於需要注入或 handshake 擷取的用途。
+A：在 GX10 / kernel 6.17 上未驗證。第二輪實測（ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17）中，AWUS036AXM 與 AWUS036AXML（MT7921AUN）的監聽模式、封包注入與 handshake 擷取皆列為未驗證。若在授權測試／自有網路需要已驗證的封包注入，請選 AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX、AWUS036AXER 或 AWUS036ACM。
 
 **Q：哪一款 ALFA 網卡在 Ubuntu 上 injection 成功率最高？**
-A：實測中 AWUS036ACH 與 AWUS036EACS 在 2.4GHz 與 5GHz 的 injection 成功率皆達 100%，是本批 9 款中表現最好的兩款。
+A：第二輪實測（僅限授權測試／自有網路）中，AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX、AWUS036AXER 共 6 款在 2.4 GHz 與 5 GHz 皆達 30/30（100%）；AWUS036ACM 實測 73%（2.4 GHz）／90%（5 GHz）。
 
 **Q：9 款 ALFA 網卡在 Ubuntu 24.04 需要另外裝驅動嗎？**
 A：不需要。9 款在 kernel 6.17 上全部走 kernel 內建（in-kernel）驅動（rtw88 / rtw89 / mt76 家族），插上即被辨識，不需編譯 DKMS 模組。
 
 **Q：ALFA 網卡在 Ubuntu 可以架 WPA3-SAE 的熱點嗎？**
-A：可以，9 款實測都能成功架設 WPA3-SAE 熱點並讓裝置連入（除 ACS 於 5 GHz 實測外，其餘皆於 2.4 GHz 實測；AXML 另於 6 GHz 實測）；唯 AWUS036ACHM 需把 hostapd 的 `sae_pwe` 設為 0，否則舊款 iPhone 7 Plus 會連線失敗。
+A：可以。第二輪實測中 9 款皆完成 2.4 GHz 與 5 GHz（5G 80 MHz）WPA3-SAE AP 連線，AWUS036AXM 與 AWUS036AXML 另通過 6 GHz HE20 WPA3 AP（6 GHz HE80：AP 可啟動，用戶端未連上／未驗證；AXM 僅在 6 GHz HE20 證實 WPA3 + HE，AXML 則於 2.4G HE20、5G HE80、6G HE20 皆有實測）。AWUS036ACHM 對舊款 iPhone 7 Plus 仍需 `sae_pwe=0`（第一輪）。
 
 **Q：這份 Ubuntu 的測試結果，Kali Linux 使用者可以參考嗎？**
 A：Kali Linux 基於 Debian/Ubuntu 體系，使用同一套 rtw88 / rtw89 / mt76 in-kernel 驅動，因此本文的驅動相容性與能力矩陣原則上可作為 Kali 使用者的參考依據；但本文實測平台為 Ubuntu 24.04，尚未在 Kali 上正式複測，結果請以日後複測為準。

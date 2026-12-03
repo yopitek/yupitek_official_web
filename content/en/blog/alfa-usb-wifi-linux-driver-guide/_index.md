@@ -18,7 +18,7 @@ categories:
 description: "Initial version of Yopitek's technical document on ALFA USB WiFi adapters, covering 6 models with MediaTek and Realtek chipsets."
 featureimage: ""
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 ---
 
 > <strong>Technical Support Document · Initial Version 2026-09-03 (written according to blog-writing-rules.md v1.0 specifications)</strong>
@@ -27,7 +27,7 @@ lastmod: 2026-11-20
 
 ## One-Liner Conclusion
 
-<strong>Among the 6 listed models, 3 with MediaTek chips (MT7610U / MT7612U / MT7921AUN) have built-in drivers in the modern kernel, plug and play; while 3 with Realtek chips (RTL8812AU / RTL8821CU / RTL8832BU) need a manual out-of-tree driver build on older kernels. Newer kernels include in-kernel Realtek drivers: EACS (rtw88_8821cu) since kernel 6.2, ACH/ACS since 6.13, AX/AXER since 6.17, so on the GX10 (kernel 6.17) all of them work without installing anything. Only older kernels need community drivers such as morrownr/8821cu.</strong> If convenience is a priority, check the chip and your kernel version before placing an order.
+<strong>Among the 6 listed models, 3 with MediaTek chips (MT7610U / MT7612U / MT7921AUN) have built-in drivers in the modern kernel, plug and play; while 3 with Realtek chips (RTL8812AU / RTL8821CU / RTL8832BU) need a manual out-of-tree driver build on older kernels. Newer kernels include in-kernel Realtek drivers: EACS (rtw88_8821cu) since kernel 6.2, ACH/ACS since 6.14, AX/AXER since 6.17, so on the GX10 (kernel 6.17) all of them work without installing anything. Only older kernels need community drivers such as morrownr/8821cu.</strong> If convenience is a priority, check the chip and your kernel version before placing an order.
 
 ---
 
@@ -38,7 +38,7 @@ Two Real Scenarios:
 - Customer A plugs in the <strong>AWUS036ACM</strong> to an Ubuntu desktop, runs `lsusb`, and NetworkManager automatically recognizes wlan0 - without any software installed.
 - Customer B plugs in the <strong>AWUS036ACH</strong> to the same machine, and the network card doesn't respond. They have to go to GitHub to pull the source code, install build tools, compile, and then reboot.
 
-The difference isn't luck or the Linux distribution; it's about which camp the <strong>chipset</strong> belongs to: MediaTek's USB WiFi chipset drivers (mt76 series) have long been integrated into the Linux kernel mainline; Realtek's USB WiFi chipset drivers were long distributed out-of-tree (outside the kernel) and, on older kernels, still require manual installation from a community-maintained driver repository; Realtek in-kernel drivers have appeared gradually since kernel 6.2 (EACS), 6.13 (ACH/ACS) and 6.17 (AX/AXER).
+The difference isn't luck or the Linux distribution; it's about which camp the <strong>chipset</strong> belongs to: MediaTek's USB WiFi chipset drivers (mt76 series) have long been integrated into the Linux kernel mainline; Realtek's USB WiFi chipset drivers were long distributed out-of-tree (outside the kernel) and, on older kernels, still require manual installation from a community-maintained driver repository; Realtek in-kernel drivers have appeared gradually since kernel 6.2 (EACS), 6.14 (ACH/ACS) and 6.17 (AX/AXER).
 
 ## Act II: Mechanisms — What's the Difference Between in-kernel and out-of-tree?
 
@@ -129,7 +129,7 @@ The conclusions of this article are not valid under the following conditions, pl
 2. <strong>Non-x86/ARM64 Linux</strong> (such as some MIPS routers): The morrownr repository is not guaranteed to be compilable, and the kmod from OpenWrt should be prioritized (see [Does ALFA Wireless Card Support OpenWrt](/en/blog/alfa-openwrt-router-compatibility/)).
 3. <strong>Driver Repository Version Evolution</strong>: The morrownr repository is named by date (e.g., rtl8852bu-20250826), and future versions may be updated or removed; please ensure the repository status before installation.
 4. <strong>Monitor Mode / AP Mode Capabilities</strong>: Different kernel versions of the same chip have different capabilities (for example, the rtl8812au-ct in OpenWrt 22.03+ has crash reports in 24.10), and the detailed capability matrix should be referred to in specialized articles for each environment.
-5. <strong>RTL8832BU (AWUS036AX/AXER) is not among the 6 models in this inventory, but support is often asked about it</strong>: the rtw89_8852bu driver has been in mainline since kernel 6.17; on the GX10 (kernel 6.17) monitor mode worked, with 2.4G injection at AX 96% and AXER 73%. The community driver morrownr/rtl8852bu is only needed on older kernels. When replying to customers, confirm the kernel version first.
+5. <strong>RTL8832BU (AWUS036AX/AXER) is not among the 6 models in this inventory, but support is often asked about it</strong>: the rtw89_8852bu driver has been in mainline since kernel 6.17; on the GX10 (kernel 6.17) round-2 testing confirmed monitor mode works and injection reached 30/30 (100%) on both 2.4 & 5 GHz for both AX and AXER (for authorized testing / owned networks only). The community driver morrownr/rtl8852bu is only needed on older kernels. When replying to customers, confirm the kernel version first.
 
 ## Reference Sources
 

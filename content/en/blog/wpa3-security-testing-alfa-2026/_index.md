@@ -3,7 +3,7 @@ title: "WPA3 Security Testing with ALFA Adapters (2026)"
 description: "Comprehensive guide to WPA3 security testing using ALFA Network adapters. Covers SAE handshake analysis, Dragonblood vulnerabilities, transition mode downgrade attacks, PMF enforcement, and WPA3-Enterprise EAP testing."
 date: 2026-03-24
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "How is WPA3 different from WPA2 in security testing?"
     answer: "WPA3 uses SAE handshake instead of PSK, providing forward secrecy and resistance to offline dictionary attacks. PMF is mandatory, but transition mode introduces a downgrade attack surface."
@@ -69,7 +69,7 @@ WPA3-Enterprise mandates a 192-bit security mode using GCMP-256 and HMAC-SHA-384
 
 WPA3 testing requires an adapter with reliable monitor mode, injection support, and — for 6 GHz WPA3 networks — tri-band capability:
 
-- **AWUS036AXML** — Required for Wi-Fi 6E (6 GHz) WPA3 networks. Mediatek MT7921AUN chipset. Monitor mode, AP and WPA3 work on Kali Linux with kernel 5.18+; packet injection has community reports on kernels before 6.16, but failed in our test on stock kernel 6.17 (a mac80211 chanctx regression, not a chipset limitation), so use the AWUS036ACH when you need injection. The only ALFA adapter that covers 6 GHz channels where WPA3-only deployments are increasingly common.
+- **AWUS036AXML** — For Wi-Fi 6E (6 GHz) WPA3 networks (alongside AWUS036AXM, both MT7921AUN; kernel 5.18+). In round-2 GX10 / kernel 6.17 testing, AXML verified AP and WPA3 + HE on 2.4G HE20, 5G HE80, and 6G HE20 (6G HE80: AP starts, client not connected — unverified; AXM WPA3 + HE proven only on 6 GHz HE20). Monitor mode, packet injection, and `hcxdumptool` on AXM / AXML remain **unverified on GX10 / kernel 6.17**; for authorized testing / owned networks requiring verified packet injection, use AWUS036ACH (or another verified 2.4 / 5 GHz adapter).
 - **AWUS036ACH** — Suitable for 2.4/5 GHz WPA3 testing. RTL8812AU chipset. Maximum compatibility with the aircrack-ng toolchain and widest driver support across Kali Linux versions.
 
 ### Enable Monitor Mode
@@ -343,7 +343,7 @@ For the complete EAP/RADIUS testing procedure, see the [enterprise wireless secu
 | Tool | Purpose | Adapter | Key Command |
 |---|---|---|---|
 | airodump-ng | WPA3 network discovery, SAE frame capture | AWUS036AXML / AWUS036ACH | `sudo airodump-ng wlan0mon --band abg` |
-| hcxdumptool | PMKID/SAE capture, transition mode detection | AWUS036AXML | `sudo hcxdumptool -i wlan0mon -o out.pcapng --enable_status=3` |
+| hcxdumptool | PMKID/SAE capture, transition mode detection | AWUS036ACH (AXML unverified on GX10 / kernel 6.17) | `sudo hcxdumptool -i wlan0mon -o out.pcapng --enable_status=3` |
 | hcxpcapngtool | Convert captures, detect WPA2 exposure in transition mode | N/A (post-processing) | `hcxpcapngtool -o hash.hc22000 cap.pcapng` |
 | Wireshark / tshark | RSN IE analysis, PMF capability, SAE frame inspection | Any (via capture file) | `tshark -i wlan0mon -T fields -e wlan_mgt.rsn.capabilities.mfpr` |
 | aireplay-ng | PMF enforcement testing (deauth) | AWUS036ACH | `sudo aireplay-ng --deauth 10 -a BSSID wlan0mon` |

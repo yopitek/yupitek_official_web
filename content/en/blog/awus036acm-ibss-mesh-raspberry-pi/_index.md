@@ -3,7 +3,7 @@ title: "ALFA AWUS036ACM: Enabling IBSS Ad Hoc and 802.11s Mesh Networking on Ras
 description: "The ALFA AWUS036ACM (MT7612U) is the only currently active ALFA USB WiFi adapter that fully supports IBSS Ad Hoc and 802.11s Mesh networking on Raspberry Pi — plug-and-play, no driver installation required. Learn how to set it up."
 date: 2026-03-27
 author: "benny-lai"
-lastmod: 2026-07-02
+lastmod: 2026-12-02
 faq:
   - question: "Why is AWUS036ACM the only ALFA adapter that supports IBSS/Mesh?"
     answer: "Its mt76x2u driver is built on Linux mac80211, which fully exposes IBSS and Mesh Point interface types. Other ALFA models use out-of-tree drivers that do not include these modes."
@@ -742,7 +742,7 @@ Whether a USB WiFi adapter supports IBSS and 802.11s mesh on Linux depends entir
 | Model | Chipset | Driver | IBSS | 802.11s Mesh | Notes |
 |---|---|---|---|---|---|
 | **AWUS036ACM** | MT7612U | mt76x2u (in-kernel ≥ 4.19) | ✅ | ✅ | **The only choice** |
-| AWUS036ACH | RTL8812AU | rtw88 (in-kernel ≥ 6.13) | ✅ (kernel ≥ 6.13 only) | ❌ | New in-kernel driver; no mesh point |
+| AWUS036ACH | RTL8812AU | rtw88 (in-kernel ≥ 6.14) | ✅ (kernel ≥ 6.14 only) | ❌ | New in-kernel driver; no mesh point |
 | AWUS036ACS | RTL8811AU | rtl8812au-dkms (OOK) | ❌ | ❌ | Out-of-kernel driver; no IBSS/mesh |
 | AWUS036AX | RTL8832BU | rtw88 (in-kernel) | ❌ | ❌ | No Raspberry Pi support |
 | AWUS036AXER | RTL8832BU | rtw88 (in-kernel) | ❌ | ❌ | No Raspberry Pi support |

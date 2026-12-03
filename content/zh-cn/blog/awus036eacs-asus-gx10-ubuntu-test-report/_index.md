@@ -2,7 +2,7 @@
 title: "ALFA AWUS036EACS 单卡实测：RTL8821CU（BT + WiFi 复合）在 ASUS GX10（ARM64 / Ubuntu 24.04）的 Monitor・Injection・AP・端到端 handshake"
 slug: awus036eacs-asus-gx10-ubuntu-test-report
 date: 2026-11-18
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 showBreadcrumbs: true
 showTableOfContents: true
 featureimage: "/images/blog/awus036eacs-asus-gx10-ubuntu-test-report.webp"
@@ -27,11 +27,11 @@ faq:
   - question: "AWUS036EACS 的 monitor mode 与数据包注入表现如何？"
     answer: "monitor 在 2.4G、5G 都稳，多数频道收满 300 frames；aireplay-ng --test 两频皆 30/30（100%）。5G 注入前需 iw reg set US 解除 TW 对 TX 的限制。"
   - question: "AWUS036EACS 能截取 WPA handshake 吗？"
-    answer: "能。自有 AP 加自有 iPhone 7 Plus 端到端实测：deauth 收到 79 ACKs，截取完整 M1–M4，hcxpcapngtool --all 转出 .22000（784 bytes、2 组 EAPOL pairs）。仅限自有或已授权网络。"
+    answer: "能（第一轮）。第一轮自有 AP 加自有 iPhone 7 Plus 端到端实测：deauth 收到 79 ACKs，截取完整 M1–M4，hcxpcapngtool --all 转出 .22000（784 bytes、2 组 EAPOL pairs）。仅限授权测试／自有网络。"
   - question: "AWUS036EACS 插上后 lsusb 看得到、却没有 wlx 网络接口怎么办？"
     answer: "这是 BT+Wi-Fi 复合设备的 probe 竞态：蓝牙已绑 btusb，Wi-Fi 的 rtw88_8821cu 卡住。实测重载模块、手动 bind 多半无效，可靠解法是拔卡后换另一个 USB 孔重插。"
   - question: "AWUS036EACS 支持 mesh、IBSS 或 hcxdumptool 吗？"
-    answer: "不支持。rtw88 的 active-monitor、IBSS、mesh、P2P 回 -95 或 join 无效；hcxdumptool 8.x 仅在 2.4 GHz 可 arm（5 GHz 会 failed to arm），请改用 airodump-ng + aireplay-ng。VHT 仅 80 MHz。要 mesh / IBSS 请选 AWUS036ACM / ACHM。"
+    answer: "不支持 active monitor、IBSS、mesh 与 STA+AP。hcxdumptool 在第二轮未于 EACS 执行（未验证；第一轮仅 2.4 GHz 可 arm），而第二轮被动扫描于 ACM、ACHM、ACH、ACS、AX、AXER 刚重插后均通过；端到端 .22000 截取（第一轮）请用 airodump-ng + aireplay-ng。要 mesh 请选 AWUS036ACM / ACHM。"
 draft: false
 ---
 
@@ -39,7 +39,7 @@ draft: false
 >
 > 本文为 AWUS036EACS 单卡的能力与兼容性实测。所有 Monitor / Injection / handshake 截取，均于 Yopitek 自有设备、自有办公室 Wi-Fi、对自有测试手机进行，属经销商对硬件的正当能力验证；不针对任何第三方网络，亦不提供攻击操作步骤。
 
-**重点摘要（TL;DR）**：AWUS036EACS 在 GX10 / Ubuntu 24.04（kernel 6.17）免装驱动；两频注入 100%，端到端 .22000 通过（79 ACKs）；BT+Wi-Fi 复合卡须留意重插。
+**重点摘要（TL;DR）**：AWUS036EACS（USB 2.0）在 GX10 / Ubuntu 24.04（kernel 6.17）免装驱动；第二轮两频注入 30/30（100%，仅限授权测试／自有网络）、5 GHz 80 MHz AP 与双频 WPA3-SAE AP 皆通过，端到端 `.22000` 通过（第一轮，79 ACKs）；BT+Wi-Fi 复合卡须留意重插。
 
 ## 1. 这张卡与测试平台
 
@@ -81,7 +81,7 @@ sudo dmesg | grep -i 8821cu
 # rtw88_8821cu ...: Firmware version 24.11.0, H2C version 12 -> renamed from wlan0
 ```
 
-Wi-Fi 接口加载后会以 `wlx` + MAC 命名（例如 `wlx00c0cab3a52e`），而非 `wlan0`；重插后名称不变，写脚本时可稳定引用。
+Wi-Fi 接口加载后会以 `wlx` + MAC 命名（例如 `wlx00c0caXXXXXX`），而非 `wlan0`；重插后名称不变，写脚本时可稳定引用。
 
 真正要留意的是「复合设备」这件事。用 `lsusb -t` 查看，会看到同一颗 RTL8821CU 底下挂了多个 USB interface：蓝牙功能绑 `btusb`，Wi-Fi 功能另外绑 `rtw88_8821cu`。
 
@@ -98,21 +98,21 @@ Wi-Fi 接口加载后会以 `wlx` + MAC 命名（例如 `wlx00c0cab3a52e`），�
 
 ## 3. 实测能力：Monitor / Injection / AP / WPA3
 
-下表是 AWUS036EACS 的核心能力实测摘要，每条均于 2026-11-18 在 GX10 实机运行：
+下表是 AWUS036EACS 的核心能力实测摘要（第二轮：2026-11-23～2026-12-02；端到端 `.22000` 沿用第一轮）：
 
 | 能力项目 | 2.4GHz | 5GHz | 实测重点 |
 |---|---|---|---|
 | Monitor | ✅ 强 | ✅ 强 | 多数频道满额 300 frames；社区 #453「ch1 卡死」未重现 |
 | Injection | ✅ 100%（30/30） | ✅ 100%（30/30） | Power 2.4G -38.27 / 5G -76.10；本批 ac 卡注入最强 |
-| AP 热点 | ✅ 干净收尾 | ✅ 802.11a、20 MHz（VHT80 未测） | `hostapd` 建站，iPhone 7 Plus 连入并完成 4-way |
-| WPA3-SAE（AP 端） | ✅ iPhone 连入 | 未实测 | SAE-only + 强制 PMF（`ieee80211w=2`、`sae_pwe=0`） |
-| WPA handshake 截取 | — | ✅ 端到端 | M1–M4 完整，deauth 收 79 ACKs，转出 `.22000` |
+| AP 热点 | ✅ HT20（第二轮） | ✅ **5 GHz 80 MHz 实测**（第二轮） | `hostapd` 建站，支持 2.4G HT20 与 5G 80 MHz AP |
+| WPA3-SAE（AP 端） | ✅ 2.4 GHz（第二轮） | ✅ **5 GHz 80 MHz**（第二轮） | SAE-only + 强制 PMF（`ieee80211w=2`、`sae_pwe=0`） |
+| WPA handshake 截取（第一轮） | — | ✅ 端到端（第一轮） | M1–M4 完整，deauth 收 79 ACKs，转出 `.22000` |
 
 Monitor（监听模式）在 2.4 与 5GHz 都稳。六个频道逐一截取，多数都收到满额 300 frames。对 8821cu 来说，这里还有一个很重要的正面结果：rtw88 社区长期追踪的 GitHub #453「8821cu 在 kernel ≥6.9、STA up 时 monitor 卡在 ch1」，在 GX10 这个环境并未重现，5GHz 的 ch36、ch149、ch157 都能稳定收满 300 帧。要跨 2.4 / 5GHz 做频谱勘查或数据包解析，这张卡的 monitor 可以放心用。
 
-Injection（数据包注入）的表现最亮眼。以 `aireplay-ng --test` 量测，2.4GHz 与 5GHz 都是 30/30、100%，是本批 ac 卡里注入最强的一张（同为 1x1 的 AWUS036ACS 在 5G 只有 96%）。这里有个台湾在地的细节：5GHz 的 TX 在 regulatory domain 设为 TW 时会被锁，量测前先 `iw reg set US` 解锁，测完再 `iw reg set TW` 还原。
+Injection（数据包注入）的表现最亮眼。以 `aireplay-ng --test` 量测，2.4GHz 与 5GHz 都是 30/30、100%，是本批 ac 卡里注入最强的一张（第二轮中 ACH、ACS、ACHM、AX、AXER 亦皆达两频 30/30＝100%；仅限授权测试／自有网络）。这里有个台湾在地的细节：5GHz 的 TX 在 regulatory domain 设为 TW 时会被锁，量测前先 `iw reg set US` 解锁，测完再 `iw reg set TW` 还原。
 
-AP 热点这边，以 `hostapd` 分别架 2.4GHz（WPA2）、5GHz（802.11a、20 MHz；VHT80 未测）、WPA3-SAE 三种，iPhone 7 Plus 都能连入并完成 4-way handshake，关站也收尾干净（`AP-DISABLED` / `TERMINATING`）。没有出现某些卡会有的 beacon re-key 问题，2.4G 这点比姊妹卡 ACS 更稳。WPA3 采 SAE-only 搭配强制 PMF（`ieee80211w=2`、`sae_pwe=0`），以 iPhone 15 Pro 成功连入，确认 RTL8821CU 在 AP 端的 WPA3-SAE 可用。
+AP 热点这边（第二轮），以 `hostapd` 分别架 2.4 GHz HT20、5 GHz 80 MHz 与 2.4 & 5 GHz WPA3-SAE，客户端皆能稳定连入且关站干净（`AP-DISABLED` / `TERMINATING`）。没有出现某些卡会有的 beacon re-key 问题，2.4G 这点比姊妹卡 ACS 更稳。WPA3 采 SAE-only 搭配强制 PMF（`ieee80211w=2`、`sae_pwe=0`），以 iPhone 15 Pro 成功连入，确认 RTL8821CU 在 AP 端的 WPA3-SAE 可用。
 
 Kali 工具链（平台层）在这张卡上也都带得起来：`airmon-ng` 侦测得到 EACS（`rtw88_8821cu`），但一样不要用 `check kill`；`kismet` 以本卡当 data source 启动成功，实测产出约 733 KB 的 `.kismet` log；`bettercap` 2.32 的 `wifi.recon on` 正常运作（txpower 警告可忽略）；`wifite`（git 3.0.0）扫到 10 台以上 AP、含自家 YUPITEK（ch5、PWR 84），这一版没有 `--band` 旗标，要改用 `-c 1,6,11,36,149,157` 指定频道；`Wireshark` / `tshark` 4.x 在 monitor ch6 实截取并解析 325 frames；`macchanger` 的随机 MAC 伪装也能用。工具层这一段跟本批其他卡一致，差异主要落在前面的 injection 与 monitor 硬件能力。
 
@@ -125,20 +125,20 @@ Kali 工具链（平台层）在这张卡上也都带得起来：`airmon-ng` 侦
 诚实限制也要一次讲清楚：
 
 - **不支持 active-monitor / IBSS（Ad-hoc）/ Mesh（802.11s）/ Wi-Fi Direct（P2P）。** 这些模式在 `rtw88` 下回 `-95`（Operation not supported），或列得出来但 join 无效，属驱动层限制，无解。需要 mesh / IBSS 实验的客户应改走 MediaTek 的 AWUS036ACM / ACHM。
-- **`hcxdumptool` 8.x 受限。** 它需要 active-monitor；本卡仅在 2.4 GHz 可 arm，5 GHz 会 `failed to arm`（同批其余卡皆 `failed to arm interface`）；改用 `airodump-ng` + `aireplay-ng` 即可，本卡注入 100%，不受影响。
+- **`hcxdumptool` 状态（第二轮）：** 第二轮未对 AWUS036EACS 执行 `hcxdumptool`（未验证；第一轮仅 2.4 GHz 可 arm），而 ACM、ACHM、ACH、ACS、AX、AXER 刚重插后被动扫描均通过。端到端 `.22000`（第一轮）使用 `airodump-ng` + `aireplay-ng`，本卡第二轮两频注入达 30/30（100%）。
 - **VHT 仅 80MHz。** 单串流、无 160MHz 或 80+80，定位就是轻量随身卡，不是冲吞吐的角色。
 - **VIF 为部分支持。** 仅支持被动 monitor 接口与 managed 接口在同一频道并存（software monitor，实测 100 frames）；不支持独立的双 VIF。
 
 ## 5. 适用情境与选型
 
-综合实测，AWUS036EACS 的定位很清楚：需要双频 Monitor + Injection + 端到端 handshake 验证，又想要一张轻巧、内置蓝牙的随身卡，它就是合适解。两频注入 100% 与干净的 AP / WPA3 表现，让它在授权范围内的无线审核与资安教学用途上，和 AWUS036ACH、AWUS036ACS 同列首选群。
+综合实测，AWUS036EACS 的定位很清楚：需要双频 Monitor + Injection + 端到端 handshake 验证，又想要一张轻巧、内置蓝牙的随身卡，它就是合适解。第二轮实测（仅限授权测试／自有网络）中，它与 AWUS036ACH、AWUS036ACS、AWUS036ACHM、AWUS036AX、AWUS036AXER 同为 6 款在 2.4 与 5 GHz 皆达 30/30（100%）注入并通过双频（5G 80 MHz）AP／WPA3 的机型。
 
 什么情况建议改选别张：
 
 - **现场会频繁重插、或机箱 USB 孔品质参差** → 复合设备的 probe 竞态会增加困扰，可考虑非复合的 AWUS036ACS（RTL8811AU，同为 1x1 ac，少了蓝牙那层变量）。
 - **要做 mesh / IBSS 实验** → `rtw88` 不支持，改用 MediaTek 的 AWUS036ACM / ACHM。
 - **追求最强接收或长距离 monitor** → 双天线的 AWUS036ACH 或 Wi-Fi 6 的 AWUS036AXER 更合适。
-- **避雷**：若用途是 injection / handshake，不要选 MT7921 的 AWUS036AXM / AXML，注入在本平台直接失败。
+- **备注**：MT7921AUN 的 AWUS036AXM / AXML 监听模式与数据包注入在 **GX10 / kernel 6.17 上未验证**，授权测试／自有网络请选已验证机型。
 
 想一次看完 9 款 ALFA 卡的 Monitor / Injection / AP / WPA3 横向对照与完整选型矩阵，请回到总表：[2026 最完整实测：9 款 ALFA 无线网卡在 ASUS GX10 的全矩阵](/zh-cn/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。
 
@@ -151,13 +151,13 @@ Kali 工具链（平台层）在这张卡上也都带得起来：`airmon-ng` 侦
 monitor 在 2.4G、5G 都稳，多数频道收满 300 frames；`aireplay-ng --test` 两频皆 30/30（100%）。5G 注入前需 `iw reg set US` 解除 TW 对 TX 的限制。
 
 **Q：AWUS036EACS 能截取 WPA handshake（握手数据包）吗？**
-能。自有 AP 加自有 iPhone 7 Plus 端到端实测：deauth 收到 79 ACKs，截取完整 M1–M4，`hcxpcapngtool --all` 转出 .22000（784 bytes、2 组 EAPOL pairs）。仅限自有或已授权网络。
+能（第一轮）。第一轮自有 AP 加自有 iPhone 7 Plus 端到端实测：deauth 收到 79 ACKs，截取完整 M1–M4，`hcxpcapngtool --all` 转出 `.22000`（784 bytes、2 组 EAPOL pairs）。仅限授权测试／自有网络。
 
 **Q：AWUS036EACS 插上后 lsusb 看得到、却没有 wlx 网络接口怎么办？**
 这是 BT+Wi-Fi 复合设备的 probe 竞态：蓝牙已绑 btusb，Wi-Fi 的 rtw88_8821cu 卡住。实测重载模块、手动 bind 多半无效，可靠解法是拔卡后换另一个 USB 孔重插。
 
 **Q：AWUS036EACS 支持 mesh、IBSS 或 hcxdumptool 吗？**
-不支持。rtw88 的 active-monitor、IBSS、mesh、P2P 回 -95 或 join 无效；hcxdumptool 8.x 仅在 2.4 GHz 可 arm（5 GHz 会 failed to arm），请改用 airodump-ng + aireplay-ng。VHT 仅 80 MHz。要 mesh / IBSS 请选 AWUS036ACM / ACHM。
+不支持 active monitor、IBSS、mesh 与 STA+AP。`hcxdumptool` 在第二轮未于 EACS 执行（未验证；第一轮仅 2.4 GHz 可 arm），而第二轮被动扫描于 ACM、ACHM、ACH、ACS、AX、AXER 刚重插后均通过；端到端 `.22000` 截取（第一轮）请用 `airodump-ng` + `aireplay-ng`。要 mesh 请选 AWUS036ACM / ACHM。
 
 ---
 

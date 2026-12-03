@@ -2,7 +2,7 @@
 title: "WPA3-SAE 时代的无线审核：9 款 ALFA 卡 handshake 截取能力实测，与 iPhone 连接的 sae_pwe 兼容性雷区"
 slug: alfa-wpa3-sae-handshake-capability-arm64
 date: 2026-11-18
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 showBreadcrumbs: true
 showTableOfContents: true
 featureimage: "/images/blog/alfa-wpa3-sae-handshake-capability-arm64.webp"
@@ -20,9 +20,9 @@ tags:
 description: "ALFA 网卡在 Ubuntu（可延伸至 Kali）的 WPA3-SAE handshake 截取能力实测：9 款注入率与端到端 .22000 截取结果，sae_pwe 兼容性雷区与选型建议。"
 faq:
   - question: "AWUS036AXM 在 Ubuntu 能截取 WPA handshake 吗？"
-    answer: "在本平台不能。实测中 AWUS036AXM 与 AWUS036AXML（MT7921 芯片）因 injection 失败、无法送出 deauth，整条 4-way handshake 截取链路跟着断，不适合需要 handshake 截取的用途。"
+    answer: "在 GX10 / kernel 6.17 上未验证。第二轮实测（ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17）中，AWUS036AXM 与 AWUS036AXML（MT7921AUN）的监听模式、数据包注入与 handshake 截取皆列为未验证。授权测试／自有网络请从其余 7 款已验证机型挑选。"
   - question: "哪一款 ALFA 网卡的 WPA handshake 截取最可靠？"
-    answer: "实测中 AWUS036EACS 表现最扎实：两频 injection 皆达 100%，deauth 后收到 79 个 ACK 回报，并成功转出 hashcat 可用的 .22000 文件，是本批端到端验证最完整的一款。"
+    answer: "第二轮实测（仅限授权测试／自有网络）中，AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX、AWUS036AXER 共 6 款在 2.4 GHz 与 5 GHz 皆达 30/30（100%）数据包注入（ACM 为 73%／90%）。第一轮则有 7 款完成端到端 .22000 截取（如 EACS 收 79 ACK、ACH 转出 47 行 hashline）。"
   - question: "WPA3-SAE 的热点为什么旧 iPhone 连不上？"
     answer: "关键在 hostapd 的 sae_pwe 参数：设为 2（强制 H2E）时 iPhone 7 Plus 会连接失败；改回 sae_pwe=0（Hunting-and-Pecking）后才能正常完成 4-way 交握并连入。"
   - question: "WPA3 环境下还能截取到 4-way handshake 吗？"
@@ -38,12 +38,12 @@ draft: false
 
 ## 重点摘要（TL;DR）
 
-在 ASUS GX10（ARM64 / Ubuntu 24.04 / kernel 6.17）实测的 9 款 ALFA 网卡中，共 7 款（ACM、ACHM、ACH、ACS、EACS、AX、AXER）完成端到端 WPA handshake 截取并转出 `.22000`；AWUS036EACS 两频注入 100%、收到 79 个 ACK，MT7921 的 AXM / AXML 则在本平台注入失败。
+在 ASUS GX10（ARM64 / Ubuntu 24.04 / kernel 6.17）上，9 款中有 7 款（ACM、ACHM、ACH、ACS、EACS、AX、AXER）于第一轮完成端到端 WPA handshake 截取并转出 `.22000`，第二轮验证数据包注入（其中 6 款两频 30/30＝100%，ACM 为 73%／90%，仅限授权测试／自有网络）；MT7921AUN 的 AXM / AXML 监听、注入与 handshake 截取在 GX10 / kernel 6.17 上未验证。
 
 - WPA3-SAE 普及后，审核重点从「能不能 monitor」转为「端到端 handshake 截取能力」与「`sae_pwe` 端点兼容性」。
-- **端到端 `.22000` 已实证 9 款中的 7 款**：ACM、ACHM、ACH、ACS、EACS、AX、AXER；其中 EACS 最扎实（两频注入 100%、79 ACKs）。
-- **AXM / AXML（MT7921）在本平台 injection 失败**，无法 deauth，截取不到 handshake，审核用途务必避开。
-- `sae_pwe` 雷区：旧款 iPhone 需 `sae_pwe=0` 才连得上；5G 注入前先 `iw reg set US` 解锁 TX。
+- **端到端 `.22000`（第一轮）已实证 7 款**（仅限授权测试／自有网络）：ACM、ACHM、ACH、ACS、EACS、AX、AXER；第二轮共 6 款（ACH、EACS、ACS、ACHM、AX、AXER）两频注入达 30/30（100%）。
+- **AXM / AXML（MT7921AUN）**：监听模式、数据包注入与 handshake 截取在 **GX10 / kernel 6.17 上未验证**，授权审核请选上述 7 款已验证机型。
+- `sae_pwe` 雷区：旧款 iPhone 需 `sae_pwe=0` 才连得上；第二轮 SOP 固定在 `TW` 法规网域执行（`sop_pipeline.md:15`），仅 ACH 第一轮 5 GHz 重测曾记录切至 `US` 法规网域（`matrix.yaml:58`）。
 - 纯 WPA3 强制 PMF（`ieee80211w=2`），现场仍能截取多半因目标跑 WPA2/WPA3 过渡模式。
 
 ## 1. WPA3-SAE 普及，把无线审核的门槛整个抬高了
@@ -68,28 +68,28 @@ draft: false
 
 **三段全部在实机跑通，才算「端到端」**：真的对自家 iPhone 7 Plus 送出 deauth（injection）→ 收齐完整 M1–M4 → 转出 `.22000` 落档。只能收不能发、或四框收不齐、或转不出档，都不算端到端。本文不列任何逐步攻击指令；下列对照只回答一个问题：哪一张卡在这条能力链上走得完。
 
-以本批最扎实的 EACS 为例，一次成功的端到端长这样：deauth 送出后 client 回传 **79 个 ACKs**（确认框确实到达那支手机）、`aircrack-ng` 判定 YUPITEK 有 1 个 handshake、EAPOL 的 M1 / M2 / M3 / M4 四框各收到 1 份、截取到的 client MAC 开头为 Apple OUI（确认就是那支 iPhone 7 Plus），最后 `hcxpcapngtool --all` 转出约 784 bytes 的 `.22000`。这四个条件缺一，这场截取就不算数。这也是为什么「能 monitor」和「能端到端截取」是两件完全不同的事。
+以第一轮完成端到端 `.22000` 的 7 款之一 AWUS036EACS 为例，一次成功的端到端长这样：deauth 送出后 client 回传 **79 个 ACKs**（确认框确实到达那支手机）、`aircrack-ng` 判定 YUPITEK 有 1 个 handshake、EAPOL 的 M1 / M2 / M3 / M4 四框各收到 1 份、截取到的 client MAC 开头为 Apple OUI（确认就是那支 iPhone 7 Plus），最后 `hcxpcapngtool --all` 转出约 784 bytes 的 `.22000`。这四个条件缺一，这场截取就不算数。这也是为什么「能 monitor」和「能端到端截取」是两件完全不同的事。
 
 ## 3. 9 款卡 handshake 能力对照表
 
 | # | 型号 | 芯片 / 世代 | Injection 2.4G | Injection 5G | WPA handshake 截取能力 |
 |---|---|---|---|---|---|
-| 1 | AWUS036ACM | MT7612U / Wi-Fi 5・2T2R | 可用 63–83% | 可用 76% | **端到端 `.22000` 已实证**（注入率较低） |
-| 2 | AWUS036ACHM | MT7610U / Wi-Fi 5・1T1R | 可用 96–100% | 仅广播 | **端到端 `.22000` 已实证（于 5 GHz ch36）** |
-| 3 | **AWUS036ACH** | RTL8812AU / Wi-Fi 5・2T2R | **100%** | **100%** | **端到端 `.22000` 已实证（2026-11-19 补测）** |
-| 4 | **AWUS036ACS** | RTL8811AU / Wi-Fi 5・1x1 | **100%** | 96% | **端到端 `.22000` 已实证** |
-| 5 | **AWUS036EACS** | RTL8821CU / Wi-Fi 5・1x1 | **100%** | **100%** | **端到端 `.22000` 已实证（79 ACKs）** |
-| 6 | **AWUS036AX** | RTL8832BU / Wi-Fi 6・2x2 | 96% | 可用 | **端到端 `.22000` 已实证** |
-| 7 | **AWUS036AXER** | RTL8832BU / Wi-Fi 6・2x2 | 73% | 可用 | **端到端 `.22000` 已实证** |
-| 8 | AWUS036AXM | MT7921AUN / Wi-Fi 6・2x2 | 失败 | 失败 | 不支持：注入失败，无法截取 |
-| 9 | AWUS036AXML | MT7921AUN / Wi-Fi 6・2x2 | 失败 | 失败 | 不支持：注入失败，无法截取 |
+| 1 | AWUS036ACM | MT7612U / Wi-Fi 5・2T2R | 73% | 90% | **端到端 `.22000` 已实证（第一轮）** |
+| 2 | AWUS036ACHM | MT7610U / Wi-Fi 5・1T1R | **30/30（100%）** | **30/30（100%）** | **端到端 `.22000` 已实证（于 5 GHz ch36，第一轮）** |
+| 3 | **AWUS036ACH** | RTL8812AU / Wi-Fi 5・2T2R | **30/30（100%）** | **30/30（100%）** | **端到端 `.22000` 已实证（第一轮）** |
+| 4 | **AWUS036ACS** | RTL8811AU / Wi-Fi 5・1x1 | **30/30（100%）** | **30/30（100%）** | **端到端 `.22000` 已实证（第一轮）** |
+| 5 | **AWUS036EACS** | RTL8821CU / Wi-Fi 5・1x1 | **30/30（100%）** | **30/30（100%）** | **端到端 `.22000` 已实证（79 ACKs，第一轮）** |
+| 6 | **AWUS036AX** | RTL8832BU / Wi-Fi 6・2x2 | **30/30（100%）** | **30/30（100%）** | **端到端 `.22000` 已实证（第一轮）** |
+| 7 | **AWUS036AXER** | RTL8832BU / Wi-Fi 6・2x2 | **30/30（100%）** | **30/30（100%）** | **端到端 `.22000` 已实证（第一轮）** |
+| 8 | AWUS036AXM | MT7921AUN / Wi-Fi 6E・2x2 | GX10 / kernel 6.17 上未验证 | GX10 / kernel 6.17 上未验证 | ⚠️ GX10 / kernel 6.17 上未验证 |
+| 9 | AWUS036AXML | MT7921AUN / Wi-Fi 6E・2x2 | GX10 / kernel 6.17 上未验证 | GX10 / kernel 6.17 上未验证 | ⚠️ GX10 / kernel 6.17 上未验证 |
 
 **两个梯队，一眼看懂：**
 
-- **端到端已实证（截取 → `.22000` 落档，9 款中的 7 款）**：AWUS036ACM、AWUS036ACHM、AWUS036ACH、AWUS036ACS、AWUS036EACS、AWUS036AX 与 AWUS036AXER。其中 EACS 两频注入都 100%、deauth 收到 79 个 ACKs，是本批握手能力最扎实的一张；AWUS036ACH（RTL8812AU 双天线高增益）两频注入 100%，于 2026-11-19 补测转出 47 行 hashline 的 `.22000`，与 EACS 并列渗透测试首选。**完成端到端 handshake 截取的型号共七款：ACM、ACHM、ACH、ACS、EACS、AX、AXER。** ACM 注入率较低（2.4G 63–83% / 5G 76%），ACHM 于 5 GHz（ch36）完成，两者皆已转出 `.22000`。
-- **无法截取（2 款）**：AWUS036AXM 与 AWUS036AXML（MT7921 在本平台 injection 失败，无法 deauth、自然也截取不到 handshake）。
+- **端到端已实证（第一轮，截取 → `.22000` 落档，7 款，仅限授权测试／自有网络）**：AWUS036ACM、AWUS036ACHM、AWUS036ACH、AWUS036ACS、AWUS036EACS、AWUS036AX 与 AWUS036AXER。第二轮实测中，ACH、EACS、ACS、ACHM、AX、AXER 共 6 款两频注入皆达 **30/30（100%）**，ACM 为 **73%（2.4 GHz）／90%（5 GHz）**；第一轮 EACS 收到 79 个 ACK，ACH 转出 47 行 hashline。
+- **GX10 / kernel 6.17 上未验证（2 款）**：AWUS036AXM 与 AWUS036AXML（MT7921AUN）的监听模式、数据包注入与 handshake 截取在 GX10 / kernel 6.17 上未验证。
 
-需要特别点名的是 **AXM / AXML**：两款都是 Wi-Fi 6、monitor 与 AP 都正常，唯独在本平台 injection 无法运作——主因是 stock kernel 6.16+ 的 mac80211 chanctx 回归（非芯片先天），社区同型号改用 git／patched 驱动虽可运作但 firmware 会锁速率（对应 morrownr/USB-WiFi #387、morrownr/mt76 #18）。纯上网、做热点没问题，但**凡是要注入或截取 handshake 的审核用途，在本平台一律避开**。
+关于 **AXM / AXML**：第二轮皆通过 2.4 / 5 / 6 GHz HE20 WPA3 AP（6 GHz HE80：AP 可启动、客户端未连上／未验证；AXM 仅 6 GHz HE20 证实 WPA3 + HE，AXML 实测 2.4G HE20 / 5G HE80 / 6G HE20），但监听模式、数据包注入与 handshake 截取在 **GX10 / kernel 6.17 上未验证**。需要已验证注入或 handshake 截取的授权审核用途，请从上述 7 款已验证机型挑选。
 
 ## 4. WPA3-SAE 兼容雷区：参数设错，自家 iPhone 都连不上
 
@@ -103,7 +103,7 @@ SAE 的 password element 推导有不同方式，hostapd 以 `sae_pwe` 控制。
 
 ### 4-2. 5G injection 前，先 `iw reg set US` 解锁 TX
 
-第二个雷与法规域（regulatory domain）有关。默认 `reg=TW` 会锁住部分 UNII 频段的 TX，导致 5 GHz 的 injection / deauth「发不出去」。本批在做 5G 注入前一律先 `iw reg set US` 解锁 TX，测完立即 `iw reg set TW` 还原。ACS 的 5G 注入在解锁后由失败转为 96%，EACS、ACH 则直上 100%。忘了解锁 reg，会把一张注入能力正常的卡误判成「5G 不能用」。
+第二个雷与法规域（regulatory domain）有关。第一轮中仅 AWUS036ACH 的 5 GHz 重测（`matrix.yaml:58`）曾记录以 `iw reg set US` 处理当地 UNII 频道 TX 限制，测后切回 `TW`。第二轮 SOP 则固定在 `TW` 法规网域下执行（`sop_pipeline.md:15`），ACS、EACS、ACH、ACHM、AX、AXER 共 6 款在 2.4 GHz 与 5 GHz 皆实测达 **30/30（100%）**（ACM 为 73%／90%，仅限授权测试／自有网络）。若 5 GHz 无法发送，务必先确认当地法规网域与频道限制，避免误判网卡能力。
 
 ### 4-3. 顺带一提：PMF 在 WPA3 是强制的
 
@@ -115,7 +115,7 @@ WPA3-SAE 规范强制 `ieee80211w=2`（Management Frame Protection）。这代�
 
 - **转档一律 `hcxpcapngtool --all`**。默认参数较严格，常回「not enough M1」而转不出档；加上 `--all`，才能由完整的 M1–M4 稳定转出 `.22000`。
 - **办公室多台同名 AP 时，不要锁 `--bssid`**。Yopitek 办公室同一个频道上有多台同名 YUPITEK AP，iPhone 会连上信号最强的那一台。截取时若用 `--bssid` 锁单一 BSSID，很可能把 iPhone 实际连上的那台滤掉、整场截取落空。实测结论是**不锁 BSSID、直接截取整个频道**，再从落档里挑出完整握手。
-- **`hcxdumptool` 8.x 在本平台除 EACS 的 2.4 GHz 外皆 `failed to arm`（5 GHz 失败）**。rtw88 / rtw89 / mt7921u 都不提供 active-monitor，而 hcxdumptool 8.x 需要它；解法是改用 `airodump-ng` + `aireplay-ng` 这套传统 aircrack-ng 流程。
+- **`hcxdumptool` 被动扫描（第二轮）**：刚重插后于 **ACM、ACHM、ACH、AX、AXER**（`README.md`）及 **ACS**（`data/matrix.yaml` r2，2026-12-02）实测通过；同一插拔周期经过多轮监听／AP 测试后监听截取可能停止，重插可恢复。**EACS、AXM、AXML** 在第二轮未验证。端到端 `.22000` 截取（第一轮）则使用 `airodump-ng` + `aireplay-ng`。
 - **反复切换模式后扫不到东西，先拔插卡**。rtw88 / rtw89 在反复切 monitor / AP 之后可能发生 RX stall（扫描 0 数据包）；USB 重新枚举即可复原，且接口名由 MAC 决定、拔插后不变。截取 handshake 前，建议第一件事就是重插一次卡。
 - **BT+WiFi 复合设备（EACS / AXML）重插有竞态**。含蓝牙的复合卡在重插、或插在某些 USB 孔时，会发生 WiFi 功能 probe 卡死、生不出 `wlx` 接口；解法是换一个 USB 孔重插，`modprobe` 或手动 bind 多半无效。
 - **ARM64 的工具安装眉角**。aircrack-ng 在 aarch64 常缺 prebuilt 套件，需自源代码编译；wifite 则用 git 版（apt 版与自编 aircrack-ng 相依冲突）。
@@ -127,21 +127,21 @@ WPA3-SAE 规范强制 `ieee80211w=2`（Management Frame Protection）。这代�
 
 | 需求情境 | 建议型号 | 理由 |
 |---|---|---|
-| 综合首选（注入 + 端到端 handshake） | **AWUS036EACS** | 两频注入 100%、deauth 收 79 ACKs、端到端 `.22000` 已实证；唯一要注意的是 BT+WiFi 复合设备，重插偶尔要换 USB 孔 |
-| 高增益 / 长距离 + 强注入 | **AWUS036ACH** | RTL8812AU 双天线、两频注入 100%，接收能力强 |
-| 轻量随身 | **AWUS036ACS** | 单串流、端到端 `.22000` 已实证，5G 注入 96% |
-| Wi-Fi 6 需求 | **AWUS036AX / AWUS036AXER** | 2x2 VHT80、端到端 `.22000` 已实证；AXER 内嵌天线（Nano）设计＋芯片调校、扫描覆盖最广 |
-| **务必避开** | AWUS036AXM / AWUS036AXML | MT7921 在本平台 injection 失败，无法截取 handshake |
+| 第二轮两频 30/30 注入 + 第一轮 `.22000` | **AWUS036ACH / EACS / ACS / ACHM / AX / AXER** | 6 款在第二轮两频皆达 30/30（100%），并于第一轮完成 `.22000`（例：EACS 收 79 ACKs、ACH 47 行 hashline；EACS 为 BT+WiFi 复合卡，重插偶尔需换孔） |
+| 高增益 / 长距离 + 强注入 | **AWUS036ACH** | RTL8812AU 双天线、两频注入 30/30（100%）、USB-C 直插实测 5000M、第一轮端到端 `.22000` |
+| 轻量随身 | **AWUS036ACS** | 单串流、USB 2.0、两频注入 30/30（100%）、第一轮端到端 `.22000` |
+| Wi-Fi 6 需求 | **AWUS036AX / AWUS036AXER** | 2x2 80 MHz、两频注入 30/30（100%）、第一轮端到端 `.22000` |
+| **注入未验证** | AWUS036AXM / AWUS036AXML | MT7921AUN 监听模式、数据包注入与 handshake 截取在 **GX10 / kernel 6.17 上未验证** |
 
-一句话总结：**要做 WPA3 相关审核，优先 EACS，其次 ACH / ACS；需要 Wi-Fi 6 选 AX / AXER；务必避开 AXM / AXML。** 七款完成端到端 handshake 截取的卡里，Realtek（rtw88 / rtw89）全数可注入，MediaTek 的 ACM 与 ACHM（mt76）也跑通；MT7921 的 AXM / AXML 则不行。选型时，认芯片比认型号名更准。
+一句话总结：**授权 WPA3 相关审核（仅限授权测试／自有网络）优先选 ACH / EACS / ACS / ACHM，Wi-Fi 6 选 AX / AXER；AXM / AXML 监听与注入在 GX10 / kernel 6.17 上未验证。**
 
 ## 常见问题（FAQ）
 
 **Q：AWUS036AXM 在 Ubuntu 能截取 WPA handshake 吗？**
-A：在本平台不能。实测中 AWUS036AXM 与 AWUS036AXML（MT7921 芯片）因 injection 失败、无法送出 deauth，整条 4-way handshake 截取链路跟着断，不适合需要 handshake 截取的用途。
+A：在 GX10 / kernel 6.17 上未验证。第二轮实测中 AWUS036AXM 与 AWUS036AXML（MT7921AUN）的监听模式、数据包注入与 handshake 截取皆列为未验证；授权测试／自有网络请从其余 7 款已验证机型挑选。
 
 **Q：哪一款 ALFA 网卡的 WPA handshake 截取最可靠？**
-A：实测中 AWUS036EACS 表现最扎实：两频 injection 皆达 100%，deauth 后收到 79 个 ACK 回报，并成功转出 hashcat 可用的 `.22000` 文件，是本批端到端验证最完整的一款。
+A：第二轮实测（仅限授权测试／自有网络）中，AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX、AWUS036AXER 共 6 款在 2.4 与 5 GHz 皆达 30/30（100%）注入（ACM 为 73%／90%）。第一轮则有 7 款完成端到端 `.22000` 验证（含 EACS 收到 79 个 ACK、ACH 转出 47 行 hashline）。
 
 **Q：WPA3-SAE 的热点为什么旧 iPhone 连不上？**
 A：关键在 hostapd 的 `sae_pwe` 参数：设为 2（强制 H2E）时 iPhone 7 Plus 会连接失败；改回 `sae_pwe=0`（Hunting-and-Pecking）后才能正常完成 4-way 交握并连入。
@@ -159,4 +159,4 @@ A：不一定。默认法规网域会限制部分 5GHz 频段的发射功率，�
 
 ---
 
-*本文所有测试均于 Yopitek 自有办公室 Wi-Fi（SSID YUPITEK）、对自有 iPhone 7 Plus 进行，属经销商对 ALFA 无线网卡的正当能力验证。数据引用自 2026-11-16～11-18 的实机测试报告，不针对任何第三方网络，亦不提供攻击操作步骤。测试单位：Yopitek（ALFA Network 台湾经销）— https://www.yupitek.com*
+*本文所有测试均于 Yopitek 自有办公室 Wi-Fi（SSID YUPITEK）、对自有 iPhone 7 Plus 进行，属经销商对 ALFA 无线网卡的正当能力验证。注入与 AP／WPA3 数据引用自第二轮（2026-11-23～2026-12-02）实测；标注「第一轮」之端到端 `.22000` 结果沿用第一轮。本文仅限授权测试／自有网络，不针对任何第三方网络，亦不提供攻击操作步骤。测试单位：Yopitek（ALFA Network 台湾经销）— https://www.yupitek.com*

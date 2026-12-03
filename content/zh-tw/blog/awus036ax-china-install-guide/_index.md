@@ -14,14 +14,14 @@ series_order: 4
 featureimage: "/images/blog/awus036ax-china-install-guide.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "AWUS036AX 用什麼晶片？支援 WiFi 6 嗎？"
     answer: "採用 Realtek RTL8832BU 晶片，支援 WiFi 6 (802.11ax) 高速網路。"
   - question: "AWUS036AX 在 Ubuntu 24.04 上需要安裝驅動嗎？"
     answer: "看核心版本。Linux 核心 6.17 以上（例如 Ubuntu 24.04 HWE / kernel 6.17）已內建 rtw89_8852bu 驅動，插上即用、免 DKMS；只有核心低於 6.17 時，才需要透過 DKMS 編譯一次社群版 rtl8852bu 驅動（morrownr/rtl8852bu-20250826）。請先用 uname -r 確認核心版本。"
   - question: "AWUS036AX 適合做無線安全研究嗎？"
-    answer: "適合。在核心 6.17+ 的內建 rtw89_8852bu 驅動下，Monitor mode 與封包注入實測皆可用（我們在 Ubuntu 24.04 / kernel 6.17 實測 2.4GHz 注入 96%，並端到端擷取 WPA .22000）。注意：若在舊核心改用社群版 DKMS 驅動，Monitor 支援可能受限。僅限自有或已授權的網路。"
+    answer: "適合。在核心 6.17+ 的內建 rtw89_8852bu 驅動下，Monitor mode 與封包注入實測皆可用（第二輪在 GX10 / kernel 6.17 實測 2.4 & 5 GHz 注入皆達 30/30＝100%，第一輪並端到端擷取 WPA .22000）。注意：若在舊核心改用社群版 DKMS 驅動，Monitor 支援可能受限。僅限自有或已授權的網路。"
   - question: "在中國安裝 AWUS036AX 需要翻牆嗎？"
     answer: "不一定。從已驗證的 GitHub 儲存庫（morrownr/rtl8852bu-20250826）下載驅動原始碼；若 GitHub 速度較慢，請使用你信任的代理或映像站。編譯工具仍可用國內映像站安裝。"
   - question: "AWUS036AX 的 USB ID 是多少？"
@@ -38,7 +38,7 @@ AWUS036AX 採用 RTL8832BU 晶片，支援 WiFi 6。核心 6.17+（含 Ubuntu 24
 
 考慮到國內存取 GitHub 可能比較慢，這份指南的驅動原始碼取自已驗證的 GitHub 儲存庫；若速度不佳，請使用你信任的代理或映像站。咱們現在就開始吧！
 
-> **資安研究提示：** 在**核心 6.17+ 的內建 rtw89_8852bu 驅動**下，AWUS036AX 的 Monitor mode 與封包注入實測可用（Ubuntu 24.04 / kernel 6.17 實測 2.4GHz 注入 96%、端到端 WPA .22000）。僅在舊核心改用社群版 DKMS 驅動時，Monitor 支援才可能受限。請先用 `uname -r` 確認核心版本。僅限自有或已授權的網路。
+> **資安研究提示：** 在**核心 6.17+ 的內建 rtw89_8852bu 驅動**下，AWUS036AX 的 Monitor mode 與封包注入實測可用（第二輪 GX10 / kernel 6.17 實測 2.4 & 5 GHz 注入皆達 30/30＝100%，第一輪端到端 WPA .22000）。僅在舊核心改用社群版 DKMS 驅動時，Monitor 支援才可能受限。請先用 `uname -r` 確認核心版本。僅限自有或已授權的網路。
 
 ## 開始前的準備
 
@@ -146,7 +146,7 @@ iwconfig
 
 ### 6. 測試封包注入 {#test-packet-injection}
 
-> **核心 6.17+ 可用：** 進入 Monitor mode 後，用 aireplay-ng 測試注入（實測 2.4GHz 96%）：
+> **核心 6.17+ 可用：** 進入 Monitor mode 後，用 aireplay-ng 測試注入（第二輪實測 2.4 & 5 GHz 皆 30/30＝100%）：
 > ```bash
 > sudo iw dev wlxXXXX set channel 6
 > sudo aireplay-ng --test wlxXXXX

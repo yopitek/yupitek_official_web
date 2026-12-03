@@ -3,7 +3,7 @@ title: "使用 ALFA 无线网卡进行 WPA3 安全测试（2026）"
 description: "使用 ALFA Network 无线网卡进行 WPA3 安全测试的完整指南。涵盖 SAE 握手分析、Dragonblood 漏洞、过渡模式降级攻击、PMF 强制执行以及 WPA3-Enterprise EAP 测试。"
 date: 2026-03-24
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -69,7 +69,7 @@ WPA3-Enterprise 要求采用 192 位安全模式，使用 GCMP-256 和 HMAC-SHA-
 
 WPA3 测试需要一块具备可靠监控模式、注入支持的网卡，针对 6 GHz WPA3 网络还需三频能力：
 
-- **AWUS036AXML** — Wi-Fi 6E（6 GHz）WPA3 网络的必备之选。搭载 Mediatek MT7921AUN 芯片组。在 Kali Linux（内核 5.18+）上监控模式、AP 与 WPA3 可用；数据包注入在 kernel 6.16 以前有社群回报可用，但 stock kernel 6.17 实测未通过（主因是 mac80211 chanctx 回归，并非芯片先天限制），需要注入请改用 AWUS036ACH。该 ALFA 网卡是唯一覆盖 6 GHz 频段的型号，而该频段上的纯 WPA3 部署日益普遍。
+- **AWUS036AXML** — 适用于 Wi-Fi 6E（6 GHz）WPA3 网络（与 AWUS036AXM 同为 MT7921AUN，需内核 5.18+）。在 GX10 / kernel 6.17 第二轮实测中，AXML 已实测 2.4G HE20、5G HE80、6G HE20 之 AP 与 WPA3 + HE（6 GHz HE80：AP 可启动，客户端未连上／未验证；AXM 仅在 6 GHz HE20 证实 WPA3 + HE）。AXM／AXML 的监听模式、数据包注入与 `hcxdumptool` 在 **GX10 / kernel 6.17 上未验证**；若在授权测试／自有网络需要已验证的数据包注入，请改用 AWUS036ACH（或其他已验证的 2.4／5 GHz 机型）。
 - **AWUS036ACH** — 适用于 2.4/5 GHz WPA3 测试。RTL8812AU 芯片组。与 aircrack-ng 工具链兼容性最佳，在各 Kali Linux 版本中驱动支持最广泛。
 
 ### 启用监控模式
@@ -327,7 +327,7 @@ sudo hostapd-wpe /etc/hostapd-wpe/hostapd-wpe.conf
 | 工具 | 用途 | 网卡 | 关键命令 |
 |---|---|---|---|
 | airodump-ng | WPA3 网络发现、SAE 帧捕获 | AWUS036AXML / AWUS036ACH | `sudo airodump-ng wlan0mon --band abg` |
-| hcxdumptool | PMKID/SAE 捕获、过渡模式检测 | AWUS036AXML | `sudo hcxdumptool -i wlan0mon -o out.pcapng --enable_status=3` |
+| hcxdumptool | PMKID/SAE 捕获、过渡模式检测 | AWUS036ACH（AXML 在 GX10 / kernel 6.17 上未验证） | `sudo hcxdumptool -i wlan0mon -o out.pcapng --enable_status=3` |
 | hcxpcapngtool | 转换捕获文件、检测过渡模式中的 WPA2 暴露 | 不适用（后处理） | `hcxpcapngtool -o hash.hc22000 cap.pcapng` |
 | Wireshark / tshark | RSN IE 分析、PMF 能力、SAE 帧检查 | 任意（通过捕获文件） | `tshark -i wlan0mon -T fields -e wlan_mgt.rsn.capabilities.mfpr` |
 | aireplay-ng | PMF 强制执行测试（去认证） | AWUS036ACH | `sudo aireplay-ng --deauth 10 -a BSSID wlan0mon` |

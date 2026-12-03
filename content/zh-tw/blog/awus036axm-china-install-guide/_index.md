@@ -1,6 +1,6 @@
 ---
 title: "ALFA AWUS036AXM 中國安裝全攻略：Kali Linux / Ubuntu / Debian / 樹莓派"
-description: "專為國內使用者準備的 ALFA AWUS036AXM 安裝教程。使用國內映像站，涵蓋 MT7921AUN WiFi 6 驅動配置，支援監聽模式與 VIF（注意：此卡不支援封包注入）。適用於 Kali Linux, Ubuntu, Debian 以及樹莓派。無需訪問 GitHub。"
+description: "專為國內使用者準備的 ALFA AWUS036AXM 安裝教程。使用國內映像站，涵蓋 MT7921AUN WiFi 6E 驅動配置與 AP/WPA3、VIF 設定（注意：監聽與封包注入在 GX10 / kernel 6.17 上未驗證）。適用於 Kali Linux, Ubuntu, Debian 以及樹莓派。無需訪問 GitHub。"
 date: 2026-04-24
 draft: false
 showBreadcrumbs: true
@@ -14,10 +14,10 @@ series_order: 6
 featureimage: "/images/blog/awus036axm-china-install-guide.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "AWUS036AXM 用什麼晶片？支援 WiFi 6 嗎？"
-    answer: "採用 MediaTek MT7921AUN 晶片，支援 WiFi 6（雙頻 2.4G/5G Hz）。我們實測 2.4/5GHz；未實測 6GHz。"
+    answer: "採用 MediaTek MT7921AUN 晶片（Wi-Fi 6E 三頻 2.4/5/6 GHz）。第二輪於 GX10 實測通過 2.4 GHz、5 GHz（80 MHz）與 6 GHz HE20 WPA3 AP（6 GHz HE80：AP 可啟動，用戶端未連上／未驗證）。"
   - question: "AWUS036AXM 的驅動需要手動安裝嗎？"
     answer: "不需要，mt7921u 驅動自 Linux 核心 5.18 起已內建，僅需安裝韌體套件。"
   - question: "AWUS036AXM 支援 VIF 虛擬介面嗎？"
@@ -28,15 +28,15 @@ faq:
     answer: "MediaTek MT7921AUN 的 USB ID 為 0e8d:7961，用 lsusb 可確認。"
 ---
 
-ALFA AWUS036AXM 搭載 MT7921AUN 晶片支援 WiFi 6（2.4/5GHz），驅動自核心 5.18 內建，僅需安裝韌體套件即可支援監聽模式與 VIF（但此卡不支援封包注入）。
+ALFA AWUS036AXM 搭載 MT7921AUN 晶片（Wi-Fi 6E 三頻 2.4/5/6 GHz），驅動自核心 5.18 內建，安裝韌體後可跑 AP/WPA3（含 6 GHz HE20）與 VIF（監聽與封包注入在 GX10 / kernel 6.17 上未驗證）。
 
 {{< tldr >}}
-AWUS036AXM 採用 MT7921AUN 晶片，支援 WiFi 6（2.4/5GHz）。mt7921u 驅動核心內建、免編譯，安裝韌體套件後監聽模式、AP/WPA3 與 VIF 實測可用；但封包注入在 stock kernel 6.17 實測失敗，因此 AXM 不適合注入／滲透測試用途（需要注入請改用 AWUS036ACM / ACS / AX 等）。
+AWUS036AXM 採用 MT7921AUN 晶片（Wi-Fi 6E 三頻 2.4/5/6 GHz）。mt7921u 驅動核心內建、免編譯，安裝韌體後第二輪於 GX10 實測通過 2.4 GHz、5 GHz（80 MHz）與 6 GHz HE20 WPA3 AP（6 GHz HE80：AP 可啟動，用戶端未連上／未驗證）及 VIF（第一輪），而監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證（需要已驗證注入請改用 AWUS036ACH / EACS / ACS / ACHM / AX / AXER 或 ACM）。
 {{< /tldr >}}
 
 想體驗 WiFi 6 的高速連線？AWUS036AXM 是個不錯的選擇，而且它那節省空間的 L 型介面設計真的很貼心，完全不會擋到筆電相鄰的 USB 埠。
 
-它的 MT7921AUN 晶片其實已經內建在 5.18 以上版本的 Linux 核心裡了，但國內的夥伴在實際使用時，往往會卡在「韌體下載」這一步。這份指南將帶你避開所有網路坑，全程使用國內映像站，手把手教你搞定監聽模式、AP 熱點以及超強大的 VIF 功能（注意：封包注入在此卡實測失敗，詳見下文說明）。
+它的 MT7921AUN 晶片其實已經內建在 5.18 以上版本的 Linux 核心裡了，但國內的夥伴在實際使用時，往往會卡在「韌體下載」這一步。這份指南將帶你避開所有網路坑，全程使用國內映像站，手把手教你搞定監聽模式、AP 熱點以及超強大的 VIF 功能（注意：監聽與封包注入在 GX10 / kernel 6.17 上未驗證，詳見下文說明）。
 
 ## 開始前的準備
 
@@ -144,9 +144,9 @@ sudo ip link set wlan1 up
 
 ### 5. 關於封包注入 {#test-packet-injection}
 
-⚠️ **AWUS036AXM 不支援封包注入。** 在 stock kernel 6.17 上實測，`sudo aireplay-ng --test wlan1` 會失敗——主因是 kernel 6.16 以後 mac80211 chanctx 回歸，並非晶片先天限制；社群 patched 驅動可讓注入運作，但韌體仍鎖定速率（1/6 Mbps），無法注入 HT/VHT 訊框。
+⚠️ **AWUS036AXM 的監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證**（第二輪）。切勿預設在 kernel 6.17 上可直接注入；若授權測試（僅限授權測試／自有網路）需要已驗證的雙頻 30/30（100%）注入，請改用 AWUS036ACH / EACS / ACS / ACHM / AX / AXER。
 
-因此 AXM 適合純連線、AP 熱點與監聽抓包，但**不適合封包注入或滲透測試**。如果你需要注入，請改用 AWUS036ACM / ACHM / ACS / ACH / AX / EACS。請僅在你自有或已獲授權的網路上操作。
+因此 AXM 已實測驗證適合純連線與 AP／WPA3 熱點（2.4 GHz、5 GHz 80 MHz、6 GHz HE20），而監聽模式與封包注入在 **GX10 / kernel 6.17 上未驗證**。如果你需要注入，請改用 AWUS036ACM / ACHM / ACS / ACH / AX / EACS。請僅在你自有或已獲授權的網路上操作。
 
 ---
 
@@ -265,7 +265,7 @@ sudo ip link set mon0 up
 |------|----------|----------|
 | `lsusb` 刷不出網路卡 | 沒插好或供電不足 | 換個埠試試，樹莓派務必加有源 Hub |
 | `lsmod` 看不到 mt7921u | 韌體沒裝或核心太老 | 跑一遍韌體安裝命令，Ubuntu 22.04 記得升核心 |
-| 封包注入測試失敗 | stock kernel 6.16 以上 mac80211 chanctx 回歸（非晶片限制；patched 驅動可注入，但韌體鎖速率 1/6 Mbps） | 需要注入請改用 AWUS036ACM / ACS / AX |
+| 封包注入測試未驗證／失敗 | AXM（`mt7921u`）的監聽與封包注入在 GX10 / kernel 6.17 上未驗證 | 需要已驗證注入（僅限授權測試／自有網路）請改用 AWUS036ACH / EACS / ACS / ACHM / AX / AXER |
 | 無法建立 VIF 介面 | 驅動沒載入好 | 試試重啟，或者手動 `modprobe mt7921u` |
 
 ## 國內映像站速查表

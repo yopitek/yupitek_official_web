@@ -3,7 +3,7 @@ title: "HAK5 WiFi Pineapple Pager × ALFA Network：外接 USB 无线网卡兼�
 description: "这是一份深入评估 HAK5 WiFi Pineapple Pager 在 OpenWrt 环境下与 ALFA Network 外接 USB 无线网卡兼容性的技术报告与安装指南。了解 MIPS 架构交叉编译、USB 2.0 供电限制及驱动程序设置细节。"
 date: 2026-06-19
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -69,7 +69,7 @@ HAK5 Pager 仅配备单个 USB 2.0 Host 接口。根据标准 USB 2.0 规范，�
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | <strong>AWUS036ACM</strong> | MediaTek <strong>MT7612U</strong> | 2.4 GHz / 5 GHz | ~600 mA (需 Hub) | <strong>内核内置 (Native)</strong> | 使用 `opkg` 直接安装 | ✅ 支持 / ✅ 支持 | 🏆 <strong>首选推荐（最稳定）</strong> |
 | <strong>AWUS036ACH</strong> | Realtek <strong>RTL8812AU</strong> | 2.4 GHz / 5 GHz | ~720 mA (需供电 Hub) | 内核未内置 (Out-of-Kernel) | 需使用 SDK 交叉编译 | ✅ 支持 / ✅ 支持 | ⭐⭐ <strong>高级用户</strong>（MIPS 平台有 wiphy bug） |
-| <strong>AWUS036AXML</strong> | MediaTek <strong>MT7921AUN</strong> | 2.4/5/6 GHz (WiFi 6E) | ~720 mA (需供电 Hub) | <strong>内核内置 (Native)</strong> | 使用 `opkg` + 手动置入固件 | ✅ 支持 / ⚠️ kernel 6.16 以前有社区反馈；kernel 6.17 实测失败 | ⭐⭐⭐ <strong>潜力大</strong>，但供电要求严格 |
+| <strong>AWUS036AXML</strong> | MediaTek <strong>MT7921AUN</strong> | 2.4/5/6 GHz (WiFi 6E) | ~720 mA (需供电 Hub) | <strong>内核内置 (Native)</strong> | 使用 `opkg` + 手动置入固件 | ⚠️ 监听与注入在 GX10 / kernel 6.17 上未验证 | ⭐⭐⭐ <strong>潜力大</strong>，但供电要求严格 |
 | <strong>AWUS036ACHM</strong> | MediaTek <strong>MT7610U</strong> | 2.4 GHz / 5 GHz | ~400 mA (Pager 可直接供电) | 部分内置 | 使用 `opkg` 安装 | ✅ 支持 / ✅ 支持 | ⭐⭐⭐ <strong>预算折中方案</strong> |
 | <strong>AWUS036ACS</strong> | Realtek <strong>RTL8811AU</strong> | 2.4 GHz / 5 GHz | ~500 mA (边缘) | 内核未内置 | 需使用 SDK 交叉编译 | ✅ 支持 / ✅ 支持 | ⭐⭐ <strong>普通</strong>（需要手动编译驱动） |
 | <strong>AWUS036EACS</strong> | Realtek <strong>RTL8821CU</strong> | 2.4 GHz / 5 GHz | ~500 mA | 主线已含 `rtw88_8821cu`，Pager 固件是否编入未验证 | 未验证 | GX10 内核 6.17 实测 monitor／injection 可用，Pager 上未实测 | ⚠️ <strong>未于 Pager 验证</strong> |

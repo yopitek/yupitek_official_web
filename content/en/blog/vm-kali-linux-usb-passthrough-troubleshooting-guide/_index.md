@@ -3,7 +3,7 @@ title: "USB Passthrough Troubleshooting for Kali Linux VMs"
 description: "Fix USB passthrough for ALFA AWUS036ACH/AWUS036AXML in VirtualBox and VMware: Extension Pack, xHCI, vboxusers, and the lsusb→iwconfig→dmesg flow."
 date: 2026-08-31
 author: benny-lai
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -366,7 +366,7 @@ More than 90% of "VM can't see the adapter" cases come down to **passthrough set
 3. **Set the USB controller to USB 3.0 (xHCI)**, and use a USB filter so the adapter attaches automatically.
 4. **Inside the Guest, locate the layer with `lsusb → iwconfig / ip link → dmesg`**; install the missing driver — stop guessing the adapter is dead.
 
-**Recommended hardware**: the ALFA AWUS036AXML (MediaTek MT7921AUN) has an **in-kernel driver, plug-and-play** on newer Kali kernels — the least hassle after VM passthrough. The ALFA AWUS036ACH (Realtek RTL8812AU) is equally capable, but remember to compile the community driver with DKMS inside the Guest and handle Secure Boot signing (see this site's RTL8812AU DKMS troubleshooting article). For both, use a USB port / Hub with its own power supply on the host side to eliminate the "dropping" variable in one go. Note that injection depends on the kernel: community reports of working injection exist for kernels before 6.16, but on stock kernel 6.16 and later (tested on 6.17) the AXML fails the packet-injection test (`aireplay-ng --test`: Found 0 APs / No Answer), so deauth and handshake capture are not possible. The cause is a mac80211 chanctx regression, not a chip limitation; patched community drivers can restore injection, but the firmware still locks the rate (1/6 Mbps, no HT/VHT injection). Monitor mode, AP and WPA3 are unaffected. If you need injection, choose the AWUS036ACH or AWUS036EACS instead.
+**Recommended hardware**: the ALFA AWUS036AXML (MediaTek MT7921AUN) has an **in-kernel driver, plug-and-play** on newer Kali kernels — the least hassle after VM passthrough. The ALFA AWUS036ACH (Realtek RTL8812AU) is equally capable, but remember to compile the community driver with DKMS inside the Guest and handle Secure Boot signing (see this site's RTL8812AU DKMS troubleshooting article). For both, use a USB port / Hub with its own power supply on the host side to eliminate the "dropping" variable in one go. Note that on GX10 / kernel 6.17, AWUS036AXML's AP and WPA3 modes (2.4G HE20, 5G HE80, 6G HE20) are verified, while monitor mode and packet injection remain **unverified on GX10 / kernel 6.17** (for authorized testing / owned networks only). If you need verified packet injection on kernel 6.17, choose AWUS036ACH, AWUS036EACS, AWUS036ACS, AWUS036ACHM, AWUS036AX, or AWUS036AXER (all 30/30 = 100% on 2.4 & 5 GHz in round 2).
 
 **Next step**: save a copy of the Chapter 6 worksheet on your Kali VM desktop; every time the adapter "disappears", run the whole thing first, then decide whether to open a support ticket — follow the sheet, data cures all.
 

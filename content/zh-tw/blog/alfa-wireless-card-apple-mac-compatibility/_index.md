@@ -4,7 +4,7 @@ description: "ALFA Network USB 無線網路卡於 Apple Mac（MacBook、MacBook 
 keywords: "ALFA 無線網路卡 Mac, ALFA macOS 相容性, ALFA 網路卡 Apple Silicon, USB WiFi 網路卡 M1 M2 M3 M4, ALFA Network MacBook, 監控模式 Mac, AWUS036ACH Mac, AWUS036ACM Mac, ALFA Network Mac Mini, 滲透測試 Apple Silicon"
 author: "Yopitek 技術支援團隊"
 date: "2026-06-20"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 category: "技術指南"
 tags: ["Wireless Security", "ALFA Network", "Apple Mac", "Penetration Testing", "macOS Compatibility"]
 ---
@@ -207,7 +207,7 @@ Rokland（ALFA 的美國經銷商）[強烈警告](https://store.rokland.com/blo
 
 <strong>AWUS036ACH（RTL8812AU）：</strong>
 
-如果你的 Kali 核心版本<strong>≥6.13</strong>，`rtw88` 主線驅動程式已內建，無需安裝。對於較舊的核心：
+如果你的 Kali 核心版本<strong>≥6.14</strong>，`rtw88` 主線驅動程式已內建，無需安裝。對於較舊的核心：
 
 ```bash
 sudo apt update
@@ -424,7 +424,7 @@ Apple Silicon Mac（M1/M2/M3/M4）使用無法載入 x86_64 核心擴充功能�
 |---------|-------------|-------------------|-------------|
 | RTL8812AU | AWUS036ACH, AWUS036ACS | [morrownr/8812au-20210820](https://github.com/morrownr/8812au-20210820) | DKMS（推薦）|
 | RTL8812AU | AWUS036ACH | [aircrack-ng/rtl8812au](https://github.com/aircrack-ng/rtl8812au) | 社群（已淘汰）|
-| RTL8812AU | AWUS036ACH | [lwfinger/rtw88](https://github.com/lwfinger/rtw88) | 主線（核心≥6.13）|
+| RTL8812AU | AWUS036ACH | [lwfinger/rtw88](https://github.com/lwfinger/rtw88) | 主線（核心≥6.14）|
 | MT7612U | AWUS036ACM | Linux 核心內建（`mt76`）| 核心內建（≥4.19）|
 | MT7921AUN | AWUS036AXML, AWUS036AXM | Linux 核心內建（`mt7921u`）| 核心內建（≥5.18）|
 | MT7610U | AWUS036ACHM | [imzyxwvu/mt7610u](https://github.com/imzyxwvu/mt7610u) | 核心外 |

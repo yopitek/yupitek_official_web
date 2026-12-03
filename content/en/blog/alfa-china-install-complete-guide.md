@@ -2,7 +2,7 @@
 title: "Complete Guide: Installing All Alfa USB WiFi Adapters on Linux in China - Kali, Ubuntu, Raspberry Pi"
 date: 2026-04-24
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "Do I need a VPN to install Alfa WiFi adapters in China?"
     answer: "Not necessarily. System packages come from domestic mirrors (USTC, Aliyun, Tsinghua); out-of-kernel driver source is cloned from the verified GitHub repositories by morrownr. If GitHub is slow, use a proxy or mirror you trust."
@@ -11,7 +11,7 @@ faq:
   - question: "Which Alfa adapters support WiFi 6?"
     answer: "AWUS036AX and AWUS036AXER use the RTL8832BU chipset supporting WiFi 6. Ubuntu 24.04 is driver-free plug-and-play."
   - question: "Which Alfa adapters support WiFi 6E?"
-    answer: "AWUS036AXM and AWUS036AXML use the MT7921AUN chipset. The AXML's 6 GHz band was tested working on our bench; the AXM supports Wi-Fi 6E per its specification, but 6 GHz was not tested."
+    answer: "AWUS036AXM and AWUS036AXML both use the MT7921AUN chipset and passed 6 GHz HE20 WPA3 AP in round-2 GX10 testing (6 GHz HE80 AP starts, client not connected — unverified)."
   - question: "What should I note when using Alfa adapters on Raspberry Pi?"
     answer: "Always use a powered USB hub for power, and flash the Kali ARM64 image for best driver support."
 draft: false

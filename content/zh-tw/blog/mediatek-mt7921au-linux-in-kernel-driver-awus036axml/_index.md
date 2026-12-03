@@ -3,7 +3,7 @@ title: "別再折騰驅動編譯！為什麼 MediaTek MT7921AU 是現代 Linux �
 description: "MediaTek MT7921AUN 驅動原生內建於 Linux 核心（mt7921u），免 DKMS 編譯；RTL8812AU 則需每次核心升級重編。了解 AWUS036AXML 在 Kali Linux 上隨插即用與監聽模式的優勢。"
 date: 2026-08-31
 author: benny-lai
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -148,7 +148,7 @@ iw dev wlan1 info     # 確認 type 顯示為 monitor
 sudo aireplay-ng --test wlan1
 ```
 
-在 kernel 6.16 以前的社群回報中，原生 `mt7921u` 驅動看到 `Injection is working!`（或等效輸出）即代表注入功能正常。但在 stock kernel 6.16 以上（本站於 ASUS GX10、Ubuntu 24.04 ARM64、kernel 6.17 實測），注入測試未通過：`aireplay-ng --test` 顯示 Found 0 APs / No Answer，因此無法 deauth 或擷取 handshake。原因是 kernel 6.16 起 mac80211 chanctx 的回歸，並非晶片先天限制；社群 patched 驅動可讓注入運作，但韌體仍鎖定速率（1/6 Mbps，無法注入 HT/VHT）。需要注入請改用 AWUS036ACH、EACS 或 ACS。
+在 Yopitek 第二輪 GX10 實測（Ubuntu 24.04 ARM64、kernel 6.17）中，AWUS036AXML（`mt7921u`）已通過 2.4G HE20、5G HE80 與 6G HE20 WPA3 AP（6G HE80：AP 可啟動，用戶端未連上／未驗證），而監聽模式與封包注入在 **GX10 / kernel 6.17 上未驗證**。需要已驗證封包注入（僅限授權測試／自有網路）請改用 AWUS036ACH、EACS、ACS、ACHM、AX 或 AXER（第二輪兩頻皆 30/30＝100%）。
 
 ### 3.3 融合模式（VIF / Fusion）：同時管理＋監聽
 
@@ -179,7 +179,7 @@ sudo ip link set mon0 up
 | 安裝難度 | 補韌體即可 | 需工具鏈＋編譯＋（Secure Boot 下）簽署 |
 | 核心升級影響 | 不受影響 | 每次升級需重新編譯 |
 | 監聽模式 | 原生支援 | 支援 |
-| 封包注入 | ⚠️ kernel 6.16 以前有社群回報；6.17 實測失敗 | 支援 |
+| 封包注入 | ⚠️ GX10 / kernel 6.17 上未驗證 | 支援（兩頻 30/30） |
 | macOS | 不支援 | 不支援 |
 | 適用對象 | 現代 Linux / Kali / 嵌入式 | 舊系統或需要 2.4/5GHz 場景 |
 
@@ -191,7 +191,7 @@ sudo ip link set mon0 up
 - [ ] 我**只要插上就能用**，不想碰 `dkms`、`github clone`、編譯工具鏈。
 - [ ] 我需要 `mt76` 體系的原生支援，且核心升級不影響網路卡。
 - [ ] 我需要 **6 GHz 頻段**（Wi-Fi 6E 路由器環境）。
-- [ ] 主要用途：監聽、Soft AP、融合模式（VIF）（封包注入在 kernel 6.16 以上無法使用，見 3.2 節）。
+- [ ] 主要用途：監聽、Soft AP、融合模式（VIF）（監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證，見 3.2 節）。
 - [ ] 我會搭配隨附的 USB-C / USB-A 2-in-1 傳輸線接到筆電或單板電腦。
 
 反之，若你沒有 6 GHz 需求、系統屬於舊版 5.18 以下核心、且你熟悉 DKMS 維護流程，AWUS036ACH 仍是有其定位的選擇。但請務必做好心理準備：每次核心更新，驅動都要重編一次。
@@ -200,7 +200,7 @@ sudo ip link set mon0 up
 
 ## 五、結語
 
-對現代 Linux 與 Kali 開發者來說，時間就是最大的成本。**MediaTek MT7921AUN（AWUS036AXML）把「驅動維護」這個無止境的負擔從你身上拿掉了**。驅動長在核心裡，韌體一包搞定，監聽開箱即用（封包注入在 stock kernel 6.16 以上實測失敗，需要注入請改用 ACH、EACS 或 ACS）——核心怎麼滾動更新都不用怕。
+對現代 Linux 與 Kali 開發者來說，時間就是最大的成本。**MediaTek MT7921AUN（AWUS036AXML）把「驅動維護」這個無止境的負擔從你身上拿掉了**。驅動長在核心裡，韌體一包搞定，2.4/5/6 GHz HE20 AP 與 WPA3 開箱即用（監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證，需要已驗證注入請改用 ACH、EACS、ACS、ACHM、AX 或 AXER）——核心怎麼滾動更新都不用怕。
 
 採購前只要先確認兩件事：**系統核心 ≥ 5.18**、且 **不是 macOS**。其他交給原生驅動就好。
 

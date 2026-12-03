@@ -3,7 +3,7 @@ title: "ALFA AWUS036AXER 中国安装全攻略：Kali Linux / Ubuntu / Debian / 
 description: "手把手教你在中国网络环境下安装 ALFA AWUS036AXER 驱动，编译工具使用国内镜像，驱动源码取自 GitHub。覆盖 Kali Linux、Ubuntu 22/24、Debian 和树莓派。"
 date: 2026-04-24
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -21,7 +21,7 @@ faq:
   - question: "AWUS036AXER 在 Ubuntu 24.04 上需要安装驱动吗？"
     answer: "看内核版本。Linux 内核 6.17 以上（例如 Ubuntu 24.04 HWE / kernel 6.17）已内置 rtw89_8852bu 驱动，插上即认、免 DKMS；只有内核低于 6.17 时，才需要通过 DKMS 编译一次社区版 rtl8852bu 驱动（morrownr/rtl8852bu-20250826）。先用 uname -r 确认内核版本。"
   - question: "AWUS036AXER 适合做无线安全研究吗？"
-    answer: "适合。在内核 6.17+ 的内置 rtw89_8852bu 驱动下，实测 Monitor mode 与封包注入都可用（我们在 Ubuntu 24.04 / kernel 6.17 实测注入 2.4GHz 73%，并端到端捕获 WPA .22000）。注意：若在旧内核改用社区版 DKMS 驱动，Monitor 支持可能受限。仅限自有或已授权的网络。"
+    answer: "适合。在内核 6.17+ 的内置 rtw89_8852bu 驱动下，实测 Monitor mode 与封包注入都可用（第二轮在 GX10 / kernel 6.17 实测 2.4 & 5 GHz 注入皆达 30/30＝100%，第一轮并端到端捕获 WPA .22000）。注意：若在旧内核改用社区版 DKMS 驱动，Monitor 支持可能受限。仅限自有或已授权的网络。"
   - question: "AWUS036AXER 的 USB ID 是多少？"
     answer: "Realtek RTL8832BU 的厂商 ID 为 0bda，产品 ID 视机型为 8832 或 885a，请用 lsusb 确认你手上的设备。"
   - question: "在中国安装 AWUS036AXER 需要翻墙吗？"
@@ -40,7 +40,7 @@ AWUS036AXER 采用 RTL8832BU 芯片，支持 WiFi 6。内核 6.17+（含 Ubuntu 
 
 国内访问 GitHub 可能比较慢，本指南的驱动源码取自已验证的 GitHub 仓库；如果速度不佳，请使用你信任的代理或镜像。咱们现在就开始吧！
 
-> **安全研究提示：** 在**内核 6.17+ 的内置 rtw89_8852bu 驱动**下，AWUS036AXER 的 Monitor mode 与封包注入实测可用（Ubuntu 24.04 / kernel 6.17 实测注入 2.4GHz 73%、端到端 WPA .22000）。仅在旧内核改用社区版 DKMS 驱动时，Monitor 支持才可能受限。请先用 `uname -r` 确认内核版本。仅限自有或已授权的网络。
+> **安全研究提示：** 在**内核 6.17+ 的内置 rtw89_8852bu 驱动**下，AWUS036AXER 的 Monitor mode 与封包注入实测可用（第二轮 GX10 / kernel 6.17 实测 2.4 & 5 GHz 注入皆达 30/30＝100%，第一轮端到端 WPA .22000）。仅在旧内核改用社区版 DKMS 驱动时，Monitor 支持才可能受限。请先用 `uname -r` 确认内核版本。仅限自有或已授权的网络。
 
 > **信号小贴士：** AXER 是迷你型网卡，天线是内置的，主打的是便携。如果你需要远距离抓包或信号覆盖，带外置大天线的型号会更适合你。
 
@@ -150,7 +150,7 @@ iwconfig
 
 ### 6. 测试封包注入 {#test-packet-injection}
 
-> **内核 6.17+ 可用：** 进入 Monitor mode 后，用 aireplay-ng 测试注入（实测 2.4GHz 73%）：
+> **内核 6.17+ 可用：** 进入 Monitor mode 后，用 aireplay-ng 测试注入（第二轮实测 2.4 & 5 GHz 皆 30/30＝100%）：
 > ```bash
 > sudo iw dev wlxXXXX set channel 6
 > sudo aireplay-ng --test wlxXXXX

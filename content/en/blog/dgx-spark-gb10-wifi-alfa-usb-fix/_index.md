@@ -3,7 +3,7 @@ title: "DGX Spark Wi-Fi Not Connecting? Fix It in 10 Minutes with This ALFA USB 
 description: "Fix DGX Spark built-in Wi-Fi in 10 minutes with a driver-free ALFA USB adapter. Tested on ASUS GX10; MSI, HP, ALTOS and GIGABYTE GB10 models should work too."
 date: 2026-05-20
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "Why does DGX Spark Wi-Fi fail to connect?"
     answer: "DGX Spark has a built-in MediaTek MT7925 Wi-Fi 7 chip, but the OOBE-stage wpa_supplicant is too stripped down. It is incompatible with certain AP brands (especially UniFi), and WPA2-Enterprise almost certainly fails."
@@ -14,7 +14,7 @@ faq:
   - question: "How long does the ALFA USB adapter Wi-Fi fix take?"
     answer: "Under ten minutes. Connect it to the GX10's USB-C port through a USB-C to USB-A adapter, the system auto-loads the driver, then scan and connect via nmcli. No driver compilation or reboot needed."
   - question: "Can I use other ALFA adapters on DGX Spark?"
-    answer: "Yes. We tested ALFA's 9 current adapters on an ASUS GX10 (GB10, Ubuntu 24.04 ARM64, kernel 6.17): all of them use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed; the AWUS036ACH uses the in-kernel rtw88_8812au. However, the AWUS036AXM / AXML fail packet injection on the stock 6.17 kernel, so they are suitable only for connectivity and AP use. Other GB10 models have not been tested individually."
+    answer: "Yes. We tested ALFA's 9 current adapters on an ASUS GX10 (GB10, Ubuntu 24.04 ARM64, kernel 6.17): all of them use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed; the AWUS036ACH uses the in-kernel rtw88_8812au. Note that monitor mode and packet injection on AWUS036AXM / AXML remain unverified on GX10 / kernel 6.17 (both verified 6 GHz HE20 WPA3 AP). Other GB10 models have not been tested individually."
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -23,7 +23,7 @@ featureimage: "/images/blog/dgx-spark-gb10-wifi-alfa-usb-fix.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 ---
 
-> 📌 Updated with November 2026 GX10 test results: on the ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), all 9 current ALFA adapters use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed. Full data: [ALFA 9-Card ARM64 Test Matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Tested on the GX10 only; other GB10 models have not been tested individually.
+> 📌 Updated with round-2 (2026-11-23–2026-12-02) GX10 test results: on the ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), all 9 current ALFA adapters use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed. Full data: [ALFA 9-Card ARM64 Test Matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Tested on the GX10 only; other GB10 models have not been tested individually.
 
 Your long-awaited **NVIDIA DGX Spark** (codenamed Project DIGITS) has finally arrived.
 
@@ -163,7 +163,7 @@ The mt76 driver has been in mainline for years, so after DGX OS updates the Kern
 
 **4. Monitor mode and packet injection support**
 
-If you plan to run Kali Linux VMs on your DGX Spark for security research, the ACM supports Monitor Mode, Packet Injection, and Virtual Interfaces (VIF). In the GX10 tests, its injection success rate was 63–83% on 2.4GHz and 76% on 5GHz; if injection is your main use case, the AWUS036EACS and ACH (100% on both bands) perform better.
+If you plan to run Kali Linux VMs on your DGX Spark for security research, the ACM supports Monitor Mode, Packet Injection, and Virtual Interfaces (VIF). In round-2 GX10 tests (for authorized testing / owned networks only), its injection success rate was 73% on 2.4 GHz and 90% on 5 GHz; ACH, EACS, ACS, ACHM, AX, and AXER reached 30/30 (100%) on both bands.
 
 **5. Swappable antennas**
 
@@ -320,17 +320,17 @@ We tested ALFA's 9 current adapters on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 
 
 | Model | Chipset | In-kernel Driver | Packet Injection (GX10 test) | Best For |
 |------|------|----------|----------------------|----------|
-| AWUS036ACM | MediaTek MT7612U | mt76x2u | ✅ 2.4G 63–83% / 5G 76% | Management network, AP, penetration testing |
-| AWUS036ACHM | MediaTek MT7610U | mt76x0u | ⚠️ 2.4G 96–100% / 5G broadcast only | Management network, AP |
-| AWUS036ACH | Realtek RTL8812AU | rtw88_8812au | ✅ 100% on both bands | Penetration testing, long-range reception |
-| AWUS036ACS | Realtek RTL8811AU | rtw88_8821au | ✅ 2.4G 100% / 5G 96% | Penetration testing, portable use |
-| AWUS036EACS | Realtek RTL8821CU (with Bluetooth) | rtw88_8821cu | ✅ 100% on both bands | Penetration testing |
-| AWUS036AX | Realtek RTL8832BU | rtw89_8852bu | ✅ 2.4G 96% | Wi-Fi 6 connectivity, AP |
-| AWUS036AXER | Realtek RTL8832BU | rtw89_8852bu | ✅ 2.4G 73% | Wi-Fi 6 connectivity, AP, monitor reception |
-| AWUS036AXM | MediaTek MT7921AUN | mt7921u | ❌ Fails | Connectivity and AP only |
-| AWUS036AXML | MediaTek MT7921AUN | mt7921u | ❌ Fails | Connectivity and AP only (6GHz verified working) |
+| AWUS036ACM | MediaTek MT7612U | mt76x2u | ✅ 2.4G 73% / 5G 90% | Management network, AP, authorized testing |
+| AWUS036ACHM | MediaTek MT7610U | mt76x0u | ✅ 30/30 (100%) on both bands | Management network, AP, authorized testing |
+| AWUS036ACH | Realtek RTL8812AU | rtw88_8812au | ✅ 30/30 (100%) on both bands | Authorized testing, long-range reception |
+| AWUS036ACS | Realtek RTL8811AU | rtw88_8821au | ✅ 30/30 (100%) on both bands | Authorized testing, portable use |
+| AWUS036EACS | Realtek RTL8821CU (with Bluetooth) | rtw88_8821cu | ✅ 30/30 (100%) on both bands | Authorized testing |
+| AWUS036AX | Realtek RTL8832BU | rtw89_8852bu | ✅ 30/30 (100%) on both bands | Wi-Fi 6 connectivity, AP, authorized testing |
+| AWUS036AXER | Realtek RTL8832BU | rtw89_8852bu | ✅ 30/30 (100%) on both bands | Wi-Fi 6 connectivity, AP, authorized testing |
+| AWUS036AXM | MediaTek MT7921AUN | mt7921u | ⚠️ Unverified on GX10 / kernel 6.17 | Wi-Fi 6E AP (6G HE20 WPA3 verified) |
+| AWUS036AXML | MediaTek MT7921AUN | mt7921u | ⚠️ Unverified on GX10 / kernel 6.17 | Wi-Fi 6E AP (2.4/5/6G HE20 WPA3+HE verified) |
 
-The AWUS036AXM / AXML fail packet injection on the stock 6.17 kernel (monitor, AP and WPA3 work), so they are not suitable for penetration testing. The minimum kernel version at which each driver entered mainline differs by card (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.13, AX/AXER 6.17); only kernels below that version need community DKMS drivers. Full data: [ALFA 9-Card ARM64 Test Matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/).
+Monitor mode and packet injection on AWUS036AXM / AXML remain unverified on GX10 / kernel 6.17 (both verified 2.4 / 5 / 6 GHz HE20 WPA3 AP; 6G HE80 AP starts, client not connected — unverified). Monitor mode and packet injection are for authorized testing / owned networks only. Minimum mainline kernel versions: ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.14, AX/AXER 6.17; only older kernels need community DKMS drivers. Full data: [ALFA 9-Card ARM64 Test Matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/).
 
 ---
 

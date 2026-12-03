@@ -3,7 +3,7 @@ title: "什么是数据包注入？测试你的 WiFi 网卡在 Kali Linux 的兼
 description: "了解 WiFi 数据包注入原理、为何需要特定网卡、如何用 aireplay-ng 测试你的 ALFA Network 网卡，以及哪些芯片组支持 Kali Linux 数据包注入。"
 date: 2026-03-23
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -18,7 +18,7 @@ faq:
   - question: "如何测试网卡是否支持数据包注入？"
     answer: "先启用监听模式，再执行 aireplay-ng --test wlan0mon。若输出 Injection is working! 即确认支持，成功率 80% 以上为可靠。"
   - question: "哪些 ALFA 网卡支持数据包注入？"
-    answer: "AWUS036ACH（RTL8812AU）与 AWUS036ACM（MT7612U）搭配正确驱动即可在 Kali Linux 上完整支持。AWUS036AXML（MT7921AUN）在内核 6.16 以前有社区反馈可注入，但本站在 stock 内核 6.17 实测注入测试未通过（monitor、AP、WPA3 仍可用）；需要注入请改用 ACH、EACS、ACS 或 AX。"
+    answer: "AWUS036ACH（RTL8812AU）与 AWUS036ACM（MT7612U）皆支持数据包注入（GX10 / kernel 6.17 第二轮实测中，ACH、EACS、ACS、ACHM、AX、AXER 两频皆达 30/30＝100%，ACM 为 73%／90%，仅限授权测试／自有网络）。AWUS036AXML（MT7921AUN）的 AP 与 WPA3（2.4/5/6 GHz HE20）已验证，而监听模式与数据包注入在 GX10 / kernel 6.17 上未验证。"
   - question: "数据包注入测试成功率低于 50% 该如何改善？"
     answer: "靠近目标 AP、将监听接口锁定至相同信道、确认 TX Power 设定，并检查驱动程序是否为 aircrack-ng 版本而非发行版内置版本。"
 ---
@@ -74,7 +74,7 @@ faq:
 
 ### Mediatek MT7921AUN（Wi-Fi 6E）
 
-本列表中最新的芯片组，搭载于 AWUS036AXML。支持 2.4/5/6 GHz 三频、802.11ax 协议。`mt7921u` 驱动程序需要内核 5.18 或更高版本。监听模式、AP 模式与 WPA3 均可用。在内核 6.16 以前的社区反馈中数据包注入可运行，但本站在 stock 内核 6.17 实测 `aireplay-ng --test` 未通过（Found 0 APs / No Answer），因此无法 deauth 或抓取 handshake。原因是内核 6.16 以后 mac80211 chanctx 回归，并非芯片先天限制；社区 patched 驱动可让注入运行，但固件仍锁定速率（1/6 Mbps，无法注入 HT/VHT）。需要注入请改用 ACH、EACS、ACS 或 AX。
+本列表中最新的芯片组，搭载于 AWUS036AXML。支持 2.4/5/6 GHz 三频、802.11ax 协议。`mt7921u` 驱动程序需要内核 5.18 或更高版本。第二轮于 GX10 / kernel 6.17 实测通过 2.4G HE20、5G HE80 与 6G HE20 WPA3 AP（6G HE80：AP 可启动，客户端未连上／未验证），而监听模式与数据包注入在 **GX10 / kernel 6.17 上未验证**。需要已验证数据包注入（仅限授权测试／自有网络）请改用 AWUS036ACH、EACS、ACS、ACHM、AX 或 AXER（第二轮两频皆 30/30＝100%）。
 
 ---
 
@@ -153,7 +153,7 @@ sudo aireplay-ng --test wlan0mon
 | 型号 | 芯片组 | 频段 | 注入支持 |
 |---|---|---|---|
 | AWUS036ACH | RTL8812AU | 2.4 / 5 GHz | ✅ 完整支持 |
-| AWUS036AXML | MT7921AUN | 2.4 / 5 / 6 GHz | ⚠️ 内核 6.16 以前有社区反馈；6.17 实测失败 |
+| AWUS036AXML | MT7921AUN | 2.4 / 5 / 6 GHz | ⚠️ GX10 / kernel 6.17 上未验证 |
 | AWUS036ACM | MT7612U | 2.4 / 5 GHz | ✅ 完整支持 |
 
 ---

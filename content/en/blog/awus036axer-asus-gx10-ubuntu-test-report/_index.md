@@ -2,7 +2,7 @@
 title: "AWUS036AXER Hands-On Report: The Strongest-Receiving Wi-Fi 6 Adapter on ASUS GX10 + Ubuntu 24.04 (ARM64)"
 slug: awus036axer-asus-gx10-ubuntu-test-report
 date: 2026-11-18
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 showBreadcrumbs: true
 showTableOfContents: true
 featureimage: "/images/blog/awus036axer-asus-gx10-ubuntu-test-report.webp"
@@ -21,22 +21,22 @@ tags:
   - packet-injection
   - hostapd
   - wpa3-sae
-description: "AWUS036AXER on ASUS GX10 / Ubuntu 24.04 ARM64, driver-free (rtw89_8852bu): 60-second monitor scan caught 63 APs + 12 clients, 73% injection (2.4G), and both 5G VHT80 AP and WPA3 passed."
+description: "AWUS036AXER on ASUS GX10 / Ubuntu 24.04 ARM64, driver-free (rtw89_8852bu): round-2 dual-band monitor and 30/30 (100%) injection, 2.4G HE & 5G 80 MHz AP, and WPA3 all passed."
 faq:
   - question: "Does AWUS036AXER need a separate driver on Ubuntu 24.04 or Kali?"
     answer: "On Ubuntu 24.04 (ARM64, kernel 6.17.0-1014-nvidia), no: the in-kernel rtw89_8852bu driver recognizes it on plug-in, with no compilation and no DKMS (firmware rtw8852b_fw 0.29.29.5). Our platform is Ubuntu, not the Kali distribution, so Kali itself was not tested; common Kali tools airmon-ng, kismet, bettercap, wifite, and Wireshark all work on this platform. On older kernels the in-kernel driver is not guaranteed, so check your version first."
   - question: "Does AWUS036AXER support monitor mode? How strong is its reception?"
     answer: "Yes, it enters monitor on both 2.4 GHz and 5 GHz. In our own office we ran a 60-second channel-hopping airodump-ng scan and caught 63 APs and 12 clients, the strongest reception of the nine adapters we tested side by side; the same-chip AWUS036AX caught 14 APs + 4 clients in a separate test (two non-simultaneous measurements, for reference only)."
   - question: "Can AWUS036AXER do packet injection?"
-    answer: "Yes. On 2.4 GHz, aireplay-ng --test gave a 73% response rate (22/30) and showed Injection is working!; 5 GHz passed per-AP self-tests as well. We completed handshake capture and exported .22000 on our own network and our own devices. For near-100% on both bands, our testing found AWUS036EACS, ACH, and ACS more consistent. Only on networks you own or are authorized to test."
+    answer: "Yes (for authorized testing / owned networks only). In round-2 testing, aireplay-ng --test reached 30/30 (100%) on both 2.4 GHz and 5 GHz; end-to-end handshake capture and .22000 export passed in round 1."
   - question: "What's the difference between AWUS036AXER and AWUS036AX?"
     answer: "Both use the Realtek RTL8832BU and the same rtw89_8852bu driver, with identical mode support and injection behavior on this platform; the difference is in antenna tuning and gain, which drives reception (AXER: 63 APs + 12 clients in 60s; AX: 14 APs + 4 clients). Both use embedded antennas with no RP-SMA; refer to the product page for antenna specs."
   - question: "Can AWUS036AXER run as an AP or use WPA3? Which modes are unsupported?"
-    answer: "Yes. Both 2.4 GHz 802.11n and 5 GHz VHT80 (VHT-NSS2, 351 Mbit) saw an iPhone connect and reach authorized; WPA3-SAE with sae_pwe=0 let an iPhone 15 Pro connect (on 2.4 GHz; 5 GHz WPA3 was not tested); concurrent STA + AP works. However, rtw89_8852bu does not support active monitor, IBSS, or mesh."
+    answer: "Yes. In round-2 testing (2026-11-23–2026-12-02), 2.4 GHz (HT20/HE) and 5 GHz 80 MHz AP (5 GHz HE client unverified) and 2.4 & 5 GHz (5G 80 MHz) WPA3-SAE AP passed; concurrent STA + AP works (round 1). Active monitor, IBSS, and mesh are unsupported (round 1)."
 draft: false
 ---
 
-{{< tldr >}}On ASUS GX10 / Ubuntu 24.04 ARM64, AWUS036AXER is plug-and-play (in-kernel rtw89_8852bu); a 60-second monitor scan caught 63 APs + 12 clients, 2.4 GHz injection hit 73%, and both AP and WPA3 passed; active monitor, IBSS, and mesh are unsupported.{{< /tldr >}}
+{{< tldr >}}On ASUS GX10 / Ubuntu 24.04 ARM64 (round 2: 2026-11-23–2026-12-02; USB 3 unverified, tested via USB 2.0 OTG cable), AWUS036AXER is plug-and-play (in-kernel rtw89_8852bu): 30/30 (100%) injection on both 2.4 & 5 GHz (for authorized testing / owned networks only), 2.4/5 GHz (5G 80 MHz) AP & WPA3 passed, and a 60-second monitor scan caught 63 APs + 12 clients (round 1); active monitor, IBSS, and mesh are unsupported (round 1).{{< /tldr >}}
 
 > This article is Yopitek's (ALFA's Taiwan distributor) product-compatibility and capability testing on our own equipment.
 > Test platform: ASUS GX10 / Ubuntu 24.04 LTS / ARM64 / kernel `6.17.0-1014-nvidia`. The test environment was our own office Wi-Fi (SSID `YUPITEK`), against our own test phone, an iPhone 7 Plus (WPA3 separately tested with an iPhone 15 Pro).
@@ -48,7 +48,7 @@ draft: false
 
 AWUS036AXER is ALFA's Wi-Fi 6 (802.11ax) 2x2 USB adapter built on the Realtek RTL8832BU chipset (no Bluetooth). It uses the **same chip and the same driver** (`rtw89_8852bu`) as ALFA's AWUS036AX, with identical mode support and behavior on this platform; the real difference between them is **antenna tuning and gain**, not external versus internal — the AXER uses an **embedded (Nano) antenna design with no RP-SMA**, relying on the chip and RF tuning to push reception to the maximum. Keep the core conclusion of this article in mind up front: among the nine ALFA adapters we compared side by side, the AXER has **the strongest reception of the lot**.
 
-The test platform is an ASUS GX10 with the NVIDIA GB10 superchip and 128GB of unified memory, running Ubuntu 24.04 LTS, ARM64 (aarch64), kernel `6.17.0-1014-nvidia`. All results were produced on this machine on 2026-11-18; the test device was our own iPhone 7 Plus (WPA3 separately tested with an iPhone 15 Pro), and the test network was our own office Wi-Fi. For distributor validation, ARM64 paired with a recent kernel is a relatively demanding combination; Section 2 below explains why this generation is actually less work.
+The test platform is an ASUS GX10 with the NVIDIA GB10 superchip and 128GB of unified memory, running Ubuntu 24.04 LTS, ARM64 (aarch64), kernel `6.17.0-1014-nvidia`. Results are updated to round 2 (2026-11-23–2026-12-02; USB 3 unverified, tested via USB 2.0 OTG cable), with items marked `(round 1)` retained from round 1; the test device was our own iPhone 7 Plus (WPA3 separately tested with an iPhone 15 Pro), and the test network was our own office Wi-Fi. For distributor validation, ARM64 paired with a recent kernel is a relatively demanding combination; Section 2 below explains why this generation is actually less work.
 
 A bit of spec context: the AXER is a 2x2 (dual spatial stream) Wi-Fi 6 adapter that can transmit and receive two spatial streams simultaneously, which also corresponds to the VHT-NSS2 negotiated in the 5 GHz AP test later. But what won this round for this adapter is the antenna design and RF tuning, not the stream count (the AX is also 2x2). With the chip, driver, and platform all identical, antenna tuning is nearly the only variable, so the reception gap between the AXER and the AX can be cleanly attributed to the embedded antenna design and gain tuning.
 
@@ -69,7 +69,7 @@ lsusb | grep -iE '0bda:b832|0bda:1a2b'
 
 The USB ID in normal WLAN mode is `0bda:b832`. If you see `0bda:1a2b` instead, the adapter is still stuck in "CD-ROM mode"; running `sudo usb_modeswitch -v 0bda -p 1a2b -K` once switches it to WLAN mode. Our unit enumerated directly in WLAN mode and did not hit CD-ROM mode.
 
-The interface name uses `wlx` + MAC naming (for example `wlxAABBCCDDEEFF`), which stays the same on whatever machine it's plugged into, making it easy to pin in scripts. To query which modes this adapter supports:
+The interface name uses `wlx` + MAC naming (for example `wlx00c0caXXXXXX`), which stays the same on whatever machine it's plugged into, making it easy to pin in scripts. To query which modes this adapter supports:
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1)
@@ -89,10 +89,10 @@ The three core capabilities (Monitor / Injection / AP) plus the WPA3 results are
 | Capability | 2.4 GHz | 5 GHz | Measurement highlight |
 |---|---|---|---|
 | **Monitor** | ✅ Strong | ✅ Strong | Channel-hopping scan caught **63 APs + 12 clients**, strongest reception of the nine |
-| **Injection** | ✅ 73% | ✅ Works | 2.4G `22/30 73%`; 5G `Injection is working!` |
+| **Injection** | ✅ **30/30 (100%)** | ✅ **30/30 (100%)** | Round-2 dual-band 30/30 (100%) (for authorized testing / owned networks only) |
 | **AP** | ✅ 802.11n | ✅ VHT 80 MHz | iPhone connected; 5G VHT-NSS2, 351 Mbit |
-| **WPA3-SAE** | ✅ | Not tested | AP side, iPhone 15 Pro connected (`sae_pwe=0`); tested on 2.4 GHz only |
-| **WPA handshake capture** | ✅ End-to-end | — | Own network + own device, 4-way (M1–M4) → `.22000` |
+| **WPA3-SAE** | ✅ (2.4 GHz) | ✅ (5 GHz 80 MHz) | Round 2 verified 2.4 & 5 GHz (5G 80 MHz) WPA3-SAE AP (5 GHz HE client unverified) |
+| **WPA handshake capture (round 1)** | ✅ End-to-end (round 1) | — | Own network + own device, 4-way (M1–M4) → `.22000` |
 
 ### 3-1. Monitor (The Highlight: Strongest Reception)
 
@@ -122,7 +122,7 @@ sudo aireplay-ng --test $IF
 # Injection is working!
 ```
 
-The 2.4 GHz response rate was 73% (22/30), judged usable. On 5 GHz, per-AP self-tests against a specified AP also reported `Injection is working!`. One platform-wide rule to add: **before transmitting/injecting on 5 GHz, first run `iw reg set US` to unlock TX power, and remember to run `iw reg set TW` afterward to return to Taiwan's regulatory band**.
+In round-2 testing (2026-11-23–2026-12-02, fixed `TW` regdomain SOP; for authorized testing / owned networks only), both 2.4 GHz and 5 GHz reached **30/30 (100%)** (`Injection is working!`, improving on the round-1 73% sample above). Always follow your local regulatory domain rules when transmitting on 5 GHz.
 
 ### 3-3. AP Mode (2.4 GHz 802.11n, 5 GHz VHT 80 MHz)
 
@@ -132,7 +132,7 @@ The AXER can bring up a hostapd AP on both bands. On 2.4 GHz, `hw_mode=g` + `iee
 
 For WPA3-SAE, set `wpa_key_mgmt=SAE`, `ieee80211w=2`, and `sae_pwe=0` on the AP side; an iPhone 15 Pro connected in testing. **`sae_pwe` is a compatibility minefield across this batch of ALFA adapters**: some devices can't connect when `sae_pwe=2` (Hash-to-Element), and setting `sae_pwe=0` restores compatibility with older iPhones.
 
-The handshake capability was validated end-to-end on **our own office Wi-Fi (YUPITEK) plus our own test devices**: a complete 4-way (M1/M2/M3/M4) was captured and then converted with `hcxpcapngtool` into a hashcat-readable `.22000`. One GX10-platform-wide phenomenon to call out here: **`hcxdumptool` fails with `failed to arm` on every USB adapter on this platform except the AWUS036EACS on 2.4 GHz** (a GX10 tri-band built-in adapter enumeration conflict, plus the driver's lack of active monitor), so the handshake flow is routed through the aircrack-ng suite (airodump-ng + aireplay-ng) instead. The AXER's injection capability is sufficient on this path.
+The handshake capability was validated end-to-end on **our own office Wi-Fi (YUPITEK) plus our own test devices**: a complete 4-way (M1/M2/M3/M4) was captured and then converted with `hcxpcapngtool` into a hashcat-readable `.22000`. On **`hcxdumptool`**, round-2 testing confirmed passive scan works on AWUS036AXER right after re-plugging (`1,430 frames / 777 beacons`, 2.4 GHz; after multiple monitor/AP rounds in one plug-in, re-plugging restores capture). End-to-end `.22000` handshake capture `(round 1)` used the aircrack-ng suite (`airodump-ng` + `aireplay-ng`).
 
 ---
 
@@ -162,12 +162,12 @@ In one sentence: **the AXER is a "reception-oriented" Wi-Fi 6 adapter**. It shar
 |---|---|---|
 | Strongest reception / long-range monitor / site survey | ✅ **Top pick** | Channel-hopping scan caught 63 APs + 12 clients, strongest of the nine; pair with AWUS036ACH (dual-antenna high-gain) to complement |
 | Wi-Fi 6 + AP hotspot | ✅ Suitable | 2x2, 5G VHT80; on par with AWUS036AX |
-| Injection + end-to-end handshake | 🟡 Usable | 2.4G 73% usable; for near-100% on both bands, AWUS036EACS / ACH / ACS are more consistent |
+| Injection + end-to-end handshake (authorized / owned networks only) | ✅ Capable | Round 2: 30/30 (100%) on both 2.4 & 5 GHz; end-to-end `.22000` `(round 1)` |
 | mesh / IBSS experiments | ❌ Not suitable | rtw89 doesn't support them; use AWUS036ACM / ACHM (mt76) instead |
 
 A typical deployment: use the AXER as a **remote wireless monitoring node**, placed at weak-signal or distant points, leveraging its embedded antenna's reception advantage to capture as many of the site's APs/clients as possible, with scan results aggregated back to a central host for unified review. Since it has an embedded (Nano) antenna with no RP-SMA, the antenna is not replaceable; when you need higher gain or stronger directionality, complement it with the dual-antenna high-gain AWUS036ACH.
 
-Conversely, if your use is pure AP or general connectivity with no injection at all, MediaTek's AWUS036AXM / AXML also work; but **the moment injection or handshake is involved, don't choose the AXM / AXML** — their injection fails on this platform (mainly a mac80211 chanctx regression in kernel 6.16 and later, plus firmware that locks injection rates to 1/6 Mbps; not a limit of the chip itself). The AXER is exactly the opposite: injection works, and reception is the strongest of all.
+Conversely, if your use is Wi-Fi 6E AP or general connectivity with no injection, MediaTek's AWUS036AXM / AXML cover 2.4 / 5 / 6 GHz HE20 WPA3 AP; for authorized testing / owned networks needing verified injection or handshake capture, note that AXM / AXML remain **unverified on GX10 / kernel 6.17**. The AXER is exactly the opposite: injection works, and reception is the strongest of all.
 
 To see the full matrix and cross-comparison of all nine adapters at once, return to the overview page → [`/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/`](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/).
 
@@ -182,13 +182,13 @@ On Ubuntu 24.04 (ARM64, kernel 6.17.0-1014-nvidia), no: the in-kernel `rtw89_885
 Yes, it enters monitor on both 2.4 GHz and 5 GHz. In our own office we ran a 60-second channel-hopping airodump-ng scan and caught 63 APs and 12 clients, the strongest reception of the nine adapters we tested side by side; the same-chip AWUS036AX caught 14 APs + 4 clients in a separate test (two non-simultaneous measurements, for reference only).
 
 **Q3. Can AWUS036AXER do packet injection?**
-Yes. On 2.4 GHz, `aireplay-ng --test` gave a 73% response rate (22/30) and showed `Injection is working!`; 5 GHz passed per-AP self-tests as well. We completed handshake capture and exported `.22000` on our own network and our own devices. For near-100% on both bands, our testing found AWUS036EACS, ACH, and ACS more consistent. Only on networks you own or are authorized to test.
+Yes (for authorized testing / owned networks only). In round-2 testing, `aireplay-ng --test` reached 30/30 (100%) on both 2.4 GHz and 5 GHz; end-to-end handshake capture and `.22000` export passed `(round 1)`.
 
 **Q4. What's the difference between AWUS036AXER and AWUS036AX?**
 Both use the Realtek RTL8832BU and the same `rtw89_8852bu` driver, with identical mode support and injection behavior on this platform; the difference is in antenna tuning and gain, which drives reception (AXER: 63 APs + 12 clients in 60s; AX: 14 APs + 4 clients). Both use embedded antennas with no RP-SMA; refer to the product page for antenna specs.
 
 **Q5. Can AWUS036AXER run as an AP or use WPA3? Which modes are unsupported?**
-Yes. Both 2.4 GHz 802.11n and 5 GHz VHT80 (VHT-NSS2, 351 Mbit) saw an iPhone connect and reach authorized; WPA3-SAE with `sae_pwe=0` let an iPhone 15 Pro connect (on 2.4 GHz; 5 GHz WPA3 was not tested); concurrent STA + AP works. However, `rtw89_8852bu` does not support active monitor, IBSS, or mesh.
+Yes. In round-2 testing (2026-11-23–2026-12-02), 2.4 GHz (HT20/HE) and 5 GHz 80 MHz AP (5 GHz HE client unverified) and 2.4 & 5 GHz (5G 80 MHz) WPA3-SAE AP passed; concurrent STA + AP works `(round 1)`. Active monitor, IBSS, and mesh are unsupported `(round 1)`.
 
 ---
 

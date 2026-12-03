@@ -10,7 +10,7 @@ tags: ["flipper-zero", "flipper-one", "alfa-network", "wifi-adapter", "monitor-m
 categories: ["Technical"]
 featureimage: "/images/blog/flipper-alfa-compatibility.webp"
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "Flipper Zero 可以連接 ALFA USB 無線網路卡嗎？"
     answer: "不行。Flipper Zero 的 STM32WB55 微控制器僅支援 USB device 模式，硬體上無法作為 USB host 驅動外接網路卡。"
@@ -176,7 +176,7 @@ Flipper One 還引入了 **Flipper OS Profiles**——一種基於快照的系�
 | **需要 DKMS** | ❌ 不需要 |
 | **天線** | 雙 RP-SMA（可更換）+ Bluetooth 5.2 |
 
-> **為什麼是最佳選擇：** 這是 Flipper One 創辦人特別測試過的網路卡。`mt7921u` 驅動已在 mainline kernel 中，無需任何 vendor patch。它支援全部三個 WiFi 頻段（2.4/5/6 GHz），使 Wi-Fi 6E 安全評估具備未來性。Monitor Mode 穩定且經過充分測試；Packet Injection 在 kernel 6.16 以前有社群回報可用，但在 stock kernel 6.17 實測失敗（aireplay-ng --test 顯示 Found 0 APs / No Answer），原因是 kernel 6.16 以後 mac80211 chanctx 回歸，並非晶片先天限制；社群 patched 驅動可讓注入運作，但韌體仍鎖速率（1/6 Mbps）。需要注入請改用 AWUS036ACM 或 ACH。
+> **為什麼是最佳選擇：** 這是 Flipper One 創辦人特別測試過的網路卡。`mt7921u` 驅動已在 mainline kernel 中，無需任何 vendor patch。它支援全部三個 WiFi 頻段（2.4/5/6 GHz），使 Wi-Fi 6E 安全評估具備未來性。在 GX10 / kernel 6.17 第二輪實測中，AP 與 WPA3（2.4G HE20、5G HE80、6G HE20）已通過，而監聽模式與封包注入在 **GX10 / kernel 6.17 上未驗證**。需要已驗證注入（僅限授權測試／自有網路）請改用 AWUS036ACH、EACS、ACS、ACHM、AX、AXER（兩頻皆 30/30＝100%）或 AWUS036ACM（73%／90%）。
 
 ### ⭐⭐⭐⭐⭐ 最佳 CP 值：AWUS036ACM（Wi-Fi 5 AC1200）
 
@@ -235,9 +235,9 @@ Flipper One 還引入了 **Flipper OS Profiles**——一種基於快照的系�
 
 | 型號 | 晶片組 | 問題 |
 |-------|---------|-------|
-| AWUS036AX | RTL8832BU | RTL8832BU 的 rtw89_8852bu 驅動自 kernel 6.17 起進入主線；GX10 實測 Monitor 可用，注入 2.4 GHz 96%、5 GHz 可用；舊 kernel 需社群驅動 |
-| AWUS036AXER | RTL8832BU | 同為 RTL8832BU；GX10 實測 Monitor 可用，注入 2.4 GHz 73%、5 GHz 可用 |
-| AWUS036ACS | RTL8811AU | rtw88_8821au 驅動自 kernel 6.13 起進入主線；GX10 實測 Monitor 可用，注入 2.4 GHz 100%、5 GHz 96% |
+| AWUS036AX | RTL8832BU | RTL8832BU 的 rtw89_8852bu 驅動自 kernel 6.17 起進入主線；GX10 第二輪實測 Monitor 可用，2.4 & 5 GHz 注入皆達 30/30（100%）；舊 kernel 需社群驅動 |
+| AWUS036AXER | RTL8832BU | 同為 RTL8832BU；GX10 第二輪實測 Monitor 可用，2.4 & 5 GHz 注入皆達 30/30（100%） |
+| AWUS036ACS | RTL8811AU | rtw88_8821au 驅動自 kernel 6.14 起進入主線；GX10 第二輪實測 Monitor 可用，2.4 & 5 GHz 注入皆達 30/30（100%） |
 
 ---
 
@@ -310,7 +310,7 @@ sudo ip link set wlan0 up
 # 測試注入能力
 sudo aireplay-ng --test wlan0mon
 # 看到 "Injection is working!" 表示成功
-# 註: AXML/AXM 在 kernel 6.16 以上 (實測 6.17) 會失敗 (Found 0 APs / No Answer), 需要注入請改用 ACM / ACH
+# 註: AXML/AXM 的監聽與注入在 GX10 / kernel 6.17 上未驗證；需要已驗證注入請改用 ACH / EACS / ACS / ACHM / AX / AXER 或 ACM
 
 # 執行基本掃描
 sudo airodump-ng wlan0mon

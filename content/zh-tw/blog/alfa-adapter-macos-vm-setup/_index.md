@@ -9,7 +9,7 @@ tags: ["macos", "vmware-fusion", "parallels", "kali-linux", "usb-passthrough", "
 featureimage: "/images/blog/alfa-adapter-macos-vm-setup.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "ALFA 網路卡能在 macOS 原生使用監聽模式嗎？"
     answer: "不能。macOS 的 CoreWLAN 與 IO80211Family 架構不支援第三方網路卡的監聽模式或封包注入，必須透過 VM 執行 Kali Linux 並使用 USB 直通。"
@@ -197,7 +197,7 @@ dmesg | grep mt7921
 # [ 4.123456] mt7921u 1-1:1.0: HW/SW Version: 0x8a108a10, Build Time: ...
 ```
 
-**M 晶片 Mac 推薦：** 如果你是專門為在 Apple Silicon Mac 上的 VM 中使用而購買 ALFA 網路卡，**AWUS036AXML（MT7921AUN）** 是更好的選擇。其內建核心驅動程式完全省去 DKMS 編譯步驟，並在 ARM64 Kali 上可靠運作。但注入需視核心版本而定：kernel 6.16 以前的社群回報中注入可用；在 stock kernel 6.16 以上（實測 6.17）上，AXML 的封包注入測試未通過（`aireplay-ng --test` 顯示 Found 0 APs / No Answer），因此無法 deauth 或擷取 handshake。原因是 mac80211 chanctx 回歸，並非晶片先天限制；社群 patched 驅動可讓注入運作，但韌體仍鎖定速率（1/6 Mbps，無法注入 HT/VHT）。monitor、AP、WPA3 不受影響。需要注入請改用 AWUS036ACH 或 AWUS036EACS。
+**M 晶片 Mac 推薦：** 如果你是專門為在 Apple Silicon Mac 上的 VM 中使用而購買 ALFA 網路卡，**AWUS036AXML（MT7921AUN）** 是更好的選擇。其內建核心驅動程式完全省去 DKMS 編譯步驟，並在 ARM64 Kali 上可靠運作。另請注意：在 GX10 / kernel 6.17 上，AWUS036AXML 的 AP 與 WPA3（2.4G HE20、5G HE80、6G HE20）已實測通過，但監聽模式與封包注入在 **GX10 / kernel 6.17 上未驗證**（僅限授權測試／自有網路）。若在 kernel 6.17 上需要已驗證的封包注入，請改用 AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX 或 AWUS036AXER（第二輪兩頻皆 30/30＝100%）。
 
 ---
 

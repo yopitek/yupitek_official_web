@@ -8,7 +8,7 @@ showTableOfContents: true
 tags: ["HAK5", "WiFi Pineapple Pager", "ALFA Network", "AWUS036ACM", "AWUS036ACH", "compatibility", "wireless-security"]
 featureimage: "/images/blog/hak5-wifi-pineapple-pager-alfa-compatibility.webp"
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "HAK5 WiFi Pineapple Pager 可以外接 ALFA 網路卡嗎？"
     answer: "可以，但需注意 MIPS 架構限制與 USB 2.0 供電。AWUS036ACM 為首選，核心內建驅動最穩定。"
@@ -66,7 +66,7 @@ HAK5 Pager 僅配備單個 USB 2.0 Host 介面。根據標準 USB 2.0 規範，�
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | <strong>AWUS036ACM</strong> | MediaTek <strong>MT7612U</strong> | 2.4 GHz / 5 GHz | ~600 mA (需 Hub) | <strong>核心內建 (Native)</strong> | 使用 `opkg` 直接安裝 | ✅ 支援 / ✅ 支援 | 🏆 <strong>首選推薦（最穩定）</strong> |
 | <strong>AWUS036ACH</strong> | Realtek <strong>RTL8812AU</strong> | 2.4 GHz / 5 GHz | ~720 mA (需供電 Hub) | 核心未內建 (Out-of-Kernel) | 需使用 SDK 交叉編譯 | ✅ 支援 / ✅ 支援 | ⭐⭐ <strong>進階使用者</strong>（MIPS 平台有 wiphy bug） |
-| <strong>AWUS036AXML</strong> | MediaTek <strong>MT7921AUN</strong> | 2.4/5/6 GHz (WiFi 6E) | ~720 mA (需供電 Hub) | <strong>核心內建 (Native)</strong> | 使用 `opkg` + 手動置入韌體 | ✅ 支援 / ⚠️ kernel 6.16 以前有社群回報；kernel 6.17 實測失敗 | ⭐⭐⭐ <strong>潛力大</strong>，但供電要求嚴格 |
+| <strong>AWUS036AXML</strong> | MediaTek <strong>MT7921AUN</strong> | 2.4/5/6 GHz (WiFi 6E) | ~720 mA (需供電 Hub) | <strong>核心內建 (Native)</strong> | 使用 `opkg` + 手動置入韌體 | ⚠️ 監聽與注入在 GX10 / kernel 6.17 上未驗證 | ⭐⭐⭐ <strong>潛力大</strong>，但供電要求嚴格 |
 | <strong>AWUS036ACHM</strong> | MediaTek <strong>MT7610U</strong> | 2.4 GHz / 5 GHz | ~400 mA (Pager 可直接供電) | 部分內建 | 使用 `opkg` 安裝 | ✅ 支援 / ✅ 支援 | ⭐⭐⭐ <strong>預算折衷方案</strong> |
 | <strong>AWUS036ACS</strong> | Realtek <strong>RTL8811AU</strong> | 2.4 GHz / 5 GHz | ~500 mA (邊緣) | 核心未內建 | 需使用 SDK 交叉編譯 | ✅ 支援 / ✅ 支援 | ⭐⭐ <strong>普通</strong>（需要手動編譯驅動） |
 | <strong>AWUS036EACS</strong> | Realtek <strong>RTL8821CU</strong> | 2.4 GHz / 5 GHz | ~500 mA | 主線 6.2+ 已含 rtw88_8821cu；Pager 韌體是否編入未實測 | 未實測 | GX10 kernel 6.17 實測 monitor／注入可用，Pager 上未實測 | ⚠️ <strong>未於 Pager 驗證</strong> |

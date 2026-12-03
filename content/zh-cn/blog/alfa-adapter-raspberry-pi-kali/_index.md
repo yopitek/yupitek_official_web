@@ -3,7 +3,7 @@ title: "在 Raspberry Pi 搭配 Kali Linux 使用 ALFA WiFi 网卡：完整安�
 description: "在运行 Kali Linux ARM64 的 Raspberry Pi 上安装 ALFA USB WiFi 网卡。涵盖 AWUS036ACH RTL8812AU 驱动编译、监听模式，以及便携式渗透测试平台搭建。"
 date: 2026-03-24
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -170,7 +170,7 @@ sudo modprobe mt7921u
 ip link show
 ```
 
-若 `lsusb` 显示 MediaTek 设备，且 `ip link show` 列出新的无线接口，网卡即已就绪。MT7921AUN 的监听模式支持自内核 5.18 起已大幅改善，但在某些封包注入测试中可能不如 RTL8812AU 稳定。若需最大程度兼容旧有渗透测试工作流程，AWUS036ACH 仍是更稳健的选择。但注入需视内核版本而定：kernel 6.16 以前的社区反馈中注入可用；在 stock kernel 6.16 以上（实测 6.17）上，AXML 的封包注入测试未通过（`aireplay-ng --test` 显示 Found 0 APs / No Answer），因此无法 deauth 或抓取 handshake。原因是 mac80211 chanctx 回归，并非芯片先天限制；社区 patched 驱动可让注入运作，但固件仍锁定速率（1/6 Mbps，无法注入 HT/VHT）。monitor、AP、WPA3 不受影响。需要注入请改用 AWUS036ACH 或 AWUS036EACS。
+若 `lsusb` 显示 MediaTek 设备，且 `ip link show` 列出新的无线接口，网卡即已就绪。MT7921AUN 的监听模式支持自内核 5.18 起已大幅改善，但在某些封包注入测试中可能不如 RTL8812AU 稳定。若需最大程度兼容旧有渗透测试工作流程，AWUS036ACH 仍是更稳健的选择。另请注意：在 GX10 / kernel 6.17 上，AWUS036AXML 的 AP 与 WPA3（2.4G HE20、5G HE80、6G HE20）已实测通过，但监听模式与数据包注入在 **GX10 / kernel 6.17 上未验证**（仅限授权测试／自有网络）。若在 kernel 6.17 上需要已验证的数据包注入，请改用 AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX 或 AWUS036AXER（第二轮两频皆 30/30＝100%）。
 
 ---
 

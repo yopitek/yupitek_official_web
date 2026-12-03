@@ -17,7 +17,7 @@ categories:
 description: "Jetson Nano supports many ALFA network cards, with Realtek models being practical, but Wi-Fi 6E models are not compatible due to kernel limitations."
 featureimage: ""
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 ---
 
 ## 1. Problem Summary
@@ -62,10 +62,10 @@ The kernel 4.9 on the Jetson Nano is the core variable for compatibility determi
 |---|---|---|
 | mt76x2u (MT7612U) | 4.19 | ❌ Requires backport / self-compilation |
 | mt76x0u (MT7610U) | 4.19 | ❌ Requires backport / self-compilation |
-| mt7921u (MT7921AUN) | 5.18 | ❌ Unusable (gap too large); on the GX10 (kernel 6.17) monitor works but injection fails (mainly the mac80211 chanctx regression since kernel 6.16, plus firmware rate locking; not a chip limitation) |
-| rtl8812au (RTL8812AU) | 6.13 (rtw88_8812au) | ✅ Kernel 4.9 has no built-in driver, compile the out-of-tree driver; on the GX10 (kernel 6.17) the in-kernel driver tested at 100% injection on both bands |
+| mt7921u (MT7921AUN) | 5.18 | ❌ Unusable (gap too large); on the GX10 (kernel 6.17) AP & WPA3 (incl. 6 GHz HE20) work, while monitor & injection remain unverified on GX10 / kernel 6.17 |
+| rtl8812au (RTL8812AU) | 6.14 (rtw88_8812au) | ✅ Kernel 4.9 has no built-in driver, compile the out-of-tree driver; on the GX10 (kernel 6.17) the in-kernel driver tested at 30/30 (100%) injection on both bands |
 | rtl8821cu (RTL8821CU) | Not in mainline before kernel 6.2 (in-kernel `rtw88_8821cu` since 6.2); absent from kernel 4.9 | ✅ Can compile out-of-tree driver (kernel 4.9 scenario, not tested on Jetson here) |
-| rtw89 (RTL8832BU) | 6.17 (rtw89_8852bu) | ❌ Not in kernel 4.9, requires self-compilation, compatibility unknown; on the GX10 (kernel 6.17) monitor mode works, 2.4G injection: AX 96%, AXER 73% |
+| rtw89 (RTL8832BU) | 6.17 (rtw89_8852bu) | ❌ Not in kernel 4.9, requires self-compilation, compatibility unknown; on the GX10 (kernel 6.17) round-2 monitor works and injection reached 30/30 (100%) on both 2.4 & 5 GHz for AX & AXER |
 
 ### 2.4 USB Power Supply Limitations
 

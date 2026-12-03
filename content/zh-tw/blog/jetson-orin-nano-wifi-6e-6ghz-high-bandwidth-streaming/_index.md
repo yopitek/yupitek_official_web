@@ -3,7 +3,7 @@ title: "突破邊緣 AI 頻寬瓶頸：NVIDIA Jetson Orin Nano 安裝高功率�
 description: "在 NVIDIA Jetson Orin Nano（JetPack/Ubuntu 22.04）上安裝 AWUS036AXML Wi-Fi 6E 網路卡，切換乾淨的 6GHz 頻段，以實測資料證明多路 RTSP 4K 串流的頻寬優勢。"
 date: 2026-08-31
 author: benny-lai
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -104,7 +104,7 @@ uname -r
 | JetPack 5.1.x | Ubuntu 20.04（需自行確認） | 5.10 | 需自行確認驅動；建議直接升上 JetPack 6.x |
 | JetPack 6.0 / 6.1 / 6.2 / 6.2.2（L4T 36.2–36.5） | Ubuntu 22.04 LTS | 5.15 LTS（例如 `5.15.116-release-tegra`） | 早於主線收錄版本（5.18）；能否使用取決於 NVIDIA 的 L4T kernel 有無 backport，先跑 `modinfo mt7921u` |
 
-> **這張卡沒有在 Jetson 上實測。** Yopitek 的測試平台只有 ASUS GX10（Ubuntu 24.04、kernel 6.17）：AXML 的 6 GHz 可用、monitor 偏弱、封包注入失敗。JetPack 6.x 全系列都是 Kernel 5.15，升級到 JetPack 6.2 並不會讓驅動變成內建。請執行 `modinfo mt7921u`：有輸出，代表 L4T kernel 已帶有這個驅動；沒有輸出，就需要 backport／DKMS 驅動，或自行換裝 5.18 以上的上游 kernel（NVIDIA 說明 JetPack 6 可換裝 5.14 以上的上游 kernel，但這不是預設組合）。
+> **這張卡沒有在 Jetson 上實測。** Yopitek 的測試平台只有 ASUS GX10（Ubuntu 24.04、kernel 6.17）：AXML 的 2.4G HE20、5G HE80 與 6G HE20 WPA3 AP 可用（6G HE80：AP 可啟動，用戶端未連上／未驗證），監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證。JetPack 6.x 全系列都是 Kernel 5.15，升級到 JetPack 6.2 並不會讓驅動變成內建。請執行 `modinfo mt7921u`：有輸出，代表 L4T kernel 已帶有這個驅動；沒有輸出，就需要 backport／DKMS 驅動，或自行換裝 5.18 以上的上游 kernel（NVIDIA 說明 JetPack 6 可換裝 5.14 以上的上游 kernel，但這不是預設組合）。
 
 驗證驅動與韌體是否就緒：
 
@@ -272,7 +272,7 @@ sudo tegrastats
 | 平台 | 支援狀態 |
 |---|---|
 | Ubuntu 22.04 / 24.04 | ✅ `mt7921u` 自 Kernel 5.18 起為主線驅動；JetPack 6.x 預設為 5.15，需先以 `modinfo mt7921u` 確認，或自行 backport／DKMS |
-| Kali Linux | ✅ 原生支援（Monitor Mode）；⚠️ Packet Injection：kernel 6.16 以前有社群回報，stock 6.17 實測失敗 |
+| Kali Linux | ✅ 內建 `mt7921u`（AP 與 WPA3 含 6G HE20 已驗證）；⚠️ Monitor Mode 與 Packet Injection：GX10 / kernel 6.17 上未驗證 |
 | Windows 11 | ✅（6GHz 頻段需 Windows 11 或更新版本） |
 | Windows 10 | ✅（但 6GHz 頻段不支援，僅 2.4/5GHz） |
 | macOS（Intel / Apple Silicon） | ❌ **不支援**（MT7921AU 無 macOS 驅動，勿購買） |

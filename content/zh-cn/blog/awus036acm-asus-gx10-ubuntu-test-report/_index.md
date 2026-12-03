@@ -2,7 +2,7 @@
 title: "AWUS036ACM 逐卡实测：MediaTek MT7612U（mt76x2u）在 ASUS GX10 + Ubuntu 24.04（ARM64）的 Monitor / Injection / AP 与 mesh 能力报告"
 slug: awus036acm-asus-gx10-ubuntu-test-report
 date: 2026-11-18
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 showBreadcrumbs: true
 showTableOfContents: true
 featureimage: "/images/blog/awus036acm-asus-gx10-ubuntu-test-report.webp"
@@ -20,18 +20,18 @@ tags:
   - packet-injection
   - wpa3-sae
   - mesh
-description: "AWUS036ACM（MT7612U）在 Ubuntu 24.04 ARM64 免装驱动，双频监听模式与 aircrack-ng（Kali 常用）可用，数据包注入 2.4G 63–83%、5G 76%，支持 VIF 与单机 mesh / IBSS。"
+description: "AWUS036ACM（MT7612U）在 Ubuntu 24.04 ARM64 免装驱动，双频监听与 aircrack-ng 可用，第二轮数据包注入为 2.4G 73%、5G 90%，通过 5G 80 MHz AP、WPA3 与单机 mesh。"
 faq:
   - question: "AWUS036ACM 在 Ubuntu 或 Kali 需要装驱动吗？"
     answer: "不需要。MT7612U 由 kernel 内置的 mt76x2u 驱动接管，Ubuntu 24.04（kernel 6.17）插上即认，不用 DKMS、不用手动灌固件。本次实测平台是 Ubuntu 24.04 ARM64，Kali 只要内核够新原则上相同，但本次未在 Kali 实机验证。"
   - question: "AWUS036ACM 可以进 monitor mode 和做数据包注入吗？成功率多少？"
-    answer: "可以。2.4GHz 与 5GHz 都能进 monitor mode 并正常截取；aireplay-ng 注入测试 2.4GHz 为 63–83%、5GHz 为 76%，在九张卡中属中段。要双频注入都 100%，Yopitek 实测以 AWUS036ACH、AWUS036EACS 为佳。"
+    answer: "可以（仅限授权测试／自有网络）。2.4 GHz 与 5 GHz 都能进 monitor mode 并正常截取；第二轮 aireplay-ng 注入测试 2.4 GHz 为 73%、5 GHz 为 90%。若要双频皆达 30/30（100%），第二轮实测可选 AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX 或 AWUS036AXER。"
   - question: "AWUS036ACM 可以同时开热点又连上网（VIF）吗？"
     answer: "可以。实测 STA+AP（一边连上游、一边开热点）与 AP+monitor（开热点同时监听）两种组合都成立，这是 mt76 驱动多接口并发较完整的地方；5GHz 热点可开到 VHT 80 MHz。"
   - question: "AWUS036ACM 支持 mesh（802.11s）和 IBSS 吗？"
     answer: "单机可创建。在 Ubuntu 24.04 / kernel 6.17 上，AWUS036ACM 能创建 802.11s mesh 与 IBSS（Ad-hoc）接口；但本次没有第二台节点，尚未验证多节点互连，所以只能说单机可创建。"
   - question: "AWUS036ACM 可以截取 WPA handshake 吗？"
-    answer: "可以。针对自有 AP 与自有 iPhone 7 Plus，端到端已实测成功：deauth、截取完整 4-way（M1–M4），并以 hcxpcapngtool --all 转出 hashcat .22000。仅限自有或已取得授权的网络。"
+    answer: "可以（第一轮）。第一轮针对自有 AP 与自有 iPhone 7 Plus 端到端实测成功：deauth、截取完整 4-way（M1–M4），并以 hcxpcapngtool --all 转出 hashcat .22000。仅限授权测试／自有网络。"
 draft: false
 ---
 
@@ -41,12 +41,12 @@ draft: false
 
 ## 重点摘要（TL;DR）
 
-Yopitek（ALFA Network 台湾经销）于 ASUS GX10 / Ubuntu 24.04 ARM64（kernel 6.17）实测：AWUS036ACM 双频 monitor 可用，数据包注入 2.4G 为 63–83%、5G 为 76%，双频 AP 热点均可架设（5G 可跑 VHT 80 MHz）。
+Yopitek（ALFA Network 台湾经销）于 ASUS GX10 / Ubuntu 24.04 ARM64（kernel 6.17）第二轮实测（2026-11-23～2026-12-02；USB 3 未验证，经 A 转 C 转接头测试）：AWUS036ACM 双频 monitor 可用，数据包注入 2.4 GHz 为 73%、5 GHz 为 90%（仅限授权测试／自有网络），5 GHz 80 MHz AP 与 2.4 & 5 GHz WPA3-SAE AP 通过（2.4 GHz 仅 WPA3，WPA2 客户端未连上）。
 
 - Ubuntu 24.04（ARM64）免装驱动：MT7612U 由 kernel 6.17 内置的 mt76x2u 接管，插上即认，不用 DKMS。
-- 双频监听模式（monitor mode）可用；数据包注入 2.4G 为 63–83%、5G 为 76%，在九卡中属中段。
+- 双频监听模式（monitor mode）可用；第二轮数据包注入 2.4 GHz 为 73%、5 GHz 为 90%（仅限授权测试／自有网络）。
 - 单机可创建 802.11s mesh 与 IBSS，并支持 VIF（STA+AP、AP+monitor）。
-- WPA handshake 截取为端到端（完整 4-way，已转出 hashcat `.22000`）；为 9 张卡中完成端到端的 7 张之一。
+- WPA handshake 截取为端到端（第一轮）（完整 4-way，已转出 hashcat `.22000`）；为 9 张卡中完成端到端的 7 张之一。
 - 要双频注入都 100%，建议改选 AWUS036ACH 或 AWUS036EACS。
 
 ---
@@ -101,9 +101,9 @@ iw phy "$(cat /sys/class/net/$IF/phy80211/name)" info | sed -n '/Supported inter
 | 能力 | 2.4 GHz | 5 GHz | 说明 |
 |---|---|---|---|
 | Monitor（监听接收） | ✅ | ✅ | 两频皆可进 monitor、正常截取 |
-| Injection（数据包注入） | ✅ 63–83% | ✅ 76% | 标准 injection test 的注入成功率 |
+| Injection（数据包注入） | ✅ 73% | ✅ 90% | 第二轮注入成功率（仅限授权测试／自有网络） |
 | AP 热点（hostapd） | ✅ | ✅ 80MHz | 5G 可开到 VHT 80 MHz |
-| WPA3-SAE（AP 端） | ✅ | 未实测 | WPA3-SAE 仅在 2.4 GHz 实测；5 GHz 未实测 |
+| WPA3-SAE（AP 端） | ✅ | ✅ 5 GHz 80 MHz（第二轮） | 第二轮实测 2.4 & 5 GHz（5G 80 MHz）WPA3-SAE AP（2.4 GHz WPA2 客户端未连上） |
 
 ### 3-1. Monitor（2.4 GHz + 5 GHz）✅
 
@@ -111,13 +111,13 @@ iw phy "$(cat /sys/class/net/$IF/phy80211/name)" info | sed -n '/Supported inter
 
 ### 3-2. Injection（数据包注入）✅（中段水准）
 
-以标准 injection test 量测数据包注入可靠度，AWUS036ACM 在 2.4 GHz 是 63–83%、5 GHz 是 76%。放进九卡里属中段，明显不如 Realtek RTL8812AU（AWUS036ACH，两频 100%）和 RTL8821CU（AWUS036EACS，两频 100%），但功能完整、实务上够用。ACM 能注入，只是稳定度不是班上最高；要是客户把「注入成功率要顶」摆第一，它就不是首选（见第 5 节选型）。
+第二轮量测数据包注入可靠度（仅限授权测试／自有网络），AWUS036ACM 在 2.4 GHz 为 73%、5 GHz 为 90%，功能完整够用；ACH、EACS、ACS、ACHM、AX、AXER 则在两频皆达 30/30（100%）。ACM 能注入，只是稳定度不是班上最高；要是客户把「注入成功率要顶」摆第一，它就不是首选（见第 5 节选型）。
 
 5 GHz 注入前要留意一个设置细节：默认法规网域会锁住部分 UNII 频段的主动发送，测试前需先把 regulatory domain 切到允许发射的设置、测完再设回在地网域（`iw reg set US` → 测试 → `iw reg set TW`）。这是 5 GHz 能否正常发射的前提，与卡本身能力无关。
 
 ### 3-3. AP 热点与 WPA3-SAE ✅
 
-AWUS036ACM 可作为 AP，2.4 GHz 与 5 GHz 都行，5 GHz 还能开到 80 MHz 带宽（VHT80）。AP 端在 2.4 GHz 激活 WPA3-SAE 后，自有测试手机可正常连上（5 GHz 的 WPA3 未实测）。
+第二轮实测（USB 3 未验证，经 A 转 C 转接头测试）中，AWUS036ACM 通过 5 GHz 80 MHz AP 与 2.4 & 5 GHz WPA3-SAE AP；2.4 GHz 仅 WPA3 连入（WPA2 客户端未连上）。
 
 这里值得对照同为 mt76 的单天线型号 AWUS036ACHM：ACHM 的 WPA3 得特别把 hostapd 的 `sae_pwe` 设成 0，不然 iPhone 7 Plus 会连不上。AWUS036ACM 本轮没碰到这个限制，WPA3-SAE 直接可用。
 
@@ -129,7 +129,7 @@ AWUS036ACM 可作为 AP，2.4 GHz 与 5 GHz 都行，5 GHz 还能开到 80 MHz �
 
 | 高级项目 | ACM 结果 | 说明 |
 |---|---|---|
-| WPA handshake 截取 | ✅ 端到端（.22000） | deauth 自有 iPhone 7 Plus，截取完整 4-way M1–M4，转出 hashcat `.22000` |
+| WPA handshake 截取（第一轮） | ✅ 端到端（.22000）（第一轮） | deauth 自有 iPhone 7 Plus，截取完整 4-way M1–M4，转出 hashcat `.22000` |
 | VIF（多接口并发） | ✅ STA+AP / AP+mon | 可同时 STA+AP 或 AP+monitor |
 | Active monitor | 🟡 可设置，ACK 未验 | 模式可创建，ACK 回复行为未验证 |
 | Ad-hoc（IBSS） | 🟡 单机 | 单机可创建接口，互连需第二台 |
@@ -148,8 +148,8 @@ AWUS036ACM 在单机上能把 802.11s mesh 与 ad-hoc（IBSS）接口建起来�
 
 ### 4-3. 诚实的能力边界
 
-- **handshake**：ACM 已跑完整端到端链（deauth 自有设备 → 截取完整 4-way M1–M4 → `hcxpcapngtool --all` 转出 hashcat `.22000`），尽管其注入成功率（2.4G 63–83% / 5G 76%）低于 Realtek 卡。
-- **active monitor**：模式可以设置起来，但 ACK 回复行为本轮未验证（标 🟡）。相关的是，平台层级的 `hcxdumptool` 8.x 除 AWUS036EACS 在 2.4 GHz 外，在所有卡上都 `failed to arm`（它要 active-monitor，本平台的三频内置与现行驱动没提供），所以 ACM 的 handshake 流程改走 `airodump-ng` + `aireplay-ng`。
+- **handshake**：ACM 已跑完整端到端链（deauth 自有设备 → 截取完整 4-way M1–M4 → `hcxpcapngtool --all` 转出 hashcat `.22000`），第二轮注入成功率为 73%（2.4 GHz）／90%（5 GHz）；端到端 `.22000` 结果沿用第一轮。
+- **active monitor**：模式可以设置起来，但 ACK 回复行为本轮未验证（标 🟡）。关于 `hcxdumptool`：第二轮实测确认 AWUS036ACM 刚重插后被动扫描可通过（195 数据包／124 beacons；经多轮监听／AP 测试后重插可恢复），而端到端 `.22000` handshake 截取（第一轮）则采 `airodump-ng` + `aireplay-ng`。
 - **Wi-Fi Direct（P2P）**：本轮未测，需第二台设备。
 
 ### 4-4. 平台操作注意（GX10 ARM64，ACM 相关）
@@ -171,7 +171,7 @@ AWUS036ACM 在单机上能把 802.11s mesh 与 ad-hoc（IBSS）接口建起来�
 - **mesh（802.11s）实验的首选**：这批九卡里，只有 mt76 的 ACM / ACHM 能在单机创建 802.11s mesh 接口；Realtek `rtw88` / `rtw89` 虽可创建单机 IBSS，但不支持 802.11s mesh。要做 mesh 实验，ACM 是对的起点。
 - **需要 VIF 并发**：STA+AP、AP+monitor 都成立，适合单卡同时当 client 与 AP、或边连接边监听。
 - **重视免驱动维运**：in-kernel `mt76x2u`，kernel 升级不卡驱动，ARM64 上免去编译 out-of-tree 模块的麻烦。
-- **不是最佳解的情境**：若核心需求是「最高 injection 成功率」，ACM 的注入（2.4G 63–83% / 5G 76%）不是班上最高，建议改用 Realtek 的 AWUS036EACS / ACH / ACS；若追求最强接收 / 长距离 monitor，则看 AWUS036AXER / ACH。
+- **不是最佳解的情境**：若核心需求是「最高 injection 成功率」，ACM 第二轮注入（73% / 90%）低于两频 30/30（100%）机型（ACH、EACS、ACS、ACHM、AX、AXER）；若追求最强接收 / 长距离 monitor，则看 AWUS036AXER / ACH。
 
 和同家族相比，定位差异如下：
 
@@ -179,7 +179,7 @@ AWUS036ACM 在单机上能把 802.11s mesh 与 ad-hoc（IBSS）接口建起来�
 |---|---|---|
 | mesh（802.11s）单机实验 | **AWUS036ACM** / AWUS036ACHM | `mt76` 驱动单机可创建 802.11s mesh（Realtek 仅能单机 IBSS、不支持 mesh） |
 | VIF 并发（STA+AP / AP+mon） | **AWUS036ACM** | 多接口并发成立 |
-| 双频注入都要 100% / 端到端 handshake | AWUS036EACS、AWUS036ACH、AWUS036ACS | 两频注入最佳，`.22000` 端到端已佐证 |
+| 双频注入 30/30（100%）/ `.22000` | AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX、AWUS036AXER | 第二轮 6 款皆达两频 30/30（100%）；`.22000` 端到端已佐证（第一轮） |
 | 最强接收 / 长距离 monitor | AWUS036AXER、AWUS036ACH | 跳频扫到更多目标 / 双天线高增益 |
 
 一句话选型：要玩 mesh / IBSS、要 VIF 并发、又想免驱动维运，AWUS036ACM 是这批里最对口的 mt76 卡；要双频注入都 100%，就往 EACS / ACH 走。完整九卡横向比较与选型决策，见 [ALFA 无线网卡总评 Hub（九卡总表）](/zh-cn/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。
@@ -192,7 +192,7 @@ AWUS036ACM 在单机上能把 802.11s mesh 与 ad-hoc（IBSS）接口建起来�
 不需要。MT7612U 由 kernel 内置的 mt76x2u 驱动接管，Ubuntu 24.04（kernel 6.17）插上即认，不用 DKMS、不用手动灌固件。本次实测平台是 Ubuntu 24.04 ARM64，Kali 只要内核够新原则上相同，但本次未在 Kali 实机验证。
 
 **Q：AWUS036ACM 可以进 monitor mode 和做数据包注入吗？成功率多少？**
-可以。2.4GHz 与 5GHz 都能进 monitor mode 并正常截取；aireplay-ng 注入测试 2.4GHz 为 63–83%、5GHz 为 76%，在九张卡中属中段。要双频注入都 100%，Yopitek 实测以 AWUS036ACH、AWUS036EACS 为佳。
+可以（仅限授权测试／自有网络）。2.4 GHz 与 5 GHz 都能进 monitor mode 并正常截取；第二轮 `aireplay-ng` 注入测试 2.4 GHz 为 73%、5 GHz 为 90%。若要双频皆达 30/30（100%），第二轮实测可选 AWUS036ACH、AWUS036EACS、AWUS036ACS、AWUS036ACHM、AWUS036AX 或 AWUS036AXER。
 
 **Q：AWUS036ACM 可以同时开热点又连上网（VIF）吗？**
 可以。实测 STA+AP（一边连上游、一边开热点）与 AP+monitor（开热点同时监听）两种组合都成立，这是 mt76 驱动多接口并发较完整的地方；5GHz 热点可开到 VHT 80 MHz。
@@ -201,7 +201,7 @@ AWUS036ACM 在单机上能把 802.11s mesh 与 ad-hoc（IBSS）接口建起来�
 单机可创建。在 Ubuntu 24.04 / kernel 6.17 上，AWUS036ACM 能创建 802.11s mesh 与 IBSS（Ad-hoc）接口；但本次没有第二台节点，尚未验证多节点互连，所以只能说单机可创建。
 
 **Q：AWUS036ACM 可以截取 WPA handshake 吗？**
-可以。针对自有 AP 与自有 iPhone 7 Plus，端到端已实测成功：deauth、截取完整 4-way（M1–M4），并以 hcxpcapngtool --all 转出 hashcat .22000。仅限自有或已取得授权的网络。
+可以（第一轮）。第一轮针对自有 AP 与自有 iPhone 7 Plus 端到端实测成功：deauth、截取完整 4-way（M1–M4），并以 `hcxpcapngtool --all` 转出 hashcat `.22000`。仅限授权测试／自有网络。
 
 ---
 

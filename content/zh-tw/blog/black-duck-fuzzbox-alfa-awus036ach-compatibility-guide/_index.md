@@ -9,12 +9,12 @@ tags: ["Black-Duck-FuzzBox", "FuzzBox", "ALFA-Network", "AWUS036ACH", "monitor-m
 featureimage: "/images/blog/black-duck-fuzzbox-alfa-awus036ach-compatibility-guide.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "Black Duck FuzzBox 是什麼用途的工具？"
     answer: "Black Duck FuzzBox 是專用的無線協定模糊測試環境，透過注入異常 802.11 訊框驗證嵌入式無線設備與基地台的協定堆疊強健性。"
   - question: "Wi-Fi 6/6E 網路卡可以在 FuzzBox 下使用嗎？"
-    answer: "FuzzBox 注入引擎只針對 Realtek rtl88xxau 驅動最佳化，其他晶片組不使用此分支，會被精靈忽略，因此 FuzzBox 上未驗證。在 GX10（Ubuntu 24.04、kernel 6.17）實測中，AWUS036AX 與 AXER（RTL8832BU）注入可用；AWUS036AXM 與 AXML（MT7921AUN）因 kernel 6.16 以後的 mac80211 chanctx 回歸而注入失敗，並非晶片本身的限制。"
+    answer: "FuzzBox 注入引擎只針對 Realtek rtl88xxau 驅動最佳化，其他晶片組不使用此分支，會被精靈忽略，因此 FuzzBox 上未驗證。在 GX10（Ubuntu 24.04、kernel 6.17）第二輪實測中（僅限授權測試／自有網路），AWUS036AX 與 AXER（RTL8832BU）兩頻注入皆達 30/30（100%）；AWUS036AXM 與 AXML（MT7921AUN）的監聽與注入則在 GX10 / kernel 6.17 上未驗證。"
   - question: "ALFA AWUS036ACH 為什麼是 FuzzBox 首選網路卡？"
     answer: "AWUS036ACH 採用 RTL8812AU 晶片組，擁有社群優化的注入驅動，可繞過作業系統網路堆疊實現零丟包原始訊框傳輸。"
   - question: "FuzzBox OS 基於哪個 Linux 版本？"
@@ -23,10 +23,10 @@ faq:
     answer: "執行 iwconfig wlan0 指令，輸出應顯示 Mode:Monitor 並標示目前運作頻率，確認 FuzzBox 精靈成功切換介面模式。"
 ---
 
-Black Duck FuzzBox 進行無線協定模糊測試時，唯一經 FuzzBox 驗證的 ALFA 網路卡是 AWUS036ACH（RTL8812AU）；其他型號在 FuzzBox 上未驗證，其中 AWUS036AXM 與 AXML 在 kernel 6.17 注入失敗（mac80211 chanctx 回歸，並非晶片本身的限制）。
+Black Duck FuzzBox 進行無線協定模糊測試時，唯一經 FuzzBox 驗證的 ALFA 網路卡是 AWUS036ACH（RTL8812AU）；其他型號在 FuzzBox 上未驗證，其中 AX／AXER 在 GX10 / kernel 6.17 第二輪兩頻注入達 30/30（100%），AXM 與 AXML 監聽與注入則在 GX10 / kernel 6.17 上未驗證。
 
 {{< tldr >}}
-ALFA AWUS036ACH 是 Black Duck FuzzBox 協定模糊測試的唯一首選，RTL8812AU 驅動支援原始封包注入與監聽模式；Wi-Fi 6/6E 網路卡在 FuzzBox 上未驗證，AXM 與 AXML 在 kernel 6.17 注入失敗（chanctx 回歸，並非晶片本身的限制）。
+ALFA AWUS036ACH 是 Black Duck FuzzBox 協定模糊測試的唯一首選，RTL8812AU 驅動支援原始封包注入與監聽模式；Wi-Fi 6/6E 網路卡在 FuzzBox 上未驗證（GX10 / kernel 6.17 上 AX／AXER 兩頻注入達 30/30，AXM 與 AXML 監聽與注入未驗證）。
 {{< /tldr >}}
 
 WLAN 協定模糊測試（通常稱為無線負面測試，wireless negative testing）是驗證嵌入式無線設備、智慧家居家電以及企業級基地台（Access Point, AP）安全性與強健性最關鍵的步驟之一。然而，試圖透過無線傳輸異常（malformed）的 802.11 管理、控制或資料訊框，需要對媒體存取控制（MAC）層進行底層控制，而這在標準作業系統與商用 WiFi 驅動程式中通常是被禁止的。
@@ -85,8 +85,8 @@ ALFA Network 使用不同的晶片組製造網路卡。只有特定的晶片組�
 |------------|---------|-------------|-----------|------------------------------|
 | **AWUS036ACH** | **Realtek RTL8812AU** | **USB 3.0** | **Wi-Fi 5** | **✅ 100% 相容 (主要首選)** |
 | **AWUS036ACS** | **Realtek RTL8811AU** | **USB 2.0** | **Wi-Fi 5** | **✅ 相容 (備用 / 輕巧)** |
-| **AWUS036AXML** | MediaTek MT7921AUN | USB-C 3.2 | Wi-Fi 6E | ❌ kernel 6.17 注入失敗（mac80211 chanctx 回歸 + 韌體鎖速率）；FuzzBox 上未驗證 |
-| **AWUS036AXM** | MediaTek MT7921AUN | USB 3.2 | Wi-Fi 6E | ❌ kernel 6.17 注入失敗（mac80211 chanctx 回歸 + 韌體鎖速率）；FuzzBox 上未驗證 |
+| **AWUS036AXML** | MediaTek MT7921AUN | USB-C 3.2 | Wi-Fi 6E | ⚠️ 監聽與注入在 GX10 / kernel 6.17 上未驗證；FuzzBox 上未驗證 |
+| **AWUS036AXM** | MediaTek MT7921AUN | USB 3.2 | Wi-Fi 6E | ⚠️ 監聽與注入在 GX10 / kernel 6.17 上未驗證；FuzzBox 上未驗證 |
 | **AWUS036AX** | Realtek RTL8832BU | USB 3.2 | Wi-Fi 6 | ⚠️ GX10 實測注入可用（kernel 6.17）；FuzzBox 上未驗證 |
 | **AWUS036AXER** | Realtek RTL8832BU | USB 3.2 | Wi-Fi 6 | ⚠️ GX10 實測注入可用（kernel 6.17）；FuzzBox 上未驗證 |
 | **AWUS036ACM** | MediaTek MT7612U | USB 3.0 | Wi-Fi 5 | ⚠️ GX10 實測注入可用（kernel 6.17）；FuzzBox 上未驗證 |
@@ -120,7 +120,7 @@ FuzzBox 封包傳輸的核心在於其專有的 `80211socket` 注入精靈（dae
 ### 為什麼較新的 Wi-Fi 6/6E 晶片組未獲 FuzzBox 支援
 許多測試人員認為購買較新、較快的網路卡（例如使用 MT7921AUN 晶片組的 Wi-Fi 6E AWUS036AXML）可以提高效能。然而，FuzzBox 是專為協定漏洞測試而設計的，而不是為了提升網速吞吐量。
 
-`80211socket` 注入器在 MAC 子層直接與無線驅動程式進行互動。為了實現這一點，驅動程式必須支援專用的原始注入擴充功能。目前，FuzzBox OS 的注入引擎已針對成熟的 **Realtek `rtl88xxau`** 驅動程式分支（特別是 RTL8812AU/RTL8814AU）進行了最佳化。MediaTek 晶片組（MT7921AUN、MT7612U）以及較新的 Realtek Wi-Fi 6 晶片組（RTL8832BU）並不使用此注入驅動程式分支，因此會被 FuzzBox 精靈忽略，在 FuzzBox 上未驗證。這是平台層面的限制，並非這些晶片無法注入：在 GX10（Ubuntu 24.04 ARM64、kernel 6.17）實測中，ACM（mt76x2u）、AX 與 AXER（rtw89_8852bu）注入可用；AXM 與 AXML（mt7921u）則因 kernel 6.16 以後的 mac80211 chanctx 回歸，在原生 kernel 6.17 上注入失敗，另有韌體鎖定速率（1/6 Mbps），同樣不是晶片本身的限制。
+`80211socket` 注入器在 MAC 子層直接與無線驅動程式進行互動。為了實現這一點，驅動程式必須支援專用的原始注入擴充功能。目前，FuzzBox OS 的注入引擎已針對成熟的 **Realtek `rtl88xxau`** 驅動程式分支（特別是 RTL8812AU/RTL8814AU）進行了最佳化。MediaTek 晶片組（MT7921AUN、MT7612U）以及較新的 Realtek Wi-Fi 6 晶片組（RTL8832BU）並不使用此注入驅動程式分支，因此會被 FuzzBox 精靈忽略，在 FuzzBox 上未驗證。這是平台層面的限制，並非這些晶片無法注入：在 GX10（Ubuntu 24.04 ARM64、kernel 6.17）實測中，ACM（mt76x2u）、AX 與 AXER（rtw89_8852bu）注入可用；而 AXM 與 AXML（`mt7921u`）的監聽模式與封包注入在 **GX10 / kernel 6.17 上未驗證**。
 
 ### 核心 6.1.x 版本下的穩定性
 RTL8812AU 驅動程式已被反向移植（backported）並針對 Linux 6.1.x 核心進行了廣泛的修補。它支援穩定的頻道鎖定（channel-locking）、防範在海量封包壓力下的緩衝區溢位，並防止在高強度去關聯（de-authentication）模糊測試過程中發生核心崩潰（kernel panic）。

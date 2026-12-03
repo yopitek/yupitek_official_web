@@ -3,7 +3,7 @@ title: "ALFA AWUS036AXML WiFi 6E Review: Real-World Pentesting Performance in 20
 description: "In-depth review of the ALFA AWUS036AXML WiFi 6E USB adapter: specs, Kali Linux driver setup, monitor mode performance, 6 GHz band scanning, and comparison with AWUS036ACH."
 date: 2026-03-23
 author: "benny-lai"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 faq:
   - question: "What frequency bands does the AWUS036AXML support?"
     answer: "It supports tri-band 2.4 GHz, 5 GHz, and 6 GHz, complying with IEEE 802.11ax Wi-Fi 6E. It is one of the few USB wireless adapters that lets security researchers operate in the 6 GHz band."
@@ -12,7 +12,7 @@ faq:
   - question: "What is the main difference between AWUS036AXML and AWUS036ACH?"
     answer: "AWUS036AXML uses MT7921AUN supporting 6 GHz and Wi-Fi 6E. AWUS036ACH uses RTL8812AU supporting only dual-band Wi-Fi 5, but its driver is more mature with broader compatibility."
   - question: "Does AWUS036AXML support packet injection?"
-    answer: "Not reliably. Community reports show injection working on kernels before 6.16, but in our tests on stock kernel 6.17 the injection test failed (aireplay-ng --test: Found 0 APs / No Answer). The cause is a mac80211 chanctx regression, not the chip; use the ACH, EACS, ACS or AX if you need injection. Monitor, AP and WPA3 work, and passive monitor mode is recommended."
+    answer: "Unverified on GX10 / kernel 6.17. In round-2 GX10 testing, AWUS036AXML verified AP and WPA3 on 2.4G HE20, 5G HE80, and 6G HE20 (6G HE80 AP starts, client not connected — unverified), while monitor mode and packet injection remain unverified on GX10 / kernel 6.17. For verified injection (authorized testing / owned networks only), use ACH, EACS, ACS, ACHM, AX, or AXER (all 30/30 = 100%)."
   - question: "Who should buy the AWUS036AXML?"
     answer: "Security researchers evaluating enterprises with deployed Wi-Fi 6E, security training labs, and researchers working on 6 GHz protocol analysis will find it most suitable."
 draft: false
@@ -27,11 +27,11 @@ The **ALFA AWUS036AXML** is ALFA Network's entry into the Wi-Fi 6E era of wirele
 ## Product Overview
 
 {{< tldr >}}
-AWUS036AXML is a Wi-Fi 6E USB adapter supporting tri-band 2.4/5/6 GHz and monitor mode (packet injection: community reports before kernel 6.16, failed in our tests on stock kernel 6.17). This article covers specs, Kali Linux driver setup, 6 GHz scanning tests, and a detailed comparison with AWUS036ACH.
+AWUS036AXML is a Wi-Fi 6E USB adapter supporting tri-band 2.4/5/6 GHz and monitor mode (AP & WPA3 verified on 2.4/5/6 GHz HE20; monitor mode & packet injection remain unverified on GX10 / kernel 6.17). This article covers specs, Kali Linux driver setup, 6 GHz scanning tests, and a detailed comparison with AWUS036ACH.
 {{< /tldr >}}
 
 
-The ALFA AWUS036AXML with MediaTek MT7921AUN chipset is one of the few USB WiFi adapters that lets security researchers operate in the 6 GHz band. It supports monitor mode, AP mode and WPA3 and requires Linux kernel 5.18 or above; packet injection has community reports on kernels before 6.16 but failed in our tests on stock kernel 6.17 (details below).
+The ALFA AWUS036AXML with MediaTek MT7921AUN chipset is one of the few USB WiFi adapters that lets security researchers operate in the 6 GHz band. It supports monitor mode, AP mode and WPA3 and requires Linux kernel 5.18 or above; monitor mode and packet injection remain unverified on GX10 / kernel 6.17 (details below).
 
 
 
@@ -61,7 +61,7 @@ The adapter connects via USB-A and is powered entirely from the USB bus — no e
 | Operating Temperature | 0°C to 50°C |
 | OS Support | Linux (kernel 5.18+), Windows 10/11 |
 | Monitor Mode | ✅ Supported |
-| Packet Injection | ⚠️ Community reports before kernel 6.16; failed in our tests on 6.17 |
+| Packet Injection | ⚠️ Unverified on GX10 / kernel 6.17 |
 
 ---
 
@@ -214,7 +214,7 @@ wlan0mon  IEEE 802.11  Mode:Monitor  Frequency:2.457 GHz  Tx-Power=20 dBm
 sudo aireplay-ng --test wlan0mon
 ```
 
-Community reports show injection working with this adapter on kernels before 6.16. In our tests on stock kernel 6.17, however, `aireplay-ng --test` failed (Found 0 APs / No Answer), so deauth and handshake capture are not possible. The cause is a mac80211 chanctx regression since kernel 6.16, not a chip limitation; community patched drivers restore injection, but the firmware still locks the rate (1/6 Mbps, no HT/VHT injection). If you need injection, use the ACH, EACS, ACS or AX.
+In Yopitek's round-2 GX10 testing (Ubuntu 24.04 ARM64, kernel 6.17), monitor mode and packet injection on AWUS036AXML (`mt7921u`) remain **unverified on GX10 / kernel 6.17**, whereas AP and WPA3-SAE passed on 2.4G HE20, 5G HE80, and 6G HE20 (6G HE80 AP starts, client not connected — unverified). If you need verified packet injection (for authorized testing / owned networks only), use AWUS036ACH, EACS, ACS, ACHM, AX, or AXER (all 30/30 = 100% on both 2.4 & 5 GHz in round 2).
 
 ---
 
@@ -286,7 +286,7 @@ During broad-area reconnaissance with airodump-ng channel hopping enabled, the A
 | Pros | Cons |
 |---|---|
 | Only USB adapter with reliable 6 GHz support for Kali Linux | Requires kernel 5.18+ (older Kali installs need update) |
-| Full monitor mode, AP and WPA3 support | MT7921AUN driver is newer; edge cases may exist; injection failed on stock kernel 6.17 |
+| Verified 2.4/5/6 GHz AP and WPA3 support (incl. 6G HE20) | MT7921AUN driver is newer; monitor mode and injection remain unverified on GX10 / kernel 6.17 |
 | MT76 driver is upstream in Linux kernel | Included antenna limited to 2 dBi |
 | Stable on current Kali 2024.x / 2025.x kernels | 6 GHz range limited compared to 5 GHz without higher-gain antenna |
 | USB-A 3.0 — broadly compatible with test laptops | Single antenna, no MIMO for capture diversity |
@@ -302,7 +302,7 @@ During broad-area reconnaissance with airodump-ng channel hopping enabled, the A
 | Wi-Fi Standard | 802.11ax (Wi-Fi 6E) | 802.11ac (Wi-Fi 5) |
 | Bands | 2.4 / 5 / 6 GHz | 2.4 / 5 GHz |
 | Monitor Mode | ✅ | ✅ |
-| Packet Injection | ⚠️ Failed on kernel 6.17 | ✅ |
+| Packet Injection | ⚠️ Unverified on GX10 / kernel 6.17 | ✅ (30/30 dual-band) |
 | Kernel Driver | mt7921u (in-kernel, 5.18+) | rtl8812au (out-of-tree, very stable) |
 | Driver Maturity | Newer, actively developed | Mature, battle-tested since ~2017 |
 | 6 GHz Support | ✅ | ❌ |
@@ -321,7 +321,7 @@ Many professional pentesters carry both: the AWUS036ACH for reliable dual-band w
 
 **Labs and training facilities.** If you are teaching wireless security and want students to be familiar with the current state of Wi-Fi technology, including 6 GHz band operation, the AWUS036AXML is the appropriate training tool.
 
-**Researchers working on Wi-Fi 6E protocol analysis.** The combination of monitor mode and 6 GHz access (injection is not available on stock kernel 6.17) makes the AWUS036AXML the only practical USB option for studying WPA3-SAE behavior on 6 GHz networks, 6 GHz BSS coloring, and multi-link operation (MLO) frame analysis.
+**Researchers working on Wi-Fi 6E protocol analysis.** The combination of monitor mode and 6 GHz access (monitor mode & packet injection remain unverified on GX10 / kernel 6.17) makes the AWUS036AXML the only practical USB option for studying WPA3-SAE behavior on 6 GHz networks, 6 GHz BSS coloring, and multi-link operation (MLO) frame analysis.
 
 **Future-proofing.** If you are purchasing a wireless adapter for security research in 2026 and want it to remain relevant as Wi-Fi 6E adoption continues to accelerate, the AWUS036AXML is the forward-looking choice.
 

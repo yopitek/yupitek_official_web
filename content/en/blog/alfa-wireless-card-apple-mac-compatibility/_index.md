@@ -4,7 +4,7 @@ description: "Comprehensive compatibility guide for using ALFA Network USB wirel
 keywords: "ALFA wireless card Mac, ALFA macOS compatibility, ALFA adapter Apple Silicon, USB WiFi adapter M1 M2 M3 M4, ALFA Network MacBook, monitor mode Mac, AWUS036ACH Mac, AWUS036ACM Mac, ALFA Network Mac Mini, penetration testing Apple Silicon"
 author: "Yopitek Technical Support Team"
 date: "2026-06-20"
-lastmod: 2026-11-20
+lastmod: 2026-12-02
 category: "Technical Guide"
 tags: ["Wireless Security", "ALFA Network", "Apple Mac", "Penetration Testing", "macOS Compatibility"]
 ---
@@ -208,7 +208,7 @@ Download the Kali Linux ARM64 installer and create a new VM in UTM:
 
 **For AWUS036ACH (RTL8812AU):**
 
-If your Kali kernel is **≥6.13**, the `rtw88` mainline driver is already included — no installation needed. For older kernels:
+If your Kali kernel is **≥6.14**, the `rtw88` mainline driver is already included — no installation needed. For older kernels:
 
 ```bash
 sudo apt update
@@ -427,7 +427,7 @@ On Macs with USB-A ports (Mac Mini, Mac Studio, older MacBook Pro/Air), no — t
 |---------|-------------|-------------------|-------------|
 | RTL8812AU | AWUS036ACH, AWUS036ACS | [morrownr/8812au-20210820](https://github.com/morrownr/8812au-20210820) | DKMS (recommended) |
 | RTL8812AU | AWUS036ACH | [aircrack-ng/rtl8812au](https://github.com/aircrack-ng/rtl8812au) | Community (deprecated) |
-| RTL8812AU | AWUS036ACH | [lwfinger/rtw88](https://github.com/lwfinger/rtw88) | Mainline (kernel ≥6.13) |
+| RTL8812AU | AWUS036ACH | [lwfinger/rtw88](https://github.com/lwfinger/rtw88) | Mainline (kernel ≥6.14) |
 | MT7612U | AWUS036ACM | Linux in-kernel (`mt76`) | In-kernel (≥4.19) |
 | MT7921AUN | AWUS036AXML, AWUS036AXM | Linux in-kernel (`mt7921u`) | In-kernel (≥5.18) |
 | MT7610U | AWUS036ACHM | [imzyxwvu/mt7610u](https://github.com/imzyxwvu/mt7610u) | Out-of-kernel |

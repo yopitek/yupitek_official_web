@@ -374,5 +374,8 @@ def test_t57_glossary_values_in_i18n_and_generated_pages():
 def test_zh_tw_uses_taiwan_terms_not_mainland_terms():
     """zh-tw 頁面不可混用大陸用語或簡體詞彙。"""
     text = (REPO / "content" / "zh-tw" / "alfa_compare.md").read_text(encoding="utf-8")
-    for bad in ("支持", "驱动", "兼容", "内核", "社区", "性能", "转接器", "台式机", "硬件", "默认", "适配器"):
+    for bad in (
+        "支持", "驱动", "兼容", "内核", "社区", "性能", "转接器", "台式机", "硬件", "默认", "适配器",
+        "網絡", "信息", "軟件", "默認", "服務器", "數據", "鼠標", "視頻",
+    ):
         assert bad not in text, f"zh-tw 頁面不可出現非台灣用語：{bad!r}"

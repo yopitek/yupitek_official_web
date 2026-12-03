@@ -41,7 +41,7 @@ MT7612U — 自 4.19 起核心內建驅動，支援原生 hostapd AP 模式（GX
 
 **🟢 Linux 日常使用（隨插即用）** — 建議: AWUS036ACM
 
-MT7612U — 自 kernel 4.19 起內建核心，在 Ubuntu / Debian / Fedora 上免設定驅動程式，提供最省心的 Linux 使用體驗。
+MT7612U — 驅動程式自 kernel 4.19 起內建於核心，在 Ubuntu / Debian / Fedora 上免設定驅動程式，提供最省心的 Linux 使用體驗。
 
 **🟣 Raspberry Pi／嵌入式裝置** — 建議: AWUS036ACM
 
@@ -61,17 +61,17 @@ RTL8821CU — Wi-Fi 5 與藍牙 4.2 雙模二合一，迷你精巧外型，適�
 
 **🍎 macOS 相容性** — 建議: AWUS036ACH or AWUS036AXML
 
-ACH 透過第三方驅動程式提供良好的 macOS 支援。AXML 的 MT7921AUN 有社群提供的 macOS 支援。請務必確認 macOS 版本相容性。Intel Mac 的既有驅動程式支援較 M 系列更佳。
+ACH 透過第三方驅動程式提供良好的 macOS 支援。AXML 的 MT7921AUN 有社群提供的 macOS 支援。請務必確認 macOS 版本相容性。Intel Mac 的舊版驅動程式支援較 M 系列更佳。
 
 ## 依平台／作業系統快速選型
 
 | 平台／作業系統 | 首選 | 次選 | 說明 |
 |---|---|---|---|
 | 🐧 Kali Linux | AWUS036ACH | AWUS036ACM | ACH = 監聽模式與 2.4 & 5 GHz 30/30 封包注入（僅限授權測試／自有網路）；ACM = 核心自 4.19 起內建驅動。虛擬機使用時請設定為 USB 3.0（xHCI）控制器以避免斷線。 |
-| 🐧 Ubuntu / Debian | AWUS036ACM | AWUS036AXML | MT7612U 自 4.19 起內建核心；MT7921AUN 自 5.18 起內建 |
+| 🐧 Ubuntu / Debian | AWUS036ACM | AWUS036AXML | MT7612U 核心自 4.19 起內建驅動；MT7921AUN 自 5.18 起 |
 | 🐧 Raspberry Pi OS | AWUS036ACM | AWUS036ACH | 核心內建驅動，免手動編譯。高功耗網卡在 Raspberry Pi 上可能需要外接供電的 USB 集線器。 |
 | 🪟 Windows 10 / 11 | AWUS036AX | AWUS036EACS | WiFi 6 效能；EACS 另具備 Bluetooth 二合一功能 |
-| 🍎 macOS | AWUS036ACH | AWUS036AXML | 提供第三方驅動程式；請確認 macOS 版本。Intel Mac 有既有驅動程式；Apple Silicon（M1/M2/M3）僅有受限的實驗性支援。 |
+| 🍎 macOS | AWUS036ACH | AWUS036AXML | 提供第三方驅動程式；請確認 macOS 版本。Intel Mac 有舊版驅動程式；Apple Silicon（M1/M2/M3）僅有受限的實驗性支援。 |
 | 📱 Android / NetHunter | AWUS036ACH | AWUS036ACS | RTL8812AU 與 RTL8811AU 支援 NetHunter；需搭配 OTG 轉接器並自行編譯自訂核心。 |
 
 ---

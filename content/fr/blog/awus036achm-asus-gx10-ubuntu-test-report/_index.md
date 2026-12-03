@@ -75,10 +75,10 @@ lsusb | grep 0e8d:7610
 
 sudo dmesg | grep mt76x0u | tail -3
 # mt76x0u 3-1:1.0: ASIC revision: 76100002 MAC revision: 76502000
-# mt76x0u 3-1:1.0 wlx00c0cababcd2: renamed from wlan0
+# mt76x0u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo $IF
-# wlx00c0cababcd2
+# wlx00c0caxxxxxx
 ```
 
 L'interface est nommée d'après la MAC (`wlx<MAC>`) ; le nom ne change pas d'un rebranchement à l'autre et peut être référencé directement dans un script. Les modes d'interface déclarés par `iw phy info` incluent `managed`, `AP`, `monitor`, `mesh point`, `IBSS`, `P2P-client`, `P2P-GO`, couvrant tous les scénarios testés dans cet article.
@@ -127,7 +127,7 @@ Autrement dit, l'injection en diffusion fonctionne en 5 GHz (le pilote renvoie `
 Le premier piège de compatibilité de l'ACHM est ici. Pour ouvrir un AP, n'ajoutez pas `ieee80211n=1` ni `ht_capab` dans le fichier de configuration hostapd : le 2,4 GHz en `hw_mode=g` pur, le 5 GHz en `hw_mode=a` pur (20 MHz). Une configuration 2,4 GHz minimale fonctionnelle ressemble à ceci :
 
 ```ini
-interface=wlx00c0cababcd2
+interface=wlx00c0caxxxxxx
 driver=nl80211
 ssid=ALFA-TEST-ACHM-24
 # 802.11g pur, ne pas ajouter ieee80211n=1 ni ht_capab

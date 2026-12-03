@@ -371,7 +371,7 @@ lsusb | grep MediaTek
 
 # Check driver loaded
 dmesg | grep mt76
-# Expected: mt76x2u 1-1.4:1.0 wlx00c0ca9821a5: renamed from wlan0
+# Expected: mt76x2u 1-1.4:1.0 wlx00c0caxxxxxx: renamed from wlan0
 
 # Confirm AP mode support
 iw list | grep -A 10 "Supported interface modes"

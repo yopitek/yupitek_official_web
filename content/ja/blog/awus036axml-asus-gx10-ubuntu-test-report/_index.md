@@ -66,7 +66,7 @@ ALFA AWUS036AXML は、この 9 製品の中で唯一の「MediaTek Wi-Fi 6 + Bl
 | 世代 / ストリーム | Wi-Fi 6 / 2x2（2T2R） |
 | Bluetooth | あり（BT + WiFi 複合デバイス。本機の実測で hci コントローラーは UP、BLE とクラシック Bluetooth のデバイスをスキャン可能、WiFi+BT は共存） |
 | USB 列挙 | USB 3 |
-| インターフェース名 | `wlx<MAC>`（例：`wlx00c0cabd65b9`） |
+| インターフェース名 | `wlx<MAC>`（例：`wlx00c0caxxxxxx`） |
 
 認識の確認は簡単です。挿した後、`lsusb` で MediaTek の USB ID を確認し、`dmesg` で `mt7921u` がマウントされてインターフェース名が変更されることを確認します。
 
@@ -75,7 +75,7 @@ lsusb | grep 0e8d:7961
 # Bus 004 Device 002: ID 0e8d:7961 MediaTek Inc. Wireless_Device
 
 sudo dmesg | grep mt7921u | tail -1
-# mt7921u 4-1:1.3 wlx00c0cabd65b9: renamed from wlan0
+# mt7921u 4-1:1.3 wlx00c0caxxxxxx: renamed from wlan0
 ```
 
 ポイントは 2 つあります。1 つ目はコンパイル不要であることです。AWUS036AXML は kernel 6.17 内蔵の `mt7921u` ドライバで動作し、挿すだけで認識されるため、aarch64 上で out-of-tree の DKMS モジュールを扱う必要がなく、ARM64 プラットフォームでは特に手間がかかりません。2 つ目は USB 3 で列挙される点です（旧世代の一部の型番は OTG ケーブルが USB 2.0 のみでした）。転送帯域がボトルネックになることはありません。

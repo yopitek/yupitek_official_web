@@ -73,7 +73,7 @@ lsusb | grep -i 0bda:0811
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo "IF=$IF"
 cat /sys/class/net/$IF/phy80211/name
 basename "$(readlink -f /sys/class/net/$IF/device/driver)"
-# IF=wlx00c0cabce039 / phy1 / rtw88_8821au
+# IF=wlx00c0caxxxxxx / phy1 / rtw88_8821au
 ```
 
 ファームウェアのバージョンは `dmesg` で確認できます（実測は 42.4.0）。

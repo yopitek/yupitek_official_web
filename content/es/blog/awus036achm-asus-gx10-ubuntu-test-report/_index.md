@@ -75,10 +75,10 @@ lsusb | grep 0e8d:7610
 
 sudo dmesg | grep mt76x0u | tail -3
 # mt76x0u 3-1:1.0: ASIC revision: 76100002 MAC revision: 76502000
-# mt76x0u 3-1:1.0 wlx00c0cababcd2: renamed from wlan0
+# mt76x0u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo $IF
-# wlx00c0cababcd2
+# wlx00c0caxxxxxx
 ```
 
 El nombre de la interfaz se compone con la MAC (`wlx<MAC>`), no cambia al reconectar la tarjeta, por lo que se puede fijar directamente al escribir scripts. Los modos de interfaz que declara `iw phy info` incluyen `managed`, `AP`, `monitor`, `mesh point`, `IBSS`, `P2P-client`, `P2P-GO`, que cubren todos los escenarios que este artículo va a probar.
@@ -127,7 +127,7 @@ Es decir, la inyección por difusión en 5GHz funciona (el controlador informa `
 La primera trampa de compatibilidad del ACHM está aquí. Al abrir el AP, en el archivo de configuración de hostapd no añada `ieee80211n=1` ni `ht_capab`: use `hw_mode=g` puro en 2.4GHz y `hw_mode=a` puro en 5GHz (20 MHz). Una configuración mínima funcional de 2.4GHz tiene este aspecto:
 
 ```ini
-interface=wlx00c0cababcd2
+interface=wlx00c0caxxxxxx
 driver=nl80211
 ssid=ALFA-TEST-ACHM-24
 # 802.11g puro, no añada ieee80211n=1 ni ht_capab

@@ -66,7 +66,7 @@ ALFA AWUS036AXML هي الطراز المركّب الوحيد «MediaTek Wi-Fi 
 | الجيل / التدفقات | Wi-Fi 6 / 2x2 (2T2R) |
 | البلوتوث | موجود (جهاز مركّب BT + WiFi؛ بالاختبار على هذا الجهاز: متحكّم hci بحالة UP، ويمسح أجهزة BLE والبلوتوث الكلاسيكي، وتعايش WiFi+BT) |
 | تعداد USB | USB 3 |
-| تسمية الواجهة | `wlx<MAC>` (مثل: `wlx00c0cabd65b9`) |
+| تسمية الواجهة | `wlx<MAC>` (مثل: `wlx00c0caxxxxxx`) |
 
 التعرّف مباشر: بعد التوصيل تُظهر `lsusb` الـ USB ID الخاص بـ MediaTek، وتُظهر `dmesg` تحميل `mt7921u` وإعادة تسمية الواجهة:
 
@@ -75,7 +75,7 @@ lsusb | grep 0e8d:7961
 # Bus 004 Device 002: ID 0e8d:7961 MediaTek Inc. Wireless_Device
 
 sudo dmesg | grep mt7921u | tail -1
-# mt7921u 4-1:1.3 wlx00c0cabd65b9: renamed from wlan0
+# mt7921u 4-1:1.3 wlx00c0caxxxxxx: renamed from wlan0
 ```
 
 نقطتان مهمّتان. الأولى بلا تجميع: فـ AWUS036AXML تسير على تعريف `mt7921u` المدمج في kernel 6.17، وتُعرَّف بمجرد توصيلها، دون التعامل مع أي وحدة out-of-tree DKMS على aarch64، وهذا موفِّر خاصّة على منصة ARM64. والثانية أنها تُعدَّد بـ USB 3 (بينما كان كبل OTG في بعض طرازات الجيل السابق بـ USB 2.0 فقط)، فعرض نطاق النقل ليس عنق الزجاجة.

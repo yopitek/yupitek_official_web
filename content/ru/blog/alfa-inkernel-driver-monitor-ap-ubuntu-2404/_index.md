@@ -96,14 +96,14 @@ lsusb -t | grep rtw88_8812au
 ```bash
 sudo dmesg | grep mt76x0u | tail -3
 # mt76x0u 3-1:1.0: ASIC revision: 76100002 MAC revision: 76502000
-# mt76x0u 3-1:1.0 wlx00c0cababcd2: renamed from wlan0
+# mt76x0u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 ```
 
 **Шаг третий: получаем имя интерфейса.** Ubuntu использует предсказуемые имена (predictable naming), и внешние карты ALFA всегда получают `wlx` плюс MAC-адрес. Это имя определяется MAC-адресом и **не меняется после переподключения**, что удобно для скриптов. Встроенная сетевая карта для выхода в интернет носит другое имя (на GX10 это `wlP9s9`), их обязательно нужно различать:
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo $IF
-# wlx00c0cabca7f5
+# wlx00c0caxxxxxx
 ```
 
 **Шаг четвёртый: запрашиваем режимы интерфейса, заявленные чипом.** Этот шаг определяет, какие режимы будут доступны дальше:
@@ -165,7 +165,7 @@ tcpdump -r /tmp/mon-ch36.pcap | wc -l
 Создаём конфиг `/tmp/ap24.conf`:
 
 ```ini
-interface=wlx00c0cabca7f5
+interface=wlx00c0caxxxxxx
 driver=nl80211
 ssid=ALFA-AP-24G
 hw_mode=g

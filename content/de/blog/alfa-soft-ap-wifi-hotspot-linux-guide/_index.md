@@ -367,7 +367,7 @@ lsusb | grep MediaTek
 
 # Prüfen, ob der Treiber geladen ist
 dmesg | grep mt76
-# Erwartet: mt76x2u 1-1.4:1.0 wlx00c0ca9821a5: renamed from wlan0
+# Erwartet: mt76x2u 1-1.4:1.0 wlx00c0caxxxxxx: renamed from wlan0
 
 # AP-Modus-Unterstützung bestätigen
 iw list | grep -A 10 "Supported interface modes"

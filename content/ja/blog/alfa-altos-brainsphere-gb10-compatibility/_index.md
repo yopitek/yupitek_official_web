@@ -191,7 +191,7 @@ nmcli dev wifi connect "SSID" password "パスワード"
 
 ```bash
 sudo apt install -y aircrack-ng
-IF=wlx00c0cafe0000   # ip link で確認したインターフェース名に置き換える
+IF=wlx00c0caxxxxxx   # ip link で確認したインターフェース名に置き換える
 sudo ip link set $IF down
 sudo iw dev $IF set type monitor
 sudo ip link set $IF up

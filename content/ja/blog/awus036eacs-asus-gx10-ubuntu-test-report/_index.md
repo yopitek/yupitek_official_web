@@ -81,7 +81,7 @@ sudo dmesg | grep -i 8821cu
 # rtw88_8821cu ...: Firmware version 24.11.0, H2C version 12 -> renamed from wlan0
 ```
 
-Wi-Fi インターフェースはロード後、`wlan0` ではなく `wlx` + MAC の名前（例：`wlx00c0cab3a52e`）になります。抜き差ししても名前は変わらないため、スクリプトから安定して参照できます。
+Wi-Fi インターフェースはロード後、`wlan0` ではなく `wlx` + MAC の名前（例：`wlx00c0caxxxxxx`）になります。抜き差ししても名前は変わらないため、スクリプトから安定して参照できます。
 
 本当に注意が必要なのは「複合デバイス」である点です。`lsusb -t` で見ると、同じ RTL8821CU の下に複数の USB interface がぶら下がっています。Bluetooth 機能は `btusb` に、Wi-Fi 機能は別に `rtw88_8821cu` にバインドされます。
 

@@ -75,10 +75,10 @@ lsusb | grep 0e8d:7610
 
 sudo dmesg | grep mt76x0u | tail -3
 # mt76x0u 3-1:1.0: ASIC revision: 76100002 MAC revision: 76502000
-# mt76x0u 3-1:1.0 wlx00c0cababcd2: renamed from wlan0
+# mt76x0u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo $IF
-# wlx00c0cababcd2
+# wlx00c0caxxxxxx
 ```
 
 تُسمّى الواجهة بالـ MAC (`wlx<MAC>`)، ولا يتغيّر الاسم بعد إعادة التوصيل، فيمكن تثبيته مباشرةً في السكربتات. وتشمل أوضاع الواجهة التي يعلن `iw phy info` دعمها: `managed` و`AP` و`monitor` و`mesh point` و`IBSS` و`P2P-client` و`P2P-GO`، وهي تغطّي كل السيناريوهات التي تختبرها هذه المقالة.
@@ -127,7 +127,7 @@ Found 0 APs
 هنا فخّ التوافق الأول لـ ACHM. عند تشغيل AP، لا تضف `ieee80211n=1` ولا `ht_capab` إلى ملف hostapd: استخدم `hw_mode=g` صرف على 2.4GHz و `hw_mode=a` صرف (20 MHz) على 5GHz. وفيما يلي أبسط إعداد 2.4GHz صالح:
 
 ```ini
-interface=wlx00c0cababcd2
+interface=wlx00c0caxxxxxx
 driver=nl80211
 ssid=ALFA-TEST-ACHM-24
 # 802.11g صرف، لا تضف ieee80211n=1 ولا ht_capab

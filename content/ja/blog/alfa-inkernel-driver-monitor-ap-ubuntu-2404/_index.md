@@ -96,14 +96,14 @@ MediaTek のアダプタでは、`dmesg` でドライバの初期化メッセー
 ```bash
 sudo dmesg | grep mt76x0u | tail -3
 # mt76x0u 3-1:1.0: ASIC revision: 76100002 MAC revision: 76502000
-# mt76x0u 3-1:1.0 wlx00c0cababcd2: renamed from wlan0
+# mt76x0u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 ```
 
 **ステップ 3：インターフェース名を取得します。** Ubuntu は予測可能な命名（predictable naming）を採用しており、ALFA の外付けアダプタは必ず `wlx` に MAC アドレスを付けた名前になります。この名前は MAC で決まるため、**抜き挿ししても変わらず**、スクリプト化に便利です。内蔵の外部接続用アダプタは別の名前（GX10 では `wlP9s9`）なので、必ず区別してください。
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1); echo $IF
-# wlx00c0cabca7f5
+# wlx00c0caxxxxxx
 ```
 
 **ステップ 4：チップが宣言しているインターフェースモードを確認します。** このステップで、以降どのモードが使えるかが決まります。
@@ -165,7 +165,7 @@ AP（ホットスポット）モードでは、`hostapd` を使ってアダプ�
 設定ファイル `/tmp/ap24.conf` を作成します。
 
 ```ini
-interface=wlx00c0cabca7f5
+interface=wlx00c0caxxxxxx
 driver=nl80211
 ssid=ALFA-AP-24G
 hw_mode=g

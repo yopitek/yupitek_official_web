@@ -20,15 +20,15 @@ author: "benny-lai"
 lastmod: 2026-11-20
 ---
 
-> 📌 حُدِّث هذا المقال وفق اختبارات GX10 الفعلية في نوفمبر 2026: على ASUS GX10 (Ubuntu 24.04 ARM64، النواة 6.17.0-1014-nvidia) تعمل بطاقات ALFA التسع الحالية جميعها بتعريفات مدمجة في النواة، وتعمل فور توصيلها دون الحاجة إلى DKMS. البيانات الكاملة في [الجدول الشامل لاختبار بطاقات ALFA التسع على ARM64](/ar/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). أُجري الاختبار على GX10 فقط، ولم تُختبر طرازات GB10 الأخرى جهازًا جهازًا.
+> 📌 حُدِّث هذا المقال وفق اختبارات GX10 الفعلية في نوفمبر 2026: على ASUS GX10 (Ubuntu 24.04 ARM64، النواة 6.17.0-1014-nvidia) تعمل بطاقات ALFA التسع التي توزعها Yupitek جميعها بتعريفات مدمجة في النواة، وتعمل فور توصيلها دون الحاجة إلى DKMS. البيانات الكاملة في [الجدول الشامل لاختبار بطاقات ALFA التسع على ARM64](/ar/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). أُجري الاختبار على GX10 فقط، ولم تُختبر طرازات GB10 الأخرى جهازًا جهازًا.
 
 ## 1. ملخص المشكلة
 
 يسأل العميل: «هل يمكن استخدام بطاقات الشبكة اللاسلكية USB من سلسلة ALFA على MSI EdgeXpert (منصة NVIDIA GB10 Grace Blackwell)؟»
 
-الخلاصة المختصرة: يستخدم MSI EdgeXpert وNVIDIA DGX Spark شريحة GB10 نفسها وسلسلة أنوية NVIDIA نفسها. اختبرنا فعليًا على ASUS GX10 (Ubuntu 24.04 ARM64، النواة 6.17.0-1014-nvidia) بطاقات ALFA التسع الحالية بواجهة USB (AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML)، فوجدنا أنها جميعًا تستخدم تعريفات مدمجة في النواة وتعمل فور توصيلها، دون حاجة إلى تجميع (compile) أو DKMS. السلوك المتوقع مطابق، لكن الاختبار أُجري على GX10 فقط، ولم يُختبر MSI EdgeXpert بعينه. الفروق الوظيفية: طرازات MediaTek MT7921 (AWUS036AXM / AXML) يفشل فيها حقن الحزم (packet injection) على النواة القياسية 6.17، بينما تعمل أوضاع monitor وAP وWPA3؛ أما الطرازات السبعة الأخرى فقد ثبت عمليًا أن وضع monitor والحقن يعملان فيها. يختلف أدنى إصدار للنواة دخل فيه تعريف كل بطاقة إلى الفرع الرئيسي (ACM / ACHM: 4.19، AXM / AXML: 5.18، EACS: 6.2، ACH / ACS: 6.13، AX / AXER: 6.17)، ولا تحتاج إلى تعريفات DKMS المجتمعية إلا الأنوية الأقدم من ذلك الإصدار. ملاحظة: منافذ USB الأربعة في EdgeXpert كلها من نوع USB Type-C (20Gbps)، لذا تحتاج بطاقات ALFA (باستثناء AXML) إلى محول من USB-C إلى USB-A.
+الخلاصة المختصرة: يستخدم MSI EdgeXpert وNVIDIA DGX Spark شريحة GB10 نفسها وسلسلة أنوية NVIDIA نفسها. اختبرنا فعليًا على ASUS GX10 (Ubuntu 24.04 ARM64، النواة 6.17.0-1014-nvidia) بطاقات ALFA التسع بواجهة USB التي توزعها Yupitek (AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML)، فوجدنا أنها جميعًا تستخدم تعريفات مدمجة في النواة وتعمل فور توصيلها، دون حاجة إلى تجميع (compile) أو DKMS. السلوك المتوقع مطابق، لكن الاختبار أُجري على GX10 فقط، ولم يُختبر MSI EdgeXpert بعينه. الفروق الوظيفية: طرازات MediaTek MT7921 (AWUS036AXM / AXML) يفشل فيها حقن الحزم (packet injection) على النواة القياسية 6.17، بينما تعمل أوضاع monitor وAP وWPA3؛ أما الطرازات السبعة الأخرى فقد ثبت عمليًا أن وضع monitor والحقن يعملان فيها. يختلف أدنى إصدار للنواة دخل فيه تعريف كل بطاقة إلى الفرع الرئيسي (ACM / ACHM: 4.19، AXM / AXML: 5.18، EACS: 6.2، ACH / ACS: 6.13، AX / AXER: 6.17)، ولا تحتاج إلى تعريفات DKMS المجتمعية إلا الأنوية الأقدم من ذلك الإصدار. ملاحظة: منافذ USB الأربعة في EdgeXpert كلها من نوع USB Type-C (20Gbps)، لذا تحتاج بطاقات ALFA (باستثناء AXML) إلى محول من USB-C إلى USB-A.
 
-نطاق التقييم: بطاقات ALFA التسع الحالية بواجهة USB (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
+نطاق التقييم: بطاقات ALFA التسع بواجهة USB التي توزعها Yupitek (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
 
 ## 2. تحليل مواصفات الجهاز المستهدف
 
@@ -83,9 +83,9 @@ MSI EdgeXpert إصدار OEM من منصة DGX Spark، والعتاد الأسا
 
 منافذ USB الأربعة في EdgeXpert كلها من نوع Type-C، بينما بطاقات ALFA كلها بموصل USB Type-A (باستثناء AXML بموصل USB-C)، لذلك يلزم استخدام محول. يُنصح باختيار محول يدعم USB 3.2 Gen 2×2 (20Gbps).
 
-## 3. تحليل مواصفات بطاقات ALFA الحالية وشرائحها
+## 3. تحليل مواصفات بطاقات ALFA التي توزعها Yupitek وشرائحها
 
-حتى سبتمبر 2026، تضم تشكيلة بطاقات الشبكة اللاسلكية USB الحالية من ALFA Network ما يلي (نطاق التقييم: 9 طرازات):
+حتى سبتمبر 2026، تضم تشكيلة بطاقات الشبكة اللاسلكية USB من ALFA Network التي توزعها Yupitek ما يلي (نطاق التقييم: 9 طرازات):
 
 | الطراز | فئة Wi-Fi | الشريحة | الواجهة | تعريف Linux المدمج (أدنى إصدار للنواة) |
 |---|---|---|---|---|
@@ -142,7 +142,7 @@ MSI EdgeXpert إصدار OEM من منصة DGX Spark، والعتاد الأسا
 
 ## 6. تقييم التوافق
 
-### مصفوفة التوافق: طرازات ALFA الحالية × MSI EdgeXpert (GB10)
+### مصفوفة التوافق: طرازات ALFA التي توزعها Yupitek × MSI EdgeXpert (GB10)
 
 | الطراز | الشريحة | التعريف (مدمج في النواة) | اكتشاف USB | الاتصال كـ STA | وضع AP | Monitor | حقن الحزم | صعوبة التثبيت | التقييم العام |
 |---|---|---|---|---|---|---|---|---|---|
@@ -262,7 +262,7 @@ sudo aireplay-ng --test $IF
 | الصفحة الرسمية لـ NVIDIA DGX Spark | معلومات منصة GB10 | https://www.nvidia.com/en-us/products/workstations/dgx-spark/ | ✅ تم التحقق | 2026-09-03 |
 | morrownr/8812au GitHub | تعريف Linux لشريحة RTL8812AU | https://github.com/morrownr/8812au-20210820 | ✅ تم التحقق | 2026-09-03 |
 | الجدول الشامل لاختبار بطاقات ALFA التسع على ARM64 (Yopitek) | اختبار فعلي على ASUS GX10 + Ubuntu 24.04 ARM64 | https://yupitek.com/ar/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/ | ✅ اختبار فعلي | 2026-11-18 |
-| نظرة عامة على منتجات ALFA Network (Yopitek) | مواصفات منتجات ALFA الحالية | /ar/products/alfa/ | ✅ تم التحقق | 2026-09-03 |
+| نظرة عامة على منتجات ALFA Network (Yopitek) | مواصفات منتجات ALFA التي توزعها Yupitek | /ar/products/alfa/ | ✅ تم التحقق | 2026-09-03 |
 
 مقالات ذات صلة: [هل تتوافق بطاقات ALFA اللاسلكية مع NVIDIA DGX Spark](/ar/blog/alfa-nvidia-dgx-spark-compatibility/) | [هل تتوافق بطاقات ALFA اللاسلكية مع ASUS Ascent GX10](/ar/blog/alfa-asus-ascent-gx10-compatibility/) | [هل تتوافق بطاقات ALFA اللاسلكية مع ALTOS BrainSphere GB10 F1](/ar/blog/alfa-altos-brainsphere-gb10-compatibility/) | [هل تتوافق بطاقات ALFA اللاسلكية مع GIGABYTE AI TOP ATOM](/ar/blog/alfa-gigabyte-ai-top-atom-compatibility/) | [هل تتوافق بطاقات ALFA اللاسلكية مع NVIDIA Jetson Nano](/ar/blog/alfa-nvidia-jetson-nano-compatibility/)
 

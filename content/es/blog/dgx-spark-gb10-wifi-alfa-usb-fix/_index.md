@@ -20,10 +20,10 @@ faq:
   - question: "¿Cuánto tiempo tarda la reparación del WiFi con la tarjeta ALFA USB?"
     answer: "Menos de diez minutos. Tras conectarla al puerto USB-C del GX10 mediante un adaptador USB-C a USB-A, el sistema carga el controlador automáticamente; usa nmcli para escanear y conectar al WiFi. No necesita compilar controladores ni reiniciar."
   - question: "¿Se pueden usar otras tarjetas ALFA en el DGX Spark?"
-    answer: "Sí. Probamos en el ASUS GX10 (GB10, Ubuntu 24.04 ARM64, kernel 6.17) los 9 adaptadores ALFA actuales: todos usan controladores integrados en el kernel y funcionan al conectarlos, sin DKMS; el AWUS036ACH usa el controlador integrado rtw88_8812au. Sin embargo, AWUS036AXM / AXML fallan la inyección de paquetes con el kernel stock 6.17 y solo sirven para conexión y AP. Los demás modelos GB10 no se han probado unidad por unidad."
+    answer: "Sí. Probamos en el ASUS GX10 (GB10, Ubuntu 24.04 ARM64, kernel 6.17) los 9 adaptadores ALFA distribuidos por Yupitek: todos usan controladores integrados en el kernel y funcionan al conectarlos, sin DKMS; el AWUS036ACH usa el controlador integrado rtw88_8812au. Sin embargo, AWUS036AXM / AXML fallan la inyección de paquetes con el kernel stock 6.17 y solo sirven para conexión y AP. Los demás modelos GB10 no se han probado unidad por unidad."
 ---
 
-> 📌 Artículo actualizado con las pruebas de noviembre de 2026 en el GX10: en el ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), los 9 adaptadores ALFA actuales usan controladores integrados en el kernel y funcionan al conectarlos, sin necesidad de DKMS. Datos completos en la [tabla de pruebas ARM64 de los 9 adaptadores ALFA](/es/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Probado solo en el GX10; los demás equipos GB10 no se han probado uno por uno.
+> 📌 Artículo actualizado con las pruebas de noviembre de 2026 en el GX10: en el ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), los 9 adaptadores ALFA distribuidos por Yupitek usan controladores integrados en el kernel y funcionan al conectarlos, sin necesidad de DKMS. Datos completos en la [tabla de pruebas ARM64 de los 9 adaptadores ALFA](/es/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Probado solo en el GX10; los demás equipos GB10 no se han probado uno por uno.
 
 Tu esperado **NVIDIA DGX Spark** (nombre en clave Project DIGITS) por fin ha llegado.
 
@@ -128,7 +128,7 @@ Esto significa que tu adaptador Wi-Fi USB debe cumplir tres requisitos:
 2. ✅ **Soporte completo ARM64 (aarch64)** — plug-and-play en GB10
 3. ✅ **Estabilidad probada** — ampliamente validado por la comunidad
 
-Los 9 adaptadores USB ALFA actuales cumplen los tres requisitos con el kernel 6.17 probado en el GX10 (véase «Otros adaptadores ALFA» al final). Este artículo usa como ejemplo el AWUS036ACM, el más adecuado como red de gestión.
+Los 9 adaptadores USB ALFA distribuidos por Yupitek cumplen los tres requisitos con el kernel 6.17 probado en el GX10 (véase «Otros adaptadores ALFA» al final). Este artículo usa como ejemplo el AWUS036ACM, el más adecuado como red de gestión.
 
 ### 🥇 Recomendado: ALFA AWUS036ACM
 
@@ -312,7 +312,7 @@ R: Absolutamente. El controlador MT7612U es parte del kernel Linux principal —
 
 ## Otros adaptadores ALFA: resultados de las pruebas en el GX10
 
-Probamos en el ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia) los 9 adaptadores ALFA actuales: todos usan controladores integrados en el kernel y funcionan al conectarlos, sin DKMS. Los demás modelos GB10 (DGX Spark, MSI EdgeXpert, GIGABYTE AI TOP ATOM, ALTOS BrainSphere, HP ZGX Nano) usan el mismo GB10 y la misma familia de kernels de NVIDIA, por lo que se espera el mismo comportamiento, pero no se han probado unidad por unidad.
+Probamos en el ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia) los 9 adaptadores ALFA distribuidos por Yupitek: todos usan controladores integrados en el kernel y funcionan al conectarlos, sin DKMS. Los demás modelos GB10 (DGX Spark, MSI EdgeXpert, GIGABYTE AI TOP ATOM, ALTOS BrainSphere, HP ZGX Nano) usan el mismo GB10 y la misma familia de kernels de NVIDIA, por lo que se espera el mismo comportamiento, pero no se han probado unidad por unidad.
 
 | Modelo | Chip | Controlador integrado | Inyección de paquetes (probado en GX10) | Uso recomendado |
 |------|------|----------|----------------------|----------|

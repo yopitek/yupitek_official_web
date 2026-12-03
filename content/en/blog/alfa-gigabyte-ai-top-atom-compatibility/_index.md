@@ -20,13 +20,13 @@ author: "benny-lai"
 lastmod: 2026-12-02
 ---
 
-> 📌 Updated with round-2 (2026-11-23–2026-12-02) GX10 test results: on the ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), all 9 current ALFA adapters use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed. Full data: [ALFA 9-Card ARM64 Test Matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Tested on the GX10 only; other GB10 models have not been tested individually.
+> 📌 Updated with round-2 (2026-11-23–2026-12-02) GX10 test results: on the ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), all 9 ALFA adapters distributed by Yupitek use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed. Full data: [ALFA 9-Card ARM64 Test Matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Tested on the GX10 only; other GB10 models have not been tested individually.
 
 ## 1. Problem Summary
 
 Customer Inquiry: "Can the ALFA series USB wireless network cards be used on the GIGABYTE AI TOP ATOM (model ATAGB10-9000, NVIDIA GB10 Grace Blackwell) personal AI supercomputer?"
 
-Short Conclusion: The GIGABYTE AI TOP ATOM and the NVIDIA DGX Spark use the same GB10 chip and the same NVIDIA kernel series. We tested ALFA's 9 current USB network cards (AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML) on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia): all of them use in-kernel drivers and work as soon as they are plugged in, with no compilation or DKMS required. The same behavior is expected, but testing was done on the GX10 only; the GIGABYTE AI TOP ATOM itself has not been tested. Functional differences (round 2, 2026-11-23–2026-12-02): all 9 models pass 2.4 & 5 GHz (5G 80 MHz) AP and WPA3-SAE (AXM & AXML also verified 6 GHz HE20 WPA3 AP; 6 GHz HE80 AP starts, client not connected — unverified); monitor mode and packet injection were verified on 7 models (6 at 30/30 = 100% on both bands, ACM at 73% / 90%, for authorized testing / owned networks only), while MediaTek MT7921AUN models (AWUS036AXM / AXML) remain unverified on GX10 / kernel 6.17 for monitor mode and packet injection. The minimum kernel version at which each driver entered mainline differs by card (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.14, AX/AXER 6.17); only older kernels below that version need community DKMS drivers. Note: All USB ports on the AI TOP ATOM are USB Type-C, and the ALFA network cards (except for AXML) require a USB-C to USB-A adapter.
+Short Conclusion: The GIGABYTE AI TOP ATOM and the NVIDIA DGX Spark use the same GB10 chip and the same NVIDIA kernel series. We tested the 9 ALFA USB network cards distributed by Yupitek (AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML) on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia): all of them use in-kernel drivers and work as soon as they are plugged in, with no compilation or DKMS required. The same behavior is expected, but testing was done on the GX10 only; the GIGABYTE AI TOP ATOM itself has not been tested. Functional differences (round 2, 2026-11-23–2026-12-02): all 9 models pass 2.4 & 5 GHz (5G 80 MHz) AP and WPA3-SAE (AXM & AXML also verified 6 GHz HE20 WPA3 AP; 6 GHz HE80 AP starts, client not connected — unverified); monitor mode and packet injection were verified on 7 models (6 at 30/30 = 100% on both bands, ACM at 73% / 90%, for authorized testing / owned networks only), while MediaTek MT7921AUN models (AWUS036AXM / AXML) remain unverified on GX10 / kernel 6.17 for monitor mode and packet injection. The minimum kernel version at which each driver entered mainline differs by card (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.14, AX/AXER 6.17); only older kernels below that version need community DKMS drivers. Note: All USB ports on the AI TOP ATOM are USB Type-C, and the ALFA network cards (except for AXML) require a USB-C to USB-A adapter.
 
 ## 2. Analysis of Target Hardware Specification Architecture
 
@@ -80,9 +80,9 @@ Impact on ALFA Compatibility: No impact expected (tested on the GX10 only; other
 
 AI TOP ATOM's USB ports are all Type-C, while ALFA's full series network cards (except AXML for USB-C) are USB Type-A, a converter is required. It is recommended to choose a converter that supports USB 3.2 Gen 2×2 (20Gbps) to ensure that USB 3.x models such as AWUS036ACH / ACM / AX can operate at full speed.
 
-## 3. Analysis of Current ALFA Network Card Specifications and Chipsets
+## 3. Analysis of the Specifications and Chipsets of ALFA Network Cards Distributed by Yupitek
 
-As of September 2026, the current ALFA Network USB wireless network card product line is as follows:
+As of September 2026, the ALFA Network USB wireless network card product line distributed by Yupitek is as follows:
 
 | Model | Wi-Fi Level | Chipset | Interface | Linux In-kernel Driver (minimum kernel version) |
 |---|---|---|---|---|
@@ -138,7 +138,7 @@ Note: The kernel 6.17 tested on the GX10 already includes drivers for all 9 card
 
 ## 6. Compatibility Determination
 
-### ALFA Current Models × GIGABYTE AI TOP ATOM (GB10) Compatibility Matrix
+### ALFA Models Distributed by Yupitek × GIGABYTE AI TOP ATOM (GB10) Compatibility Matrix
 
 | Model | Chipset | Driver (in-kernel) | USB Detection | STA Internet | AP Mode | Monitor | Packet Injection | Installation Difficulty | Overall Rating |
 |---|---|---|---|---|---|---|---|---|---|
@@ -239,7 +239,7 @@ Dispute Conditions: The above judgments are based on DGX OS (Ubuntu-based, kerne
 | GIGABYTE AI TOP ATOM Review (LinuxGizmos) | Third-party Review and Specification Confirmation (50.5mm) | https://linuxgizmos.com/gigabyte-ai-top-atom-introduces-nvidia-grace-blackwell-gb10-performance-for-the-desktop/ | ✅ Verified | 2026-09-03 |
 | NVIDIA DGX Spark Official Page | GB10 Platform Information | https://www.nvidia.com/en-us/products/workstations/dgx-spark/ | ✅ Verified | 2026-09-03 |
 | morrownr/8812au GitHub | RTL8812AU Linux Driver | https://github.com/morrownr/8812au-20210820 | ✅ Verified | 2026-09-03 |
-| ALFA Network Product Overview (Yopitek) | ALFA Current Product Specifications | /en/products/alfa/ | ✅ Verified | 2026-09-03 |
+| ALFA Network Product Overview (Yopitek) | Specifications of ALFA Products Distributed by Yupitek | /en/products/alfa/ | ✅ Verified | 2026-09-03 |
 | ALFA 9-Card ARM64 Test Matrix (Yopitek) | Hands-on tests on ASUS GX10 + Ubuntu 24.04 ARM64 | https://yupitek.com/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/ | ✅ Tested (Round 2) | 2026-12-02 |
 
 Related Articles: [Does ALFA Wireless Network Card Support NVIDIA DGX Spark](/en/blog/alfa-nvidia-dgx-spark-compatibility/) | [Does ALFA Wireless Network Card Support ASUS Ascent GX10](/en/blog/alfa-asus-ascent-gx10-compatibility/) | [Does ALFA Wireless Network Card Support ALTOS BrainSphere GB10 F1](/en/blog/alfa-altos-brainsphere-gb10-compatibility/) | [Does ALFA Wireless Network Card Support MSI EdgeXpert](/en/blog/alfa-msi-edgexpert-compatibility/)

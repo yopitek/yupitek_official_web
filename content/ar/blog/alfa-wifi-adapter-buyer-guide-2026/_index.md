@@ -23,7 +23,7 @@ faq:
     answer: "لفرق Red Team الخيار الأول هو AWUS036ACH (500mW بهوائيين)، الخيار الاقتصادي AWUS036ACM، وللمؤسسات التي تحتاج 6E الخيار الأول هو AWUS036AXML."
 ---
 
-يقطع هذا الدليل عليك عناء البحث إن كنت مهندس أمن شبكات، أو متخصصاً في تقنية المعلومات للمؤسسات، أو عضواً في فريق Red Team، وتحتاج إلى اختيار محول USB WiFi المناسب من ALFA Network في عام 2026. نستعرض هنا الطرازات الثمانية المتاحة حالياً في الإنتاج — [AWUS036ACS](/ar/products/alfa/awus036acs/)، و[AWUS036ACH](/ar/products/alfa/awus036ach/)، و[AWUS036ACM](/ar/products/alfa/awus036acm/)، و[AWUS036EACS](/ar/products/alfa/awus036eacs/)، و[AWUS036AX](/ar/products/alfa/awus036ax/)، و[AWUS036AXER](/ar/products/alfa/awus036axer/)، و[AWUS036AXM](/ar/products/alfa/awus036axm/)، و[AWUS036AXML](/ar/products/alfa/awus036axml/) — مع مقارنة شاملة للشرائح، ومدى نضج برامج التشغيل، ودعم أنظمة التشغيل، وحالات الاستخدام الفعلية، حتى تقضي وقتاً أقل في استكشاف مشاكل برامج التشغيل وإصلاحها، ووقتاً أطول في العمل الحقيقي.
+يقطع هذا الدليل عليك عناء البحث إن كنت مهندس أمن شبكات، أو متخصصاً في تقنية المعلومات للمؤسسات، أو عضواً في فريق Red Team، وتحتاج إلى اختيار محول USB WiFi المناسب من ALFA Network في عام 2026. نستعرض هنا الطرازات الثمانية التي توزعها Yupitek — [AWUS036ACS](/ar/products/alfa/awus036acs/)، و[AWUS036ACH](/ar/products/alfa/awus036ach/)، و[AWUS036ACM](/ar/products/alfa/awus036acm/)، و[AWUS036EACS](/ar/products/alfa/awus036eacs/)، و[AWUS036AX](/ar/products/alfa/awus036ax/)، و[AWUS036AXER](/ar/products/alfa/awus036axer/)، و[AWUS036AXM](/ar/products/alfa/awus036axm/)، و[AWUS036AXML](/ar/products/alfa/awus036axml/) — مع مقارنة شاملة للشرائح، ومدى نضج برامج التشغيل، ودعم أنظمة التشغيل، وحالات الاستخدام الفعلية، حتى تقضي وقتاً أقل في استكشاف مشاكل برامج التشغيل وإصلاحها، ووقتاً أطول في العمل الحقيقي.
 
 {{< tldr >}}
 AWUS036ACH هو الخيار الأول لفرق Red Team في 2026: 500 mW بهوائيين AC1200، وتعريف RTL8812AU هو الأكثر نضجاً. الخيار الاقتصادي AWUS036ACM، وللمؤسسات 6E اختر AWUS036AXML (AX3000 ثلاثي النطاق).
@@ -41,7 +41,7 @@ AWUS036ACH هو الخيار الأول لفرق Red Team في 2026: 500 mW به
 
 - **Kali Linux / Debian:** عائلتا الشرائح الرئيسيتان لديك هما RTL8812AU (عبر `dkms-rtl8812au`) وMT7921AUN (مدمج في النواة بدءاً من الإصدار 5.18).
 - **Ubuntu 22.04 / 24.04:** المشهد ذاته لبرامج التشغيل، لكنك قد تحتاج إلى تثبيت أنوية HWE أو حزمة `firmware-misc-nonfree` لدعم MT7921AUN.
-- **Windows 10/11:** تُوفر ALFA برامج تشغيل موقعة رقمياً لجميع الطرازات الحالية، والتثبيت مباشر وسهل.
+- **Windows 10/11:** تُوفر ALFA برامج تشغيل موقعة رقمياً لجميع الطرازات التي توزعها Yupitek، والتثبيت مباشر وسهل.
 - **macOS Sonoma:** لا يحظى سوى عدد محدود من المحولات بدعم kext يصونه المجتمع. توقع عقبات، وخطط للعمل عبر جهاز افتراضي (VM).
 - **Raspberry Pi (Kali NetHunter, ARM):** طرازات RTL8812AU هي الخيار الآمن. يمكن لـ MT7921AUN أن يعمل، لكنه يستلزم حزمة `firmware-misc-nonfree` ونواة حديثة بما يكفي.
 
@@ -186,7 +186,7 @@ sudo apt update && sudo apt install -y dkms-rtl8812au
 
 ### AWUS036AXML — محول Wi-Fi 6E الرائد
 
-[AWUS036AXML](/ar/products/alfa/awus036axml/) هو أعلى محولات ALFA مرتبةً حالياً. يتميز بشريحة MT7921AUN، وموصل RP-SMA واحد، ومنفذ USB-C 3.2، ودعم Bluetooth 5.2، وأعلى تقييم لقدرة الإرسال في طرازات 6E.
+[AWUS036AXML](/ar/products/alfa/awus036axml/) هو أعلى محولات ALFA التي توزعها Yupitek مرتبةً. يتميز بشريحة MT7921AUN، وموصل RP-SMA واحد، ومنفذ USB-C 3.2، ودعم Bluetooth 5.2، وأعلى تقييم لقدرة الإرسال في طرازات 6E.
 
 **المواصفات الرئيسية:**
 - الشريحة (Chipset): MT7921AUN (MediaTek)

@@ -80,7 +80,7 @@ aireplay-ng --test wlan3mon    # اختبار الحقن
 
 ## 5. التوصية
 
-**ALFA AWUS036ACM هو أفضل محول متاح لتوسيع WiFi Pineapple Mark VII إلى 5 GHz.**
+**ALFA AWUS036ACM هو أفضل محول من بين المحولات التي توزعها Yupitek لتوسيع WiFi Pineapple Mark VII إلى 5 GHz.**
 
 👉 [صفحة منتج AWUS036ACM](/ar/products/alfa/awus036acm/)
 

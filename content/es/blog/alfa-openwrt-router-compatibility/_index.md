@@ -25,7 +25,7 @@ Pregunta del cliente: «¿El adaptador inalámbrico USB de la serie ALFA puede u
 
 Conclusión breve: OpenWrt es la plataforma de los tres principales sistemas operativos de routers de terceros (DD-WRT / OpenWrt / Tomato) que ofrece la mejor compatibilidad con los adaptadores inalámbricos USB de la serie ALFA. Los modelos con procesador MediaTek (AWUS036ACM / ACHM / AXML / AXM) pueden ser soportados directamente a través del paquete oficial kmod-mt76; los modelos con procesador Realtek (AWUS036ACH / ACS / EACS / AX / AXER) requieren el uso de paquetes de controladores out-of-tree mantenidos por la comunidad, cuya disponibilidad puede variar según la versión de OpenWrt. Se recomienda el AWUS036ACM (MT7612U), ya que su controlador es maduro, estable y soporta escaneo y inyección.
 
-Determinación del sujeto: Se evalúan 9 adaptadores inalámbricos USB de la serie ALFA en uso (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
+Determinación del sujeto: Se evalúan 9 adaptadores inalámbricos USB de la serie ALFA distribuidos por Yupitek (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
 
 ## 2. Análisis de las Especificaciones y Requisitos del Software Objetivo
 
@@ -59,7 +59,7 @@ La mayoría de las versiones modernas de OpenWrt ya incluyen predeterminadamente
 
 ## 3. Análisis de las Especificaciones y Chipsets de las Tarjetas de Red ALFA
 
-Hasta septiembre de 2026, la línea de productos de tarjetas de red inalámbricas USB de ALFA Network en servicio es la siguiente (evaluación de la madre: 9 modelos):
+Hasta septiembre de 2026, la línea de productos de tarjetas de red inalámbricas USB de ALFA Network distribuidas por Yupitek es la siguiente (evaluación de la madre: 9 modelos):
 
 | Modelo | Nivel Wi-Fi | Chipset | Interfaz | Paquete de Controladores OpenWrt |
 |---|---|---|---|---|
@@ -112,7 +112,7 @@ Hasta septiembre de 2026, la línea de productos de tarjetas de red inalámbrica
 
 ## 6. Determinación de la Compatibilidad
 
-### Matriz de Compatibilidad ALFA Modelos Actuales × OpenWrt
+### Matriz de Compatibilidad Modelos ALFA distribuidos por Yupitek × OpenWrt
 
 | Modelo | Procesador | Método de Control | Detección de USB | Conexión STA | Modo AP | Monitor | Versión Mínima | Evaluación General |
 |---|---|---|---|---|---|---|---|---|
@@ -341,7 +341,7 @@ Condiciones de refutación: Si el paquete posterior de OpenWrt actualiza y corri
 | Documentación oficial de OpenWrt | Entrada de documentos oficiales de OpenWrt (configuración inalámbrica / gestión de paquetes) | https://openwrt.org/docs/start | ✅ Revisado | 2026-09-03 |
 | Foro oficial de OpenWrt | Entrada de discusión sobre controladores WiFi USB | https://forum.openwrt.org/ | ✅ Revisado | 2026-09-03 |
 | morrownr/8812au GitHub | Fuente de controladores Linux RTL8812AU | https://github.com/morrownr/8812au-20210820 | ✅ Revisado | 2026-09-03 |
-| Catálogo de productos de ALFA Network (Yopitek) | Especificaciones de productos actuales de ALFA | /es/products/alfa/ | ✅ Revisado | 2026-09-03 |
+| Catálogo de productos de ALFA Network (Yopitek) | Especificaciones de productos ALFA distribuidos por Yupitek | /es/products/alfa/ | ✅ Revisado | 2026-09-03 |
 | morrownr/USB-WiFi Issue #314 | Declaración oficial del mantenedor de controladores: se recomienda evitar los chips rtl8852/32au (RTL8832BU) | https://github.com/morrownr/USB-WiFi/issues/314 | ✅ Revisado | 2026-09-03 |
 | morrownr/USB-WiFi Discussion #292 | mt7921u.ko solo aparecerá en el núcleo con kernel 5.19+ (palabras del mantenedor) | https://github.com/morrownr/USB-WiFi/discussions/292 | ✅ Revisado | 2026-09-03 |
 | Foro oficial de OpenWrt — Mejor dongle USB WiFi para Raspberry Pi 4B | Informes de usuarios sobre la instalación exitosa de kmod-mt7921u en OpenWrt 23.05.0 | https://forum.openwrt.org/t/mejor-dongle-usb-wifi-para-raspberry-pi-4b/160103 | ✅ Revisado | 2026-09-03 |

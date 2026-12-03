@@ -22,7 +22,7 @@ lastmod: 2026-11-20
 ---
 
 > **Technikunterstützungs-Dokument · 2026-09-03 Erste Version (gemäß blog-writing-rules.md v1.0 erstellt)**
-> Grundgesamtheit: In diesem technischen Dokument sind 6 Modelle der aktiven Yopitek ALFA USB Netzwerkkarten (3 MediaTek, 3 Realtek) enthalten.
+> Grundgesamtheit: In diesem technischen Dokument sind 6 Modelle der von Yupitek vertriebenen ALFA USB Netzwerkkarten (3 MediaTek, 3 Realtek) enthalten.
 > Verwandte Artikel: [Ist die ALFA WLAN-Karte kompatibel mit NVIDIA DGX Spark](/de/blog/alfa-nvidia-dgx-spark-compatibility/) | [Ist die ALFA WLAN-Karte kompatibel mit OpenWrt](/de/blog/alfa-openwrt-router-compatibility/) | [Ist die ALFA WLAN-Karte kompatibel mit NVIDIA Jetson Nano](/de/blog/alfa-nvidia-jetson-nano-compatibility/) | [Ist die ALFA WLAN-Karte kompatibel mit Tomato](/de/blog/alfa-tomato-router-compatibility/) | [Ist die ALFA WLAN-Karte kompatibel mit DD-WRT](/de/blog/alfa-ddwrt-router-compatibility/)
 
 ## Einleitung
@@ -138,7 +138,7 @@ Die Schlussfolgerungen dieses Artikels sind unter folgenden Bedingungen **nicht 
 | morrownr/8812au GitHub | RTL8812AU Linux-Treiber | https://github.com/morrownr/8812au-20210820 | ✅ Geprüft | 03.09.2026 |
 | morrownr/8821cu GitHub | RTL8821CU Linux-Treiber (für Kernel vor 6.2) | https://github.com/morrownr/8821cu-20210916 | ✅ Geprüft | 03.09.2026 |
 | morrownr/rtl8852bu GitHub | RTL8832BU Linux-Treiber | https://github.com/morrownr/rtl8852bu-20250826 | ✅ Geprüft | 03.09.2026 |
-| Yopitek ALFA Produktübersicht | Aktuelle Modelle und Spezifikationen | /de/products/alfa/ | ✅ Geprüft | 03.09.2026 |
+| Yopitek ALFA Produktübersicht | Von Yupitek vertriebene Modelle und Spezifikationen | /de/products/alfa/ | ✅ Geprüft | 03.09.2026 |
 | Yopitek Blog: Soft AP Anleitung | AP-Modus Implementierung und Validierung | /de/blog/alfa-soft-ap-wifi-hotspot-linux-guide/ | ✅ Geprüft | 03.09.2026 |
 | Diese Website Technische Dokumentation 9 Artikel | Bestimmungsmatrix und Umgebungsvalidierung | Relative Verknüpfungen (siehe Artikelkopf „Verwandte Artikel“) | ✅ Geprüft | 03.09.2026 |
 

@@ -20,10 +20,10 @@ faq:
   - question: "Combien de temps prend la réparation du WiFi avec une carte USB ALFA ?"
     answer: "Moins de dix minutes. Branchez-la sur le port USB-C du GX10 via un adaptateur USB-C vers USB-A, le pilote se charge automatiquement, puis utilisez nmcli pour scanner et connecter le WiFi. Aucune compilation ni redémarrage."
   - question: "Peut-on utiliser d'autres cartes ALFA sur le DGX Spark ?"
-    answer: "Oui. Nous avons testé sur l'ASUS GX10 (GB10, Ubuntu 24.04 ARM64, kernel 6.17) les 9 cartes réseau ALFA actuelles : toutes utilisent les pilotes intégrés au kernel et fonctionnent dès le branchement, sans DKMS ; l'AWUS036ACH utilise le pilote intégré rtw88_8812au. En revanche, les AWUS036AXM / AXML échouent à l'injection de paquets sur le kernel 6.17 d'origine et ne conviennent qu'à la connexion et au mode AP. Les autres machines GB10 n'ont pas été testées une par une."
+    answer: "Oui. Nous avons testé sur l'ASUS GX10 (GB10, Ubuntu 24.04 ARM64, kernel 6.17) les 9 cartes réseau ALFA distribuées par Yupitek : toutes utilisent les pilotes intégrés au kernel et fonctionnent dès le branchement, sans DKMS ; l'AWUS036ACH utilise le pilote intégré rtw88_8812au. En revanche, les AWUS036AXM / AXML échouent à l'injection de paquets sur le kernel 6.17 d'origine et ne conviennent qu'à la connexion et au mode AP. Les autres machines GB10 n'ont pas été testées une par une."
 ---
 
-> 📌 Article mis à jour d'après nos tests sur GX10 de novembre 2026 : sur l'ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), les 9 cartes réseau ALFA actuelles utilisent toutes les pilotes intégrés au kernel et fonctionnent dès le branchement, sans DKMS. Données complètes : [Tableau des tests ARM64 des 9 cartes réseau ALFA](/fr/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Tests effectués uniquement sur le GX10 ; les autres machines GB10 n'ont pas été testées une par une.
+> 📌 Article mis à jour d'après nos tests sur GX10 de novembre 2026 : sur l'ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), les 9 cartes réseau ALFA distribuées par Yupitek utilisent toutes les pilotes intégrés au kernel et fonctionnent dès le branchement, sans DKMS. Données complètes : [Tableau des tests ARM64 des 9 cartes réseau ALFA](/fr/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Tests effectués uniquement sur le GX10 ; les autres machines GB10 n'ont pas été testées une par une.
 
 {{< tldr >}}
 Le NVIDIA DGX Spark et tous les serveurs AI GB10 ont un défaut de connexion connu avec le chipset MT7925 Wi-Fi 7 intégré. La solution est d'insérer une carte USB ALFA AWUS036ACM, dont le pilote mt76 est intégré au noyau depuis 4.19, plug-and-play sur DGX OS Kernel 6.17+.
@@ -128,7 +128,7 @@ Cela signifie que votre adaptateur Wi-Fi USB doit répondre à trois exigences :
 2. ✅ **Support ARM64 (aarch64) complet** — plug-and-play sur GB10
 3. ✅ **Stabilité éprouvée** — largement validé par la communauté
 
-Les 9 cartes réseau USB ALFA actuelles satisfont tous ces critères sur le kernel 6.17 testé sur le GX10 (voir la section « Autres cartes réseau ALFA » en fin d'article). Cet article prend comme exemple l'AWUS036ACM, la plus adaptée comme réseau de gestion.
+Les 9 cartes réseau USB ALFA distribuées par Yupitek satisfont tous ces critères sur le kernel 6.17 testé sur le GX10 (voir la section « Autres cartes réseau ALFA » en fin d'article). Cet article prend comme exemple l'AWUS036ACM, la plus adaptée comme réseau de gestion.
 
 ### 🥇 Recommandation : ALFA AWUS036ACM
 
@@ -312,7 +312,7 @@ R : Absolument. Le pilote MT7612U fait partie du noyau Linux principal — Ubunt
 
 ## Autres cartes réseau ALFA : résultats des tests sur GX10
 
-Nous avons testé sur l'ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia) les 9 cartes réseau ALFA actuelles : toutes utilisent les pilotes intégrés au kernel et fonctionnent dès le branchement, sans DKMS. Les autres machines GB10 (DGX Spark, MSI EdgeXpert, GIGABYTE AI TOP ATOM, ALTOS BrainSphere, HP ZGX Nano) utilisent la même puce GB10 et la même famille de kernels NVIDIA ; le comportement attendu est identique, mais elles n'ont pas été testées une par une.
+Nous avons testé sur l'ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia) les 9 cartes réseau ALFA distribuées par Yupitek : toutes utilisent les pilotes intégrés au kernel et fonctionnent dès le branchement, sans DKMS. Les autres machines GB10 (DGX Spark, MSI EdgeXpert, GIGABYTE AI TOP ATOM, ALTOS BrainSphere, HP ZGX Nano) utilisent la même puce GB10 et la même famille de kernels NVIDIA ; le comportement attendu est identique, mais elles n'ont pas été testées une par une.
 
 | Modèle | Puce | Pilote intégré | Injection de paquets (test sur GX10) | Usage recommandé |
 |------|------|----------|----------------------|----------|

@@ -23,7 +23,7 @@ lastmod: 2026-11-20
 
 Customer Inquiry: "Can the ALFA series USB wireless network cards be used on routers that have been flashed with the DD-WRT firmware?"
 
-Short Conclusion: Currently, all active models of the ALFA series (AWUS036ACH / ACM / ACHM / ACS / EACS / AX / AXER / AXML / AXM, totaling 9 models) do not have official driver support on DD-WRT and are not recommended for use. (Assessment Basis: ALFA active 9 models of USB network cards) DD-WRT's USB WiFi support is limited to a few old Atheros / Ralink chipsets and requires a specific compilation version. If USB WiFi network cards need to be used on a router, it is recommended to switch to OpenWrt (see [Is ALFA Wireless Network Card Compatible with OpenWrt](/en/blog/alfa-openwrt-router-compatibility/)).
+Short Conclusion: Currently, all ALFA models distributed by Yupitek (AWUS036ACH / ACM / ACHM / ACS / EACS / AX / AXER / AXML / AXM, totaling 9 models) do not have official driver support on DD-WRT and are not recommended for use. (Assessment Basis: the 9 ALFA USB network cards distributed by Yupitek) DD-WRT's USB WiFi support is limited to a few old Atheros / Ralink chipsets and requires a specific compilation version. If USB WiFi network cards need to be used on a router, it is recommended to switch to OpenWrt (see [Is ALFA Wireless Network Card Compatible with OpenWrt](/en/blog/alfa-openwrt-router-compatibility/)).
 
 ## 2. Analyzing Target Software Specifications and Requirements
 
@@ -51,9 +51,9 @@ DD-WRT installs additional drivers through the ipkg package management system, b
 - Even if the community compiles and adds drivers, they often cannot be installed due to insufficient Flash / RAM
 - DD-WRT has limited support for USB WiFi's Monitor Mode and Packet Injection
 
-## 3. Analysis of Current ALFA Network Card Specifications and Chipsets
+## 3. Analysis of the Specifications and Chipsets of ALFA Network Cards Distributed by Yupitek
 
-As of September 2026, ALFA Network's current lineup of USB wireless network cards is as follows:
+As of September 2026, the ALFA Network USB wireless network cards distributed by Yupitek are as follows:
 
 | Model | Wi-Fi Level | Chipset | Interface | Linux Driver Status |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ As of September 2026, ALFA Network's current lineup of USB wireless network card
 
 ### 4.2 Models Not Available on DD-WRT
 
-All current ALFA models (see Table 3) are not officially supported by DD-WRT, due to the following reasons:
+All ALFA models distributed by Yupitek (see Table 3) are not officially supported by DD-WRT, due to the following reasons:
 
 - Realtek Chipsets (RTL8812AU / RTL8811AU / RTL8821CU / RTL8832BU): DD-WRT has no corresponding out-of-tree driver package
 - MediaTek Chipsets (MT7612U / MT7610U / MT7921AUN): DD-WRT has not integrated mt76 / mt7921 drivers
@@ -99,7 +99,7 @@ If customers still wish to try using the ALFA network card on DD-WRT, the follow
 
 ## 6. Compatibility Determination
 
-### ALFA Current Models × DD-WRT Compatibility Matrix
+### ALFA Models Distributed by Yupitek × DD-WRT Compatibility Matrix
 
 | Model | Chipset | USB Bus Detection | Driver Loading | STA Internet Access | AP Mode | Monitor | Overall Determination |
 |---|---|---|---|---|---|---|---|
@@ -117,7 +117,7 @@ Determination Criteria: The DD-WRT official package library and the kernel defau
 
 ## 7. Detailed Step by Step Setup Steps
 
-Since the current ALFA models are not supported on DD-WRT, this section provides two alternative paths:
+Since the ALFA models distributed by Yupitek are not supported on DD-WRT, this section provides two alternative paths:
 
 ### Path A: Confirm if Your DD-WRT Router Really Does Not Support (Troubleshooting Steps)
 
@@ -183,7 +183,7 @@ If customers need to use the ALFA USB WiFi network card on the router, it is str
 
 ## 9. Known Limitations
 
-- **Driver Absence**: DD-WRT officially does not provide USB WiFi drivers for current ALFA models, which is the fundamental limitation.
+- **Driver Absence**: DD-WRT officially does not provide USB WiFi drivers for the ALFA models distributed by Yupitek, which is the fundamental limitation.
 - **Hardware Resources**: Most routers that can be flashed with DD-WRT have limited Flash (4-16MB) and RAM (32-128MB), even with drivers, they may not be able to install them.
 - **Unsupported Monitor/Injection**: The DD-WRT USB WiFi architecture does not support Monitor Mode and Packet Injection required for penetration testing.
 - **Unstable AP Mode**: Even with old Ralink chips that can operate, the AP mode of USB WiFi on DD-WRT often experiences disconnection and performance issues.
@@ -201,7 +201,7 @@ If customers need to use the ALFA USB WiFi network card on the router, it is str
 | DD-WRT Official Wiki — Installation | Installation instructions (including USB support) | https://wiki.dd-wrt.com/wiki/Installation | ✅ Verified via homepage link | 2026-09-03 |
 | OpenWrt Official Documentation | USB WiFi Comparison Reference | https://openwrt.org/docs/start | ✅ Verified | 2026-09-03 |
 | morrownr/8812au GitHub | RTL8812AU Linux Driver (not integrated into DD-WRT) | https://github.com/morrownr/8812au-20210820 | ✅ Verified | 2026-09-03 |
-| ALFA Network Product Overview (Yopitek) | Specifications of ALFA current products | /en/products/alfa/ | ✅ Verified | 2026-09-03 |
+| ALFA Network Product Overview (Yopitek) | Specifications of ALFA products distributed by Yupitek | /en/products/alfa/ | ✅ Verified | 2026-09-03 |
 
 Related Articles: [Does ALFA Wireless Card Support OpenWrt](/en/blog/alfa-openwrt-router-compatibility/) | [Does ALFA Wireless Card Support Tomato](/en/blog/alfa-tomato-router-compatibility/)
 

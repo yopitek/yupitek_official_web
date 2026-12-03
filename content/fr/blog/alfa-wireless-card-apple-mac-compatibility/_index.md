@@ -24,7 +24,7 @@ Ce guide fournit la matrice de compatibilité complète, explique les six raison
 
 ## 1. La matrice de compatibilité : Quelle carte ALFA fonctionne sur quel Mac ?
 
-Ce tableau est la référence définitive. Il évalue les 9 adaptateurs sans fil ALFA actuellement disponibles (non EOL) de la [gamme de produits ALFA de Yopitek](https://yupitek.com/en/products/alfa/) selon quatre scénarios de déploiement.
+Ce tableau est la référence définitive. Il évalue les 9 adaptateurs sans fil ALFA de la [gamme de produits ALFA distribués par Yupitek](https://yupitek.com/en/products/alfa/) selon quatre scénarios de déploiement.
 
 ### 1.1 Matrice de compatibilité complète
 
@@ -454,7 +454,7 @@ Sur les Mac avec ports USB-A (Mac Mini, Mac Studio, anciens MacBook Pro/Air), no
 
 ---
 
-*Cet article est basé sur des recherches techniques compilées à partir de la documentation développeur Apple, des dépôts GitHub (chris1111, aircrack-ng, morrownr), des spécifications produits ALFA Network, des rapports de la communauté Reddit/GitHub et de la documentation de tests réels. Toutes les recommandations de produits sont basées sur la gamme de produits ALFA actuellement en stock de Yopitek.*
+*Cet article est basé sur des recherches techniques compilées à partir de la documentation développeur Apple, des dépôts GitHub (chris1111, aircrack-ng, morrownr), des spécifications produits ALFA Network, des rapports de la communauté Reddit/GitHub et de la documentation de tests réels. Toutes les recommandations de produits sont basées sur la gamme de produits ALFA distribués par Yupitek.*
 
 *⚠️ Les équipements et techniques décrits dans cet article sont destinés uniquement aux audits de sécurité des informations autorisés et aux tests de pénétration légaux. Les utilisateurs doivent s'assurer de la conformité avec les lois et réglementations locales.*
 

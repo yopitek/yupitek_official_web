@@ -22,7 +22,7 @@ lastmod: 2026-11-20
 ---
 
 > **기술 지원 문서 · 초판 2026-09-03 (blog-writing-rules.md v1.0 사양에 따라 작성)**
-> 대상 범위: 본 기술 문서 매트릭스는 Yopitek 현행 ALFA USB 네트워크 카드 6개 모델을 다룹니다(MediaTek 3개 모델, Realtek 3개 모델).
+> 대상 범위: 본 기술 문서 매트릭스는 Yupitek이 공급하는 ALFA USB 네트워크 카드 6개 모델을 다룹니다(MediaTek 3개 모델, Realtek 3개 모델).
 > 관련 글: [ALFA 무선 네트워크 카드는 NVIDIA DGX Spark를 지원하나요](https://yupitek.com/ko/blog/alfa-nvidia-dgx-spark-compatibility/) | [ALFA 무선 네트워크 카드는 OpenWrt를 지원하나요](https://yupitek.com/ko/blog/alfa-openwrt-router-compatibility/) | [ALFA 무선 네트워크 카드는 NVIDIA Jetson Nano를 지원하나요](https://yupitek.com/ko/blog/alfa-nvidia-jetson-nano-compatibility/) | [ALFA 무선 네트워크 카드는 Tomato를 지원하나요](https://yupitek.com/ko/blog/alfa-tomato-router-compatibility/) | [ALFA 무선 네트워크 카드는 DD-WRT를 지원하나요](https://yupitek.com/ko/blog/alfa-ddwrt-router-compatibility/)
 
 ## 한 줄 결론
@@ -138,7 +138,7 @@ ip link   # 새 wlan 인터페이스가 표시되어야 함
 | morrownr/8812au GitHub | RTL8812AU Linux 드라이버 | https://github.com/morrownr/8812au-20210820 | ✅ 검증됨 | 2026-09-03 |
 | morrownr/8821cu GitHub | RTL8821CU Linux 드라이버(커널 6.2 이전용) | https://github.com/morrownr/8821cu-20210916 | ✅ 검증됨 | 2026-09-03 |
 | morrownr/rtl8852bu GitHub | RTL8832BU Linux 드라이버 | https://github.com/morrownr/rtl8852bu-20250826 | ✅ 검증됨 | 2026-09-03 |
-| Yopitek ALFA 제품 개요 | 현행 모델 및 사양 | https://yupitek.com/ko/products/alfa/ | ✅ 검증됨 | 2026-09-03 |
+| Yopitek ALFA 제품 개요 | Yupitek 공급 모델 및 사양 | https://yupitek.com/ko/products/alfa/ | ✅ 검증됨 | 2026-09-03 |
 | Yopitek 블로그: Soft AP 가이드 | AP 모드 구현 검증 글 | https://yupitek.com/ko/blog/alfa-soft-ap-wifi-hotspot-linux-guide/ | ✅ 검증됨 | 2026-09-03 |
 | 본 사이트 기술 문서 9편 | 판정 매트릭스 및 환경 검증 근거 | 상대 링크(글 상단의 "관련 글" 참조) | ✅ 검증됨 | 2026-09-03 |
 

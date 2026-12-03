@@ -25,7 +25,7 @@ Customer Inquiry: "Can the ALFA series USB wireless network card be used on an O
 
 Short Conclusion: OpenWrt is the best-supported platform among the three major third-party router firmwares (DD-WRT / OpenWrt / Tomato) for ALFA USB WiFi network cards. MediaTek chip models (AWUS036ACM / ACHM / AXML / AXM) can be directly supported through the official kmod-mt76 series package; Realtek chip models (AWUS036ACH / ACS / EACS / AX / AXER) require the use of community-maintained out-of-tree driver packages, with availability varying depending on the OpenWrt version. The preferred choice is AWUS036ACM (MT7612U), which has mature, stable drivers and supports monitoring and injection.
 
-Assessment Base: ALFA's current 9 USB network cards (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
+Assessment Base: the 9 ALFA USB network cards distributed by Yupitek (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
 
 ## 2. Analyzing Target Software Specifications and Requirements
 
@@ -57,9 +57,9 @@ opkg install kmod-usb-core kmod-usb2 kmod-usb3 usbutils
 
 Most modern OpenWrt versions already include kmod-usb-core by default, but usbutils (which provides the lsusb command) needs to be installed manually.
 
-## 3. Analysis of Current ALFA Network Card Specifications and Chipsets
+## 3. Analysis of the Specifications and Chipsets of ALFA Network Cards Distributed by Yupitek
 
-As of September 2026, ALFA Network's current USB wireless network card product line includes the following models (parent models: 9):
+As of September 2026, the ALFA Network USB wireless network card product line distributed by Yupitek includes the following models (parent models: 9):
 
 | Model | Wi-Fi Level | Chipset | Interface | OpenWrt Driver Package |
 |---|---|---|---|---|
@@ -112,7 +112,7 @@ As of September 2026, ALFA Network's current USB wireless network card product l
 
 ## 6. Compatibility Determination
 
-### ALFA Current Models × OpenWrt Compatibility Matrix
+### ALFA Models Distributed by Yupitek × OpenWrt Compatibility Matrix
 
 | Model | Chipset | Driver Method | USB Detection | STA Internet | AP Mode | Monitor | Minimum Version | Overall Rating |
 |---|---|---|---|---|---|---|---|---|
@@ -341,7 +341,7 @@ Counter-arguments: If the OpenWrt subsequent package update fixes the kernel cra
 | OpenWrt Official Documentation | OpenWrt official document entry (Wireless Settings / Package Management) | https://openwrt.org/docs/start | ✅ Verified | 2026-09-03 |
 | OpenWrt Official Forum | USB WiFi Driver Discussion Entry | https://forum.openwrt.org/ | ✅ Verified | 2026-09-03 |
 | morrownr/8812au GitHub | RTL8812AU Linux Driver Upstream | https://github.com/morrownr/8812au-20210820 | ✅ Verified | 2026-09-03 |
-| ALFA Network Product Overview (Yopitek) | ALFA current product specifications | /en/products/alfa/ | ✅ Verified | 2026-09-03 |
+| ALFA Network Product Overview (Yopitek) | Specifications of ALFA products distributed by Yupitek | /en/products/alfa/ | ✅ Verified | 2026-09-03 |
 | morrownr/USB-WiFi Issue #314 | Driver Maintainer's Official Statement: Suggest to avoid rtl8852/32au (RTL8832BU) chip | https://github.com/morrownr/USB-WiFi/issues/314 | ✅ Verified | 2026-09-03 |
 | morrownr/USB-WiFi Discussion #292 | mt7921u.ko appears in the kernel only with kernel 5.19+ (Driver Maintainer's Original Words) | https://github.com/morrownr/USB-WiFi/discussions/292 | ✅ Verified | 2026-09-03 |
 | OpenWrt Official Forum — Best USB WiFi Dongle for Raspberry Pi 4B | User Reports Successful Installation of kmod-mt7921u with OpenWrt 23.05.0 | https://forum.openwrt.org/t/best-usb-wifi-dongle-for-raspberry-pi-4b/160103 | ✅ Verified | 2026-09-03 |

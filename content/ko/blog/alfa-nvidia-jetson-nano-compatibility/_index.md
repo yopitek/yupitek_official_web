@@ -24,7 +24,7 @@ lastmod: 2026-11-20
 
 고객 문의: "ALFA 시리즈 USB 무선 네트워크 카드를 NVIDIA Jetson Nano 개발 보드에서 사용할 수 있나요?"
 
-간단한 결론: Jetson Nano는 대부분의 ALFA 네트워크 카드를 사용할 수 있으나, 핵심 제약은 JetPack 4.x의 구형 Linux 커널 4.9 버전에 있습니다(평가 근거: ALFA의 현행 9개 USB 네트워크 카드 중 3개는 성숙하여 바로 사용 가능, 2개는 고급 컴파일 필요, 2개는 미검증, 2개는 사용 불가). Realtek 칩셋 모델(AWUS036ACH / ACS / EACS)은 out-of-tree 드라이버를 직접 컴파일할 수 있어 Jetson Nano에 실용적인 선택입니다. MediaTek MT7612U / MT7610U는 mt76 드라이버의 백포트 또는 자체 컴파일이 필요합니다. Wi-Fi 6E 모델인 MT7921AUN(AWUS036AXML / AXM)은 커널 5.18+가 필요하므로 Jetson Nano에서는 실제로 사용할 수 없습니다. 침투 테스트 시나리오에서는 AWUS036ACH(RTL8812AU)가 1순위이며, 일반 인터넷 사용에는 AWUS036ACH(안정적) 또는 AWUS036ACM(mt76 컴파일 필요)이 1순위입니다.
+간단한 결론: Jetson Nano는 대부분의 ALFA 네트워크 카드를 사용할 수 있으나, 핵심 제약은 JetPack 4.x의 구형 Linux 커널 4.9 버전에 있습니다(평가 근거: Yupitek이 공급하는 ALFA 9개 USB 네트워크 카드 중 3개는 성숙하여 바로 사용 가능, 2개는 고급 컴파일 필요, 2개는 미검증, 2개는 사용 불가). Realtek 칩셋 모델(AWUS036ACH / ACS / EACS)은 out-of-tree 드라이버를 직접 컴파일할 수 있어 Jetson Nano에 실용적인 선택입니다. MediaTek MT7612U / MT7610U는 mt76 드라이버의 백포트 또는 자체 컴파일이 필요합니다. Wi-Fi 6E 모델인 MT7921AUN(AWUS036AXML / AXM)은 커널 5.18+가 필요하므로 Jetson Nano에서는 실제로 사용할 수 없습니다. 침투 테스트 시나리오에서는 AWUS036ACH(RTL8812AU)가 1순위이며, 일반 인터넷 사용에는 AWUS036ACH(안정적) 또는 AWUS036ACM(mt76 컴파일 필요)이 1순위입니다.
 
 ## 2. 대상 하드웨어 사양 아키텍처 분석
 
@@ -76,9 +76,9 @@ Jetson Nano 개발 보드의 4개 USB 3.0 Type-A 포트는 전원 예산을 공�
 - ALFA 고출력 네트워크 카드(AWUS036ACH)는 피크 시 800mA-1A에 도달
 - 권장: DC 전원 + 전원 공급형 USB 3.0 Hub를 사용하여 전력 부족으로 인한 연결 끊김이나 시스템 재시작을 방지
 
-## 3. 현행 ALFA 네트워크 카드 사양 및 칩셋 분석
+## 3. Yupitek이 공급하는 ALFA 네트워크 카드 사양 및 칩셋 분석
 
-2026년 9월 기준, ALFA Network의 현행 USB 무선 네트워크 카드 라인업은 다음과 같습니다:
+2026년 9월 기준, Yupitek이 공급하는 ALFA Network USB 무선 네트워크 카드 라인업은 다음과 같습니다:
 
 | 모델 | Wi-Fi 등급 | 칩셋 | 인터페이스 | Jetson Nano 호환성 |
 |---|---|---|---|---|
@@ -140,7 +140,7 @@ Jetson Nano 개발 보드의 4개 USB 3.0 Type-A 포트는 전원 예산을 공�
 
 ## 6. 호환성 판정
 
-### ALFA 현행 모델 × NVIDIA Jetson Nano 호환성 매트릭스
+### Yupitek이 공급하는 ALFA 모델 × NVIDIA Jetson Nano 호환성 매트릭스
 
 | 모델 | 칩셋 | 드라이버 방식 | USB 감지 | STA 인터넷 | AP 모드 | Monitor | 설치 복잡도 | 종합 판정 |
 |---|---|---|---|---|---|---|---|---|
@@ -364,7 +364,7 @@ ip link show
 | morrownr/8812au GitHub | RTL8812AU Linux 드라이버 (Jetson Nano 호환) | https://github.com/morrownr/8812au-20210820 | ✅ 검증됨 | 2026-09-03 |
 | morrownr/8821cu GitHub | RTL8821CU Linux 드라이버 | https://github.com/morrownr/8821cu-20210916 | ✅ 검증됨 | 2026-09-03 |
 | ALFA Soft AP WiFi Hotspot Linux Guide (Yopitek) | Linux에서 ALFA AP 모드 설정 | https://yupitek.com/ko/blog/alfa-soft-ap-wifi-hotspot-linux-guide/ | ✅ 검증됨 | 2026-09-03 |
-| ALFA Network 제품 개요 (Yopitek) | ALFA 현행 제품 사양 | https://yupitek.com/ko/products/alfa/ | ✅ 검증됨 | 2026-09-03 |
+| ALFA Network 제품 개요 (Yopitek) | Yupitek이 공급하는 ALFA 제품 사양 | https://yupitek.com/ko/products/alfa/ | ✅ 검증됨 | 2026-09-03 |
 | morrownr/USB-WiFi Issue #314 | 드라이버 유지보수자의 rtl8852/32au(RTL8832BU) 커뮤니티 드라이버에 대한 과거 평가; kernel 6.17부터 내장 rtw89_8852bu 드라이버 제공 | https://github.com/morrownr/USB-WiFi/issues/314 | ✅ 검증됨 | 2026-09-03 |
 | morrownr/USB-WiFi Discussion #292 | mt7921u.ko는 커널 5.19+에서만 커널에 포함됨 (드라이버 유지보수자 발언) | https://github.com/morrownr/USB-WiFi/discussions/292 | ✅ 검증됨 | 2026-09-03 |
 

@@ -343,7 +343,7 @@ EOF
 
 ## 7. 권장 사항
 
-**ALFA AWUS036ACM은 현재 구할 수 있는 어댑터 중 WiFi Pineapple Mark VII를 5 GHz로 확장하는 최고의 선택입니다.**
+**ALFA AWUS036ACM은 Yupitek이 공급하는 어댑터 중 WiFi Pineapple Mark VII를 5 GHz로 확장하는 최고의 선택입니다.**
 
 Hak5 자체 MK7AC 어댑터와 정확히 동일한 MT7612U 칩셋을 공유하고, 컴파일이 전혀 필요 없는 커널 내장 드라이버를 사용하며, MK7의 USB 전력 예산 안에서 충분히 여유 있게 작동하고, 모든 5 GHz 채널에 걸쳐 모니터 모드, 패킷 인젝션, 핸드셰이크 캡처라는 완전한 침투 테스트 툴킷을 지원합니다.
 

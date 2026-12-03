@@ -24,7 +24,7 @@ lastmod: 2026-12-02
 
 Customer Inquiry: "Can the ALFA series USB wireless network cards be used on the NVIDIA Jetson Nano development board?"
 
-Short Conclusion: The Jetson Nano can use most ALFA network cards, but the key limitation lies in the older Linux kernel version 4.9 of JetPack 4.x (determined by the mother: among ALFA's current 9 USB network cards, 3 are mature and available, 2 require advanced compilation, 2 are unverified, and 2 are not available). Realtek chip models (AWUS036ACH / ACS / EACS) can be directly compiled with out-of-tree drivers, making them a practical choice for the Jetson Nano; MediaTek MT7612U / MT7610U require backporting or self-compilation of the mt76 driver; the Wi-Fi 6E model MT7921AUN (AWUS036AXML / AXM) is actually not available on the Jetson Nano due to the need for kernel 5.18+. For penetration testing scenarios, AWUS036ACH (RTL8812AU) is the first choice; for general internet browsing, the first choice is AWUS036ACH (stable) or AWUS036ACM (requires mt76 compilation).
+Short Conclusion: The Jetson Nano can use most ALFA network cards, but the key limitation lies in the older Linux kernel version 4.9 of JetPack 4.x (determined by the mother: among the 9 ALFA USB network cards distributed by Yupitek, 3 are mature and available, 2 require advanced compilation, 2 are unverified, and 2 are not available). Realtek chip models (AWUS036ACH / ACS / EACS) can be directly compiled with out-of-tree drivers, making them a practical choice for the Jetson Nano; MediaTek MT7612U / MT7610U require backporting or self-compilation of the mt76 driver; the Wi-Fi 6E model MT7921AUN (AWUS036AXML / AXM) is actually not available on the Jetson Nano due to the need for kernel 5.18+. For penetration testing scenarios, AWUS036ACH (RTL8812AU) is the first choice; for general internet browsing, the first choice is AWUS036ACH (stable) or AWUS036ACM (requires mt76 compilation).
 
 ## 2. Analysis of Target Hardware Specification Architecture
 
@@ -76,9 +76,9 @@ The 4 USB 3.0 Type-A ports on the Jetson Nano development board share the power 
 - ALFA high-power network cards (AWUS036ACH) can reach a peak of 800mA-1A
 - Recommendation: Use DC power + a powered USB 3.0 Hub to avoid power shortage leading to disconnection or system restart
 
-## 3. Analysis of Current ALFA Network Card Specifications and Chipsets
+## 3. Analysis of the Specifications and Chipsets of ALFA Network Cards Distributed by Yupitek
 
-As of September 2026, ALFA Network's current USB wireless network card product line is as follows:
+As of September 2026, the ALFA Network USB wireless network card product line distributed by Yupitek is as follows:
 
 | Model | Wi-Fi Level | Chipset | Interface | Jetson Nano Compatibility |
 |---|---|---|---|---|

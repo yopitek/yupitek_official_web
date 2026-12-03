@@ -13,7 +13,7 @@ tags:
   - "Compatibility"
 categories:
   - "Hardware-Leitfaden"
-description: "Für keinen der 9 aktuellen ALFA-USB-WLAN-Adapter gibt es offizielle DD-WRT-Treiber; für den Einsatz am Router empfehlen wir stattdessen OpenWrt."
+description: "Für keinen der 9 von Yupitek vertriebenen ALFA-USB-WLAN-Adapter gibt es offizielle DD-WRT-Treiber; für den Einsatz am Router empfehlen wir stattdessen OpenWrt."
 featureimage: ""
 author: "benny-lai"
 lastmod: 2026-11-20
@@ -23,7 +23,7 @@ lastmod: 2026-11-20
 
 Kunde fragt: „Kann das ALFA-Serie USB-WLAN-Adapter auf einem Router mit DD-WRT-Firmware verwendet werden?“
 
-Kurze Zusammenfassung: Derzeit gibt es für die gesamte aktive ALFA-Reihe (AWUS036ACH / ACM / ACHM / ACS / EACS / AX / AXER / AXML / AXM, insgesamt 9 Modelle) keine offiziellen Treiberunterstützung für DD-WRT, daher wird deren Verwendung nicht empfohlen. (Bewertungsgrundlage: ALFA aktive 9 USB-Netzwerkkarten) Die DD-WRT-Unterstützung für USB WiFi ist auf eine sehr begrenzte Anzahl alter Atheros-/Ralink-Chips beschränkt und erfordert einen spezifischen Build. Wenn ein USB WiFi-Adapter auf einem Router verwendet werden soll, wird empfohlen, auf OpenWrt umzusteigen (siehe [Ist der ALFA WLAN-Adapter mit OpenWrt kompatibel](/de/blog/alfa-openwrt-router-compatibility/)).
+Kurze Zusammenfassung: Derzeit gibt es für die gesamte von Yupitek vertriebene ALFA-Reihe (AWUS036ACH / ACM / ACHM / ACS / EACS / AX / AXER / AXML / AXM, insgesamt 9 Modelle) keine offiziellen Treiberunterstützung für DD-WRT, daher wird deren Verwendung nicht empfohlen. (Bewertungsgrundlage: die 9 von Yupitek vertriebenen ALFA-USB-Netzwerkkarten) Die DD-WRT-Unterstützung für USB WiFi ist auf eine sehr begrenzte Anzahl alter Atheros-/Ralink-Chips beschränkt und erfordert einen spezifischen Build. Wenn ein USB WiFi-Adapter auf einem Router verwendet werden soll, wird empfohlen, auf OpenWrt umzusteigen (siehe [Ist der ALFA WLAN-Adapter mit OpenWrt kompatibel](/de/blog/alfa-openwrt-router-compatibility/)).
 
 ## 2. Analyse der Software-Spezifikationen und Anforderungen
 
@@ -51,9 +51,9 @@ DD-WRT installiert zusätzliche Treiber über das ipkg-Paketmanagementsystem, ab
 - Selbst wenn die Community die Treiber selbst kompiliert und hinzufügt, kann es oft aufgrund von Flash / RAM-Überschreitung nicht installiert werden
 - DD-WRT unterstützt fast nicht den Monitor-Modus und das Packet Injection für USB WiFi
 
-## 3. Analyse der aktuellen ALFA Netzwerkkarte-Spezifikationen und Chipsets
+## 3. Analyse der Spezifikationen und Chipsets der von Yupitek vertriebenen ALFA-Netzwerkkarten
 
-Bis September 2026 umfasst die aktive Produktlinie der USB-WLAN-Netzwerkkarten von ALFA Network wie folgt:
+Bis September 2026 umfasst die von Yupitek vertriebene Produktlinie der USB-WLAN-Netzwerkkarten von ALFA Network wie folgt:
 
 | Modell | Wi-Fi-Stufe | Chipset | Schnittstelle | Linux-Treiberstatus |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ Bis September 2026 umfasst die aktive Produktlinie der USB-WLAN-Netzwerkkarten v
 
 ### 4.2 Modelle, die unter DD-WRT nicht funktionieren
 
-Alle aktuellen ALFA-Modelle (siehe Tabelle 3) werden offiziell von DD-WRT nicht unterstützt, aus folgenden Gründen:
+Alle von Yupitek vertriebenen ALFA-Modelle (siehe Tabelle 3) werden offiziell von DD-WRT nicht unterstützt, aus folgenden Gründen:
 
 - Realtek-Chip (RTL8812AU / RTL8811AU / RTL8821CU / RTL8832BU): Kein passender out-of-tree-Treiber für DD-WRT verfügbar
 - MediaTek-Chip (MT7612U / MT7610U / MT7921AUN): mt76 / mt7921-Treiber nicht in DD-WRT integriert
@@ -99,7 +99,7 @@ Wenn der Kunde weiterhin die Verwendung der ALFA Netzwerkkarte auf DD-WRT auspro
 
 ## 6. Kompatibilitätsbewertung
 
-### ALFA laufende Modelle × DD-WRT Kompatibilitätsmatrix
+### Von Yupitek vertriebene ALFA-Modelle × DD-WRT Kompatibilitätsmatrix
 
 | Modell | Chipset | USB-Erkennung | Treiberladung | STA-Internetzugang | AP-Modus | Monitor | Gesamtbewertung |
 |---|---|---|---|---|---|---|---|
@@ -117,7 +117,7 @@ Bewertungsgrundlage: Die DD-WRT-Offizielle Paketbibliothek und der Standard-Kern
 
 ## 7. Super-detailliertes Step-by-Step-Einrichtungsskript
 
-Da die aktuellen ALFA-Modelle auf DD-WRT nicht unterstützt werden, werden in diesem Abschnitt zwei Alternativwege vorgeschlagen:
+Da die von Yupitek vertriebenen ALFA-Modelle auf DD-WRT nicht unterstützt werden, werden in diesem Abschnitt zwei Alternativwege vorgeschlagen:
 
 ### Pfad A: Überprüfen, ob Ihr DD-WRT-Router tatsächlich nicht unterstützt wird (Fehlersuchschritte)
 
@@ -183,7 +183,7 @@ Wenn Sie die ALFA USB WiFi Netzwerkkarte auf dem Router verwenden möchten, empf
 
 ## 9. Bekannte Einschränkungen
 
-- Fehlende Treiber: DD-WRT bietet offiziell keine USB WiFi-Treiber für aktive ALFA-Modelle an, das ist die grundlegendste Einschränkung.
+- Fehlende Treiber: DD-WRT bietet offiziell keine USB WiFi-Treiber für die von Yupitek vertriebenen ALFA-Modelle an, das ist die grundlegendste Einschränkung.
 - Hardware-Ressourcen: Bei den meisten Routern, die DD-WRT unterstützen, sind Flash (4-16MB) und RAM (32-128MB) begrenzt. Selbst mit Treibern kann eine Installation möglicherweise nicht erfolgen.
 - Nicht unterstützte Überwachung/Injektion: Die USB WiFi-Architektur von DD-WRT unterstützt nicht den Monitor Mode und Packet Injection, die für Penetrationstests erforderlich sind.
 - Unstabile AP-Modus: Selbst wenn alte Ralink-Chips funktionieren, treten bei USB WiFi unter DD-WRT häufig Verbindungsabbrüche und Leistungsschwierigkeiten im AP-Modus auf.
@@ -200,7 +200,7 @@ Wenn Sie die ALFA USB WiFi Netzwerkkarte auf dem Router verwenden möchten, empf
 | DD-WRT offizielle Wiki — Installation | Installationsanleitung (inkl. USB-Unterstützung) | https://wiki.dd-wrt.com/wiki/Installation | ✅ Über Hauptseitenverweis bestätigt | 2026-09-03 |
 | OpenWrt offizielle Dokumentation | USB WiFi Vergleichsreferenz | https://openwrt.org/docs/start | ✅ Geprüft | 2026-09-03 |
 | morrownr/8812au GitHub | RTL8812AU Linux Treiber (nicht in DD-WRT integriert) | https://github.com/morrownr/8812au-20210820 | ✅ Geprüft | 2026-09-03 |
-| ALFA Network Produktübersicht (Yopitek) | Aktuelle ALFA-Produktspezifikationen | /de/products/alfa/ | ✅ Geprüft | 2026-09-03 |
+| ALFA Network Produktübersicht (Yopitek) | Spezifikationen der von Yupitek vertriebenen ALFA-Produkte | /de/products/alfa/ | ✅ Geprüft | 2026-09-03 |
 
 Verwandte Artikel: [Ist das ALFA Wireless Netzwerkadapter kompatibel mit OpenWrt](/de/blog/alfa-openwrt-router-compatibility/) | [Ist der ALFA Wireless Netzwerkadapter kompatibel mit Tomato](/de/blog/alfa-tomato-router-compatibility/)
 

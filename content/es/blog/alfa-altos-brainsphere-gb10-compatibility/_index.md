@@ -19,13 +19,13 @@ author: "benny-lai"
 lastmod: 2026-11-20
 ---
 
-> 📌 Artículo actualizado con las pruebas de noviembre de 2026 en el GX10: en el ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), los 9 adaptadores ALFA actuales usan controladores integrados en el kernel y funcionan al conectarlos, sin necesidad de DKMS. Datos completos en la [tabla de pruebas ARM64 de los 9 adaptadores ALFA](/es/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Probado solo en el GX10; los demás equipos GB10 no se han probado uno por uno.
+> 📌 Artículo actualizado con las pruebas de noviembre de 2026 en el GX10: en el ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), los 9 adaptadores ALFA distribuidos por Yupitek usan controladores integrados en el kernel y funcionan al conectarlos, sin necesidad de DKMS. Datos completos en la [tabla de pruebas ARM64 de los 9 adaptadores ALFA](/es/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Probado solo en el GX10; los demás equipos GB10 no se han probado uno por uno.
 
 ## 1. Resumen del Problema
 
 Pregunta del cliente: «¿El adaptador inalámbrico USB de la serie ALFA puede ser utilizado en la estación de trabajo AI ALTOS BrainSphere GB10 F1 (NVIDIA GB10 Grace Blackwell)?»
 
-Conclusión breve: El ALTOS BrainSphere GB10 F1 y el NVIDIA DGX Spark usan el mismo chip GB10 y la misma familia de kernels de NVIDIA. Probamos en el ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia) los 9 adaptadores USB ALFA actuales (AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML): todos usan controladores integrados en el kernel y funcionan al conectarlos, sin compilar nada ni usar DKMS. Se espera el mismo comportamiento, pero solo se probó en el GX10; el ALTOS BrainSphere GB10 F1 no se ha probado unidad por unidad. Diferencias funcionales: los modelos MediaTek MT7921 (AWUS036AXM / AXML) fallan la inyección de paquetes (packet injection) con el kernel stock 6.17, aunque monitor, AP y WPA3 funcionan; en los otros 7 modelos, monitor e inyección funcionaron en las pruebas. La versión mínima del kernel en la que cada controlador entró en la rama principal varía (ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.13, AX / AXER 6.17); solo los kernels antiguos inferiores a esa versión necesitan los controladores DKMS de la comunidad. Nota: El BrainSphere GB10 F1 cuenta con 3 puertos USB-C de datos y 1 puerto USB-C de entrada PD, y los adaptadores ALFA (excepto AXML) deben utilizarse con un adaptador USB-C a USB-A.
+Conclusión breve: El ALTOS BrainSphere GB10 F1 y el NVIDIA DGX Spark usan el mismo chip GB10 y la misma familia de kernels de NVIDIA. Probamos en el ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia) los 9 adaptadores USB ALFA distribuidos por Yupitek (AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML): todos usan controladores integrados en el kernel y funcionan al conectarlos, sin compilar nada ni usar DKMS. Se espera el mismo comportamiento, pero solo se probó en el GX10; el ALTOS BrainSphere GB10 F1 no se ha probado unidad por unidad. Diferencias funcionales: los modelos MediaTek MT7921 (AWUS036AXM / AXML) fallan la inyección de paquetes (packet injection) con el kernel stock 6.17, aunque monitor, AP y WPA3 funcionan; en los otros 7 modelos, monitor e inyección funcionaron en las pruebas. La versión mínima del kernel en la que cada controlador entró en la rama principal varía (ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.13, AX / AXER 6.17); solo los kernels antiguos inferiores a esa versión necesitan los controladores DKMS de la comunidad. Nota: El BrainSphere GB10 F1 cuenta con 3 puertos USB-C de datos y 1 puerto USB-C de entrada PD, y los adaptadores ALFA (excepto AXML) deben utilizarse con un adaptador USB-C a USB-A.
 
 ## 2. Análisis de la Arquitectura de Especificaciones de Hardware Objetivo
 
@@ -81,7 +81,7 @@ Los 4 puertos USB del BrainSphere GB10 F1 son Type-C (3 de datos + 1 de entrada 
 
 ## 3. Análisis de las Especificaciones y Chipsets de las Tarjetas de Red ALFA
 
-Hasta septiembre de 2026, la línea de productos de tarjetas de red inalámbricas USB de ALFA Network en servicio es la siguiente:
+Hasta septiembre de 2026, la línea de productos de tarjetas de red inalámbricas USB de ALFA Network distribuidas por Yupitek es la siguiente:
 
 | Modelo | Nivel Wi-Fi | Chipset | Interfaz | Controlador Linux integrado (versión mínima del kernel) |
 |---|---|---|---|---|
@@ -139,7 +139,7 @@ Nota: el kernel 6.17 probado en el GX10 ya integra los controladores de los 9 ad
 
 ## 6. Determinación de Compatibilidad
 
-### Matriz de Compatibilidad ALFA Modelos en Servicio × ALTOS BrainSphere GB10 F1
+### Matriz de Compatibilidad Modelos ALFA distribuidos por Yupitek × ALTOS BrainSphere GB10 F1
 
 | Modelo | Chipset | Controlador (integrado en el kernel) | Detección USB | Conexión STA | Modo AP | Monitor | Inyección de paquetes | Dificultad de Instalación | Evaluación General |
 |---|---|---|---|---|---|---|---|---|---|
@@ -247,7 +247,7 @@ Condiciones de refutación: Las siguientes determinaciones se basan en DGX OS (b
 | Sitio web oficial de Altos Computing | Información del producto BrainSphere GB10 F1 | https://www.altoscomputing.com/en-Us | ✅ Verificado | 2026-09-03 |
 | Página oficial de NVIDIA DGX Spark | Información sobre la plataforma GB10 | https://www.nvidia.com/en-us/products/workstations/dgx-spark/ | ✅ Verificado | 2026-09-03 |
 | morrownr/8812au GitHub | Controladores Linux para RTL8812AU | https://github.com/morrownr/8812au-20210820 | ✅ Verificado | 2026-09-03 |
-| Catálogo de productos de ALFA Network (Yopitek) | Especificaciones de productos actuales de ALFA | /es/products/alfa/ | ✅ Verificado | 2026-09-03 |
+| Catálogo de productos de ALFA Network (Yopitek) | Especificaciones de productos ALFA distribuidos por Yupitek | /es/products/alfa/ | ✅ Verificado | 2026-09-03 |
 | Tabla de pruebas ARM64 de los 9 adaptadores ALFA (Yopitek) | Pruebas en equipo real: ASUS GX10 + Ubuntu 24.04 ARM64 | https://yupitek.com/es/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/ | ✅ Probado | 2026-11-18 |
 
 Artículos relacionados: [¿Soporta la tarjeta inalámbrica ALFA la plataforma NVIDIA DGX Spark?](/es/blog/alfa-nvidia-dgx-spark-compatibility/) | [¿Soporta la tarjeta inalámbrica ALFA la plataforma ASUS Ascent GX10?](/es/blog/alfa-asus-ascent-gx10-compatibility/) | [¿Soporta la tarjeta inalámbrica ALFA la plataforma GIGABYTE AI TOP ATOM?](/es/blog/alfa-gigabyte-ai-top-atom-compatibility/) | [¿Soporta la tarjeta inalámbrica ALFA la plataforma MSI EdgeXpert?](/es/blog/alfa-msi-edgexpert-compatibility/)

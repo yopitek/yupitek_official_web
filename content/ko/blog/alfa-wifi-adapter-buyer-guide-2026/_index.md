@@ -23,7 +23,7 @@ featureimage: "/images/blog/alfa-wifi-adapter-buyer-guide-2026.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 ---
 
-이 가이드는 2026년에 적합한 ALFA Network USB Wi-Fi 어댑터를 선택해야 하는 네트워크 보안 엔지니어, 엔터프라이즈 IT 전문가, 레드팀 운용자를 위해 불필요한 정보를 걷어내고 핵심만 정리합니다. 현행 생산 중인 8개 모델 전체 — [AWUS036ACS](/ko/products/alfa/awus036acs/), [AWUS036ACH](/ko/products/alfa/awus036ach/), [AWUS036ACM](/ko/products/alfa/awus036acm/), [AWUS036EACS](/ko/products/alfa/awus036eacs/), [AWUS036AX](/ko/products/alfa/awus036ax/), [AWUS036AXER](/ko/products/alfa/awus036axer/), [AWUS036AXM](/ko/products/alfa/awus036axm/), [AWUS036AXML](/ko/products/alfa/awus036axml/) — 을 다루며, 칩셋, 드라이버 성숙도, OS 지원, 실제 활용 사례를 비교합니다. 드라이버 문제 해결에 쓰는 시간을 줄이고 실제 업무에 더 집중할 수 있도록 돕습니다.
+이 가이드는 2026년에 적합한 ALFA Network USB Wi-Fi 어댑터를 선택해야 하는 네트워크 보안 엔지니어, 엔터프라이즈 IT 전문가, 레드팀 운용자를 위해 불필요한 정보를 걷어내고 핵심만 정리합니다. Yupitek이 공급하는 8개 모델 전체 — [AWUS036ACS](/ko/products/alfa/awus036acs/), [AWUS036ACH](/ko/products/alfa/awus036ach/), [AWUS036ACM](/ko/products/alfa/awus036acm/), [AWUS036EACS](/ko/products/alfa/awus036eacs/), [AWUS036AX](/ko/products/alfa/awus036ax/), [AWUS036AXER](/ko/products/alfa/awus036axer/), [AWUS036AXM](/ko/products/alfa/awus036axm/), [AWUS036AXML](/ko/products/alfa/awus036axml/) — 을 다루며, 칩셋, 드라이버 성숙도, OS 지원, 실제 활용 사례를 비교합니다. 드라이버 문제 해결에 쓰는 시간을 줄이고 실제 업무에 더 집중할 수 있도록 돕습니다.
 
 {{< tldr >}}
 AWUS036ACH는 2026년 레드팀을 위한 선택입니다. 가장 성숙한 RTL8812AU 드라이버를 갖춘 500mW 듀얼 안테나 AC1200 모델입니다. 예산이 제한적이라면 AWUS036ACM을, 엔터프라이즈 6E 환경에는 AWUS036AXML(AX3000 트라이밴드)을 선택하십시오.
@@ -41,7 +41,7 @@ AWUS036ACH는 2026년 레드팀을 위한 선택입니다. 가장 성숙한 RTL8
 
 - **Kali Linux / Debian:** RTL8812AU(`dkms-rtl8812au`)와 MT7921AUN(커널 네이티브 ≥ 5.18)이 침투 테스트를 위한 두 가지 주요 칩셋 계열입니다.
 - **Ubuntu 22.04 / 24.04:** 동일한 드라이버 환경이지만, MT7921AUN의 경우 HWE 커널이나 `firmware-misc-nonfree` 설치가 필요할 수 있습니다.
-- **Windows 10/11:** ALFA는 현행 전 모델에 대해 서명된 드라이버를 제공합니다. 설치 과정이 간단합니다.
+- **Windows 10/11:** ALFA는 Yupitek이 공급하는 전 모델에 대해 서명된 드라이버를 제공합니다. 설치 과정이 간단합니다.
 - **macOS Sonoma:** 커뮤니티가 유지보수하는 kext를 지원하는 어댑터는 극소수에 불과합니다. 어려움이 예상되므로 VM 워크플로를 계획하십시오.
 - **Raspberry Pi (Kali NetHunter, ARM):** RTL8812AU 모델(ACH)과 MT7612U 모델(ACM)이 안전한 선택입니다. MT7921AUN도 동작할 수 있으나 `firmware-misc-nonfree` 패키지와 충분히 최신인 커널이 필요합니다.
 
@@ -187,7 +187,7 @@ Wi-Fi 6E는 802.11ax를 6GHz 대역으로 확장하여 새로운 5.925–7.125GH
 
 ### AWUS036AXML — 플래그십 6E 어댑터
 
-[AWUS036AXML](/ko/products/alfa/awus036axml/)은 ALFA의 현행 플래그십 어댑터입니다. MT7921AUN 칩셋, USB-C 3.2 연결, Bluetooth 5.2, 그리고 단일 고이득 RP-SMA 커넥터를 특징으로 합니다.
+[AWUS036AXML](/ko/products/alfa/awus036axml/)은 Yupitek이 공급하는 ALFA 어댑터 중 플래그십 모델입니다. MT7921AUN 칩셋, USB-C 3.2 연결, Bluetooth 5.2, 그리고 단일 고이득 RP-SMA 커넥터를 특징으로 합니다.
 
 **주요 사양:**
 - 칩셋: MT7921AUN (MediaTek)

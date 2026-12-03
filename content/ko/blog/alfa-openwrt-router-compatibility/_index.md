@@ -25,7 +25,7 @@ lastmod: 2026-11-20
 
 간단한 결론: OpenWrt는 3대 서드파티 라우터 펌웨어(DD-WRT / OpenWrt / Tomato) 중 ALFA USB WiFi 네트워크 카드 지원이 가장 우수한 플랫폼입니다. MediaTek 칩 모델(AWUS036ACM / ACHM / AXML / AXM)은 공식 kmod-mt76 계열 패키지로 직접 지원되며, Realtek 칩 모델(AWUS036ACH / ACS / EACS / AX / AXER)은 커뮤니티가 유지보수하는 out-of-tree 드라이버 패키지가 필요하고 가용성은 OpenWrt 버전에 따라 달라집니다. 가장 권장하는 모델은 드라이버가 성숙하고 안정적이며 모니터링과 패킷 인젝션을 지원하는 AWUS036ACM(MT7612U)입니다.
 
-평가 근거: ALFA의 현행 9개 USB 네트워크 카드(AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
+평가 근거: Yupitek이 공급하는 ALFA 9개 USB 네트워크 카드(AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
 
 ## 2. 대상 소프트웨어 사양 및 요구사항 분석
 
@@ -57,9 +57,9 @@ opkg install kmod-usb-core kmod-usb2 kmod-usb3 usbutils
 
 최신 OpenWrt 버전은 대부분 kmod-usb-core를 기본 포함하지만, lsusb 명령을 제공하는 usbutils는 수동으로 설치해야 합니다.
 
-## 3. 현행 ALFA 네트워크 카드 사양 및 칩셋 분석
+## 3. Yupitek이 공급하는 ALFA 네트워크 카드 사양 및 칩셋 분석
 
-2026년 9월 기준, ALFA Network의 현행 USB 무선 네트워크 카드 라인업은 다음과 같습니다(현행 모델: 9개):
+2026년 9월 기준, Yupitek이 공급하는 ALFA Network USB 무선 네트워크 카드 라인업은 다음과 같습니다(평가 대상: 9개):
 
 | 모델 | Wi-Fi 등급 | 칩셋 | 인터페이스 | OpenWrt 드라이버 패키지 |
 |---|---|---|---|---|
@@ -112,7 +112,7 @@ opkg install kmod-usb-core kmod-usb2 kmod-usb3 usbutils
 
 ## 6. 호환성 판정
 
-### ALFA 현행 모델 × OpenWrt 호환성 매트릭스
+### Yupitek이 공급하는 ALFA 모델 × OpenWrt 호환성 매트릭스
 
 | 모델 | 칩셋 | 드라이버 방식 | USB 감지 | STA 인터넷 | AP 모드 | Monitor | 최소 버전 | 종합 평가 |
 |---|---|---|---|---|---|---|---|---|
@@ -341,7 +341,7 @@ kmod-rtw89와 해당 펌웨어를 추가합니다.
 | OpenWrt 공식 문서 | OpenWrt 공식 문서 진입점 (무선 설정 / 패키지 관리) | https://openwrt.org/docs/start | ✅ 검증됨 | 2026-09-03 |
 | OpenWrt 공식 포럼 | USB WiFi 드라이버 논의 진입점 | https://forum.openwrt.org/ | ✅ 검증됨 | 2026-09-03 |
 | morrownr/8812au GitHub | RTL8812AU Linux 드라이버 업스트림 | https://github.com/morrownr/8812au-20210820 | ✅ 검증됨 | 2026-09-03 |
-| ALFA Network 제품 개요 (Yopitek) | ALFA 현행 제품 사양 | https://yupitek.com/ko/products/alfa/ | ✅ 검증됨 | 2026-09-03 |
+| ALFA Network 제품 개요 (Yopitek) | Yupitek이 공급하는 ALFA 제품 사양 | https://yupitek.com/ko/products/alfa/ | ✅ 검증됨 | 2026-09-03 |
 | morrownr/USB-WiFi Issue #314 | 드라이버 유지보수자 공식 성명: rtl8852/32au(RTL8832BU) 칩 회피 권고 | https://github.com/morrownr/USB-WiFi/issues/314 | ✅ 검증됨 | 2026-09-03 |
 | morrownr/USB-WiFi Discussion #292 | mt7921u.ko는 커널 5.19+에서만 커널에 나타남 (드라이버 유지보수자 원문) | https://github.com/morrownr/USB-WiFi/discussions/292 | ✅ 검증됨 | 2026-09-03 |
 | OpenWrt 공식 포럼 — Best USB WiFi Dongle for Raspberry Pi 4B | OpenWrt 23.05.0에서 kmod-mt7921u 설치 성공 사용자 보고 | https://forum.openwrt.org/t/best-usb-wifi-dongle-for-raspberry-pi-4b/160103 | ✅ 검증됨 | 2026-09-03 |

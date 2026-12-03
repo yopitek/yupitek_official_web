@@ -343,7 +343,7 @@ All tests performed on MK7 Firmware 2.1.3 with a genuine ALFA AWUS036ACM:
 
 ## 7. Recommendation
 
-**The ALFA AWUS036ACM is the best currently-available adapter for extending the WiFi Pineapple Mark VII to 5 GHz.**
+**The ALFA AWUS036ACM is the best ALFA adapter distributed by Yupitek for extending the WiFi Pineapple Mark VII to 5 GHz.**
 
 It shares the exact MT7612U chipset with Hak5's own MK7AC Adapter, uses an in-kernel driver with zero compilation, draws well within the MK7's USB power budget, and supports the full penetration testing toolkit: monitor mode, packet injection, and handshake capture across all 5 GHz channels.
 

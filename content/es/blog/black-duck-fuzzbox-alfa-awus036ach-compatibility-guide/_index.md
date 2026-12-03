@@ -31,7 +31,7 @@ El ALFA AWUS036ACH es la única opción preferida para el fuzzing de protocolos 
 
 Para solucionar esto, los equipos de seguridad utilizan **Black Duck FuzzBox** (anteriormente Synopsys Defensics FuzzBox), un entorno de ejecución de software y hardware especializado. Para realizar las pruebas, FuzzBox OS debe emparejarse con un adaptador inalámbrico USB compatible y de alto rendimiento que sea capaz de ofrecer un modo monitor estable y una inyección de paquetes sin procesar (raw) confiable. 
 
-En esta guía de compatibilidad, analizamos el catálogo activo de productos de ALFA Network en Yopitek, explicamos en qué situación están los adaptadores Wi-Fi 6/6E más nuevos con FuzzBox y proporcionamos una guía de configuración paso a paso para la opción estándar de la industria: el **ALFA AWUS036ACH** (RTL8812AU).
+En esta guía de compatibilidad, analizamos el catálogo de productos ALFA Network distribuidos por Yupitek, explicamos en qué situación están los adaptadores Wi-Fi 6/6E más nuevos con FuzzBox y proporcionamos una guía de configuración paso a paso para la opción estándar de la industria: el **ALFA AWUS036ACH** (RTL8812AU).
 
 ---
 
@@ -74,9 +74,9 @@ FuzzBox OS funciona como una plataforma de contenedores Linux sin interfaz gráf
 
 ## 3. Análisis del adaptador ALFA y ubicación del controlador en GitHub
 
-Seleccionar el adaptador adecuado entre los modelos activos actuales es fundamental. Comparemos el inventario activo de ALFA Network de Yopitek con la matriz de compatibilidad de FuzzBox OS.
+Seleccionar el adaptador adecuado entre los modelos distribuidos por Yupitek es fundamental. Comparemos el catálogo de ALFA Network distribuido por Yupitek con la matriz de compatibilidad de FuzzBox OS.
 
-### 3.1 Evaluación rigurosa de los modelos ALFA actuales
+### 3.1 Evaluación rigurosa de los modelos ALFA distribuidos por Yupitek
 ALFA Network fabrica adaptadores con diferentes chipsets. Solo chipsets específicos son compatibles con el motor de inyección sin procesar (raw) de FuzzBox.
 
 | Modelo ALFA | Chipset | Versión USB | Gen Wi-Fi | Estado de compatibilidad con FuzzBox |

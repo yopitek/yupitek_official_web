@@ -97,7 +97,7 @@ aireplay-ng --test wlan3mon    # Paso 6: Probar inyección
 
 ## 7. Recomendación
 
-**El ALFA AWUS036ACM es el mejor adaptador actualmente disponible para extender el WiFi Pineapple Mark VII a 5 GHz.**
+**El ALFA AWUS036ACM es el mejor adaptador ALFA distribuido por Yupitek para extender el WiFi Pineapple Mark VII a 5 GHz.**
 
 👉 [Página del producto ALFA AWUS036ACM](/es/products/alfa/awus036acm/)
 

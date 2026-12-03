@@ -20,13 +20,13 @@ author: "benny-lai"
 lastmod: 2026-11-20
 ---
 
-> 📌 Este artigo foi atualizado com os testes no GX10 de novembro de 2026: no ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), as 9 placas de rede ALFA atuais usam todas drivers nativos do kernel, funcionam ao conectar e não precisam de DKMS. Dados completos em [Tabela de testes ARM64 das 9 placas de rede ALFA](/pt/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Testado apenas no GX10; os demais modelos GB10 não foram testados um a um.
+> 📌 Este artigo foi atualizado com os testes no GX10 de novembro de 2026: no ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), as 9 placas de rede ALFA distribuídas pela Yupitek usam todas drivers nativos do kernel, funcionam ao conectar e não precisam de DKMS. Dados completos em [Tabela de testes ARM64 das 9 placas de rede ALFA](/pt/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Testado apenas no GX10; os demais modelos GB10 não foram testados um a um.
 
 ## 1. Resumo do Problema
 
 Pergunta do cliente: “O adaptador de rede sem fio USB da série ALFA pode ser utilizado no supercomputador ASUS Ascent GX10 (NVIDIA GB10 Grace Blackwell) AI?”
 
-Conclusão breve: O ASUS Ascent GX10 e o NVIDIA DGX Spark usam o mesmo chip GB10 e a mesma família de kernel da NVIDIA. Testamos no ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia) os 9 adaptadores de rede USB atuais da ALFA (AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML): todos usam drivers nativos do kernel, funcionam ao conectar e não precisam de compilação nem de DKMS. O modelo deste artigo é a própria máquina de teste. Diferenças de funcionalidade: os modelos MediaTek MT7921 (AWUS036AXM / AXML) falham na injeção de pacotes (packet injection) no kernel stock 6.17, mas monitor, AP e WPA3 funcionam; nos outros 7 modelos, monitor e injeção foram testados e funcionam. A versão mínima do kernel em que cada driver entrou no mainline varia (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.13, AX/AXER 6.17); apenas kernels abaixo dessa versão precisam de drivers DKMS da comunidade. Atenção: todos os ports USB do GX10 são do tipo USB Type-C (3 ports de dados + 1 port de entrada PD); por isso, todos os adaptadores de rede ALFA, exceto o AXML, necessitam de um adaptador USB-C to USB-A.
+Conclusão breve: O ASUS Ascent GX10 e o NVIDIA DGX Spark usam o mesmo chip GB10 e a mesma família de kernel da NVIDIA. Testamos no ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia) os 9 adaptadores de rede USB ALFA distribuídos pela Yupitek (AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML): todos usam drivers nativos do kernel, funcionam ao conectar e não precisam de compilação nem de DKMS. O modelo deste artigo é a própria máquina de teste. Diferenças de funcionalidade: os modelos MediaTek MT7921 (AWUS036AXM / AXML) falham na injeção de pacotes (packet injection) no kernel stock 6.17, mas monitor, AP e WPA3 funcionam; nos outros 7 modelos, monitor e injeção foram testados e funcionam. A versão mínima do kernel em que cada driver entrou no mainline varia (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.13, AX/AXER 6.17); apenas kernels abaixo dessa versão precisam de drivers DKMS da comunidade. Atenção: todos os ports USB do GX10 são do tipo USB Type-C (3 ports de dados + 1 port de entrada PD); por isso, todos os adaptadores de rede ALFA, exceto o AXML, necessitam de um adaptador USB-C to USB-A.
 
 ## 2. Análise da Arquitetura de Especificações de Hardware de Objetivo
 
@@ -78,7 +78,7 @@ Impacto na Compatibilidade com o ALFA: nenhum impacto esperado (testado apenas n
 
 ## 3. Análise das Especificações da Placa de Rede ALFA e do Chipset
 
-Até setembro de 2026, a linha de produtos de placas de rede USB sem fio da ALFA Network é a seguinte:
+Até setembro de 2026, a linha de produtos de placas de rede USB sem fio da ALFA Network distribuídas pela Yupitek é a seguinte:
 
 | Modelo | Nível Wi-Fi | Chipset | Interface | Driver Linux nativo (versão mínima do kernel) |
 |---|---|---|---|---|
@@ -135,7 +135,7 @@ Nota: o kernel 6.17 testado no GX10 já integra os drivers das 9 placas; a vers�
 
 ## 6. Determinação de Compatibilidade
 
-### Matriz de Compatibilidade do Modelo Atual ALFA × ASUS Ascent GX10 (GB10)
+### Matriz de Compatibilidade dos Modelos ALFA distribuídos pela Yupitek × ASUS Ascent GX10 (GB10)
 
 | Modelo | Chipset | Driver (nativo do kernel) | Detecção USB | Internet STA | Modo AP | Monitor | Injeção de pacotes | Dificuldade de Instalação | Avaliação Geral |
 |---|---|---|---|---|---|---|---|---|---|
@@ -234,7 +234,7 @@ sudo aireplay-ng --test $IF
 | NVIDIA DGX Spark Página Oficial | Informações sobre a Plataforma GB10 | https://www.nvidia.com/en-us/products/workstations/dgx-spark/ | ✅ Verificado | 2026-09-03 |
 | morrownr/8812au GitHub | Driver RTL8812AU para Linux | https://github.com/morrownr/8812au-20210820 | ✅ Verificado | 2026-09-03 |
 | Guia de Linux para ALFA Soft AP WiFi Hotspot (Yopitek) | Guia de Modo AP do ALFA Linux | /pt/blog/alfa-soft-ap-wifi-hotspot-linux-guide/ | ✅ Verificado | 2026-09-03 |
-| Visão Geral de Produtos da ALFA Network (Yopitek) | Especificações dos Produtos Atuais da ALFA | /pt/products/alfa/ | ✅ Verificado | 2026-09-03 |
+| Visão Geral de Produtos da ALFA Network (Yopitek) | Especificações dos Produtos ALFA distribuídos pela Yupitek | /pt/products/alfa/ | ✅ Verificado | 2026-09-03 |
 | Tabela de testes ARM64 das 9 placas de rede ALFA (Yopitek) | Testes em máquina real no ASUS GX10 + Ubuntu 24.04 ARM64 | https://yupitek.com/pt/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/ | ✅ Testado | 2026-11-18 |
 
 Artigos Relacionados: [O Cartão de Rede sem Fio ALFA suporta o NVIDIA DGX Spark?](/pt/blog/alfa-nvidia-dgx-spark-compatibility/) | [O Cartão de Rede sem Fio ALFA suporta o ALTOS BrainSphere GB10 F1?](/pt/blog/alfa-altos-brainsphere-gb10-compatibility/) | [O Cartão de Rede sem Fio ALFA suporta o GIGABYTE AI TOP ATOM?](/pt/blog/alfa-gigabyte-ai-top-atom-compatibility/) | [O Cartão de Rede sem Fio ALFA suporta o MSI EdgeXpert?](/pt/blog/alfa-msi-edgexpert-compatibility/)

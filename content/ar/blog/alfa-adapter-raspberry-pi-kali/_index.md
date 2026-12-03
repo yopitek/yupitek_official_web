@@ -293,7 +293,7 @@ kismet -c wlan1 --gps=gpsd:host=localhost,port=2947
 
 ## مزيد من القراءة
 
-للدليل الكامل لتثبيت درايفر RTL8812AU على Kali Linux وUbuntu للسطح المكتب، راجع دليل [تثبيت درايفر ALFA على Kali Linux وUbuntu](/ar/blog/install-alfa-driver-kali-ubuntu/). إذا كنت لا تزال تقرر أي محول تشتري، يغطي [دليل شراء محول ALFA WiFi 2026](/ar/blog/alfa-wifi-adapter-buyer-guide-2026/) كل طراز حالي مع تفاصيل الشريحة وتوصيات حالات الاستخدام.
+للدليل الكامل لتثبيت درايفر RTL8812AU على Kali Linux وUbuntu للسطح المكتب، راجع دليل [تثبيت درايفر ALFA على Kali Linux وUbuntu](/ar/blog/install-alfa-driver-kali-ubuntu/). إذا كنت لا تزال تقرر أي محول تشتري، يغطي [دليل شراء محول ALFA WiFi 2026](/ar/blog/alfa-wifi-adapter-buyer-guide-2026/) كل طراز من ALFA توزعه Yupitek مع تفاصيل الشريحة وتوصيات حالات الاستخدام.
 
 ## المراجع
 

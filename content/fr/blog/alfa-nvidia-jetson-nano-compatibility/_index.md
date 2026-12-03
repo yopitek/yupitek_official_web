@@ -24,7 +24,7 @@ lastmod: 2026-11-20
 
 Le client demande : « Peut-on utiliser la carte réseau USB ALFA série sur le développement board NVIDIA Jetson Nano ? »
 
-Conclusion rapide : Le Jetson Nano peut utiliser la plupart des cartes réseau ALFA, mais la limitation principale réside dans le fait que le kernel Linux 4.9 de JetPack 4.x est assez ancien (évaluation : 9 modèles de cartes réseau USB ALFA en service, dont 3 sont utilisables, 2 nécessitent une compilation avancée, 2 ne sont pas vérifiés et 2 ne sont pas utilisables). Les modèles de puces Realtek (AWUS036ACH / ACS / EACS) peuvent être directement compilés avec des pilotes out-of-tree sur le kernel 4.9 (l'EACS est intégré au kernel depuis 6.2, la compilation ne concerne que les kernels plus anciens), ce qui en fait une option pratique pour le Jetson Nano ; les modèles MediaTek MT7612U / MT7610U nécessitent un backport ou une compilation personnalisée du pilote mt76 ; le modèle MT7921AUN de Wi-Fi 6E (AWUS036AXML / AXM) n'est pas utilisable sur le Jetson Nano en raison de la nécessité d'un kernel 5.18+. Pour des scénarios de tests d'intrusion, le AWUS036ACH (RTL8812AU) est le choix privilégié ; pour des scénarios de navigation générale, le AWUS036ACH (stabilisé) ou le AWUS036ACM (nécessitant une compilation mt76) sont les options préférées.
+Conclusion rapide : Le Jetson Nano peut utiliser la plupart des cartes réseau ALFA, mais la limitation principale réside dans le fait que le kernel Linux 4.9 de JetPack 4.x est assez ancien (évaluation : 9 modèles de cartes réseau USB ALFA distribuées par Yupitek, dont 3 sont utilisables, 2 nécessitent une compilation avancée, 2 ne sont pas vérifiés et 2 ne sont pas utilisables). Les modèles de puces Realtek (AWUS036ACH / ACS / EACS) peuvent être directement compilés avec des pilotes out-of-tree sur le kernel 4.9 (l'EACS est intégré au kernel depuis 6.2, la compilation ne concerne que les kernels plus anciens), ce qui en fait une option pratique pour le Jetson Nano ; les modèles MediaTek MT7612U / MT7610U nécessitent un backport ou une compilation personnalisée du pilote mt76 ; le modèle MT7921AUN de Wi-Fi 6E (AWUS036AXML / AXM) n'est pas utilisable sur le Jetson Nano en raison de la nécessité d'un kernel 5.18+. Pour des scénarios de tests d'intrusion, le AWUS036ACH (RTL8812AU) est le choix privilégié ; pour des scénarios de navigation générale, le AWUS036ACH (stabilisé) ou le AWUS036ACM (nécessitant une compilation mt76) sont les options préférées.
 
 ## 2. Analyse des spécifications matérielles cibles
 
@@ -78,7 +78,7 @@ Les 4 ports USB 3.0 Type-A de la carte de développement Jetson Nano partagent u
 
 ## 3. Analyse des spécifications et des puces des cartes réseau ALFA
 
-Au 9 septembre 2026, la gamme de produits de cartes réseau USB sans fil actuels d'ALFA Network est la suivante :
+Au 9 septembre 2026, la gamme de produits de cartes réseau USB sans fil d'ALFA Network distribuées par Yupitek est la suivante :
 
 | Modèle | Niveau Wi-Fi | Puce | Interface |Compatibilité avec Jetson Nano |
 |---|---|---|---|---|
@@ -140,7 +140,7 @@ Au 9 septembre 2026, la gamme de produits de cartes réseau USB sans fil actuels
 
 ## 6. Détermination de la compatibilité
 
-### Matrice de compatibilité ALFA modèles actuels × NVIDIA Jetson Nano
+### Matrice de compatibilité modèles ALFA distribués par Yupitek × NVIDIA Jetson Nano
 
 | Modèle | Processeur | Mode de pilotage | Détecteur USB | STA Internet | Mode AP | Moniteur | Difficulté d'installation | Évaluation globale |
 |---|---|---|---|---|---|---|---|---|
@@ -363,7 +363,7 @@ Conditions de réfutation : les jugements ci-dessus sont basés sur JetPack 4.6.
 | morrownr/8812au GitHub | Pilotes Linux pour RTL8812AU (compatibles avec Jetson Nano) | https://github.com/morrownr/8812au-20210820 | ✅ Vérifié | 2026-09-03 |
 | morrownr/8821cu GitHub | Pilotes Linux pour RTL8821CU | https://github.com/morrownr/8821cu-20210916 | ✅ Vérifié | 2026-09-03 |
 | ALFA Soft AP WiFi Hotspot Linux Guide (Yopitek) | Guide de configuration en mode AP pour ALFA sous Linux | /fr/blog/alfa-soft-ap-wifi-hotspot-linux-guide/ | ✅ Vérifié | 2026-09-03 |
-| ALFA Network Produit Overview (Yopitek) | Spécifications des produits actuels d'ALFA | /fr/products/alfa/ | ✅ Vérifié | 2026-09-03 |
+| ALFA Network Produit Overview (Yopitek) | Spécifications des produits ALFA distribués par Yupitek | /fr/products/alfa/ | ✅ Vérifié | 2026-09-03 |
 | morrownr/USB-WiFi Issue #314 | Ancien avis du mainteneur du pilote sur le pilote communautaire rtl8852/32au (RTL8832BU) ; un pilote intégré rtw89_8852bu existe depuis le noyau 6.17 | https://github.com/morrownr/USB-WiFi/issues/314 | ✅ Vérifié | 2026-09-03 |
 | morrownr/USB-WiFi Discussion #292 | mt7921u.ko nécessite un kernel 5.19+ pour apparaître dans le noyau (dépôt original du mainteneur) | https://github.com/morrownr/USB-WiFi/discussions/292 | ✅ Vérifié | 2026-09-03 |
 

@@ -20,15 +20,15 @@ author: "benny-lai"
 lastmod: 2026-11-20
 ---
 
-> 📌 이 글은 2026년 11월 GX10 실측 결과를 반영해 업데이트되었습니다. ASUS GX10(Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia)에서 ALFA 현행 네트워크 카드 9종은 모두 커널 내장 드라이버를 사용하며, 꽂으면 바로 사용할 수 있고 DKMS가 필요 없습니다. 전체 데이터는 [ALFA 네트워크 카드 9종 ARM64 실측 종합표](/ko/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)를 참조하시기 바랍니다. GX10에서만 실측했으며, 다른 GB10 기종은 개별적으로 테스트하지 않았습니다.
+> 📌 이 글은 2026년 11월 GX10 실측 결과를 반영해 업데이트되었습니다. ASUS GX10(Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia)에서 Yupitek이 공급하는 ALFA 네트워크 카드 9종은 모두 커널 내장 드라이버를 사용하며, 꽂으면 바로 사용할 수 있고 DKMS가 필요 없습니다. 전체 데이터는 [ALFA 네트워크 카드 9종 ARM64 실측 종합표](/ko/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)를 참조하시기 바랍니다. GX10에서만 실측했으며, 다른 GB10 기종은 개별적으로 테스트하지 않았습니다.
 
 ## 1. 문제 요약
 
 고객 문의: "ALFA 시리즈 USB 무선 네트워크 카드를 MSI EdgeXpert(NVIDIA GB10 Grace Blackwell) AI 슈퍼컴퓨터에서 사용할 수 있나요?"
 
-간단한 결론: MSI EdgeXpert와 NVIDIA DGX Spark는 동일한 GB10 칩과 NVIDIA 커널 계열을 사용합니다. 저희는 ASUS GX10(Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia)에서 ALFA 현행 USB 네트워크 카드 9종(AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML)을 실측했으며, 모두 커널 내장 드라이버를 사용해 꽂으면 바로 사용할 수 있고 컴파일이나 DKMS가 필요 없습니다. 동작은 같을 것으로 예상되지만 GX10에서만 실측했으며, MSI EdgeXpert는 개별적으로 테스트하지 않았습니다. 기능 차이: MediaTek MT7921 모델(AWUS036AXM / AXML)은 stock kernel 6.17에서 패킷 인젝션(packet injection)에 실패하며, monitor, AP, WPA3는 사용할 수 있습니다. 나머지 7종은 monitor와 인젝션 모두 실측에서 정상 동작했습니다. 카드마다 드라이버가 메인라인에 포함된 최소 kernel 버전이 다르며(ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.13, AX / AXER 6.17), 그보다 낮은 구형 커널에서만 커뮤니티 DKMS 드라이버가 필요합니다. 참고: EdgeXpert의 USB 포트 4개는 모두 USB Type-C(20Gbps)이므로, ALFA 네트워크 카드(AXML 제외)는 USB-C to USB-A 어댑터가 필요합니다.
+간단한 결론: MSI EdgeXpert와 NVIDIA DGX Spark는 동일한 GB10 칩과 NVIDIA 커널 계열을 사용합니다. 저희는 ASUS GX10(Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia)에서 Yupitek이 공급하는 ALFA USB 네트워크 카드 9종(AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML)을 실측했으며, 모두 커널 내장 드라이버를 사용해 꽂으면 바로 사용할 수 있고 컴파일이나 DKMS가 필요 없습니다. 동작은 같을 것으로 예상되지만 GX10에서만 실측했으며, MSI EdgeXpert는 개별적으로 테스트하지 않았습니다. 기능 차이: MediaTek MT7921 모델(AWUS036AXM / AXML)은 stock kernel 6.17에서 패킷 인젝션(packet injection)에 실패하며, monitor, AP, WPA3는 사용할 수 있습니다. 나머지 7종은 monitor와 인젝션 모두 실측에서 정상 동작했습니다. 카드마다 드라이버가 메인라인에 포함된 최소 kernel 버전이 다르며(ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.13, AX / AXER 6.17), 그보다 낮은 구형 커널에서만 커뮤니티 DKMS 드라이버가 필요합니다. 참고: EdgeXpert의 USB 포트 4개는 모두 USB Type-C(20Gbps)이므로, ALFA 네트워크 카드(AXML 제외)는 USB-C to USB-A 어댑터가 필요합니다.
 
-평가 대상: ALFA의 현행 9개 USB 네트워크 카드(AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
+평가 대상: Yupitek이 공급하는 ALFA 9개 USB 네트워크 카드(AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
 
 ## 2. 대상 하드웨어 사양 아키텍처 분석
 
@@ -83,9 +83,9 @@ ALFA 호환성에 미치는 영향: 영향 없을 것으로 예상됩니다(GX10
 
 EdgeXpert의 USB 포트 4개는 모두 Type-C인 반면, ALFA 전 제품군 네트워크 카드(USB-C를 지원하는 AXML 제외)는 USB Type-A이므로 변환 어댑터가 필요합니다. USB 3.2 Gen 2×2(20Gbps)를 지원하는 어댑터를 선택할 것을 권장합니다.
 
-## 3. 현행 ALFA 네트워크 카드 사양 및 칩셋 분석
+## 3. Yupitek이 공급하는 ALFA 네트워크 카드 사양 및 칩셋 분석
 
-2026년 9월 기준, ALFA Network의 현행 USB 무선 네트워크 카드 제품군은 다음 모델로 구성됩니다(상위 모델: 9개):
+2026년 9월 기준, Yupitek이 공급하는 ALFA Network USB 무선 네트워크 카드 제품군은 다음 모델로 구성됩니다(상위 모델: 9개):
 
 | 모델 | Wi-Fi 등급 | 칩셋 | 인터페이스 | Linux 내장 드라이버 (최소 kernel 버전) |
 |---|---|---|---|---|
@@ -142,7 +142,7 @@ EdgeXpert의 USB 포트 4개는 모두 Type-C인 반면, ALFA 전 제품군 네�
 
 ## 6. 호환성 판정
 
-### ALFA 현행 모델 × MSI EdgeXpert(GB10) 호환성 매트릭스
+### Yupitek이 공급하는 ALFA 모델 × MSI EdgeXpert(GB10) 호환성 매트릭스
 
 | 모델 | 칩셋 | 드라이버 (커널 내장) | USB 인식 | STA 인터넷 | AP 모드 | Monitor | 패킷 인젝션 | 설치 난이도 | 종합 평가 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -261,7 +261,7 @@ sudo aireplay-ng --test $IF
 | MSI 산업용 컴퓨터 공식 발표 | EdgeXpert 제품 출시 정보 | https://ipc.msi.com/en/news/146241 | ✅ 검증됨 | 2026-09-03 |
 | NVIDIA DGX Spark 공식 페이지 | GB10 플랫폼 정보 | https://www.nvidia.com/en-us/products/workstations/dgx-spark/ | ✅ 검증됨 | 2026-09-03 |
 | morrownr/8812au GitHub | RTL8812AU Linux 드라이버 | https://github.com/morrownr/8812au-20210820 | ✅ 검증됨 | 2026-09-03 |
-| ALFA Network 제품 개요 (Yopitek) | ALFA 현행 제품 사양 | https://yupitek.com/ko/products/alfa/ | ✅ 검증됨 | 2026-09-03 |
+| ALFA Network 제품 개요 (Yopitek) | Yupitek이 공급하는 ALFA 제품 사양 | https://yupitek.com/ko/products/alfa/ | ✅ 검증됨 | 2026-09-03 |
 | ALFA 네트워크 카드 9종 ARM64 실측 종합표 (Yopitek) | ASUS GX10 + Ubuntu 24.04 ARM64 실기 테스트 | https://yupitek.com/ko/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/ | ✅ 실측 | 2026-11-18 |
 
 관련 글: [ALFA 무선 카드는 NVIDIA DGX Spark를 지원하나요](https://yupitek.com/ko/blog/alfa-nvidia-dgx-spark-compatibility/) | [ALFA 무선 카드는 ASUS Ascent GX10을 지원하나요](https://yupitek.com/ko/blog/alfa-asus-ascent-gx10-compatibility/) | [ALFA 무선 카드는 ALTOS BrainSphere GB10 F1을 지원하나요](https://yupitek.com/ko/blog/alfa-altos-brainsphere-gb10-compatibility/) | [ALFA 무선 카드는 GIGABYTE AI TOP ATOM을 지원하나요](https://yupitek.com/ko/blog/alfa-gigabyte-ai-top-atom-compatibility/) | [ALFA 무선 카드는 NVIDIA Jetson Nano를 지원하나요](https://yupitek.com/ko/blog/alfa-nvidia-jetson-nano-compatibility/)

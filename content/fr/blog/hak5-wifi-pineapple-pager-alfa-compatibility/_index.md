@@ -35,7 +35,7 @@ Cependant, pour maximiser la portée des audits, mener des opérations simultan�
 
 La réponse courte est **oui, mais avec des contraintes matérielles et logicielles majeures**.
 
-Dans ce guide complet, nous allons analyser les limitations techniques (telles que l'architecture du processeur et les limites d'alimentation du port USB), évaluer la compatibilité de la gamme actuelle d'adaptateurs ALFA Network et te fournir des instructions CLI étape par étape pour l'installation des pilotes et le dépannage.
+Dans ce guide complet, nous allons analyser les limitations techniques (telles que l'architecture du processeur et les limites d'alimentation du port USB), évaluer la compatibilité de les adaptateurs ALFA Network distribués par Yupitek et te fournir des instructions CLI étape par étape pour l'installation des pilotes et le dépannage.
 
 ---
 
@@ -61,7 +61,7 @@ Les adaptateurs Wi-Fi de haute puissance comme l'ALFA AWUS036ACH (RTL8812AU) ou 
 
 ## 2. Tableau de compatibilité des adaptateurs ALFA
 
-Le tableau ci-dessous présente la compatibilité des adaptateurs USB actuels d'ALFA Network avec le HAK5 Pager sous Pager OS (Kernel 6.6) :
+Le tableau ci-dessous présente la compatibilité des adaptateurs USB d'ALFA Network distribués par Yupitek avec le HAK5 Pager sous Pager OS (Kernel 6.6) :
 
 | Modèle ALFA | Puce | Bandes supportées | Consommation USB | Statut sous Kernel 6.6 | Méthode d'installation | Support de Monitor et Injection | Verdict & recommandation |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

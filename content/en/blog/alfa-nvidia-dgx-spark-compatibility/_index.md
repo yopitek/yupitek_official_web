@@ -20,15 +20,15 @@ author: "benny-lai"
 lastmod: 2026-12-02
 ---
 
-> 📌 Updated with round-2 (2026-11-23–2026-12-02) GX10 test results: on the ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), all 9 current ALFA adapters use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed. Full data: [ALFA 9-Card ARM64 Test Matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Tested on the GX10 only; other GB10 models have not been tested individually.
+> 📌 Updated with round-2 (2026-11-23–2026-12-02) GX10 test results: on the ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), all 9 ALFA adapters distributed by Yupitek use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed. Full data: [ALFA 9-Card ARM64 Test Matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Tested on the GX10 only; other GB10 models have not been tested individually.
 
 ## 1. Problem Summary
 
 Customer Inquiry: "Can the ALFA series USB wireless network card be used on the NVIDIA DGX Spark (GB10 Grace Blackwell) personal AI supercomputer?"
 
-Short Conclusion: The DGX Spark runs NVIDIA DGX OS (based on Ubuntu, kernel 6.x). We tested ALFA's 9 current USB network cards on the ASUS GX10, which is also a GB10 platform (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia): all of them use in-kernel drivers and work as soon as they are plugged in, with no compilation or DKMS required. The DGX Spark uses the same GB10 chip and NVIDIA kernel series, so the same behavior is expected, but testing was done on the GX10 only; the DGX Spark itself has not been tested. Functional differences (round 2, 2026-11-23–2026-12-02): all 9 models pass 2.4 & 5 GHz (5G 80 MHz) AP and WPA3-SAE (AXM & AXML also verified 6 GHz HE20 WPA3 AP; 6 GHz HE80 AP starts, client not connected — unverified); monitor mode and packet injection were verified on 7 models (6 at 30/30 = 100% on both bands, ACM at 73% / 90%, for authorized testing / owned networks only), while MediaTek MT7921AUN models (AWUS036AXM / AXML) remain unverified on GX10 / kernel 6.17 for monitor mode and packet injection. The minimum kernel version at which each driver entered mainline differs by card (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.14, AX/AXER 6.17); only older kernels below that version need community DKMS drivers. Note: All USB ports on the DGX Spark are USB Type-C, while the ALFA network cards are USB Type-A, so a USB-C to USB-A adapter or cable is required.
+Short Conclusion: The DGX Spark runs NVIDIA DGX OS (based on Ubuntu, kernel 6.x). We tested the 9 ALFA USB network cards distributed by Yupitek on the ASUS GX10, which is also a GB10 platform (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia): all of them use in-kernel drivers and work as soon as they are plugged in, with no compilation or DKMS required. The DGX Spark uses the same GB10 chip and NVIDIA kernel series, so the same behavior is expected, but testing was done on the GX10 only; the DGX Spark itself has not been tested. Functional differences (round 2, 2026-11-23–2026-12-02): all 9 models pass 2.4 & 5 GHz (5G 80 MHz) AP and WPA3-SAE (AXM & AXML also verified 6 GHz HE20 WPA3 AP; 6 GHz HE80 AP starts, client not connected — unverified); monitor mode and packet injection were verified on 7 models (6 at 30/30 = 100% on both bands, ACM at 73% / 90%, for authorized testing / owned networks only), while MediaTek MT7921AUN models (AWUS036AXM / AXML) remain unverified on GX10 / kernel 6.17 for monitor mode and packet injection. The minimum kernel version at which each driver entered mainline differs by card (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.14, AX/AXER 6.17); only older kernels below that version need community DKMS drivers. Note: All USB ports on the DGX Spark are USB Type-C, while the ALFA network cards are USB Type-A, so a USB-C to USB-A adapter or cable is required.
 
-Assessment Subject: ALFA's current 9 USB network cards (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
+Assessment Subject: the 9 ALFA USB network cards distributed by Yupitek (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
 
 ## 2. Analysis of Target Hardware Specifications
 
@@ -89,9 +89,9 @@ The 4 USB ports on the DGX Spark are all Type-C, while all ALFA network cards (e
 
 Recommendation: Use a USB-C to USB-A adapter or cable that supports USB 3.2 Gen 2×2 (20Gbps), so that USB 3.x models such as AWUS036ACH / ACM / AX can run at full speed.
 
-## 3. Analysis of Current ALFA Network Card Specifications and Chipsets
+## 3. Analysis of the Specifications and Chipsets of ALFA Network Cards Distributed by Yupitek
 
-As of September 2026, ALFA Network's current USB wireless network card product line is as follows (assessment subject: 9 models):
+As of September 2026, the ALFA Network USB wireless network card product line distributed by Yupitek is as follows (assessment subject: 9 models):
 
 | Model | Wi-Fi Level | Chipset | Interface | Linux In-kernel Driver (minimum kernel version) |
 |---|---|---|---|---|
@@ -151,7 +151,7 @@ Note: The DGX Spark already has built-in Wi-Fi 7 + Bluetooth 5.4, so general int
 
 ## 6. Compatibility Determination
 
-### ALFA Current Models × NVIDIA DGX Spark (GB10) Compatibility Matrix
+### ALFA Models Distributed by Yupitek × NVIDIA DGX Spark (GB10) Compatibility Matrix
 
 | Model | Chipset | Driver (in-kernel) | USB Detection | STA Internet | AP Mode | Monitor | Packet Injection | Installation Difficulty | Overall Rating |
 |---|---|---|---|---|---|---|---|---|---|
@@ -323,7 +323,7 @@ Counter-conditions: If a DGX OS update changes the kernel version or USB control
 | Linux kernel mt76 driver documentation | MediaTek mt76 / mt7921 mainline driver notes (including the first kernel version supporting each chip) | https://wireless.wiki.kernel.org/en/users/drivers/mediatek | ✅ Verified | 2026-09-03 |
 | ALFA Soft AP WiFi Hotspot Linux Guide (Yopitek) | Guide to configuring ALFA AP mode on Linux | /en/blog/alfa-soft-ap-wifi-hotspot-linux-guide/ | ✅ Verified | 2026-09-03 |
 | ALFA 9-Card ARM64 Test Matrix (Yopitek) | Hands-on tests on ASUS GX10 + Ubuntu 24.04 ARM64 | https://yupitek.com/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/ | ✅ Tested (Round 2) | 2026-12-02 |
-| ALFA Network Product Overview (Yopitek) | ALFA Current Product Specifications | /en/products/alfa/ | ✅ Verified | 2026-09-03 |
+| ALFA Network Product Overview (Yopitek) | Specifications of ALFA Products Distributed by Yupitek | /en/products/alfa/ | ✅ Verified | 2026-09-03 |
 | morrownr/USB-WiFi Issue #314 | Official statement from the driver maintainer: recommends avoiding the rtl8852/32au (RTL8832BU) chips | https://github.com/morrownr/USB-WiFi/issues/314 | ✅ Verified | 2026-09-03 |
 | morrownr/8812au-20210820 GitHub | Latest RTL8812AU driver status announcement (in-kernel rtw88_8812au requires kernel ≥ 6.14) | https://github.com/morrownr/8812au-20210820 | ✅ Verified | 2026-09-03 |
 

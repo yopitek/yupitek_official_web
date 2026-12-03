@@ -24,7 +24,7 @@ faq:
     answer: "Para red team, o AWUS036ACH (500mW, antena dupla). Para opção acessível, o AWUS036ACM. Para ambiente corporativo 6E, o AWUS036AXML."
 ---
 
-Este guia vai direto ao ponto para engenheiros de segurança de redes, profissionais de TI corporativo e red teamers que precisam escolher o adaptador USB WiFi ALFA Network certo em 2026. Cobrimos todos os oito modelos de produção atuais — [AWUS036ACS](/pt/products/alfa/awus036acs/), [AWUS036ACH](/pt/products/alfa/awus036ach/), [AWUS036ACM](/pt/products/alfa/awus036acm/), [AWUS036EACS](/pt/products/alfa/awus036eacs/), [AWUS036AX](/pt/products/alfa/awus036ax/), [AWUS036AXER](/pt/products/alfa/awus036axer/), [AWUS036AXM](/pt/products/alfa/awus036axm/) e [AWUS036AXML](/pt/products/alfa/awus036axml/) — comparando chipsets, maturidade dos drivers, suporte a sistemas operacionais e casos de uso reais para que você passe menos tempo depurando drivers e mais tempo no trabalho de fato.
+Este guia vai direto ao ponto para engenheiros de segurança de redes, profissionais de TI corporativo e red teamers que precisam escolher o adaptador USB WiFi ALFA Network certo em 2026. Cobrimos todos os oito modelos distribuídos pela Yupitek — [AWUS036ACS](/pt/products/alfa/awus036acs/), [AWUS036ACH](/pt/products/alfa/awus036ach/), [AWUS036ACM](/pt/products/alfa/awus036acm/), [AWUS036EACS](/pt/products/alfa/awus036eacs/), [AWUS036AX](/pt/products/alfa/awus036ax/), [AWUS036AXER](/pt/products/alfa/awus036axer/), [AWUS036AXM](/pt/products/alfa/awus036axm/) e [AWUS036AXML](/pt/products/alfa/awus036axml/) — comparando chipsets, maturidade dos drivers, suporte a sistemas operacionais e casos de uso reais para que você passe menos tempo depurando drivers e mais tempo no trabalho de fato.
 
 {{< tldr >}}
 O AWUS036ACH e a escolha para red team em 2026: 500 mW, antena dupla AC1200, com o driver RTL8812AU mais maduro. Para opcao acessivel, o AWUS036ACM. Para ambiente corporativo 6E, o AWUS036AXML (AX3000 tri-band).
@@ -43,7 +43,7 @@ Suporte a drivers é tudo. Usuários de Kali Linux e Ubuntu em kernels recentes 
 
 - **Kali Linux / Debian:** RTL8812AU (`dkms-rtl8812au`) e MT7921AUN (kernel nativo ≥ 5.18) são as duas principais famílias de chipsets.
 - **Ubuntu 22.04 / 24.04:** O mesmo panorama de drivers, mas pode ser necessário instalar os kernels HWE ou `firmware-misc-nonfree` para o MT7921AUN.
-- **Windows 10/11:** A ALFA fornece drivers assinados para todos os modelos atuais. A instalação é direta.
+- **Windows 10/11:** A ALFA fornece drivers assinados para todos os modelos distribuídos pela Yupitek. A instalação é direta.
 - **macOS Sonoma:** Apenas alguns adaptadores têm suporte via kext mantido pela comunidade. Espere complicações; planeje um fluxo de trabalho em VM.
 - **Raspberry Pi (Kali NetHunter, ARM):** Os modelos com RTL8812AU são a escolha segura. O MT7921AUN pode funcionar, mas requer o pacote `firmware-misc-nonfree` e um kernel suficientemente recente.
 
@@ -188,7 +188,7 @@ Para operadores que trabalham principalmente em ambientes de 2,4 e 5 GHz, mas qu
 
 ### AWUS036AXML — O Adaptador 6E Topo de Linha
 
-O [AWUS036AXML](/pt/products/alfa/awus036axml/) é o adaptador de ponta atual da ALFA. Conta com o chipset MT7921AUN (MediaTek), interface USB-C 3.2, Bluetooth 5.2 e um conector RP-SMA de alto ganho para conexão de antenas externas.
+O [AWUS036AXML](/pt/products/alfa/awus036axml/) é o adaptador ALFA de ponta distribuído pela Yupitek. Conta com o chipset MT7921AUN (MediaTek), interface USB-C 3.2, Bluetooth 5.2 e um conector RP-SMA de alto ganho para conexão de antenas externas.
 
 **Especificações principais:**
 - Chipset: MT7921AUN (MediaTek)

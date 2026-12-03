@@ -99,8 +99,6 @@ iw list | grep -A 10 "Supported interface modes"
 | AWUS036AX | Realtek RTL8832BU | 內建 rtw89_8852bu（kernel 6.17+）；較舊 kernel 需社群 DKMS 驅動 | WiFi 6 AX1800 雙頻 | ✅ 可用（kernel 6.17+） |
 | AWUS036AXER | Realtek RTL8832BU | 內建 rtw89_8852bu（kernel 6.17+，同 AX） | WiFi 6 AX1800 雙頻 | ✅ 可用（kernel 6.17+） |
 
-> **備註**：AWUS036ACHM（MT7610U）已停產，Yopitek 產品頁面不再列出。本文以現售產品為主。
-
 ---
 
 ## 三、AWUS036ACM（MT7612U）— ⭐ Soft AP 最佳首選 {#acm}
@@ -608,7 +606,7 @@ DFS（Dynamic Frequency Selection）頻道（ch100–ch140）需要 kernel 層�
 **評語**：「It's the most stable mt7921 in my collection.」
 **關鍵條件**：從 git 編譯最新版 hostapd，並禁用 btusb
 
-### 案例 5：AWUS036ACHM（MT7610U，已停產）在 Pi4 上達到全速 AP
+### 案例 5：AWUS036ACHM（MT7610U）在 Pi4 上達到全速 AP
 
 **來源**：[GitHub Discussion #31](https://github.com/morrownr/USB-WiFi/discussions/31)
 **問題**：初始配置只達 65 Mbps link speed，未達 AC 5GHz 全速

@@ -97,8 +97,6 @@ Hier ist die aktuelle ALFA-Produktlinie von Yopitek mit Chipsätzen und vorläuf
 | AWUS036AX | Realtek RTL8832BU | In-Kernel rtw89_8852bu (Kernel 6.17+); ältere Kernel: Community-DKMS-Treiber | WiFi 6 AX1800 Dual-Band | ✅ Funktioniert (Kernel 6.17+) |
 | AWUS036AXER | Realtek RTL8832BU | In-Kernel rtw89_8852bu (Kernel 6.17+; wie AX) | WiFi 6 AX1800 Dual-Band | ✅ Funktioniert (Kernel 6.17+) |
 
-> **Hinweis**: AWUS036ACHM (MT7610U) wurde eingestellt und ist nicht mehr auf der Yopitek-Produktseite gelistet. Dieser Artikel behandelt nur aktuell verfügbare Produkte.
-
 ---
 
 ## 3. AWUS036ACM (MT7612U) — ⭐ Beste Empfehlung {#acm}
@@ -612,7 +610,7 @@ DFS (Dynamic Frequency Selection)-Kanäle (ch100–ch140) erfordern Kernel-Level
 **Zitat**: „Es ist der stabilste mt7921 in meiner Sammlung.“
 **Wichtigste Voraussetzungen**: aus Git kompiliertes hostapd + deaktiviertes btusb
 
-### Fall 5: AWUS036ACHM (MT7610U, eingestellt) Volle Geschwindigkeit AP auf Pi4
+### Fall 5: AWUS036ACHM (MT7610U) Volle Geschwindigkeit AP auf Pi4
 
 **Quelle**: [GitHub Discussion #31](https://github.com/morrownr/USB-WiFi/discussions/31)
 **Problem**: Die anfängliche Konfiguration erreichte nur 65 Mbps Verbindungsgeschwindigkeit, weit unter der vollen AC-Geschwindigkeit bei 5GHz

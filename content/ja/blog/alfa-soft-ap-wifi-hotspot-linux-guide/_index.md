@@ -99,8 +99,6 @@ Yopitekが現在販売しているALFA製品ライン、チップセット、お
 | AWUS036AX | Realtek RTL8832BU | カーネル内蔵 rtw89_8852bu（kernel 6.17+）、それ以前はコミュニティ版 DKMS ドライバー | WiFi 6 AX1800 デュアルバンド | ✅ 利用可（kernel 6.17+） |
 | AWUS036AXER | Realtek RTL8832BU | カーネル内蔵 rtw89_8852bu（kernel 6.17+、AX と同じ） | WiFi 6 AX1800 デュアルバンド | ✅ 利用可（kernel 6.17+） |
 
-> <strong>注記</strong>：AWUS036ACHM（MT7610U）は製造終了となり、Yopitek製品ページには掲載されていません。本記事では現行販売製品のみを対象とします。
-
 ---
 
 ## 3. AWUS036ACM（MT7612U）— ⭐ Soft AP最推奨 {#acm}
@@ -608,7 +606,7 @@ DFS（Dynamic Frequency Selection）チャンネル（ch100–ch140）にはカ�
 <strong>引用</strong>：「It's the most stable mt7921 in my collection.」
 <strong>重要な条件</strong>：hostapdをgitからコンパイル + btusb無効化
 
-### 事例5：AWUS036ACHM（MT7610U、製造終了）がPi4でフルスピードAP達成
+### 事例5：AWUS036ACHM（MT7610U）がPi4でフルスピードAP達成
 
 <strong>出典</strong>：[GitHub Discussion #31](https://github.com/morrownr/USB-WiFi/discussions/31)
 <strong>問題</strong>：初期設定では65 Mbpsリンク速度のみ、AC 5GHzフルスピードに達せず

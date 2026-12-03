@@ -104,8 +104,6 @@ iw list | grep -A 10 "Supported interface modes"
 | AWUS036AX | Realtek RTL8832BU | 커널 내장 rtw89_8852bu(커널 6.17+), 이전 커널은 커뮤니티 DKMS 드라이버 | WiFi 6 AX1800 듀얼밴드 | ✅ 사용 가능 (커널 6.17+) |
 | AWUS036AXER | Realtek RTL8832BU | 커널 내장 rtw89_8852bu(커널 6.17+, AX와 동일) | WiFi 6 AX1800 듀얼밴드 | ✅ 사용 가능 (커널 6.17+) |
 
-> <strong>참고</strong>: AWUS036ACHM(MT7610U)은 단종되어 Yopitek 제품 페이지에 더 이상 게재되지 않습니다. 이 글은 현재 판매 중인 제품만 다룹니다.
-
 ---
 
 ## 3. AWUS036ACM (MT7612U) — ⭐ 최우선 추천 {#acm}
@@ -613,7 +611,7 @@ DFS(Dynamic Frequency Selection) 채널(ch100–ch140)은 커널 수준의 레�
 <strong>인용</strong>: "It's the most stable mt7921 in my collection."
 <strong>핵심 요구사항</strong>: git에서 컴파일한 hostapd + btusb 비활성화
 
-### 사례 5: Pi4에서 AWUS036ACHM(MT7610U, 단종) 풀스피드 AP
+### 사례 5: Pi4에서 AWUS036ACHM(MT7610U) 풀스피드 AP
 
 <strong>출처</strong>: [GitHub Discussion #31](https://github.com/morrownr/USB-WiFi/discussions/31)
 <strong>문제</strong>: 초기 설정에서 링크 속도가 65 Mbps에 불과해 AC 5GHz 풀스피드에 크게 못 미침

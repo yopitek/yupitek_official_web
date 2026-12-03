@@ -72,7 +72,7 @@ O chipset wireless — não a marca ou o modelo do adaptador — determina a com
 
 **RTL8812AU** — O chipset dual-band AC1200 da Realtek. Amplamente testado desde 2015, com um driver comunitário bem mantido (`aircrack-ng/rtl8812au`). Alimenta o AWUS036ACH. Amplamente considerado o padrão ouro para pentest.
 
-**MT7612U** — O chipset AC600/AC1200 da MediaTek. Um diferencial importante: ele foi incorporado ao kernel Linux desde a versão 4.19 como `mt76x2u`, o que significa que muitas vezes não é necessária nenhuma instalação de driver. Alimenta o AWUS036ACM e o AWUS036ACX.
+**MT7612U** — O chipset AC1200 da MediaTek. Um diferencial importante: ele foi incorporado ao kernel Linux desde a versão 4.19 como `mt76x2u`, o que significa que muitas vezes não é necessária nenhuma instalação de driver. Alimenta o AWUS036ACM e o AWUS036ACX.
 
 
 **MT7921AUN** — O chipset AX1800 Wi-Fi 6E da MediaTek. O mais novo dos quatro, com suporte no kernel a partir da versão 5.18. Alimenta o AWUS036AXML. Importante para preparar seu kit para o futuro à medida que as redes 6 GHz se tornam mais prevalentes.

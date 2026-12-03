@@ -1,12 +1,12 @@
 ---
-title: "ALFA AWUS036ACM: MT7612U로 Raspberry Pi에서 IBSS 애드혹 및 802.11s 메시 네트워킹 구현하기"
-description: "ALFA AWUS036ACM(MT7612U)은 현재 판매 중인 ALFA USB WiFi 어댑터 중에서 Raspberry Pi에서 IBSS 애드혹과 802.11s 메시 네트워킹을 완전히 지원하는 유일한 모델입니다. 드라이버 설치가 필요 없는 플러그 앤 플레이 방식입니다. 설정 방법을 알아보십시오."
+title: "ALFA AWUS036ACM(MT7612U): Raspberry Pi에서 IBSS 애드혹 및 802.11s 메시 설정하기 — 단계별 방법과 테스트 결과"
+description: "ALFA AWUS036ACM(MT7612U, 커널 내장 mt76x2u)으로 Raspberry Pi에서 IBSS 애드혹과 802.11s 메시를 설정하는 방법을 안내합니다. ASUS GX10 / 커널 6.17 플랫폼에서 테스트한 결과, AWUS036ACM과 AWUS036ACHM은 각각 단일 노드 802.11s 메시를 시작했습니다(2노드 연결은 테스트하지 않음). IBSS 모드에서 ACM은 모드 전환은 되었으나 네트워크에 참여하지 못했고, ACHM은 검증되지 않았습니다."
 date: 2026-03-27
 author: "benny-lai"
 lastmod: 2026-07-02
 faq:
-  - question: "AWUS036ACM이 IBSS/메시를 지원하는 유일한 ALFA 어댑터인 이유는 무엇입니까?"
-    answer: "mt76x2u 드라이버가 Linux mac80211을 기반으로 구축되어 IBSS 및 Mesh Point 인터페이스 유형을 완전히 노출하기 때문입니다. 다른 ALFA 모델은 이러한 모드를 포함하지 않는 아웃 오브 트리(out-of-tree) 드라이버를 사용합니다."
+  - question: "IBSS 또는 802.11s 메시를 실행할 수 있는 ALFA 어댑터는 무엇입니까?"
+    answer: "ASUS GX10 / 커널 6.17에서 테스트한 ALFA 어댑터 9종 중 AWUS036ACM과 AWUS036ACHM은 단일 노드 802.11s 메시를 시작했으며, 두 제품 모두 2노드 연결은 테스트하지 않았습니다. IBSS 모드에서 ACM은 모드 전환은 되었으나 네트워크에 참여하지 못했고, ACHM은 검증되지 않았습니다. 나머지 7종은 해당 플랫폼에서 IBSS와 메시를 모두 통과하지 못했습니다."
   - question: "IBSS 애드혹과 802.11s 메시의 차이는 무엇입니까?"
     answer: "IBSS는 중앙 AP가 없는 피어 투 피어 네트워크로, 모든 노드가 서로 직접 통신 범위 내에 있어야 합니다. 802.11s는 HWMP 자동 멀티홉 라우팅과 자가 치유 기능을 갖추고 있어 단일 홉 범위를 넘어 확장됩니다."
   - question: "Raspberry Pi에서 AWUS036ACM은 드라이버 설치가 필요합니까?"
@@ -22,21 +22,21 @@ tags: ["ALFA", "AWUS036ACM", "MT7612U", "Raspberry Pi", "IBSS", "Ad Hoc", "802.1
 featureimage: "/images/blog/awus036acm-ibss-mesh-raspberry-pi.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 ---
-1. [IBSS와 802.11s 메시란 무엇이며, 왜 중요한가?](#1-what-are-ibss-and-80211s-mesh) 2. [ALFA AWUS036ACM 하드웨어 사양](#2-alfa-awus036acm-hardware-specifications) 3. [Raspberry Pi에서의 MT7612U 드라이버](#3-the-mt7612u-driver-on-raspberry-pi) 4. [모드 1: IBSS 애드혹 네트워킹](#4-mode-1-ibss-ad-hoc-networking) 5. [모드 2: 802.11s Mesh Point 네트워킹](#5-mode-2-80211s-mesh-point-networking) 6. [실제 활용 사례](#6-real-world-use-cases) 7. [이 용도에서 AWUS036ACM이 유일한 ALFA 선택지인 이유](#7-why-the-awus036acm-is-the-only-alfa-choice-for-this) 8. [FAQ 및 문제 해결](#8-faq-and-troubleshooting) 9. [구매처](#9-where-to-buy)
+1. [IBSS와 802.11s 메시란 무엇이며, 왜 중요한가?](#1-what-are-ibss-and-80211s-mesh) 2. [ALFA AWUS036ACM 하드웨어 사양](#2-alfa-awus036acm-hardware-specifications) 3. [Raspberry Pi에서의 MT7612U 드라이버](#3-the-mt7612u-driver-on-raspberry-pi) 4. [모드 1: IBSS 애드혹 네트워킹](#4-mode-1-ibss-ad-hoc-networking) 5. [모드 2: 802.11s Mesh Point 네트워킹](#5-mode-2-80211s-mesh-point-networking) 6. [실제 활용 사례](#6-real-world-use-cases) 7. [어떤 ALFA 어댑터가 IBSS와 메시를 지원하는가](#7-which-alfa-adapters-support-ibss-and-mesh) 8. [FAQ 및 문제 해결](#8-faq-and-troubleshooting) 9. [구매처](#9-where-to-buy)
 
 <strong>라우터 없이</strong> Raspberry Pi 노드 간에 WiFi 네트워크를 구축하려 하거나, 중간 홉을 통해 트래픽을 자동으로 라우팅하는 자가 치유형 무선 메시를 만들려 해 본 적이 있다면, 대부분의 USB WiFi 어댑터가 이를 수행하지 못한다는 사실을 금방 알게 됩니다. 커널 드라이버가 필요한 모드를 아예 노출하지 않기 때문입니다.
 
 {{< tldr >}}
-AWUS036ACM은 MT7612U 칩셋을 사용합니다. 그 mt76x2u 드라이버는 Linux mac80211을 기반으로 구축되어 IBSS 애드혹 및 802.11s Mesh Point 모드를 완전히 지원합니다. 이 글에서는 두 모드의 동작 원리, 단계별 설정, 그리고 실제 응용 사례를 다룹니다.
+AWUS036ACM은 MT7612U 칩셋을 사용합니다. 커널 내장 mt76x2u 드라이버는 Linux mac80211을 기반으로 구축되어 IBSS 애드혹 및 802.11s Mesh Point 인터페이스 유형을 노출합니다. ASUS GX10 / 커널 6.17에서 테스트한 결과 단일 노드 메시는 시작되었고, IBSS는 네트워크에 참여하지 못했습니다. 이 글에서는 두 모드의 동작 원리, 단계별 설정, 그리고 실제 응용 사례를 다룹니다.
 {{< /tldr >}}
 
 
-MediaTek MT7612U 칩셋을 탑재한 ALFA AWUS036ACM은 현재 판매 중인 ALFA USB WiFi 어댑터 중에서 Raspberry Pi에서 IBSS 애드혹 및 802.11s 메시 네트워킹을 완전히 지원하는 유일한 모델이며, 드라이버 설치가 필요 없는 플러그 앤 플레이 방식입니다.
+MediaTek MT7612U 칩셋을 탑재한 ALFA AWUS036ACM은 커널 내장 드라이버가 Raspberry Pi에서 IBSS 애드혹 및 802.11s Mesh Point 모드를 노출하므로 드라이버를 설치할 필요가 없습니다. 이 어댑터와 다른 ALFA 어댑터의 테스트 결과는 [7절](#7-which-alfa-adapters-support-ibss-and-mesh)에서 확인할 수 있습니다.
 
 
 
 
-<strong>MediaTek MT7612U</strong> 칩셋으로 구동되는 <strong>ALFA AWUS036ACM</strong>은 예외입니다. 커널 내장 `mt76` 드라이버가 완전한 Linux mac80211 인터페이스를 구현하므로, Raspberry Pi에서 <strong>IBSS(애드혹)</strong> 모드와 <strong>802.11s Mesh Point</strong> 모드를 모두 네이티브로 지원합니다. 드라이버 컴파일이 필요 없는 즉시 사용 가능한 방식입니다.
+<strong>MediaTek MT7612U</strong> 칩셋으로 구동되는 <strong>ALFA AWUS036ACM</strong>은 커널 내장 `mt76` 드라이버를 사용합니다. 이 드라이버는 Linux mac80211 인터페이스를 기반으로 구축되어 Raspberry Pi에서 <strong>IBSS(애드혹)</strong>와 <strong>802.11s Mesh Point</strong> 인터페이스 유형을 모두 노출하며, 드라이버 컴파일이 필요 없습니다.
 
 이 가이드는 두 모드가 정확히 어떻게 동작하는지 설명하고, 단계별 설정 방법을 제공하며, 어떤 상황에서 어느 모드를 선택해야 하는지 안내합니다.
 
@@ -728,34 +728,35 @@ sudo tcpdump -i mon0 -w capture.pcap
 
 ---
 
-## 7. 이 용도에서 AWUS036ACM이 유일한 ALFA 선택지인 이유 {#7-why-the-awus036acm-is-the-only-alfa-choice-for-this}
+## 7. 어떤 ALFA 어댑터가 IBSS와 메시를 지원하는가 {#7-which-alfa-adapters-support-ibss-and-mesh}
 
 ### 결정적 요인: mac80211 준수
 
 USB WiFi 어댑터가 Linux에서 IBSS와 802.11s 메시를 지원하는지는 전적으로 드라이버 아키텍처에 달려 있습니다. <strong>mac80211 기반의 커널 내장 드라이버</strong>만이 이러한 모드를 노출합니다. 자체 WiFi 스택을 구현하는 드라이버(대부분의 커널 외부 Realtek 드라이버)는 IBSS나 메시 기능을 아예 포함하지 않습니다.
 
-### 현재 판매 중인 다른 모든 ALFA 어댑터의 위치
+### 2차 테스트 결과
 
-| 모델 | 칩셋 | 드라이버 | IBSS | 802.11s 메시 | 비고 |
-|---|---|---|---|---|---|
-| <strong>AWUS036ACM</strong> | MT7612U | mt76x2u (커널 내장 ≥ 4.19) | ✅ | ✅ | <strong>유일한 선택지</strong> |
-| AWUS036ACH | RTL8812AU | rtw88 (커널 내장 ≥ 6.13) | ✅ (커널 ≥ 6.13만 해당) | ❌ | 신규 커널 내장 드라이버, Mesh Point 없음 |
-| AWUS036ACS | RTL8811AU | rtl8812au-dkms (OOK) | ❌ | ❌ | 커널 외부 드라이버, IBSS/메시 없음 |
-| AWUS036AX | RTL8832BU | rtw88 (커널 내장) | ❌ | ❌ | Raspberry Pi 미지원 |
-| AWUS036AXER | RTL8832BU | rtw88 (커널 내장) | ❌ | ❌ | Raspberry Pi 미지원 |
-| AWUS036AXM | MT7921AUN | mt7921u (커널 내장 ≥ 5.18) | ❌ | ❌ | mt7921u는 IBSS를 노출하지 않음 |
-| AWUS036AXML | MT7921AUN | mt7921u (커널 내장 ≥ 5.18) | ❌ | ❌ | mt7921u는 IBSS를 노출하지 않음 |
-| ~~AWUS036ACHM~~ | ~~MT7610U~~ | ~~mt76x0u~~ | ~~✅~~ | ~~✅~~ | <strong>단종(End of Life)</strong> |
+테스트 환경은 ASUS GX10(Ubuntu 24.04 ARM64, 커널 6.17)이며, Raspberry Pi가 아닙니다.
+
+| 모델 | 칩셋 | 드라이버 | IBSS | 802.11s 메시 |
+|---|---|---|---|---|
+| <strong>AWUS036ACM</strong> | MT7612U | mt76x2u (커널 내장 ≥ 4.19) | 모드 전환 성공, 네트워크 참여 실패 | ✅ 단일 노드 시작, 2노드 미테스트 |
+| <strong>AWUS036ACHM</strong> | MT7610U | mt76x0u (커널 내장 ≥ 4.19) | 미검증 | ✅ 단일 노드 시작(2.4 GHz ch1), 2노드 미테스트 |
+| AWUS036ACH | RTL8812AU | rtw88_8812au (커널 내장 ≥ 6.14) | ❌ 드라이버는 선언, 모드 전환 시 -95 반환 | ❌ iw에서 선언되지 않음 |
+| AWUS036ACS | RTL8811AU | rtw88_8821au (커널 내장 ≥ 6.14) | ❌ 드라이버는 선언, 모드 전환 시 -95 반환 | ❌ 선언되지 않음 |
+| AWUS036EACS | RTL8821CU | rtw88_8821cu (커널 내장 ≥ 6.2) | ❌ 모드 전환 시 -95 반환 | ❌ iw에서 선언되지 않음 |
+| AWUS036AX | RTL8832BU | rtw89_8852bu (커널 내장 ≥ 6.17) | ❌ iw에서 선언되지 않음 | ❌ iw에서 선언되지 않음 |
+| AWUS036AXER | RTL8832BU | rtw89_8852bu (커널 내장 ≥ 6.17) | ❌ iw에서 선언되지 않음 | ❌ iw에서 선언되지 않음 |
+| AWUS036AXM | MT7921AUN | mt7921u (커널 내장 ≥ 5.18) | ❌ iw에서 선언되지 않음 | ❌ iw에서 선언되지 않음 |
+| AWUS036AXML | MT7921AUN | mt7921u (커널 내장 ≥ 5.18) | ❌ iw에서 선언되지 않음 | ❌ iw에서 선언되지 않음 |
 
 ### 이것이 의미하는 바
 
-AWUS036ACHM(MT7610U)은 이러한 모드를 지원했던 이전 ALFA 어댑터였으나 현재 단종되었습니다. Raspberry Pi에서 깔끔하고 플러그 앤 플레이로 IBSS와 802.11s 메시를 제공하는, 현재 생산 중인 다른 ALFA USB 어댑터는 없습니다.
-
-<strong>AWUS036ACM은 단지 최선의 선택이 아니라 — 이 용도에서 ALFA의 현행 라인업 중 유일한 선택입니다.</strong>
+테스트한 ALFA 어댑터 9종 중 AWUS036ACM과 AWUS036ACHM은 802.11s 메시를 시작했습니다. 두 제품 모두 2노드 메시 연결은 테스트하지 않았습니다. IBSS의 경우 ACM은 모드 전환은 되었으나 네트워크에 참여하지 못했고, ACHM은 검증되지 않았습니다. 프로젝트가 IBSS에 의존한다면 먼저 사용하실 하드웨어에서 직접 테스트하십시오.
 
 또한 AWUS036ACM은 다음을 제공합니다.
 - <strong>AC1200 듀얼 밴드</strong> — 2.4 GHz(범위) 또는 5 GHz(처리량) 어느 쪽에서든 IBSS/메시 지원
-- <strong>USB 3.0</strong> — Pi 4/5의 USB 3.0 포트에서 전체 대역폭 활용
+- <strong>USB 3.0 인터페이스</strong>(ALFA 사양)
 - <strong>2× 탈착식 RP-SMA 안테나</strong> — 고이득 지향성 안테나로 업그레이드하여 동봉된 5 dBi 다이폴보다 메시 범위를 훨씬 멀리 확장
 - <strong>VIF 지원</strong> — 하나의 어댑터에서 메시 백본과 AP 모드를 동시에 운용
 - <strong>Raspberry Pi 3B+, 4, 5에서 동작</strong> — 모든 Pi 세대에서 일관됨
@@ -858,14 +859,13 @@ ALFA AWUS036ACM은 공식 ALFA Network 리셀러인 [yupitek.com](https://yupite
 |---|---|
 | 칩셋 | MediaTek MT7612U |
 | WiFi | AC1200 (867 + 300 Mbps), 듀얼 밴드 |
-| IBSS 애드혹 | ✅ 2020년 이후 모든 Raspberry Pi OS 버전 |
-| 802.11s 메시 | ✅ 플러그 앤 플레이 |
+| IBSS 애드혹 | GX10 테스트에서 네트워크 참여 실패(2차) |
+| 802.11s 메시 | ✅ 단일 노드 시작, 2노드 미테스트 |
 | 커널 내장 드라이버 | ✅ mt76x2u (커널 4.19부터) |
 | Pi에서 플러그 앤 플레이 | ✅ 설치 불필요 |
 | 탈착식 안테나 | ✅ 2× 5 dBi RP-SMA |
-| IBSS + 메시를 지원하는 유일한 현행 ALFA 모델 | ✅ 예 |
 
-Raspberry Pi 노드 간에 무선 네트워크를 구축해야 한다면 — 두 장치 간 직접 링크든, 멀티홉 자가 치유 메시든 — ALFA AWUS036ACM이 바로 그것을 실현해 주는 어댑터입니다.
+Raspberry Pi 메시 프로젝트라면 AWUS036ACM(또는 AWUS036ACHM)으로 테스트를 시작해 보십시오. 2노드 연결은 직접 구성한 환경에서 확인하십시오.
 
 ---
 

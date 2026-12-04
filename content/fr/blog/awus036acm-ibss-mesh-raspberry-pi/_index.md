@@ -1,6 +1,6 @@
 ---
 title: "ALFA AWUS036ACM (MT7612U) : Configuration d'IBSS Ad Hoc et du Réseau Maillé 802.11s sur Raspberry Pi — Étapes et Résultats de Tests"
-description: "Comment configurer IBSS Ad Hoc et le réseau maillé 802.11s avec l'ALFA AWUS036ACM (MT7612U, pilote mt76x2u intégré au noyau) sur Raspberry Pi. Résultats de tests sur notre plateforme ASUS GX10 / noyau 6.17 : l'AWUS036ACM et l'AWUS036ACHM ont chacun démarré un réseau maillé 802.11s mono-nœud (liaisons entre deux nœuds non testées) ; en mode IBSS, l'ACM a changé de mode mais n'a rejoint aucun réseau, et l'ACHM n'est pas vérifié."
+description: "IBSS Ad Hoc et mesh 802.11s avec l'ALFA AWUS036ACM sur Raspberry Pi. Tests GX10 : ACM et ACHM ont lancé un mesh mono-nœud ; en IBSS, l'ACM n'a rien rejoint."
 date: 2026-03-27
 draft: false
 showBreadcrumbs: true

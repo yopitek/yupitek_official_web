@@ -1,6 +1,6 @@
 ---
 title: "ALFA AWUS036ACM (MT7612U): IBSS Ad Hoc und 802.11s Mesh auf dem Raspberry Pi einrichten — Schritte und Testergebnisse"
-description: "So richten Sie IBSS Ad Hoc und 802.11s Mesh mit dem ALFA AWUS036ACM (MT7612U, In-Kernel-Treiber mt76x2u) auf dem Raspberry Pi ein. Testergebnisse auf unserer Plattform ASUS GX10 / Kernel 6.17: AWUS036ACM und AWUS036ACHM starteten jeweils ein 802.11s-Mesh mit einem Knoten (Verbindungen zwischen zwei Knoten nicht getestet); im IBSS-Modus wechselte der ACM den Modus, trat aber keinem Netzwerk bei, der ACHM ist nicht verifiziert."
+description: "IBSS Ad Hoc und 802.11s Mesh mit ALFA AWUS036ACM am Raspberry Pi einrichten. GX10-Tests: ACM und ACHM starteten ein Ein-Knoten-Mesh; ACM-IBSS trat nicht bei."
 date: 2026-03-27
 author: "benny-lai"
 lastmod: 2026-07-02

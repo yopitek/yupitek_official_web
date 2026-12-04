@@ -1,6 +1,6 @@
 ---
 title: "ALFA AWUS036ACM(MT7612U): Raspberry Pi에서 IBSS 애드혹 및 802.11s 메시 설정하기 — 단계별 방법과 테스트 결과"
-description: "ALFA AWUS036ACM(MT7612U, 커널 내장 mt76x2u)으로 Raspberry Pi에서 IBSS 애드혹과 802.11s 메시를 설정하는 방법을 안내합니다. ASUS GX10 / 커널 6.17 플랫폼에서 테스트한 결과, AWUS036ACM과 AWUS036ACHM은 각각 단일 노드 802.11s 메시를 시작했습니다(2노드 연결은 테스트하지 않음). IBSS 모드에서 ACM은 모드 전환은 되었으나 네트워크에 참여하지 못했고, ACHM은 검증되지 않았습니다."
+description: "ALFA AWUS036ACM으로 Raspberry Pi에서 IBSS와 802.11s 메시를 설정합니다. GX10 테스트: ACM과 ACHM은 단일 노드 메시를 시작했고, ACM의 IBSS는 네트워크에 참여하지 못했습니다."
 date: 2026-03-27
 author: "benny-lai"
 lastmod: 2026-07-02
@@ -732,7 +732,7 @@ sudo tcpdump -i mon0 -w capture.pcap
 
 ### 결정적 요인: mac80211 준수
 
-USB WiFi 어댑터가 Linux에서 IBSS와 802.11s 메시를 지원하는지는 전적으로 드라이버 아키텍처에 달려 있습니다. <strong>mac80211 기반의 커널 내장 드라이버</strong>만이 이러한 모드를 노출합니다. 자체 WiFi 스택을 구현하는 드라이버(대부분의 커널 외부 Realtek 드라이버)는 IBSS나 메시 기능을 아예 포함하지 않습니다.
+USB WiFi 어댑터가 Linux에서 IBSS와 802.11s 메시를 실행할 수 있는지는 드라이버에 달려 있습니다. <strong>mac80211 기반 드라이버</strong>는 필수 조건이지만, 모든 mac80211 드라이버가 IBSS나 메시를 구현하는 것은 아닙니다. rtw88, rtw89, mt7921u는 모두 커널 내장 mac80211 드라이버이지만 저희 테스트에서 IBSS와 메시 모두 통과하지 못했습니다. 아래 표를 참조하십시오.
 
 ### 2차 테스트 결과
 
@@ -755,11 +755,11 @@ USB WiFi 어댑터가 Linux에서 IBSS와 802.11s 메시를 지원하는지는 �
 테스트한 ALFA 어댑터 9종 중 AWUS036ACM과 AWUS036ACHM은 802.11s 메시를 시작했습니다. 두 제품 모두 2노드 메시 연결은 테스트하지 않았습니다. IBSS의 경우 ACM은 모드 전환은 되었으나 네트워크에 참여하지 못했고, ACHM은 검증되지 않았습니다. 프로젝트가 IBSS에 의존한다면 먼저 사용하실 하드웨어에서 직접 테스트하십시오.
 
 또한 AWUS036ACM은 다음을 제공합니다.
-- <strong>AC1200 듀얼 밴드</strong> — 2.4 GHz(범위) 또는 5 GHz(처리량) 어느 쪽에서든 IBSS/메시 지원
+- <strong>AC1200 듀얼 밴드</strong>(ALFA 사양: 2.4 GHz 및 5 GHz)
 - <strong>USB 3.0 인터페이스</strong>(ALFA 사양)
 - <strong>2× 탈착식 RP-SMA 안테나</strong> — 고이득 지향성 안테나로 업그레이드하여 동봉된 5 dBi 다이폴보다 메시 범위를 훨씬 멀리 확장
-- <strong>VIF 지원</strong> — 하나의 어댑터에서 메시 백본과 AP 모드를 동시에 운용
-- <strong>Raspberry Pi 3B+, 4, 5에서 동작</strong> — 모든 Pi 세대에서 일관됨
+- <strong>드라이버가 선언한 VIF 조합</strong> — 메시와 AP 동시 운용은 테스트하지 않음
+- <strong>Raspberry Pi 3B+, 4, 5</strong> — mt76x2u는 메인라인 커널(4.19 이상)에 포함되어 있습니다. 테스트는 Raspberry Pi가 아닌 ASUS GX10에서 진행했습니다
 
 ---
 

@@ -14,7 +14,7 @@ faq:
   - question: "How long does the ALFA USB adapter Wi-Fi fix take?"
     answer: "Under ten minutes. Connect it to the GX10's USB-C port through a USB-C to USB-A adapter, the system auto-loads the driver, then scan and connect via nmcli. No driver compilation or reboot needed."
   - question: "Can I use other ALFA adapters on DGX Spark?"
-    answer: "Yes. We tested the 9 ALFA adapters distributed by Yupitek on an ASUS GX10 (GB10, Ubuntu 24.04 ARM64, kernel 6.17): all of them use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed; the AWUS036ACH uses the in-kernel rtw88_8812au. Note that monitor mode and packet injection on AWUS036AXM / AXML remain unverified on GX10 / kernel 6.17 (both verified 6 GHz HE20 WPA3 AP). Other GB10 models have not been tested individually."
+    answer: "Yes. We tested the 9 ALFA adapters distributed by Yopitek on an ASUS GX10 (GB10, Ubuntu 24.04 ARM64, kernel 6.17): all of them use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed; the AWUS036ACH uses the in-kernel rtw88_8812au. Note that monitor mode and packet injection on AWUS036AXM / AXML remain unverified on GX10 / kernel 6.17 (both verified 6 GHz HE20 WPA3 AP). Other GB10 models have not been tested individually."
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -23,7 +23,7 @@ featureimage: "/images/blog/dgx-spark-gb10-wifi-alfa-usb-fix.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 ---
 
-> 📌 Updated with round-2 (2026-11-23–2026-12-02) GX10 test results: on the ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), all 9 ALFA adapters distributed by Yupitek use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed. Full data: [ALFA 9-Card ARM64 Test Matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Tested on the GX10 only; other GB10 models have not been tested individually.
+> 📌 Updated with round-2 (2026-11-23–2026-12-02) GX10 test results: on the ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), all 9 ALFA adapters distributed by Yopitek use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed. Full data: [ALFA 9-Card ARM64 Test Matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Tested on the GX10 only; other GB10 models have not been tested individually.
 
 Your long-awaited **NVIDIA DGX Spark** (codenamed Project DIGITS) has finally arrived.
 
@@ -132,7 +132,7 @@ This means your USB Wi-Fi adapter must meet three requirements:
 2. ✅ **Full ARM64 (aarch64) support** — plug-and-play on GB10
 3. ✅ **Proven stability** — widely validated by the community
 
-On kernel 6.17, the version tested on the GX10, all 9 ALFA USB adapters distributed by Yupitek meet these three requirements (see "Other ALFA Adapters" near the end of this article). This article uses the AWUS036ACM, the best fit for a management network, as the example.
+On kernel 6.17, the version tested on the GX10, all 9 ALFA USB adapters distributed by Yopitek meet these three requirements (see "Other ALFA Adapters" near the end of this article). This article uses the AWUS036ACM, the best fit for a management network, as the example.
 
 ### 🥇 Recommended: ALFA AWUS036ACM
 
@@ -316,7 +316,7 @@ A: Absolutely. The MT7612U driver is part of the mainline Linux Kernel — Ubunt
 
 ## Other ALFA Adapters: GX10 Test Results
 
-We tested the 9 ALFA adapters distributed by Yupitek on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia): all of them use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed. The other GB10 models (DGX Spark, MSI EdgeXpert, GIGABYTE AI TOP ATOM, ALTOS BrainSphere, HP ZGX Nano) use the same GB10 chip and NVIDIA kernel series, so the same behavior is expected, but they have not been tested individually.
+We tested the 9 ALFA adapters distributed by Yopitek on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia): all of them use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed. The other GB10 models (DGX Spark, MSI EdgeXpert, GIGABYTE AI TOP ATOM, ALTOS BrainSphere, HP ZGX Nano) use the same GB10 chip and NVIDIA kernel series, so the same behavior is expected, but they have not been tested individually.
 
 | Model | Chipset | In-kernel Driver | Packet Injection (GX10 test) | Best For |
 |------|------|----------|----------------------|----------|

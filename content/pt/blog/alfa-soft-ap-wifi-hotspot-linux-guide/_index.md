@@ -88,7 +88,7 @@ Este é o conceito **mais importante** ao escolher um adaptador Soft AP:
 
 ## 2. Linha de produtos ALFA e visão geral dos chipsets {#product-lineup}
 
-Esta é a linha de produtos ALFA distribuída pela Yupitek, com os chipsets e uma avaliação preliminar de Soft AP:
+Esta é a linha de produtos ALFA distribuída pela Yopitek, com os chipsets e uma avaliação preliminar de Soft AP:
 
 | Modelo | Chipset | Tipo de driver | Padrão WiFi | Avaliação Soft AP |
 |-------|---------|-------------|---------------|----------------|
@@ -105,7 +105,7 @@ Esta é a linha de produtos ALFA distribuída pela Yupitek, com os chipsets e um
 
 ### Status Soft AP: ✅ Suporte completo
 
-O MT7612U é o chipset de Soft AP mais estável da linha ALFA distribuída pela Yupitek. Seu driver `mt76x2u` faz parte do kernel oficial do Linux desde 2018 (kernel 4.19), ou seja, funciona de imediato em qualquer sistema razoavelmente atual — **sem `git clone`, sem `dkms`, sem recompilar após atualizações do kernel.**
+O MT7612U é o chipset de Soft AP mais estável da linha ALFA distribuída pela Yopitek. Seu driver `mt76x2u` faz parte do kernel oficial do Linux desde 2018 (kernel 4.19), ou seja, funciona de imediato em qualquer sistema razoavelmente atual — **sem `git clone`, sem `dkms`, sem recompilar após atualizações do kernel.**
 
 ### Principais vantagens
 

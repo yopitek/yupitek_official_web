@@ -14,7 +14,7 @@ faq:
   - question: "ALFA USB 어댑터 Wi-Fi 해결에는 시간이 얼마나 걸리나요?"
     answer: "10분 미만입니다. USB-C to USB-A 어댑터를 통해 GX10의 USB-C 포트에 꽂으면 시스템이 드라이버를 자동으로 로드하고, nmcli로 스캔하여 연결합니다. 드라이버 컴파일이나 재부팅이 필요 없습니다."
   - question: "DGX Spark에서 다른 ALFA 어댑터를 사용할 수 있나요?"
-    answer: "네. 저희는 ASUS GX10(GB10, Ubuntu 24.04 ARM64, kernel 6.17)에서 Yupitek이 공급하는 ALFA 네트워크 카드 9종을 실측했으며, 모두 커널 내장 드라이버를 사용해 꽂으면 바로 사용할 수 있고 DKMS가 필요 없습니다. AWUS036ACH는 내장 rtw88_8812au를 사용합니다. 다만 AWUS036AXM / AXML은 stock kernel 6.17에서 패킷 인젝션에 실패하므로 연결과 AP 용도에만 적합합니다. 다른 GB10 기종은 개별적으로 테스트하지 않았습니다."
+    answer: "네. 저희는 ASUS GX10(GB10, Ubuntu 24.04 ARM64, kernel 6.17)에서 Yopitek이 공급하는 ALFA 네트워크 카드 9종을 실측했으며, 모두 커널 내장 드라이버를 사용해 꽂으면 바로 사용할 수 있고 DKMS가 필요 없습니다. AWUS036ACH는 내장 rtw88_8812au를 사용합니다. 다만 AWUS036AXM / AXML은 stock kernel 6.17에서 패킷 인젝션에 실패하므로 연결과 AP 용도에만 적합합니다. 다른 GB10 기종은 개별적으로 테스트하지 않았습니다."
 draft: false
 showBreadcrumbs: true
 showTableOfContents: true
@@ -23,7 +23,7 @@ featureimage: "/images/blog/dgx-spark-gb10-wifi-alfa-usb-fix.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 ---
 
-> 📌 이 글은 2026년 11월 GX10 실측 결과를 반영해 업데이트되었습니다. ASUS GX10(Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia)에서 Yupitek이 공급하는 ALFA 네트워크 카드 9종은 모두 커널 내장 드라이버를 사용하며, 꽂으면 바로 사용할 수 있고 DKMS가 필요 없습니다. 전체 데이터는 [ALFA 네트워크 카드 9종 ARM64 실측 종합표](/ko/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)를 참조하시기 바랍니다. GX10에서만 실측했으며, 다른 GB10 기종은 개별적으로 테스트하지 않았습니다.
+> 📌 이 글은 2026년 11월 GX10 실측 결과를 반영해 업데이트되었습니다. ASUS GX10(Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia)에서 Yopitek이 공급하는 ALFA 네트워크 카드 9종은 모두 커널 내장 드라이버를 사용하며, 꽂으면 바로 사용할 수 있고 DKMS가 필요 없습니다. 전체 데이터는 [ALFA 네트워크 카드 9종 ARM64 실측 종합표](/ko/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)를 참조하시기 바랍니다. GX10에서만 실측했으며, 다른 GB10 기종은 개별적으로 테스트하지 않았습니다.
 
 오랫동안 기다려 온 <strong>NVIDIA DGX Spark</strong>(코드명 Project DIGITS)가 드디어 도착했습니다.
 
@@ -131,7 +131,7 @@ NVIDIA는 DGX OS(Ubuntu 24.04 기반)만 공식적으로 테스트합니다. <st
 2. ✅ <strong>완전한 ARM64(aarch64) 지원</strong> — GB10에서 플러그 앤 플레이
 3. ✅ <strong>검증된 안정성</strong> — 커뮤니티에서 폭넓게 검증됨
 
-Yupitek이 공급하는 ALFA USB 네트워크 카드 9종은 GX10에서 실측한 kernel 6.17에서 이 세 가지를 모두 충족합니다(GX10 실측, 글 끝의 "다른 ALFA 네트워크 카드" 참조). 이 글에서는 관리용 네트워크에 가장 적합한 AWUS036ACM을 예로 듭니다.
+Yopitek이 공급하는 ALFA USB 네트워크 카드 9종은 GX10에서 실측한 kernel 6.17에서 이 세 가지를 모두 충족합니다(GX10 실측, 글 끝의 "다른 ALFA 네트워크 카드" 참조). 이 글에서는 관리용 네트워크에 가장 적합한 AWUS036ACM을 예로 듭니다.
 
 ### 🥇 추천: ALFA AWUS036ACM
 
@@ -315,7 +315,7 @@ A: 물론입니다. MT7612U 드라이버는 메인라인 Linux Kernel의 일부�
 
 ## 다른 ALFA 네트워크 카드: GX10 실측 결과
 
-저희는 ASUS GX10(Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia)에서 Yupitek이 공급하는 ALFA 네트워크 카드 9종을 실측했으며, 모두 커널 내장 드라이버를 사용해 꽂으면 바로 사용할 수 있고 DKMS가 필요 없습니다. 다른 GB10 기종(DGX Spark, MSI EdgeXpert, GIGABYTE AI TOP ATOM, ALTOS BrainSphere, HP ZGX Nano)은 동일한 GB10과 NVIDIA 커널 계열을 사용하므로 동작이 같을 것으로 예상되지만, 개별적으로 테스트하지는 않았습니다.
+저희는 ASUS GX10(Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia)에서 Yopitek이 공급하는 ALFA 네트워크 카드 9종을 실측했으며, 모두 커널 내장 드라이버를 사용해 꽂으면 바로 사용할 수 있고 DKMS가 필요 없습니다. 다른 GB10 기종(DGX Spark, MSI EdgeXpert, GIGABYTE AI TOP ATOM, ALTOS BrainSphere, HP ZGX Nano)은 동일한 GB10과 NVIDIA 커널 계열을 사용하므로 동작이 같을 것으로 예상되지만, 개별적으로 테스트하지는 않았습니다.
 
 | 모델 | 칩 | 내장 드라이버 | 패킷 인젝션 (GX10 실측) | 적합한 용도 |
 |------|------|----------|----------------------|----------|

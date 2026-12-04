@@ -23,7 +23,7 @@ lastmod: 2026-11-20
 
 Pregunta del cliente: «¿Los adaptadores inalámbricos USB de la serie ALFA pueden utilizarse en routers que han sido flashados con el firmware DD-WRT?»
 
-Conclusión breve: Actualmente, todos los modelos de la serie ALFA distribuidos por Yupitek (AWUS036ACH / ACM / ACHM / ACS / EACS / AX / AXER / AXML / AXM, un total de 9 modelos) no tienen soporte oficial de controladores en DD-WRT y no se recomienda su uso. (Determinante: 9 adaptadores USB de red ALFA distribuidos por Yupitek) El soporte de WiFi USB en DD-WRT se limita a una cantidad muy reducida de chipsets Atheros / Ralink antiguos y requiere una versión de compilación específica. Si es necesario utilizar un adaptador inalámbrico USB en el router, se recomienda utilizar OpenWrt (ver [Compatibilidad de los adaptadores inalámbricos USB de ALFA con OpenWrt](/es/blog/alfa-openwrt-router-compatibility/)).
+Conclusión breve: Actualmente, todos los modelos de la serie ALFA distribuidos por Yopitek (AWUS036ACH / ACM / ACHM / ACS / EACS / AX / AXER / AXML / AXM, un total de 9 modelos) no tienen soporte oficial de controladores en DD-WRT y no se recomienda su uso. (Determinante: 9 adaptadores USB de red ALFA distribuidos por Yopitek) El soporte de WiFi USB en DD-WRT se limita a una cantidad muy reducida de chipsets Atheros / Ralink antiguos y requiere una versión de compilación específica. Si es necesario utilizar un adaptador inalámbrico USB en el router, se recomienda utilizar OpenWrt (ver [Compatibilidad de los adaptadores inalámbricos USB de ALFA con OpenWrt](/es/blog/alfa-openwrt-router-compatibility/)).
 
 ## 2. Análisis de Especificaciones y Requisitos del Software Objetivo
 
@@ -53,7 +53,7 @@ DD-WRT permite la instalación de controladores adicionales a través del sistem
 
 ## 3. Análisis de las Especificaciones y Chipsets de las Tarjetas de Red ALFA
 
-Al 9 de septiembre de 2026, la línea de productos de tarjetas de red USB inalámbricas de ALFA Network distribuidas por Yupitek es la siguiente:
+Al 9 de septiembre de 2026, la línea de productos de tarjetas de red USB inalámbricas de ALFA Network distribuidas por Yopitek es la siguiente:
 
 | Modelo | Nivel Wi-Fi | Chipset | Interfaz | Estado del Controlador Linux |
 |---|---|---|---|---|
@@ -77,9 +77,9 @@ Al 9 de septiembre de 2026, la línea de productos de tarjetas de red USB inalá
 | AWUS036H | Realtek RTL8187L | rtl8187 | Muy antiguo, algunas versiones lo soportan, solo 2.4GHz / 54Mbps |
 | AWUS050NH | Atheros AR9170 | carl9170 / ar9170usb | Muy antiguo, dual banda, pero ha dejado de producirse hace años |
 
-### 4.2 Modelos distribuidos por Yupitek no disponibles en DD-WRT
+### 4.2 Modelos distribuidos por Yopitek no disponibles en DD-WRT
 
-Todos los modelos ALFA distribuidos por Yupitek (véase la tabla del capítulo 3) no están oficialmente soportados por DD-WRT, por los siguientes motivos:
+Todos los modelos ALFA distribuidos por Yopitek (véase la tabla del capítulo 3) no están oficialmente soportados por DD-WRT, por los siguientes motivos:
 
 - Chipsets Realtek (RTL8812AU / RTL8811AU / RTL8821CU / RTL8832BU): DD-WRT no tiene paquetes de controladores out-of-tree correspondientes
 - Chipsets MediaTek (MT7612U / MT7610U / MT7921AUN): DD-WRT no ha integrado los controladores mt76 / mt7921
@@ -99,7 +99,7 @@ Si el cliente desea intentar usar la tarjeta de red ALFA en DD-WRT, debe cumplir
 
 ## 6. Determinación de Compatibilidad
 
-### Matriz de Compatibilidad Modelos ALFA distribuidos por Yupitek × DD-WRT
+### Matriz de Compatibilidad Modelos ALFA distribuidos por Yopitek × DD-WRT
 
 | Modelo | Chipset | Detección de Puertos USB | Carga de Controladores | STA de Conexión a Internet | Modo AP | Monitor | Evaluación General |
 |---|---|---|---|---|---|---|---|
@@ -117,7 +117,7 @@ Criterio de Evaluación: La biblioteca oficial de DD-WRT y la compilación prede
 
 ## 7. Detallados pasos a paso para la configuración
 
-Dado que los modelos ALFA distribuidos por Yupitek no son compatibles con DD-WRT, esta sección proporciona dos rutas alternativas:
+Dado que los modelos ALFA distribuidos por Yopitek no son compatibles con DD-WRT, esta sección proporciona dos rutas alternativas:
 
 ### Ruta A: Confirmar si su router DD-WRT realmente no es compatible (pasos de depuración)
 
@@ -183,7 +183,7 @@ Si el cliente necesita usar la tarjeta de red WiFi ALFA USB en el router, se rec
 
 ## 9. Limitaciones Conocidas
 
-- **Falta de controladores**: DD-WRT oficial no proporciona controladores USB WiFi para los modelos ALFA distribuidos por Yupitek, lo cual es la limitación más fundamental.
+- **Falta de controladores**: DD-WRT oficial no proporciona controladores USB WiFi para los modelos ALFA distribuidos por Yopitek, lo cual es la limitación más fundamental.
 - **Recursos de hardware**: La mayoría de los routers que pueden flashed con DD-WRT tienen un Flash (4-16MB) y RAM (32-128MB) limitados, incluso con controladores, puede que no sea posible instalarlos.
 - **No soporte para Monitor Mode y Packet Injection**: La arquitectura USB WiFi de DD-WRT no admite Monitor Mode y Packet Injection necesarios para las pruebas de penetración.
 - **Inestabilidad en modo AP**: Incluso si los chips Ralink antiguos pueden funcionar, el modo AP de USB WiFi en DD-WRT suele presentar problemas de desconexión y rendimiento.
@@ -201,7 +201,7 @@ Condiciones de rebate: Si el cliente utiliza versiones de compilación comunitar
 | Wiki oficial de DD-WRT — Instalación | Instrucciones de instalación (con soporte USB) | https://wiki.dd-wrt.com/wiki/Installation | ✅ Verificado a través de la liga desde la página principal | 2026-09-03 |
 | Documentos oficiales de OpenWrt | Referencia de comparación de WiFi USB | https://openwrt.org/docs/start | ✅ Verificado | 2026-09-03 |
 | morrownr/8812au GitHub | Controladores Linux para RTL8812AU (no integrados en DD-WRT) | https://github.com/morrownr/8812au-20210820 | ✅ Verificado | 2026-09-03 |
-| Catálogo de productos de ALFA Network (Yopitek) | Especificaciones de productos ALFA distribuidos por Yupitek | /es/products/alfa/ | ✅ Verificado | 2026-09-03 |
+| Catálogo de productos de ALFA Network (Yopitek) | Especificaciones de productos ALFA distribuidos por Yopitek | /es/products/alfa/ | ✅ Verificado | 2026-09-03 |
 
 Artículos relacionados: [¿Soporta el adaptador inalámbrico ALFA OpenWrt?](/es/blog/alfa-openwrt-router-compatibility/) | [¿Soporta el adaptador inalámbrico ALFA Tomato?](/es/blog/alfa-tomato-router-compatibility/)
 

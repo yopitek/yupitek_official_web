@@ -24,7 +24,7 @@ Dieser Leitfaden enthält die vollständige Kompatibilitätsmatrix, erläutert d
 
 ## 1. Die Kompatibilitätsmatrix: Welche ALFA-Karte funktioniert auf welchem Mac?
 
-Diese Tabelle ist die definitive Referenz. Sie bewertet alle 9 von Yupitek vertriebenen ALFA WLAN-Adapter (siehe [Yopiteks ALFA-Produktlinie](https://yupitek.com/en/products/alfa/)) anhand von vier Einsatzszenarien.
+Diese Tabelle ist die definitive Referenz. Sie bewertet alle 9 von Yopitek vertriebenen ALFA WLAN-Adapter (siehe [Yopiteks ALFA-Produktlinie](https://yupitek.com/en/products/alfa/)) anhand von vier Einsatzszenarien.
 
 ### 1.1 Vollständige Kompatibilitätsmatrix
 
@@ -455,7 +455,7 @@ An Macs mit USB-A-Ports (Mac Mini, Mac Studio, ältere MacBook Pro/Air) nein —
 
 ---
 
-*Dieser Artikel basiert auf technischen Recherchen aus Apple-Entwicklerdokumentation, GitHub-Repositories (chris1111, aircrack-ng, morrownr), ALFA Network-Produktspezifikationen, Reddit/GitHub-Community-Berichten und realen Test-Dokumentationen. Alle Produktempfehlungen basieren auf der von Yupitek vertriebenen ALFA-Produktlinie.*
+*Dieser Artikel basiert auf technischen Recherchen aus Apple-Entwicklerdokumentation, GitHub-Repositories (chris1111, aircrack-ng, morrownr), ALFA Network-Produktspezifikationen, Reddit/GitHub-Community-Berichten und realen Test-Dokumentationen. Alle Produktempfehlungen basieren auf der von Yopitek vertriebenen ALFA-Produktlinie.*
 
 *⚠️ Die in diesem Artikel beschriebenen Geräte und Techniken sind ausschließlich für autorisierte Informationssicherheitsaudits und legale Penetrationstests bestimmt. Benutzer müssen die Einhaltung lokaler Gesetze und Vorschriften sicherstellen.*
 

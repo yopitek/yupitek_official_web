@@ -25,7 +25,7 @@ Apple Mac — M3 Max가 탑재된 MacBook Pro이든, M2 Ultra가 탑재된 Mac S
 
 ## 1. 호환성 매트릭스: 어떤 ALFA 카드가 어떤 Mac에서 동작하는가?
 
-이 표는 확실한 참조 자료입니다. [Yopitek의 ALFA 제품 라인](https://yupitek.com/ko/products/alfa/)에서 Yupitek이 공급하는 9개의 ALFA 무선 어댑터 전체를 네 가지 배포 시나리오에 대해 평가합니다.
+이 표는 확실한 참조 자료입니다. [Yopitek의 ALFA 제품 라인](https://yupitek.com/ko/products/alfa/)에서 Yopitek이 공급하는 9개의 ALFA 무선 어댑터 전체를 네 가지 배포 시나리오에 대해 평가합니다.
 
 ### 1.1 전체 호환성 매트릭스
 
@@ -457,7 +457,7 @@ USB-A 포트가 있는 Mac(Mac Mini, Mac Studio, 구형 MacBook Pro/Air)에서�
 
 ---
 
-*이 글은 Apple 개발자 문서, GitHub 저장소(chris1111, aircrack-ng, morrownr), ALFA Network 제품 사양, Reddit/GitHub 커뮤니티 보고, 그리고 실제 테스트 문서에서 수집한 기술 조사를 바탕으로 작성되었습니다. 모든 제품 권장 사항은 Yupitek이 공급하는 ALFA 제품 라인을 기준으로 합니다.*
+*이 글은 Apple 개발자 문서, GitHub 저장소(chris1111, aircrack-ng, morrownr), ALFA Network 제품 사양, Reddit/GitHub 커뮤니티 보고, 그리고 실제 테스트 문서에서 수집한 기술 조사를 바탕으로 작성되었습니다. 모든 제품 권장 사항은 Yopitek이 공급하는 ALFA 제품 라인을 기준으로 합니다.*
 
 *⚠️ 이 글에 설명된 장비와 기법은 오직 인가된 정보 보안 감사와 합법적인 침투 테스트만을 위한 것입니다. 사용자는 반드시 현지 법률 및 규정을 준수해야 합니다.*
 

@@ -20,15 +20,15 @@ author: "benny-lai"
 lastmod: 2026-12-02
 ---
 
-> 📌 Updated with round-2 (2026-11-23–2026-12-02) GX10 test results: on the ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), all 9 ALFA adapters distributed by Yupitek use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed. Full data: [ALFA 9-Card ARM64 Test Matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Tested on the GX10 only; other GB10 models have not been tested individually.
+> 📌 Updated with round-2 (2026-11-23–2026-12-02) GX10 test results: on the ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), all 9 ALFA adapters distributed by Yopitek use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed. Full data: [ALFA 9-Card ARM64 Test Matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Tested on the GX10 only; other GB10 models have not been tested individually.
 
 ## 1. Problem Summary
 
 Customer Inquiry: "Can the ALFA series USB wireless network cards be used on the MSI EdgeXpert (NVIDIA GB10 Grace Blackwell) AI supercomputer?"
 
-Short Conclusion: The MSI EdgeXpert and the NVIDIA DGX Spark use the same GB10 chip and the same NVIDIA kernel series. We tested the 9 ALFA USB network cards distributed by Yupitek (AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML) on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia): all of them use in-kernel drivers and work as soon as they are plugged in, with no compilation or DKMS required. The same behavior is expected, but testing was done on the GX10 only; the MSI EdgeXpert itself has not been tested. Functional differences (round 2, 2026-11-23–2026-12-02): all 9 models pass 2.4 & 5 GHz (5G 80 MHz) AP and WPA3-SAE (AXM & AXML also verified 6 GHz HE20 WPA3 AP; 6 GHz HE80 AP starts, client not connected — unverified); monitor mode and packet injection were verified on 7 models (6 at 30/30 = 100% on both bands, ACM at 73% / 90%, for authorized testing / owned networks only), while MediaTek MT7921AUN models (AWUS036AXM / AXML) remain unverified on GX10 / kernel 6.17 for monitor mode and packet injection. The minimum kernel version at which each driver entered mainline differs by card (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.14, AX/AXER 6.17); only older kernels below that version need community DKMS drivers. Note: All four USB ports on the EdgeXpert are USB Type-C (20Gbps), and the ALFA network cards (except AXML) require a USB-C to USB-A adapter.
+Short Conclusion: The MSI EdgeXpert and the NVIDIA DGX Spark use the same GB10 chip and the same NVIDIA kernel series. We tested the 9 ALFA USB network cards distributed by Yopitek (AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML) on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia): all of them use in-kernel drivers and work as soon as they are plugged in, with no compilation or DKMS required. The same behavior is expected, but testing was done on the GX10 only; the MSI EdgeXpert itself has not been tested. Functional differences (round 2, 2026-11-23–2026-12-02): all 9 models pass 2.4 & 5 GHz (5G 80 MHz) AP and WPA3-SAE (AXM & AXML also verified 6 GHz HE20 WPA3 AP; 6 GHz HE80 AP starts, client not connected — unverified); monitor mode and packet injection were verified on 7 models (6 at 30/30 = 100% on both bands, ACM at 73% / 90%, for authorized testing / owned networks only), while MediaTek MT7921AUN models (AWUS036AXM / AXML) remain unverified on GX10 / kernel 6.17 for monitor mode and packet injection. The minimum kernel version at which each driver entered mainline differs by card (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.14, AX/AXER 6.17); only older kernels below that version need community DKMS drivers. Note: All four USB ports on the EdgeXpert are USB Type-C (20Gbps), and the ALFA network cards (except AXML) require a USB-C to USB-A adapter.
 
-Assessment Subject: the 9 ALFA USB network cards distributed by Yupitek (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
+Assessment Subject: the 9 ALFA USB network cards distributed by Yopitek (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
 
 ## 2. Analysis of Target Hardware Specification Architecture
 
@@ -83,9 +83,9 @@ Impact on ALFA Compatibility: No impact expected (tested on the GX10 only; other
 
 All 4 USB ports on the EdgeXpert are Type-C, while ALFA's full series of network cards (except AXML for USB-C) are USB Type-A, requiring a converter. It is recommended to choose a converter that supports USB 3.2 Gen 2×2 (20Gbps).
 
-## 3. Analysis of the Specifications and Chipsets of ALFA Network Cards Distributed by Yupitek
+## 3. Analysis of the Specifications and Chipsets of ALFA Network Cards Distributed by Yopitek
 
-As of September 2026, the ALFA Network USB wireless network card product line distributed by Yupitek includes the following models (parent models: 9):
+As of September 2026, the ALFA Network USB wireless network card product line distributed by Yopitek includes the following models (parent models: 9):
 
 | Model | Wi-Fi Level | Chipset | Interface | Linux In-kernel Driver (minimum kernel version) |
 |---|---|---|---|---|
@@ -141,7 +141,7 @@ Note: The kernel 6.17 tested on the GX10 already includes drivers for all 9 card
 
 ## 6. Compatibility Determination
 
-### ALFA Models Distributed by Yupitek × MSI EdgeXpert (GB10) Compatibility Matrix
+### ALFA Models Distributed by Yopitek × MSI EdgeXpert (GB10) Compatibility Matrix
 
 | Model | Chipset | Driver (in-kernel) | USB Detection | STA Internet | AP Mode | Monitor | Packet Injection | Installation Difficulty | Overall Rating |
 |---|---|---|---|---|---|---|---|---|---|
@@ -260,7 +260,7 @@ Counter-conditions: If the official specifications page of MSI changes (USB port
 | MSI Industrial Computer Official Announcement | EdgeXpert Product Release Information | https://ipc.msi.com/en/news/146241 | ✅ Verified | 2026-09-03 |
 | NVIDIA DGX Spark Official Page | GB10 Platform Information | https://www.nvidia.com/en-us/products/workstations/dgx-spark/ | ✅ Verified | 2026-09-03 |
 | morrownr/8812au GitHub | RTL8812AU Linux Driver | https://github.com/morrownr/8812au-20210820 | ✅ Verified | 2026-09-03 |
-| ALFA Network Product Overview (Yopitek) | Specifications of ALFA Products Distributed by Yupitek | /en/products/alfa/ | ✅ Verified | 2026-09-03 |
+| ALFA Network Product Overview (Yopitek) | Specifications of ALFA Products Distributed by Yopitek | /en/products/alfa/ | ✅ Verified | 2026-09-03 |
 | ALFA 9-Card ARM64 Test Matrix (Yopitek) | Hands-on tests on ASUS GX10 + Ubuntu 24.04 ARM64 | https://yupitek.com/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/ | ✅ Tested (Round 2) | 2026-12-02 |
 
 Related Articles: [Is ALFA Wireless Card Compatible with NVIDIA DGX Spark](/en/blog/alfa-nvidia-dgx-spark-compatibility/) | [Is ALFA Wireless Card Compatible with ASUS Ascent GX10](/en/blog/alfa-asus-ascent-gx10-compatibility/) | [Is ALFA Wireless Card Compatible with ALTOS BrainSphere GB10 F1](/en/blog/alfa-altos-brainsphere-gb10-compatibility/) | [Is ALFA Wireless Card Compatible with GIGABYTE AI TOP ATOM](/en/blog/alfa-gigabyte-ai-top-atom-compatibility/) | [Is ALFA Wireless Card Compatible with NVIDIA Jetson Nano](/en/blog/alfa-nvidia-jetson-nano-compatibility/)

@@ -23,9 +23,9 @@ lastmod: 2026-11-20
 
 고객 문의: "ALFA 시리즈 USB 무선 네트워크 카드를 Tomato 펌웨어로 플래싱한 라우터에서 사용할 수 있나요?"
 
-간단한 결론: 현재 Yupitek이 공급하는 ALFA 시리즈의 모든 모델은 Tomato 펌웨어(FreshTomato, AdvancedTomato 등 파생 버전 포함)에서 지원되지 않으므로 사용을 권장하지 않습니다. Tomato는 3대 주요 서드파티 라우터 펌웨어 중 USB WiFi 지원이 가장 취약한 플랫폼으로, 개발 초점이 전적으로 Broadcom 칩셋의 내장 WiFi에 맞춰져 있습니다. USB WiFi 네트워크 카드를 라우터에서 사용해야 한다면 Tomato 대신 OpenWrt를 사용하는 것이 맞습니다.
+간단한 결론: 현재 Yopitek이 공급하는 ALFA 시리즈의 모든 모델은 Tomato 펌웨어(FreshTomato, AdvancedTomato 등 파생 버전 포함)에서 지원되지 않으므로 사용을 권장하지 않습니다. Tomato는 3대 주요 서드파티 라우터 펌웨어 중 USB WiFi 지원이 가장 취약한 플랫폼으로, 개발 초점이 전적으로 Broadcom 칩셋의 내장 WiFi에 맞춰져 있습니다. USB WiFi 네트워크 카드를 라우터에서 사용해야 한다면 Tomato 대신 OpenWrt를 사용하는 것이 맞습니다.
 
-평가 대상: Yupitek이 공급하는 ALFA 9개 USB 네트워크 카드 모델(AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
+평가 대상: Yopitek이 공급하는 ALFA 9개 USB 네트워크 카드 모델(AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
 
 ## 2. 대상 소프트웨어 사양 및 요구사항 분석
 
@@ -61,9 +61,9 @@ Tomato의 커널에는 기본적으로 Broadcom 라우터 내장 WiFi용 폐쇄 
 - Tomato는 파일 시스템 공간이 매우 작아(보통 4-16MB), 드라이버를 수동으로 컴파일하더라도 설치할 공간이 없습니다
 - Tomato에는 opkg 같은 최신 패키지 관리 시스템이 없어, OpenWrt처럼 kmod 드라이버를 손쉽게 설치할 수 없습니다
 
-## 3. Yupitek이 공급하는 ALFA 네트워크 카드 사양 및 칩셋 분석
+## 3. Yopitek이 공급하는 ALFA 네트워크 카드 사양 및 칩셋 분석
 
-2026년 9월 기준, Yupitek이 공급하는 ALFA Network USB 무선 네트워크 카드 라인업은 다음과 같습니다(상위 모델 기준 9개):
+2026년 9월 기준, Yopitek이 공급하는 ALFA Network USB 무선 네트워크 카드 라인업은 다음과 같습니다(상위 모델 기준 9개):
 
 | 모델 | Wi-Fi 등급 | 칩셋 | 인터페이스 | Tomato 드라이버 상태 |
 |---|---|---|---|---|
@@ -88,9 +88,9 @@ Tomato의 커널에는 기본적으로 Broadcom 라우터 내장 WiFi용 폐쇄 
 
 ⚠️ 위에 언급한 구형 모델이라도, 사용자는 Tomato에서 해당 커널 버전에 맞는 드라이버 모듈을 직접 크로스 컴파일해야 하며, Tomato의 파일 시스템 공간은 대개 설치하기에 부족합니다. 이는 "지원"에 해당하지 않으며 "극도로 고난도의 해킹"에 가깝습니다.
 
-### 4.2 Tomato에서 완전히 사용 불가능한 Yupitek 공급 모델
+### 4.2 Tomato에서 완전히 사용 불가능한 Yopitek 공급 모델
 
-Yupitek이 공급하는 ALFA 모델 전체(3번 표 참조)는 다음과 같은 이유로 Tomato에서 사용할 수 없습니다:
+Yopitek이 공급하는 ALFA 모델 전체(3번 표 참조)는 다음과 같은 이유로 Tomato에서 사용할 수 없습니다:
 
 - Realtek 칩 (RTL8812AU / RTL8811AU / RTL8821CU / RTL8832BU): Tomato에 해당 드라이버가 없으며, 패키지 관리 시스템을 통해서도 설치할 수 없음
 - MediaTek 칩 (MT7612U / MT7610U / MT7921AUN): Tomato가 mt76 / mt7921 드라이버를 포함하지 않으며, FreshTomato 개발팀도 추가 계획이 없음
@@ -98,7 +98,7 @@ Yupitek이 공급하는 ALFA 모델 전체(3번 표 참조)는 다음과 같은 
 
 ## 5. 환경 요구사항
 
-Yupitek이 공급하는 ALFA 모델은 Tomato에서 사용할 수 없으므로, 이 섹션에서는 고객이 그래도 시도하고자 할 경우 요구되는 극단적인 조건을 정리합니다:
+Yopitek이 공급하는 ALFA 모델은 Tomato에서 사용할 수 없으므로, 이 섹션에서는 고객이 그래도 시도하고자 할 경우 요구되는 극단적인 조건을 정리합니다:
 
 | 항목 | 요구사항 |
 |---|---|
@@ -113,7 +113,7 @@ Yupitek이 공급하는 ALFA 모델은 Tomato에서 사용할 수 없으므로, 
 
 ## 6. 호환성 판정
 
-### Yupitek이 공급하는 ALFA 모델 × Tomato 호환성 매트릭스
+### Yopitek이 공급하는 ALFA 모델 × Tomato 호환성 매트릭스
 
 | 모델 | 칩셋 | USB 코어 지원 | USB 감지 | STA 인터넷 접속 | AP 모드 | Monitor | 종합 판정 |
 |---|---|---|---|---|---|---|---|
@@ -131,7 +131,7 @@ Yupitek이 공급하는 ALFA 모델은 Tomato에서 사용할 수 없으므로, 
 
 ## 7. 단계별 상세 설정 절차
 
-Yupitek이 공급하는 ALFA 모델은 Tomato에서 사용할 수 없으므로, 이 섹션에서는 검증 절차와 대안을 제시합니다.
+Yopitek이 공급하는 ALFA 모델은 Tomato에서 사용할 수 없으므로, 이 섹션에서는 검증 절차와 대안을 제시합니다.
 
 ### 7.1 Tomato 라우터가 USB WiFi를 지원하는지 확인 (문제 해결 절차)
 
@@ -231,7 +231,7 @@ Tomato는 Broadcom 라우터의 내장 WiFi를 훌륭하게 지원합니다. 일
 | FreshTomato 공식 웹사이트 | FreshTomato 최신 버전 및 지원 장치 목록 | https://freshtomato.org/ | ✅ 검증됨 | 2026-09-03 |
 | OpenWrt 공식 문서 | USB WiFi 드라이버 및 무선 설정 (비교 참고) | https://openwrt.org/docs/start | ✅ 검증됨 | 2026-09-03 |
 | OpenWrt 공식 포럼 | USB WiFi 드라이버 관련 논의 (비교 참고) | https://forum.openwrt.org/ | ✅ 검증됨 | 2026-09-03 |
-| ALFA Network 제품 개요 (Yopitek) | Yupitek이 공급하는 ALFA 제품 사양 | https://yupitek.com/ko/products/alfa/ | ✅ 검증됨 | 2026-09-03 |
+| ALFA Network 제품 개요 (Yopitek) | Yopitek이 공급하는 ALFA 제품 사양 | https://yupitek.com/ko/products/alfa/ | ✅ 검증됨 | 2026-09-03 |
 
 관련 글: [ALFA 무선 네트워크 카드는 DD-WRT를 지원하나요](https://yupitek.com/ko/blog/alfa-ddwrt-router-compatibility/) | [ALFA 무선 네트워크 카드는 OpenWrt를 지원하나요](https://yupitek.com/ko/blog/alfa-openwrt-router-compatibility/) | [ALFA 무선 네트워크 카드는 NVIDIA DGX Spark를 지원하나요](https://yupitek.com/ko/blog/alfa-nvidia-dgx-spark-compatibility/) | [ALFA 무선 네트워크 카드는 NVIDIA Jetson Nano를 지원하나요](https://yupitek.com/ko/blog/alfa-nvidia-jetson-nano-compatibility/)
 

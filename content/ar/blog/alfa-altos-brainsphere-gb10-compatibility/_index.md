@@ -19,13 +19,13 @@ author: "benny-lai"
 lastmod: 2026-11-20
 ---
 
-> 📌 حُدِّث هذا المقال وفق اختبارات GX10 الفعلية في نوفمبر 2026: على ASUS GX10 (Ubuntu 24.04 ARM64، النواة 6.17.0-1014-nvidia) تعمل بطاقات ALFA التسع التي توزعها Yupitek جميعها بتعريفات مدمجة في النواة، وتعمل فور توصيلها دون الحاجة إلى DKMS. البيانات الكاملة في [الجدول الشامل لاختبار بطاقات ALFA التسع على ARM64](/ar/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). أُجري الاختبار على GX10 فقط، ولم تُختبر طرازات GB10 الأخرى جهازًا جهازًا.
+> 📌 حُدِّث هذا المقال وفق اختبارات GX10 الفعلية في نوفمبر 2026: على ASUS GX10 (Ubuntu 24.04 ARM64، النواة 6.17.0-1014-nvidia) تعمل بطاقات ALFA التسع التي توزعها Yopitek جميعها بتعريفات مدمجة في النواة، وتعمل فور توصيلها دون الحاجة إلى DKMS. البيانات الكاملة في [الجدول الشامل لاختبار بطاقات ALFA التسع على ARM64](/ar/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). أُجري الاختبار على GX10 فقط، ولم تُختبر طرازات GB10 الأخرى جهازًا جهازًا.
 
 ## 1. ملخص المشكلة
 
 يسأل العميل: «هل يمكن استخدام بطاقات الشبكة اللاسلكية USB من سلسلة ALFA على محطة العمل ALTOS BrainSphere GB10 F1 (NVIDIA GB10 Grace Blackwell)؟»
 
-الخلاصة المختصرة: يستخدم ALTOS BrainSphere GB10 F1 وNVIDIA DGX Spark شريحة GB10 نفسها وسلسلة أنوية NVIDIA نفسها. اختبرنا فعليًا على ASUS GX10 (Ubuntu 24.04 ARM64، النواة 6.17.0-1014-nvidia) بطاقات ALFA التسع بواجهة USB التي توزعها Yupitek (AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML)، فوجدنا أنها جميعًا تستخدم تعريفات مدمجة في النواة وتعمل فور توصيلها، دون حاجة إلى تجميع (compile) أو DKMS. السلوك المتوقع مطابق، لكن الاختبار أُجري على GX10 فقط، ولم يُختبر ALTOS BrainSphere GB10 F1 بعينه. الفروق الوظيفية: طرازات MediaTek MT7921 (AWUS036AXM / AXML) يفشل فيها حقن الحزم (packet injection) على النواة القياسية 6.17، بينما تعمل أوضاع monitor وAP وWPA3؛ أما الطرازات السبعة الأخرى فقد ثبت عمليًا أن وضع monitor والحقن يعملان فيها. يختلف أدنى إصدار للنواة دخل فيه تعريف كل بطاقة إلى الفرع الرئيسي (ACM / ACHM: 4.19، AXM / AXML: 5.18، EACS: 6.2، ACH / ACS: 6.13، AX / AXER: 6.17)، ولا تحتاج إلى تعريفات DKMS المجتمعية إلا الأنوية الأقدم من ذلك الإصدار. ملاحظة: يوفر BrainSphere GB10 F1 ثلاثة منافذ بيانات Type-C ومنفذ إدخال طاقة PD واحدًا من نوع Type-C، لذا تحتاج بطاقات ALFA (باستثناء AXML) إلى محول من USB-C إلى USB-A.
+الخلاصة المختصرة: يستخدم ALTOS BrainSphere GB10 F1 وNVIDIA DGX Spark شريحة GB10 نفسها وسلسلة أنوية NVIDIA نفسها. اختبرنا فعليًا على ASUS GX10 (Ubuntu 24.04 ARM64، النواة 6.17.0-1014-nvidia) بطاقات ALFA التسع بواجهة USB التي توزعها Yopitek (AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML)، فوجدنا أنها جميعًا تستخدم تعريفات مدمجة في النواة وتعمل فور توصيلها، دون حاجة إلى تجميع (compile) أو DKMS. السلوك المتوقع مطابق، لكن الاختبار أُجري على GX10 فقط، ولم يُختبر ALTOS BrainSphere GB10 F1 بعينه. الفروق الوظيفية: طرازات MediaTek MT7921 (AWUS036AXM / AXML) يفشل فيها حقن الحزم (packet injection) على النواة القياسية 6.17، بينما تعمل أوضاع monitor وAP وWPA3؛ أما الطرازات السبعة الأخرى فقد ثبت عمليًا أن وضع monitor والحقن يعملان فيها. يختلف أدنى إصدار للنواة دخل فيه تعريف كل بطاقة إلى الفرع الرئيسي (ACM / ACHM: 4.19، AXM / AXML: 5.18، EACS: 6.2، ACH / ACS: 6.13، AX / AXER: 6.17)، ولا تحتاج إلى تعريفات DKMS المجتمعية إلا الأنوية الأقدم من ذلك الإصدار. ملاحظة: يوفر BrainSphere GB10 F1 ثلاثة منافذ بيانات Type-C ومنفذ إدخال طاقة PD واحدًا من نوع Type-C، لذا تحتاج بطاقات ALFA (باستثناء AXML) إلى محول من USB-C إلى USB-A.
 
 ## 2. تحليل مواصفات الجهاز المستهدف
 
@@ -79,9 +79,9 @@ lastmod: 2026-11-20
 
 جميع منافذ USB الأربعة في BrainSphere GB10 F1 من نوع Type-C (ثلاثة للبيانات + منفذ PD Input)، بينما بطاقات ALFA كلها بموصل Type-A (باستثناء AXML بموصل USB-C)، لذلك يلزم استخدام محول.
 
-## 3. تحليل مواصفات بطاقات ALFA التي توزعها Yupitek وشرائحها
+## 3. تحليل مواصفات بطاقات ALFA التي توزعها Yopitek وشرائحها
 
-حتى سبتمبر 2026، تضم تشكيلة بطاقات الشبكة اللاسلكية USB من ALFA Network التي توزعها Yupitek ما يلي:
+حتى سبتمبر 2026، تضم تشكيلة بطاقات الشبكة اللاسلكية USB من ALFA Network التي توزعها Yopitek ما يلي:
 
 | الطراز | فئة Wi-Fi | الشريحة | الواجهة | تعريف Linux المدمج (أدنى إصدار للنواة) |
 |---|---|---|---|---|
@@ -139,7 +139,7 @@ lastmod: 2026-11-20
 
 ## 6. تقييم التوافق
 
-### مصفوفة التوافق: طرازات ALFA التي توزعها Yupitek × ALTOS BrainSphere GB10 F1
+### مصفوفة التوافق: طرازات ALFA التي توزعها Yopitek × ALTOS BrainSphere GB10 F1
 
 | الطراز | الشريحة | التعريف (مدمج في النواة) | اكتشاف USB | الاتصال كـ STA | وضع AP | Monitor | حقن الحزم | صعوبة التثبيت | التقييم العام |
 |---|---|---|---|---|---|---|---|---|---|
@@ -248,7 +248,7 @@ sudo aireplay-ng --test $IF
 | الصفحة الرسمية لـ NVIDIA DGX Spark | معلومات منصة GB10 | https://www.nvidia.com/en-us/products/workstations/dgx-spark/ | ✅ تم التحقق | 2026-09-03 |
 | morrownr/8812au GitHub | تعريف Linux لشريحة RTL8812AU | https://github.com/morrownr/8812au-20210820 | ✅ تم التحقق | 2026-09-03 |
 | الجدول الشامل لاختبار بطاقات ALFA التسع على ARM64 (Yopitek) | اختبار فعلي على ASUS GX10 + Ubuntu 24.04 ARM64 | https://yupitek.com/ar/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/ | ✅ اختبار فعلي | 2026-11-18 |
-| نظرة عامة على منتجات ALFA (Yopitek) | مواصفات منتجات ALFA التي توزعها Yupitek | /ar/products/alfa/ | ✅ تم التحقق | 2026-09-03 |
+| نظرة عامة على منتجات ALFA (Yopitek) | مواصفات منتجات ALFA التي توزعها Yopitek | /ar/products/alfa/ | ✅ تم التحقق | 2026-09-03 |
 
 مقالات ذات صلة: [هل تتوافق بطاقات ALFA اللاسلكية مع NVIDIA DGX Spark](/ar/blog/alfa-nvidia-dgx-spark-compatibility/) | [هل تتوافق بطاقات ALFA اللاسلكية مع ASUS Ascent GX10](/ar/blog/alfa-asus-ascent-gx10-compatibility/) | [هل تتوافق بطاقات ALFA اللاسلكية مع GIGABYTE AI TOP ATOM](/ar/blog/alfa-gigabyte-ai-top-atom-compatibility/) | [هل تتوافق بطاقات ALFA اللاسلكية مع MSI EdgeXpert](/ar/blog/alfa-msi-edgexpert-compatibility/)
 

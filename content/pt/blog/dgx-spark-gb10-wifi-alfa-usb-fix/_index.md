@@ -21,10 +21,10 @@ faq:
   - question: "Quanto tempo leva para corrigir o problema de Wi-Fi com adaptador ALFA?"
     answer: "Menos de dez minutos. Após conectar à porta USB-C do GX10 com um adaptador USB-C para USB-A, o sistema carrega o driver automaticamente. Use o comando nmcli para escanear e conectar ao WiFi, sem compilação de driver ou reinicialização."
   - question: "Posso usar outros adaptadores ALFA no DGX Spark?"
-    answer: "Sim. Testamos no ASUS GX10 (GB10, Ubuntu 24.04 ARM64, kernel 6.17) as 9 placas de rede ALFA distribuídas pela Yupitek: todas usam drivers nativos do kernel, funcionam ao conectar e não precisam de DKMS; o AWUS036ACH usa o rtw88_8812au nativo. Porém, os AWUS036AXM / AXML falham na injeção de pacotes no kernel stock 6.17 e servem apenas para conexão e AP. Os demais modelos GB10 não foram testados um a um."
+    answer: "Sim. Testamos no ASUS GX10 (GB10, Ubuntu 24.04 ARM64, kernel 6.17) as 9 placas de rede ALFA distribuídas pela Yopitek: todas usam drivers nativos do kernel, funcionam ao conectar e não precisam de DKMS; o AWUS036ACH usa o rtw88_8812au nativo. Porém, os AWUS036AXM / AXML falham na injeção de pacotes no kernel stock 6.17 e servem apenas para conexão e AP. Os demais modelos GB10 não foram testados um a um."
 ---
 
-> 📌 Este artigo foi atualizado com os testes no GX10 de novembro de 2026: no ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), as 9 placas de rede ALFA distribuídas pela Yupitek usam todas drivers nativos do kernel, funcionam ao conectar e não precisam de DKMS. Dados completos em [Tabela de testes ARM64 das 9 placas de rede ALFA](/pt/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Testado apenas no GX10; os demais modelos GB10 não foram testados um a um.
+> 📌 Este artigo foi atualizado com os testes no GX10 de novembro de 2026: no ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), as 9 placas de rede ALFA distribuídas pela Yopitek usam todas drivers nativos do kernel, funcionam ao conectar e não precisam de DKMS. Dados completos em [Tabela de testes ARM64 das 9 placas de rede ALFA](/pt/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Testado apenas no GX10; os demais modelos GB10 não foram testados um a um.
 
 Seu tão esperado **NVIDIA DGX Spark** (codinome Project DIGITS) finalmente chegou.
 
@@ -130,7 +130,7 @@ Isso significa que seu adaptador Wi-Fi USB deve atender a três requisitos:
 2. ✅ **Suporte completo ARM64 (aarch64)** — plug-and-play no GB10
 3. ✅ **Estabilidade comprovada** — amplamente validado pela comunidade
 
-As 9 placas USB ALFA distribuídas pela Yupitek atendem aos três requisitos no kernel 6.17 testado no GX10 (veja "Outras placas de rede ALFA" no final do artigo). Este artigo usa como exemplo o AWUS036ACM, o mais adequado como rede de gerenciamento.
+As 9 placas USB ALFA distribuídas pela Yopitek atendem aos três requisitos no kernel 6.17 testado no GX10 (veja "Outras placas de rede ALFA" no final do artigo). Este artigo usa como exemplo o AWUS036ACM, o mais adequado como rede de gerenciamento.
 
 ### 🥇 Recomendação: ALFA AWUS036ACM
 
@@ -314,7 +314,7 @@ R: Absolutamente. O driver MT7612U faz parte do kernel Linux principal — Ubunt
 
 ## Outras placas de rede ALFA: resultados dos testes no GX10
 
-Testamos no ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia) as 9 placas de rede ALFA distribuídas pela Yupitek: todas usam drivers nativos do kernel, funcionam ao conectar e não precisam de DKMS. Os demais modelos GB10 (DGX Spark, MSI EdgeXpert, GIGABYTE AI TOP ATOM, ALTOS BrainSphere, HP ZGX Nano) usam o mesmo GB10 e a mesma família de kernel da NVIDIA, portanto espera-se o mesmo comportamento, mas não foram testados um a um.
+Testamos no ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia) as 9 placas de rede ALFA distribuídas pela Yopitek: todas usam drivers nativos do kernel, funcionam ao conectar e não precisam de DKMS. Os demais modelos GB10 (DGX Spark, MSI EdgeXpert, GIGABYTE AI TOP ATOM, ALTOS BrainSphere, HP ZGX Nano) usam o mesmo GB10 e a mesma família de kernel da NVIDIA, portanto espera-se o mesmo comportamento, mas não foram testados um a um.
 
 | Modelo | Chip | Driver nativo | Injeção de pacotes (teste no GX10) | Uso indicado |
 |------|------|----------|----------------------|----------|

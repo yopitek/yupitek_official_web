@@ -24,7 +24,7 @@ faq:
     answer: "Для red team — AWUS036ACH (500 мВт, две антенны), бюджетный выбор — AWUS036ACM, корпоративный 6E — AWUS036AXML."
 ---
 
-Это руководство создано для инженеров по сетевой безопасности, корпоративных IT-специалистов и red team операторов, которым нужно выбрать правильный USB WiFi-адаптер ALFA Network в 2026 году. Мы рассматриваем все восемь поставляемых Yupitek моделей — [AWUS036ACS](/ru/products/alfa/awus036acs/), [AWUS036ACH](/ru/products/alfa/awus036ach/), [AWUS036ACM](/ru/products/alfa/awus036acm/), [AWUS036EACS](/ru/products/alfa/awus036eacs/), [AWUS036AX](/ru/products/alfa/awus036ax/), [AWUS036AXER](/ru/products/alfa/awus036axer/), [AWUS036AXM](/ru/products/alfa/awus036axm/) и [AWUS036AXML](/ru/products/alfa/awus036axml/) — сравнивая чипсеты, зрелость драйверов, поддержку ОС и реальные сценарии использования, чтобы вы тратили меньше времени на отладку драйверов и больше — на саму работу.
+Это руководство создано для инженеров по сетевой безопасности, корпоративных IT-специалистов и red team операторов, которым нужно выбрать правильный USB WiFi-адаптер ALFA Network в 2026 году. Мы рассматриваем все восемь поставляемых Yopitek моделей — [AWUS036ACS](/ru/products/alfa/awus036acs/), [AWUS036ACH](/ru/products/alfa/awus036ach/), [AWUS036ACM](/ru/products/alfa/awus036acm/), [AWUS036EACS](/ru/products/alfa/awus036eacs/), [AWUS036AX](/ru/products/alfa/awus036ax/), [AWUS036AXER](/ru/products/alfa/awus036axer/), [AWUS036AXM](/ru/products/alfa/awus036axm/) и [AWUS036AXML](/ru/products/alfa/awus036axml/) — сравнивая чипсеты, зрелость драйверов, поддержку ОС и реальные сценарии использования, чтобы вы тратили меньше времени на отладку драйверов и больше — на саму работу.
 
 {{< tldr >}}
 AWUS036ACH — выбор red team 2026: 500 мВт, двухантенный AC1200, самый зрелый драйвер RTL8812AU. Бюджетный вариант — AWUS036ACM, корпоративный 6E — AWUS036AXML (AX3000 трёхдиапазонный).
@@ -42,7 +42,7 @@ AWUS036ACH — выбор red team 2026: 500 мВт, двухантенный AC
 
 - **Kali Linux / Debian:** RTL8812AU (`dkms-rtl8812au`) и MT7921AUN (встроен в ядро начиная с версии 5.18) — два основных семейства чипсетов.
 - **Ubuntu 22.04 / 24.04:** Ситуация с драйверами аналогична, но может потребоваться установка HWE-ядер или пакета `firmware-misc-nonfree` для MT7921AUN.
-- **Windows 10/11:** ALFA поставляет подписанные драйверы для всех поставляемых Yupitek моделей. Установка не вызывает затруднений.
+- **Windows 10/11:** ALFA поставляет подписанные драйверы для всех поставляемых Yopitek моделей. Установка не вызывает затруднений.
 - **macOS Sonoma:** Лишь небольшое число адаптеров имеет поддерживаемые сообществом kext-расширения. Ожидайте трудностей; планируйте рабочий процесс через виртуальную машину.
 - **Raspberry Pi (Kali NetHunter, ARM):** Модели с RTL8812AU — безопасный выбор. MT7921AUN может работать, но требует пакета `firmware-misc-nonfree` и достаточно свежего ядра.
 
@@ -187,7 +187,7 @@ Wi-Fi 6E расширяет 802.11ax на диапазон 6 ГГц, обесп�
 
 ### AWUS036AXML — флагманский адаптер 6E
 
-[AWUS036AXML](/ru/products/alfa/awus036axml/) — это адаптер ALFA верхнего уровня из поставляемых Yupitek. Он оснащён чипсетом MT7921AUN (MediaTek), интерфейсом USB-C 3.2, Bluetooth 5.2 и одним высокоусиленным разъёмом RP-SMA для подключения внешних антенн.
+[AWUS036AXML](/ru/products/alfa/awus036axml/) — это адаптер ALFA верхнего уровня из поставляемых Yopitek. Он оснащён чипсетом MT7921AUN (MediaTek), интерфейсом USB-C 3.2, Bluetooth 5.2 и одним высокоусиленным разъёмом RP-SMA для подключения внешних антенн.
 
 **Ключевые характеристики:**
 - Чипсет: MT7921AUN (MediaTek)

@@ -81,7 +81,7 @@ aireplay-ng --test wlan3mon    # Тест инжекции
 
 ## 5. Рекомендация
 
-**ALFA AWUS036ACM — лучший из поставляемых Yupitek адаптеров для расширения WiFi Pineapple Mark VII до 5 GHz.**
+**ALFA AWUS036ACM — лучший из поставляемых Yopitek адаптеров для расширения WiFi Pineapple Mark VII до 5 GHz.**
 
 👉 [Страница продукта AWUS036ACM](/ru/products/alfa/awus036acm/)
 

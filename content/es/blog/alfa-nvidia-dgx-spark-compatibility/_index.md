@@ -20,15 +20,15 @@ author: "benny-lai"
 lastmod: 2026-11-20
 ---
 
-> 📌 Artículo actualizado con las pruebas de noviembre de 2026 en el GX10: en el ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), los 9 adaptadores ALFA distribuidos por Yupitek usan controladores integrados en el kernel y funcionan al conectarlos, sin necesidad de DKMS. Datos completos en la [tabla de pruebas ARM64 de los 9 adaptadores ALFA](/es/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Probado solo en el GX10; los demás equipos GB10 no se han probado uno por uno.
+> 📌 Artículo actualizado con las pruebas de noviembre de 2026 en el GX10: en el ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), los 9 adaptadores ALFA distribuidos por Yopitek usan controladores integrados en el kernel y funcionan al conectarlos, sin necesidad de DKMS. Datos completos en la [tabla de pruebas ARM64 de los 9 adaptadores ALFA](/es/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Probado solo en el GX10; los demás equipos GB10 no se han probado uno por uno.
 
 ## 1. Resumen del Problema
 
 Pregunta del cliente: «¿El adaptador inalámbrico USB de la serie ALFA puede ser utilizado en el supercomputador personal AI NVIDIA DGX Spark (GB10 Grace Blackwell)?»
 
-Conclusión breve: El DGX Spark ejecuta NVIDIA DGX OS (basado en Ubuntu, kernel 6.x). Probamos en el ASUS GX10, que usa la misma plataforma GB10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), los 9 adaptadores USB ALFA distribuidos por Yupitek: todos usan controladores integrados en el kernel y funcionan al conectarlos, sin compilar nada ni usar DKMS. El DGX Spark usa el mismo GB10 y la misma familia de kernels de NVIDIA, por lo que se espera el mismo comportamiento, pero solo se probó en el GX10; el DGX Spark no se ha probado unidad por unidad. Diferencias funcionales: los modelos MediaTek MT7921 (AWUS036AXM / AXML) fallan la inyección de paquetes con el kernel stock 6.17, aunque monitor, AP y WPA3 funcionan; en los otros 7 modelos, monitor e inyección funcionaron en las pruebas. La versión mínima del kernel en la que cada controlador entró en la rama principal varía (ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.13, AX / AXER 6.17); solo los kernels antiguos inferiores a esa versión necesitan los controladores DKMS de la comunidad. Nota: Todos los puertos USB del DGX Spark son de tipo USB Type-C, mientras que los adaptadores ALFA son de tipo USB Type-A, por lo que se requiere un adaptador o cable USB-C a USB-A.
+Conclusión breve: El DGX Spark ejecuta NVIDIA DGX OS (basado en Ubuntu, kernel 6.x). Probamos en el ASUS GX10, que usa la misma plataforma GB10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), los 9 adaptadores USB ALFA distribuidos por Yopitek: todos usan controladores integrados en el kernel y funcionan al conectarlos, sin compilar nada ni usar DKMS. El DGX Spark usa el mismo GB10 y la misma familia de kernels de NVIDIA, por lo que se espera el mismo comportamiento, pero solo se probó en el GX10; el DGX Spark no se ha probado unidad por unidad. Diferencias funcionales: los modelos MediaTek MT7921 (AWUS036AXM / AXML) fallan la inyección de paquetes con el kernel stock 6.17, aunque monitor, AP y WPA3 funcionan; en los otros 7 modelos, monitor e inyección funcionaron en las pruebas. La versión mínima del kernel en la que cada controlador entró en la rama principal varía (ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.13, AX / AXER 6.17); solo los kernels antiguos inferiores a esa versión necesitan los controladores DKMS de la comunidad. Nota: Todos los puertos USB del DGX Spark son de tipo USB Type-C, mientras que los adaptadores ALFA son de tipo USB Type-A, por lo que se requiere un adaptador o cable USB-C a USB-A.
 
-Alcance de la evaluación: Se evalúan 9 adaptadores USB de la serie ALFA distribuidos por Yupitek (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
+Alcance de la evaluación: Se evalúan 9 adaptadores USB de la serie ALFA distribuidos por Yopitek (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
 
 ## 2. Análisis de la Arquitectura de Especificaciones de Hardware Objetivo
 
@@ -91,7 +91,7 @@ Recomendación: Utilice un conector o cable USB-C to USB-A compatible con USB 3.
 
 ## 3. Análisis de las Especificaciones y Chipsets de las Tarjetas de Red ALFA
 
-Hasta septiembre de 2026, la línea de productos de tarjetas de red inalámbricas USB de ALFA Network distribuidas por Yupitek es la siguiente (universo evaluado: 9 modelos):
+Hasta septiembre de 2026, la línea de productos de tarjetas de red inalámbricas USB de ALFA Network distribuidas por Yopitek es la siguiente (universo evaluado: 9 modelos):
 
 | Modelo | Nivel Wi-Fi | Chipset | Interfaz | Controlador Linux integrado (versión mínima del kernel) |
 |---|---|---|---|---|
@@ -151,7 +151,7 @@ Nota: DGX Spark ya tiene Wi-Fi 7 + Bluetooth 5.4 integrados, no es necesario con
 
 ## 6. Determinación de Compatibilidad
 
-### Matriz de Compatibilidad entre Modelos ALFA distribuidos por Yupitek y NVIDIA DGX Spark (GB10)
+### Matriz de Compatibilidad entre Modelos ALFA distribuidos por Yopitek y NVIDIA DGX Spark (GB10)
 
 | Modelo | Chipset | Controlador (integrado en el kernel) | Detección USB | Conexión STA | Modo AP | Monitor | Inyección de paquetes | Dificultad de Instalación | Evaluación General |
 |---|---|---|---|---|---|---|---|---|---|
@@ -322,7 +322,7 @@ Condiciones de refutación: si tras una actualización de DGX OS cambia la versi
 | morrownr/rtl8852bu GitHub | Controladores Linux para RTL8832BU | https://github.com/morrownr/rtl8852bu-20250826 | ✅ Verificado | 2026-09-03 |
 | Documentos de controladores mt76 del kernel Linux | Documentación de los controladores MediaTek mt76 / mt7921 mainline (versión de kernel de inicio de soporte para cada chip) | https://wireless.wiki.kernel.org/en/users/drivers/mediatek | ✅ Verificado | 2026-09-03 |
 | Guía de Linux para Soft AP WiFi Hotspot ALFA (Yopitek) | Guía de configuración del modo AP en Linux para ALFA | /es/blog/alfa-soft-ap-wifi-hotspot-linux-guide/ | ✅ Verificado | 2026-09-03 |
-| Catálogo de productos de Network ALFA (Yopitek) | Especificaciones de productos ALFA distribuidos por Yupitek | /es/products/alfa/ | ✅ Verificado | 2026-09-03 |
+| Catálogo de productos de Network ALFA (Yopitek) | Especificaciones de productos ALFA distribuidos por Yopitek | /es/products/alfa/ | ✅ Verificado | 2026-09-03 |
 | Tabla de pruebas ARM64 de los 9 adaptadores ALFA (Yopitek) | Pruebas en equipo real: ASUS GX10 + Ubuntu 24.04 ARM64 | https://yupitek.com/es/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/ | ✅ Probado | 2026-11-18 |
 | Issue #314 de morrownr/USB-WiFi | Declaración oficial del mantenedor de controladores: se recomienda evitar los chips rtl8852/32au (RTL8832BU) | https://github.com/morrownr/USB-WiFi/issues/314 | ✅ Verificado | 2026-09-03 |
 | morrownr/8812au-20210820 GitHub | Anuncios más recientes sobre el estado del controlador RTL8812AU (incorporado en la línea principal del kernel 6.13, maduro en calidad para el kernel 6.14) | https://github.com/morrownr/8812au-20210820 | ✅ Verificado | 2026-09-03 |

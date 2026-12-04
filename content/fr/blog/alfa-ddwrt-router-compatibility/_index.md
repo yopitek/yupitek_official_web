@@ -13,7 +13,7 @@ tags:
   - "Compatibility"
 categories:
   - "Guide Matériel"
-description: "Aucune des 9 cartes Wi-Fi USB ALFA distribuées par Yupitek ne dispose de pilote officiel pour DD-WRT ; pour un usage sur routeur, nous recommandons plutôt OpenWrt."
+description: "Aucune des 9 cartes Wi-Fi USB ALFA distribuées par Yopitek ne dispose de pilote officiel pour DD-WRT ; pour un usage sur routeur, nous recommandons plutôt OpenWrt."
 featureimage: ""
 author: "benny-lai"
 lastmod: 2026-11-20
@@ -23,7 +23,7 @@ lastmod: 2026-11-20
 
 Client demande : « Peut-on utiliser la carte réseau USB ALFA série sur un routeur sur lequel on a flashé le firmware DD-WRT ? »
 
-Conclusion rapide : Actuellement, toutes les modèles de la série ALFA distribués par Yupitek (AWUS036ACH / ACM / ACHM / ACS / EACS / AX / AXER / AXML / AXM, au total 9 modèles) n'ont pas de prise en charge officielle des pilotes sur DD-WRT, et il n'est pas recommandé de les utiliser. (Critère : 9 cartes réseau USB ALFA distribuées par Yupitek) La prise en charge USB WiFi de DD-WRT est limitée à un très petit nombre de puces Atheros / Ralink anciennes, et nécessite une version de compilation spécifique. Si vous souhaitez utiliser une carte réseau USB WiFi sur un routeur, il est recommandé de passer à OpenWrt (voir [Carte réseau USB ALFA : est-elle compatible avec OpenWrt](/fr/blog/alfa-openwrt-router-compatibility/)).
+Conclusion rapide : Actuellement, toutes les modèles de la série ALFA distribués par Yopitek (AWUS036ACH / ACM / ACHM / ACS / EACS / AX / AXER / AXML / AXM, au total 9 modèles) n'ont pas de prise en charge officielle des pilotes sur DD-WRT, et il n'est pas recommandé de les utiliser. (Critère : 9 cartes réseau USB ALFA distribuées par Yopitek) La prise en charge USB WiFi de DD-WRT est limitée à un très petit nombre de puces Atheros / Ralink anciennes, et nécessite une version de compilation spécifique. Si vous souhaitez utiliser une carte réseau USB WiFi sur un routeur, il est recommandé de passer à OpenWrt (voir [Carte réseau USB ALFA : est-elle compatible avec OpenWrt](/fr/blog/alfa-openwrt-router-compatibility/)).
 
 ## 2. Analyser les spécifications et les besoins du logiciel cible
 
@@ -53,7 +53,7 @@ DD-WRT installe des pilotes supplémentaires via le système de gestion de paque
 
 ## 3. Analyse des spécifications et des puces des cartes réseau ALFA
 
-Au 9 septembre 2026, la gamme de produits de cartes réseau USB sans fil d'ALFA Network distribuées par Yupitek est la suivante :
+Au 9 septembre 2026, la gamme de produits de cartes réseau USB sans fil d'ALFA Network distribuées par Yopitek est la suivante :
 
 | Modèle | Niveau Wi-Fi | Puce | Interface | État du pilote Linux |
 |---|---|---|---|---|
@@ -77,9 +77,9 @@ Au 9 septembre 2026, la gamme de produits de cartes réseau USB sans fil d'ALFA 
 | AWUS036H | Realtek RTL8187L | rtl8187 | Très ancien, certaines versions compatibles, seulement 2.4GHz / 54Mbps |
 | AWUS050NH | Atheros AR9170 | carl9170 / ar9170usb | Très ancien, double bande, mais arrêté depuis plusieurs années |
 
-### 4.2 Modèles distribués par Yupitek incompatibles avec DD-WRT
+### 4.2 Modèles distribués par Yopitek incompatibles avec DD-WRT
 
-Tous les modèles ALFA distribués par Yupitek (voir le tableau de la section 3) ne sont pas pris en charge officiellement par DD-WRT, pour les raisons suivantes :
+Tous les modèles ALFA distribués par Yopitek (voir le tableau de la section 3) ne sont pas pris en charge officiellement par DD-WRT, pour les raisons suivantes :
 
 - Chipset Realtek (RTL8812AU / RTL8811AU / RTL8821CU / RTL8832BU) : DD-WRT n'a pas de pilote out-of-tree correspondant
 - Chipset MediaTek (MT7612U / MT7610U / MT7921AUN) : DD-WRT n'a pas intégré les pilotes mt76 / mt7921
@@ -99,7 +99,7 @@ Si le client souhaite tout de même essayer d'utiliser la carte réseau ALFA sur
 
 ## 6. Détermination de la compatibilité
 
-### Matrices de compatibilité modèles ALFA distribués par Yupitek × DD-WRT
+### Matrices de compatibilité modèles ALFA distribués par Yopitek × DD-WRT
 
 | Modèle | Processeur | Détection du panneau USB | Chargeur de pilote | STA Internet | Mode AP | Monitor | Évaluation globale |
 |---|---|---|---|---|---|---|---|
@@ -117,7 +117,7 @@ Critère de détermination : La bibliothèque officielle de DD-WRT et la compila
 
 ## 7. Détails ultra détaillés des étapes de configuration
 
-Puisque les modèles ALFA distribués par Yupitek ne sont pas compatibles avec DD-WRT, cette section propose deux alternatives :
+Puisque les modèles ALFA distribués par Yopitek ne sont pas compatibles avec DD-WRT, cette section propose deux alternatives :
 
 ### Chemin A : Vérifiez si votre routeur DD-WRT ne prend pas en charge réellement (étapes de dépannage)
 
@@ -183,7 +183,7 @@ Si vous devez utiliser la carte réseau WiFi USB ALFA sur le routeur, il est for
 
 ## 9. Limites connues
 
-- Absence de pilote : DD-WRT officiel ne fournit pas de pilote USB WiFi pour les modèles ALFA distribués par Yupitek, c'est la limitation la plus fondamentale.
+- Absence de pilote : DD-WRT officiel ne fournit pas de pilote USB WiFi pour les modèles ALFA distribués par Yopitek, c'est la limitation la plus fondamentale.
 - Ressources matérielles : La plupart des routeurs qui peuvent être flashés avec DD-WRT ont une mémoire Flash (4-16MB) et une mémoire RAM (32-128MB) limitées. Même avec un pilote, il peut être impossible d'installer.
 - Non-soutien aux modes Monitor et Packet Injection : L'architecture USB WiFi de DD-WRT ne prend pas en charge les modes Monitor et Packet Injection nécessaires aux tests d'intrusion.
 - Instabilité en mode AP : Même si les puces Ralink anciennes peuvent fonctionner, le mode AP USB WiFi sur DD-WRT est souvent sujet à des coupures de connexion et des problèmes de performance.
@@ -201,7 +201,7 @@ Conditions de contestation : Si le client utilise des versions communautaires av
 | Wiki officiel DD-WRT — Installation | Instructions d'installation (y compris la support USB) | https://wiki.dd-wrt.com/wiki/Installation | ✅ Confirmé via le lien de la page principale | 2026-09-03 |
 | Documents officiels OpenWrt | Comparaison USB WiFi | https://openwrt.org/docs/start | ✅ Vérifié | 2026-09-03 |
 | morrownr/8812au GitHub | Pilote Linux RTL8812AU (non intégré dans DD-WRT) | https://github.com/morrownr/8812au-20210820 | ✅ Vérifié | 2026-09-03 |
-| Vue d'ensemble des produits ALFA Network (Yopitek) | Spécifications des produits ALFA distribués par Yupitek | /fr/products/alfa/ | ✅ Vérifié | 2026-09-03 |
+| Vue d'ensemble des produits ALFA Network (Yopitek) | Spécifications des produits ALFA distribués par Yopitek | /fr/products/alfa/ | ✅ Vérifié | 2026-09-03 |
 
 Articles associés : [Est-ce que la carte réseau sans fil ALFA est compatible avec OpenWrt](/fr/blog/alfa-openwrt-router-compatibility/) | [Est-ce que la carte réseau sans fil ALFA est compatible avec Tomato](/fr/blog/alfa-tomato-router-compatibility/)
 

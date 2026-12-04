@@ -20,15 +20,15 @@ author: "benny-lai"
 lastmod: 2026-11-20
 ---
 
-> 📌 Статья обновлена по результатам тестов на GX10 в ноябре 2026 года: на ASUS GX10 (Ubuntu 24.04 ARM64, ядро 6.17.0-1014-nvidia) все 9 поставляемых Yupitek Wi-Fi-адаптеров ALFA работают на драйверах, встроенных в ядро, — достаточно подключить адаптер, DKMS не нужен. Полные данные — в [сводной таблице тестов 9 адаптеров ALFA на ARM64](/ru/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Тестирование проводилось только на GX10; другие модели на GB10 по отдельности не проверялись.
+> 📌 Статья обновлена по результатам тестов на GX10 в ноябре 2026 года: на ASUS GX10 (Ubuntu 24.04 ARM64, ядро 6.17.0-1014-nvidia) все 9 поставляемых Yopitek Wi-Fi-адаптеров ALFA работают на драйверах, встроенных в ядро, — достаточно подключить адаптер, DKMS не нужен. Полные данные — в [сводной таблице тестов 9 адаптеров ALFA на ARM64](/ru/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Тестирование проводилось только на GX10; другие модели на GB10 по отдельности не проверялись.
 
 ## 1. Краткое описание вопроса
 
 Вопрос клиента: «Можно ли использовать USB Wi-Fi-адаптеры серии ALFA на ИИ-суперкомпьютере MSI EdgeXpert (NVIDIA GB10 Grace Blackwell)?»
 
-Краткий вывод: MSI EdgeXpert и NVIDIA DGX Spark используют один и тот же чип GB10 и одну и ту же линейку ядер NVIDIA. Мы протестировали на ASUS GX10 (Ubuntu 24.04 ARM64, ядро 6.17.0-1014-nvidia) все 9 поставляемых Yupitek USB Wi-Fi-адаптеров ALFA (AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML): все они работают на встроенных в ядро драйверах, достаточно подключить адаптер — ни компиляция, ни DKMS не нужны. Ожидается такое же поведение, но тесты проводились только на GX10 — MSI EdgeXpert отдельно не проверялся. Различия в функциях: у моделей на MediaTek MT7921 (AWUS036AXM / AXML) на стоковом ядре 6.17 не работает инъекция пакетов (packet injection), при этом monitor, AP и WPA3 доступны; у остальных 7 моделей monitor и инъекция подтверждены тестами. Минимальная версия ядра, с которой драйвер каждого адаптера входит в основную ветку, различается (ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.13, AX / AXER 6.17); драйверы DKMS от сообщества нужны только на старых ядрах ниже этой версии. Примечание: все 4 порта USB у EdgeXpert — USB Type-C (20 Гбит/с), поэтому для адаптеров ALFA (кроме AXML) нужен переходник USB-C на USB-A.
+Краткий вывод: MSI EdgeXpert и NVIDIA DGX Spark используют один и тот же чип GB10 и одну и ту же линейку ядер NVIDIA. Мы протестировали на ASUS GX10 (Ubuntu 24.04 ARM64, ядро 6.17.0-1014-nvidia) все 9 поставляемых Yopitek USB Wi-Fi-адаптеров ALFA (AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML): все они работают на встроенных в ядро драйверах, достаточно подключить адаптер — ни компиляция, ни DKMS не нужны. Ожидается такое же поведение, но тесты проводились только на GX10 — MSI EdgeXpert отдельно не проверялся. Различия в функциях: у моделей на MediaTek MT7921 (AWUS036AXM / AXML) на стоковом ядре 6.17 не работает инъекция пакетов (packet injection), при этом monitor, AP и WPA3 доступны; у остальных 7 моделей monitor и инъекция подтверждены тестами. Минимальная версия ядра, с которой драйвер каждого адаптера входит в основную ветку, различается (ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.13, AX / AXER 6.17); драйверы DKMS от сообщества нужны только на старых ядрах ниже этой версии. Примечание: все 4 порта USB у EdgeXpert — USB Type-C (20 Гбит/с), поэтому для адаптеров ALFA (кроме AXML) нужен переходник USB-C на USB-A.
 
-Объект оценки: 9 поставляемых Yupitek моделей USB Wi-Fi-адаптеров ALFA (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
+Объект оценки: 9 поставляемых Yopitek моделей USB Wi-Fi-адаптеров ALFA (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
 
 ## 2. Анализ характеристик целевого оборудования
 
@@ -83,9 +83,9 @@ MSI EdgeXpert — OEM-версия платформы DGX Spark с иденти�
 
 Все 4 порта USB у EdgeXpert — Type-C, а все адаптеры ALFA (кроме AXML с разъемом USB-C) имеют разъем USB Type-A, поэтому нужен переходник. Рекомендуется выбирать переходник с поддержкой USB 3.2 Gen 2×2 (20 Гбит/с).
 
-## 3. Поставляемые Yupitek модели адаптеров ALFA и их чипсеты
+## 3. Поставляемые Yopitek модели адаптеров ALFA и их чипсеты
 
-По состоянию на сентябрь 2026 года линейка поставляемых Yupitek USB Wi-Fi-адаптеров ALFA Network выглядит так (оцениваемая выборка: 9 моделей):
+По состоянию на сентябрь 2026 года линейка поставляемых Yopitek USB Wi-Fi-адаптеров ALFA Network выглядит так (оцениваемая выборка: 9 моделей):
 
 | Модель | Стандарт Wi-Fi | Чипсет | Интерфейс | Встроенный драйвер Linux (минимальная версия ядра) |
 |---|---|---|---|---|
@@ -142,7 +142,7 @@ MSI EdgeXpert — OEM-версия платформы DGX Spark с иденти�
 
 ## 6. Оценка совместимости
 
-### Совместимость поставляемых Yupitek моделей ALFA с MSI EdgeXpert (GB10)
+### Совместимость поставляемых Yopitek моделей ALFA с MSI EdgeXpert (GB10)
 
 | Модель | Чипсет | Драйвер (встроен в ядро) | Обнаружение USB | Интернет (STA) | Режим AP | Monitor | Инъекция пакетов | Сложность установки | Итоговая оценка |
 |---|---|---|---|---|---|---|---|---|---|
@@ -261,7 +261,7 @@ sudo aireplay-ng --test $IF
 | Официальная новость MSI Industrial Computer | Информация о выпуске EdgeXpert | https://ipc.msi.com/en/news/146241 | ✅ Проверено | 2026-09-03 |
 | Официальная страница NVIDIA DGX Spark | Информация о платформе GB10 | https://www.nvidia.com/en-us/products/workstations/dgx-spark/ | ✅ Проверено | 2026-09-03 |
 | morrownr/8812au GitHub | Драйвер RTL8812AU для Linux | https://github.com/morrownr/8812au-20210820 | ✅ Проверено | 2026-09-03 |
-| Обзор продуктов ALFA Network (Yopitek) | Характеристики поставляемых Yupitek продуктов ALFA | /ru/products/alfa/ | ✅ Проверено | 2026-09-03 |
+| Обзор продуктов ALFA Network (Yopitek) | Характеристики поставляемых Yopitek продуктов ALFA | /ru/products/alfa/ | ✅ Проверено | 2026-09-03 |
 | Сводная таблица тестов 9 адаптеров ALFA на ARM64 (Yopitek) | Реальные тесты на ASUS GX10 + Ubuntu 24.04 ARM64 | https://yupitek.com/ru/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/ | ✅ Проверено тестами | 2026-11-18 |
 
 Связанные статьи: [Поддерживают ли Wi-Fi-адаптеры ALFA NVIDIA DGX Spark](/ru/blog/alfa-nvidia-dgx-spark-compatibility/) | [Поддерживают ли Wi-Fi-адаптеры ALFA ASUS Ascent GX10](/ru/blog/alfa-asus-ascent-gx10-compatibility/) | [Поддерживают ли Wi-Fi-адаптеры ALFA ALTOS BrainSphere GB10 F1](/ru/blog/alfa-altos-brainsphere-gb10-compatibility/) | [Поддерживают ли Wi-Fi-адаптеры ALFA GIGABYTE AI TOP ATOM](/ru/blog/alfa-gigabyte-ai-top-atom-compatibility/) | [Поддерживают ли Wi-Fi-адаптеры ALFA NVIDIA Jetson Nano](/ru/blog/alfa-nvidia-jetson-nano-compatibility/)

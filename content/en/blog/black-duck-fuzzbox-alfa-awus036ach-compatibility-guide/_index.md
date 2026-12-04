@@ -35,7 +35,7 @@ ALFA AWUS036ACH is the only preferred adapter for Black Duck FuzzBox protocol fu
 
 To solve this, security teams use **Black Duck FuzzBox** (formerly Synopsys Defensics FuzzBox), a specialized software and hardware execution environment. To conduct tests, FuzzBox OS must be paired with a compatible, high-performance USB wireless adapter capable of stable monitor mode and reliable raw packet injection. 
 
-In this compatibility guide, we analyze the ALFA Network catalog distributed by Yupitek, explain where newer Wi-Fi 6/6E adapters stand on FuzzBox, and provide a step-by-step setup guide for the industry-standard choice: the **ALFA AWUS036ACH** (RTL8812AU).
+In this compatibility guide, we analyze the ALFA Network catalog distributed by Yopitek, explain where newer Wi-Fi 6/6E adapters stand on FuzzBox, and provide a step-by-step setup guide for the industry-standard choice: the **ALFA AWUS036ACH** (RTL8812AU).
 
 ---
 
@@ -78,9 +78,9 @@ FuzzBox OS operates as a headless Linux container platform. The software specs i
 
 ## 3. ALFA Adapter Analysis & GitHub Driver Location
 
-Selecting the right adapter from the models distributed by Yupitek is crucial. Let's compare the ALFA Network catalog distributed by Yupitek against the FuzzBox OS compatibility matrix.
+Selecting the right adapter from the models distributed by Yopitek is crucial. Let's compare the ALFA Network catalog distributed by Yopitek against the FuzzBox OS compatibility matrix.
 
-### 3.1 Hard Evaluation of ALFA Models Distributed by Yupitek
+### 3.1 Hard Evaluation of ALFA Models Distributed by Yopitek
 ALFA Network manufactures adapters using different chipsets. Only specific chipsets support FuzzBox's raw injection engine.
 
 | ALFA Model | Chipset | USB Version | Wi-Fi Gen | FuzzBox Compatibility Status |

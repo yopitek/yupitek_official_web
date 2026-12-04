@@ -23,9 +23,9 @@ lastmod: 2026-11-20
 
 Customer Inquiry: "Can the ALFA series USB wireless network cards be used on routers that have been flashed with Tomato firmware?"
 
-Short Conclusion: Currently, all ALFA models distributed by Yupitek are unsupported on Tomato firmware (including derivatives such as FreshTomato and AdvancedTomato), and it is not recommended to use them. Tomato is the weakest platform among the three major third-party router firmwares in terms of USB WiFi support, with its development focus entirely on the built-in WiFi of Broadcom chipsets. If USB WiFi network cards need to be used on a router, OpenWrt should be used instead.
+Short Conclusion: Currently, all ALFA models distributed by Yopitek are unsupported on Tomato firmware (including derivatives such as FreshTomato and AdvancedTomato), and it is not recommended to use them. Tomato is the weakest platform among the three major third-party router firmwares in terms of USB WiFi support, with its development focus entirely on the built-in WiFi of Broadcom chipsets. If USB WiFi network cards need to be used on a router, OpenWrt should be used instead.
 
-Subject Matter: the 9 ALFA USB network card models distributed by Yupitek (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
+Subject Matter: the 9 ALFA USB network card models distributed by Yopitek (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
 
 ## 2. Analyzing Target Software Specifications and Requirements
 
@@ -61,9 +61,9 @@ Tomato's core (kernel) includes only the closed-source driver (wl module) for th
 - Tomato has a very small file system space (usually 4-16MB), even if you want to manually compile drivers, there is no space to install them
 - Tomato does not have modern package management systems like opkg, and cannot install kmod drivers as easily as OpenWrt
 
-## 3. Analysis of the Specifications and Chipsets of ALFA Network Cards Distributed by Yupitek
+## 3. Analysis of the Specifications and Chipsets of ALFA Network Cards Distributed by Yopitek
 
-As of September 2026, the ALFA Network USB wireless network card product line distributed by Yupitek includes the following (parent models: 9):
+As of September 2026, the ALFA Network USB wireless network card product line distributed by Yopitek includes the following (parent models: 9):
 
 | Model | Wi-Fi Level | Chipset | Interface | Tomato Driver Status |
 |---|---|---|---|---|
@@ -88,9 +88,9 @@ As of September 2026, the ALFA Network USB wireless network card product line di
 
 ⚠️ Even for the aforementioned old models, users will need to manually cross-compile the corresponding kernel version driver modules in Tomato, and the file system space in Tomato is usually insufficient for installation. This does not constitute "support," but rather "extremely advanced hacking."
 
-### 4.2 Models Distributed by Yupitek That Are Completely Unavailable in Tomato
+### 4.2 Models Distributed by Yopitek That Are Completely Unavailable in Tomato
 
-All ALFA models distributed by Yupitek (see Table 3) are not available in Tomato for the following reasons:
+All ALFA models distributed by Yopitek (see Table 3) are not available in Tomato for the following reasons:
 
 - Realtek Chip (RTL8812AU / RTL8811AU / RTL8821CU / RTL8832BU): Tomato has no corresponding drivers, and they cannot be installed through package management
 - MediaTek Chip (MT7612U / MT7610U / MT7921AUN): Tomato does not include mt76 / mt7921 drivers, and the FreshTomato development team has no plans to add them
@@ -98,7 +98,7 @@ All ALFA models distributed by Yupitek (see Table 3) are not available in Tomato
 
 ## 5. Environmental Requirements
 
-Since the ALFA models distributed by Yupitek are not available on Tomato, this section lists the extreme conditions required if the customer insists on trying:
+Since the ALFA models distributed by Yopitek are not available on Tomato, this section lists the extreme conditions required if the customer insists on trying:
 
 | Item | Requirement |
 |---|---|
@@ -113,7 +113,7 @@ Conclusion: For 99.9% of users, using the ALFA USB WiFi adapter on Tomato is not
 
 ## 6. Compatibility Determination
 
-### ALFA Models Distributed by Yupitek × Tomato Compatibility Matrix
+### ALFA Models Distributed by Yopitek × Tomato Compatibility Matrix
 
 | Model | Chipset | USB Core Support | USB Detection | STA Internet Access | AP Mode | Monitor | Overall Rating |
 |---|---|---|---|---|---|---|---|
@@ -131,7 +131,7 @@ Determination Criteria: The official Tomato (including FreshTomato) kernel and p
 
 ## 7. Detailed Step by Step Setup Steps
 
-Since the ALFA models distributed by Yupitek are not available on Tomato, this section provides verification steps and alternative solutions.
+Since the ALFA models distributed by Yopitek are not available on Tomato, this section provides verification steps and alternative solutions.
 
 ### 7.1 Verify if Your Tomato Router Supports USB WiFi (Troubleshooting Steps)
 
@@ -231,7 +231,7 @@ If you need specific features of USB WiFi (such as high-power output, monitor mo
 | FreshTomato Official Website | FreshTomato Latest Version and Supported Devices List | https://freshtomato.org/ | ✅ Verified | 2026-09-03 |
 | OpenWrt Official Documentation | USB WiFi Drivers and Wireless Configuration (Comparison Reference) | https://openwrt.org/docs/start | ✅ Verified | 2026-09-03 |
 | OpenWrt Official Forum | USB WiFi Driver Discussions (Comparison Reference) | https://forum.openwrt.org/ | ✅ Verified | 2026-09-03 |
-| ALFA Network Product Overview (Yopitek) | Specifications of ALFA Products Distributed by Yupitek | /en/products/alfa/ | ✅ Verified | 2026-09-03 |
+| ALFA Network Product Overview (Yopitek) | Specifications of ALFA Products Distributed by Yopitek | /en/products/alfa/ | ✅ Verified | 2026-09-03 |
 
 Related Articles: [Is ALFA Wireless Network Card Compatible with DD-WRT](/en/blog/alfa-ddwrt-router-compatibility/) | [Is ALFA Wireless Network Card Compatible with OpenWrt](/en/blog/alfa-openwrt-router-compatibility/) | [Is ALFA Wireless Network Card Compatible with NVIDIA DGX Spark](/en/blog/alfa-nvidia-dgx-spark-compatibility/) | [Is ALFA Wireless Network Card Compatible with NVIDIA Jetson Nano](/en/blog/alfa-nvidia-jetson-nano-compatibility/)
 

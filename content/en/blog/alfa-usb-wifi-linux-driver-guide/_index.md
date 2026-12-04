@@ -22,7 +22,7 @@ lastmod: 2026-12-02
 ---
 
 > <strong>Technical Support Document · Initial Version 2026-09-03 (written according to blog-writing-rules.md v1.0 specifications)</strong>
-> Subject Matter: This technical document matrix includes 6 models of the ALFA USB network cards distributed by Yupitek (3 models from MediaTek, 3 models from Realtek).
+> Subject Matter: This technical document matrix includes 6 models of the ALFA USB network cards distributed by Yopitek (3 models from MediaTek, 3 models from Realtek).
 > Related Articles: [Does the ALFA Wireless Network Card Support NVIDIA DGX Spark](/en/blog/alfa-nvidia-dgx-spark-compatibility/) | [Does the ALFA Wireless Network Card Support OpenWrt](/en/blog/alfa-openwrt-router-compatibility/) | [Does the ALFA Wireless Network Card Support NVIDIA Jetson Nano](/en/blog/alfa-nvidia-jetson-nano-compatibility/) | [Does the ALFA Wireless Network Card Support Tomato](/en/blog/alfa-tomato-router-compatibility/) | [Does the ALFA Wireless Network Card Support DD-WRT](/en/blog/alfa-ddwrt-router-compatibility/)
 
 ## One-Liner Conclusion
@@ -138,7 +138,7 @@ The conclusions of this article are not valid under the following conditions, pl
 | morrownr/8812au GitHub | RTL8812AU Linux Driver | https://github.com/morrownr/8812au-20210820 | ✅ Verified | 2026-09-03 |
 | morrownr/8821cu GitHub | RTL8821CU Linux Driver (only needed on kernels older than 6.2) | https://github.com/morrownr/8821cu-20210916 | ✅ Verified | 2026-09-03 |
 | morrownr/rtl8852bu GitHub | RTL8832BU Linux Driver | https://github.com/morrownr/rtl8852bu-20250826 | ✅ Verified | 2026-09-03 |
-| Yopitek ALFA Product Overview | Models Distributed by Yupitek and Specifications | /en/products/alfa/ | ✅ Verified | 2026-09-03 |
+| Yopitek ALFA Product Overview | Models Distributed by Yopitek and Specifications | /en/products/alfa/ | ✅ Verified | 2026-09-03 |
 | Yopitek Blog: Soft AP Guide | AP Mode Implementation Verification Articles | /en/blog/alfa-soft-ap-wifi-hotspot-linux-guide/ | ✅ Verified | 2026-09-03 |
 | This Site Technical Documents 9 Articles | Determinant Matrices and Environmental Verification Basics | Relative Links (see "Related Articles" at the top of the article) | ✅ Verified | 2026-09-03 |
 

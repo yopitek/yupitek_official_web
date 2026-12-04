@@ -24,7 +24,7 @@ This guide provides the complete compatibility matrix, explains the six technica
 
 ## 1. The Compatibility Matrix: Which ALFA Card Works on Which Mac?
 
-This table is the definitive reference. It evaluates all 9 ALFA wireless adapters distributed by Yupitek (see [Yopitek's ALFA product line](https://yupitek.com/en/products/alfa/)) against four deployment scenarios.
+This table is the definitive reference. It evaluates all 9 ALFA wireless adapters distributed by Yopitek (see [Yopitek's ALFA product line](https://yupitek.com/en/products/alfa/)) against four deployment scenarios.
 
 ### 1.1 Full Compatibility Matrix
 
@@ -457,7 +457,7 @@ On Macs with USB-A ports (Mac Mini, Mac Studio, older MacBook Pro/Air), no — t
 
 ---
 
-*This article is based on technical research compiled from Apple developer documentation, GitHub repositories (chris1111, aircrack-ng, morrownr), ALFA Network product specifications, Reddit/GitHub community reports, and real-world testing documentation. All product recommendations are based on the ALFA product line distributed by Yupitek.*
+*This article is based on technical research compiled from Apple developer documentation, GitHub repositories (chris1111, aircrack-ng, morrownr), ALFA Network product specifications, Reddit/GitHub community reports, and real-world testing documentation. All product recommendations are based on the ALFA product line distributed by Yopitek.*
 
 *⚠️ The equipment and techniques described in this article are intended solely for authorized information security audits and legal penetration testing. Users must ensure compliance with local laws and regulations.*
 

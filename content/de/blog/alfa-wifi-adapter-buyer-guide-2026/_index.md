@@ -23,7 +23,7 @@ faq:
     answer: "Die erste Wahl für Red Teams: AWUS036ACH (500 mW, Dual-Antenne), die preisgünstige Erstwahl: AWUS036ACM, die Erstwahl für Unternehmen mit 6E: AWUS036AXML."
 ---
 
-Dieser Leitfaden hilft Netzwerksicherheitsingenieuren, IT-Experten und Red-Teamern, im Jahr 2026 den richtigen ALFA Network USB-WLAN-Adapter auszuwählen. Wir decken alle acht von Yupitek vertriebenen Modelle ab — [AWUS036ACS](/de/products/alfa/awus036acs/), [AWUS036ACH](/de/products/alfa/awus036ach/), [AWUS036ACM](/de/products/alfa/awus036acm/), [AWUS036EACS](/de/products/alfa/awus036eacs/), [AWUS036AX](/de/products/alfa/awus036ax/), [AWUS036AXER](/de/products/alfa/awus036axer/), [AWUS036AXM](/de/products/alfa/awus036axm/) und [AWUS036AXML](/de/products/alfa/awus036axml/). Wir vergleichen Chipsätze, Treiberreife, Betriebssystemunterstützung und reale Einsatzszenarien, damit Sie weniger Zeit mit der Fehlersuche bei Treibern und mehr Zeit mit Ihrer eigentlichen Arbeit verbringen.
+Dieser Leitfaden hilft Netzwerksicherheitsingenieuren, IT-Experten und Red-Teamern, im Jahr 2026 den richtigen ALFA Network USB-WLAN-Adapter auszuwählen. Wir decken alle acht von Yopitek vertriebenen Modelle ab — [AWUS036ACS](/de/products/alfa/awus036acs/), [AWUS036ACH](/de/products/alfa/awus036ach/), [AWUS036ACM](/de/products/alfa/awus036acm/), [AWUS036EACS](/de/products/alfa/awus036eacs/), [AWUS036AX](/de/products/alfa/awus036ax/), [AWUS036AXER](/de/products/alfa/awus036axer/), [AWUS036AXM](/de/products/alfa/awus036axm/) und [AWUS036AXML](/de/products/alfa/awus036axml/). Wir vergleichen Chipsätze, Treiberreife, Betriebssystemunterstützung und reale Einsatzszenarien, damit Sie weniger Zeit mit der Fehlersuche bei Treibern und mehr Zeit mit Ihrer eigentlichen Arbeit verbringen.
 
 {{< tldr >}}
 AWUS036ACH ist die erste Wahl für Red Teams im Jahr 2026: 500 mW, Dual-Antenne AC1200, der RTL8812AU-Treiber ist am ausgereiftesten. Für ein günstiges Modell wählen Sie AWUS036ACM, für Enterprise 6E wählen Sie AWUS036AXML (AX3000 Tri-Band).
@@ -41,7 +41,7 @@ Die Treiberunterstützung ist entscheidend. Benutzer von Kali Linux und Ubuntu m
 
 - **Kali Linux / Debian:** RTL8812AU (`dkms-rtl8812au`) und MT7921AUN (nativer Kernel ≥ 5.18) sind Ihre beiden primären Chipsatzfamilien für Penetrationstests.
 - **Ubuntu 22.04 / 24.04:** Ähnliche Treiberlandschaft, aber Sie müssen möglicherweise HWE-Kernel oder `firmware-misc-nonfree` für MT7921AUN installieren.
-- **Windows 10/11:** ALFA liefert signierte Treiber für alle von Yupitek vertriebenen Modelle. Die Installation ist unkompliziert.
+- **Windows 10/11:** ALFA liefert signierte Treiber für alle von Yopitek vertriebenen Modelle. Die Installation ist unkompliziert.
 - **macOS Sonoma:** Nur eine Handvoll Adapter verfügen über von der Community gepflegte Kext-Unterstützung. Rechnen Sie mit Schwierigkeiten; planen Sie einen VM-Arbeitsablauf ein.
 - **Raspberry Pi (Kali NetHunter, ARM):** RTL8812AU-Modelle (ACH) und MT7612U-Modelle (ACM) sind die sichere Wahl. MT7921AUN kann funktionieren, erfordert aber das Paket `firmware-misc-nonfree` und einen ausreichend aktuellen Kernel.
 
@@ -187,7 +187,7 @@ Für Anwender, die hauptsächlich in 2,4- und 5-GHz-Umgebungen arbeiten, aber 6-
 
 ### AWUS036AXML — Das Flaggschiff unter den 6E-Adaptern
 
-Der [AWUS036AXML](/de/products/alfa/awus036axml/) ist das Flaggschiff unter den von Yupitek vertriebenen ALFA-Adaptern. Er verfügt über den MT7921AUN-Chipsatz, USB-C 3.2 Konnektivität, Bluetooth 5.2 und einen einzelnen High-Gain RP-SMA Anschluss.
+Der [AWUS036AXML](/de/products/alfa/awus036axml/) ist das Flaggschiff unter den von Yopitek vertriebenen ALFA-Adaptern. Er verfügt über den MT7921AUN-Chipsatz, USB-C 3.2 Konnektivität, Bluetooth 5.2 und einen einzelnen High-Gain RP-SMA Anschluss.
 
 **Wichtigste Spezifikationen:**
 - Chipsatz: MT7921AUN (MediaTek)

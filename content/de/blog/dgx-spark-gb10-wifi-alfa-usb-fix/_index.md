@@ -20,10 +20,10 @@ faq:
   - question: "Wie lange dauert die Behebung der Wi-Fi-Probleme mit der ALFA USB-Netzwerkkarte?"
     answer: "Weniger als zehn Minuten. Nach dem Anschließen über einen USB-C-auf-USB-A-Adapter an den USB-C-Port des GX10 lädt das System den Treiber automatisch. Die Verbindung zum WiFi kann anschließend durch Scannen und Herstellen der Verbindung über den nmcli-Befehl abgeschlossen werden. Es ist weder das Kompilieren eines Treibers noch ein Neustart erforderlich."
   - question: "Können Sie auf dem DGX Spark auch andere ALFA-Netzwerkkarten verwenden?"
-    answer: "Ja. Wir haben auf dem ASUS GX10 (GB10, Ubuntu 24.04 ARM64, Kernel 6.17) alle 9 von Yupitek vertriebenen ALFA-Adapter getestet: Alle verwenden die im Kernel integrierten Treiber, funktionieren direkt nach dem Einstecken und benötigen kein DKMS; der AWUS036ACH nutzt den integrierten Treiber rtw88_8812au. AWUS036AXM / AXML scheitern auf dem Stock-Kernel 6.17 jedoch bei der Paketinjektion und eignen sich nur für Verbindung und AP. Andere GB10-Modelle wurden nicht einzeln getestet."
+    answer: "Ja. Wir haben auf dem ASUS GX10 (GB10, Ubuntu 24.04 ARM64, Kernel 6.17) alle 9 von Yopitek vertriebenen ALFA-Adapter getestet: Alle verwenden die im Kernel integrierten Treiber, funktionieren direkt nach dem Einstecken und benötigen kein DKMS; der AWUS036ACH nutzt den integrierten Treiber rtw88_8812au. AWUS036AXM / AXML scheitern auf dem Stock-Kernel 6.17 jedoch bei der Paketinjektion und eignen sich nur für Verbindung und AP. Andere GB10-Modelle wurden nicht einzeln getestet."
 ---
 
-> 📌 Dieser Artikel wurde anhand der GX10-Praxistests vom November 2026 aktualisiert: Auf dem ASUS GX10 (Ubuntu 24.04 ARM64, Kernel 6.17.0-1014-nvidia) laufen alle 9 von Yupitek vertriebenen ALFA-Adapter mit den im Kernel integrierten Treibern – einstecken und loslegen, kein DKMS nötig. Alle Daten finden Sie in der [Testmatrix der 9 ALFA-Adapter unter ARM64](/de/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Getestet wurde nur auf dem GX10; andere GB10-Modelle wurden nicht einzeln getestet.
+> 📌 Dieser Artikel wurde anhand der GX10-Praxistests vom November 2026 aktualisiert: Auf dem ASUS GX10 (Ubuntu 24.04 ARM64, Kernel 6.17.0-1014-nvidia) laufen alle 9 von Yopitek vertriebenen ALFA-Adapter mit den im Kernel integrierten Treibern – einstecken und loslegen, kein DKMS nötig. Alle Daten finden Sie in der [Testmatrix der 9 ALFA-Adapter unter ARM64](/de/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Getestet wurde nur auf dem GX10; andere GB10-Modelle wurden nicht einzeln getestet.
 
 Ihr lang erwarteter **NVIDIA DGX Spark** (Codename Project DIGITS) ist endlich angekommen.
 
@@ -128,7 +128,7 @@ Das bedeutet, Ihr USB-WLAN-Adapter muss drei Anforderungen erfüllen:
 2. ✅ **Volle ARM64 (aarch64) Unterstützung** — Plug-and-Play auf GB10
 3. ✅ **Bewährte Stabilität** — von der Community umfassend validiert
 
-Alle 9 von Yupitek vertriebenen ALFA-USB-Adapter erfüllen auf dem im GX10-Test verwendeten Kernel 6.17 diese drei Punkte (GX10-Praxistest, siehe „Weitere ALFA-Adapter“ am Ende des Artikels). Dieser Artikel nimmt den AWUS036ACM als Beispiel, da er sich am besten als Verwaltungsnetzwerk eignet.
+Alle 9 von Yopitek vertriebenen ALFA-USB-Adapter erfüllen auf dem im GX10-Test verwendeten Kernel 6.17 diese drei Punkte (GX10-Praxistest, siehe „Weitere ALFA-Adapter“ am Ende des Artikels). Dieser Artikel nimmt den AWUS036ACM als Beispiel, da er sich am besten als Verwaltungsnetzwerk eignet.
 
 ### 🥇 Empfehlung: ALFA AWUS036ACM
 
@@ -312,7 +312,7 @@ A: Absolut. Der MT7612U-Treiber ist Teil des mainline Linux Kernels — Ubuntu, 
 
 ## Weitere ALFA-Adapter: Ergebnisse des GX10-Praxistests
 
-Wir haben auf dem ASUS GX10 (Ubuntu 24.04 ARM64, Kernel 6.17.0-1014-nvidia) alle 9 von Yupitek vertriebenen ALFA-Adapter getestet: Alle verwenden die im Kernel integrierten Treiber, funktionieren direkt nach dem Einstecken und benötigen kein DKMS. Andere GB10-Modelle (DGX Spark, MSI EdgeXpert, GIGABYTE AI TOP ATOM, ALTOS BrainSphere, HP ZGX Nano) nutzen denselben GB10-Chip und dieselbe NVIDIA-Kernel-Reihe; wir erwarten dasselbe Verhalten, sie wurden jedoch nicht einzeln getestet.
+Wir haben auf dem ASUS GX10 (Ubuntu 24.04 ARM64, Kernel 6.17.0-1014-nvidia) alle 9 von Yopitek vertriebenen ALFA-Adapter getestet: Alle verwenden die im Kernel integrierten Treiber, funktionieren direkt nach dem Einstecken und benötigen kein DKMS. Andere GB10-Modelle (DGX Spark, MSI EdgeXpert, GIGABYTE AI TOP ATOM, ALTOS BrainSphere, HP ZGX Nano) nutzen denselben GB10-Chip und dieselbe NVIDIA-Kernel-Reihe; wir erwarten dasselbe Verhalten, sie wurden jedoch nicht einzeln getestet.
 
 | Modell | Chip | Integrierter Treiber | Packet Injection (GX10-Test) | Geeignet für |
 |------|------|----------|----------------------|----------|

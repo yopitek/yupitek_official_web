@@ -24,7 +24,7 @@ Esta guia proporciona la matriz de compatibilidad completa, explica las seis raz
 
 ## 1. La Matriz de Compatibilidad: Cuál Tarjeta ALFA Funciona en Cada Mac
 
-Esta tabla es la referencia definitiva. Evalua las 9 tarjetas inalámbricas ALFA de la [linea de productos ALFA distribuida por Yupitek](https://yupitek.com/en/products/alfa/) frente a cuatro escenarios de despliegue.
+Esta tabla es la referencia definitiva. Evalua las 9 tarjetas inalámbricas ALFA de la [linea de productos ALFA distribuida por Yopitek](https://yupitek.com/en/products/alfa/) frente a cuatro escenarios de despliegue.
 
 ### 1.1 Matriz de Compatibilidad Completa
 
@@ -457,7 +457,7 @@ En los Mac con puertos USB-A (Mac Mini, Mac Studio, MacBook Pro/Air mas antiguos
 
 ---
 
-*Este articulo se basa en investigaciones tecnicas compiladas a partir de la documentacion de desarrollo de Apple, repositorios de GitHub (chris1111, aircrack-ng, morrownr), especificaciones de productos de ALFA Network, informes de la comunidad de Reddit/GitHub y documentacion de pruebas del mundo real. Todas las recomendaciones de productos se basan en la linea de productos ALFA distribuida por Yupitek.*
+*Este articulo se basa en investigaciones tecnicas compiladas a partir de la documentacion de desarrollo de Apple, repositorios de GitHub (chris1111, aircrack-ng, morrownr), especificaciones de productos de ALFA Network, informes de la comunidad de Reddit/GitHub y documentacion de pruebas del mundo real. Todas las recomendaciones de productos se basan en la linea de productos ALFA distribuida por Yopitek.*
 
 *⚠️ El equipo y las tecnicas descritas en este articulo estan destinados exclusivamente a auditorias de seguridad de la informacion autorizadas y pruebas de penetracion legales. Los usuarios deben garantizar el cumplimiento de las leyes y regulaciones locales.*
 

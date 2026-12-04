@@ -28,7 +28,7 @@ O fuzzing de protocolo WLAN — frequentemente chamado de teste negativo sem fio
 
 Para resolver isso, as equipes de segurança utilizam o **Black Duck FuzzBox** (anteriormente Synopsys Defensics FuzzBox), um ambiente especializado de execução de software e hardware. Para realizar os testes, o FuzzBox OS deve ser emparelhado com um adaptador sem fio USB compatível e de alto desempenho, capaz de operar em modo monitor estável e realizar injeção confiável de pacotes brutos (raw). 
 
-Neste guia de compatibilidade, analisamos o catálogo de produtos ALFA Network distribuídos pela Yupitek, explicamos a situação dos adaptadores Wi-Fi 6/6E mais recentes no FuzzBox e fornecemos um guia de configuração passo a passo para a escolha padrão do setor: o **ALFA AWUS036ACH** (RTL8812AU).
+Neste guia de compatibilidade, analisamos o catálogo de produtos ALFA Network distribuídos pela Yopitek, explicamos a situação dos adaptadores Wi-Fi 6/6E mais recentes no FuzzBox e fornecemos um guia de configuração passo a passo para a escolha padrão do setor: o **ALFA AWUS036ACH** (RTL8812AU).
 
 {{< tldr >}}
 O ALFA AWUS036ACH e a unica escolha para fuzzing de protocolos com o Black Duck FuzzBox. O driver RTL8812AU suporta injecao de pacotes brutos e modo monitor. Adaptadores Wi-Fi 6/6E nao foram verificados no FuzzBox, e o AXM/AXML falham na injecao no kernel 6.17 (regressao do chanctx, nao uma limitacao do chip).
@@ -77,9 +77,9 @@ FuzzBox OS opera as a headless Linux container platform. The software specs incl
 
 ## 3. Análise de Adaptadores ALFA e Localização de Drivers no GitHub
 
-A seleção do adaptador correto a partir dos modelos distribuídos pela Yupitek é crucial. Vamos comparar o catálogo da ALFA Network distribuído pela Yupitek com a matriz de compatibilidade do FuzzBox OS.
+A seleção do adaptador correto a partir dos modelos distribuídos pela Yopitek é crucial. Vamos comparar o catálogo da ALFA Network distribuído pela Yopitek com a matriz de compatibilidade do FuzzBox OS.
 
-### 3.1 Avaliação Rigorosa dos Modelos ALFA distribuídos pela Yupitek
+### 3.1 Avaliação Rigorosa dos Modelos ALFA distribuídos pela Yopitek
 A ALFA Network fabrica adaptadores utilizando chipsets diferentes. Apenas chipsets específicos suportam o mecanismo de injeção bruta (raw) do FuzzBox.
 
 | Modelo ALFA | Chipset | Versão USB | Geração Wi-Fi | Status de Compatibilidade com FuzzBox |

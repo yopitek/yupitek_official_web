@@ -19,13 +19,13 @@ author: "benny-lai"
 lastmod: 2026-11-20
 ---
 
-> 📌 이 글은 2026년 11월 GX10 실측 결과를 반영해 업데이트되었습니다. ASUS GX10(Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia)에서 Yupitek이 공급하는 ALFA 랜카드 9종은 모두 커널 내장 드라이버를 사용하며, 꽂으면 바로 사용할 수 있고 DKMS가 필요 없습니다. 전체 데이터는 [ALFA 랜카드 9종 ARM64 실측 종합표](/ko/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)를 참조하시기 바랍니다. GX10에서만 실측했으며, 다른 GB10 기종은 개별적으로 테스트하지 않았습니다.
+> 📌 이 글은 2026년 11월 GX10 실측 결과를 반영해 업데이트되었습니다. ASUS GX10(Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia)에서 Yopitek이 공급하는 ALFA 랜카드 9종은 모두 커널 내장 드라이버를 사용하며, 꽂으면 바로 사용할 수 있고 DKMS가 필요 없습니다. 전체 데이터는 [ALFA 랜카드 9종 ARM64 실측 종합표](/ko/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)를 참조하시기 바랍니다. GX10에서만 실측했으며, 다른 GB10 기종은 개별적으로 테스트하지 않았습니다.
 
 ## 1. 문제 요약
 
 고객 문의: "ALFA 시리즈 USB 무선 랜카드를 ALTOS BrainSphere GB10 F1(NVIDIA GB10 Grace Blackwell) AI 워크스테이션에서 사용할 수 있습니까?"
 
-간단한 결론: ALTOS BrainSphere GB10 F1과 NVIDIA DGX Spark는 동일한 GB10 칩과 NVIDIA 커널 계열을 사용합니다. 저희는 ASUS GX10(Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia)에서 Yupitek이 공급하는 ALFA USB 랜카드 9종(AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML)을 실측했으며, 모두 커널 내장 드라이버를 사용해 꽂으면 바로 사용할 수 있고 컴파일이나 DKMS가 필요 없습니다. 동작은 같을 것으로 예상되지만 GX10에서만 실측했으며, ALTOS BrainSphere GB10 F1은 개별적으로 테스트하지 않았습니다. 기능 차이: MediaTek MT7921 모델(AWUS036AXM / AXML)은 stock kernel 6.17에서 패킷 인젝션(packet injection)에 실패하며, monitor, AP, WPA3는 사용할 수 있습니다. 나머지 7종은 monitor와 인젝션 모두 실측에서 정상 동작했습니다. 카드마다 드라이버가 메인라인에 포함된 최소 kernel 버전이 다르며(ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.13, AX / AXER 6.17), 그보다 낮은 구형 커널에서만 커뮤니티 DKMS 드라이버가 필요합니다. 참고: BrainSphere GB10 F1의 USB 포트는 Type-C 데이터 포트 3개 + Type-C PD 입력 포트 1개로 구성되어 있어, ALFA 랜카드(AXML 제외)는 USB-C to USB-A 어댑터가 필요합니다.
+간단한 결론: ALTOS BrainSphere GB10 F1과 NVIDIA DGX Spark는 동일한 GB10 칩과 NVIDIA 커널 계열을 사용합니다. 저희는 ASUS GX10(Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia)에서 Yopitek이 공급하는 ALFA USB 랜카드 9종(AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML)을 실측했으며, 모두 커널 내장 드라이버를 사용해 꽂으면 바로 사용할 수 있고 컴파일이나 DKMS가 필요 없습니다. 동작은 같을 것으로 예상되지만 GX10에서만 실측했으며, ALTOS BrainSphere GB10 F1은 개별적으로 테스트하지 않았습니다. 기능 차이: MediaTek MT7921 모델(AWUS036AXM / AXML)은 stock kernel 6.17에서 패킷 인젝션(packet injection)에 실패하며, monitor, AP, WPA3는 사용할 수 있습니다. 나머지 7종은 monitor와 인젝션 모두 실측에서 정상 동작했습니다. 카드마다 드라이버가 메인라인에 포함된 최소 kernel 버전이 다르며(ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.13, AX / AXER 6.17), 그보다 낮은 구형 커널에서만 커뮤니티 DKMS 드라이버가 필요합니다. 참고: BrainSphere GB10 F1의 USB 포트는 Type-C 데이터 포트 3개 + Type-C PD 입력 포트 1개로 구성되어 있어, ALFA 랜카드(AXML 제외)는 USB-C to USB-A 어댑터가 필요합니다.
 
 ## 2. 대상 하드웨어 사양 및 아키텍처 분석
 
@@ -79,9 +79,9 @@ ALFA 호환성에 대한 영향: 영향 없을 것으로 예상됩니다(GX10에
 
 BrainSphere GB10 F1에는 4개의 USB 포트가 있으며 모두 Type-C(데이터 3개 + PD 입력 1개)입니다. 반면 ALFA 전 제품군 랜카드(USB-C인 AXML 제외)는 USB Type-A이므로 변환 어댑터가 필요합니다.
 
-## 3. Yupitek이 공급하는 ALFA 랜카드 사양 및 칩셋 분석
+## 3. Yopitek이 공급하는 ALFA 랜카드 사양 및 칩셋 분석
 
-2026년 9월 기준 Yupitek이 공급하는 ALFA Network USB 무선 랜카드 라인업은 다음과 같습니다:
+2026년 9월 기준 Yopitek이 공급하는 ALFA Network USB 무선 랜카드 라인업은 다음과 같습니다:
 
 | 모델 | Wi-Fi 등급 | 칩셋 | 인터페이스 | Linux 내장 드라이버 (최소 kernel 버전) |
 |---|---|---|---|---|
@@ -139,7 +139,7 @@ BrainSphere GB10 F1에는 4개의 USB 포트가 있으며 모두 Type-C(데이�
 
 ## 6. 호환성 판정
 
-### Yupitek이 공급하는 ALFA 모델 × ALTOS BrainSphere GB10 F1 호환성 매트릭스
+### Yopitek이 공급하는 ALFA 모델 × ALTOS BrainSphere GB10 F1 호환성 매트릭스
 
 | 모델 | 칩셋 | 드라이버 (커널 내장) | USB 인식 | STA 인터넷 | AP 모드 | Monitor | 패킷 인젝션 | 설치 난이도 | 종합 평가 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -247,7 +247,7 @@ Altos aiGeni Docker 컨테이너에서 ALFA 랜카드를 사용해야 하는 경
 | Altos Computing 공식 웹사이트 | BrainSphere GB10 F1 제품 정보 | https://www.altoscomputing.com/en-Us | ✅ 검증됨 | 2026-09-03 |
 | NVIDIA DGX Spark 공식 페이지 | GB10 플랫폼 정보 | https://www.nvidia.com/en-us/products/workstations/dgx-spark/ | ✅ 검증됨 | 2026-09-03 |
 | morrownr/8812au GitHub | RTL8812AU Linux 드라이버 | https://github.com/morrownr/8812au-20210820 | ✅ 검증됨 | 2026-09-03 |
-| ALFA Network 제품 개요 (Yopitek) | Yupitek이 공급하는 ALFA 제품 사양 | /ko/products/alfa/ | ✅ 검증됨 | 2026-09-03 |
+| ALFA Network 제품 개요 (Yopitek) | Yopitek이 공급하는 ALFA 제품 사양 | /ko/products/alfa/ | ✅ 검증됨 | 2026-09-03 |
 | ALFA 랜카드 9종 ARM64 실측 종합표 (Yopitek) | ASUS GX10 + Ubuntu 24.04 ARM64 실기 테스트 | https://yupitek.com/ko/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/ | ✅ 실측 | 2026-11-18 |
 
 관련 문서: [ALFA 무선 랜카드는 NVIDIA DGX Spark를 지원합니까](/ko/blog/alfa-nvidia-dgx-spark-compatibility/) | [ALFA 무선 랜카드는 ASUS Ascent GX10을 지원합니까](/ko/blog/alfa-asus-ascent-gx10-compatibility/) | [ALFA 무선 랜카드는 GIGABYTE AI TOP ATOM을 지원합니까](/ko/blog/alfa-gigabyte-ai-top-atom-compatibility/) | [ALFA 무선 랜카드는 MSI EdgeXpert를 지원합니까](/ko/blog/alfa-msi-edgexpert-compatibility/)

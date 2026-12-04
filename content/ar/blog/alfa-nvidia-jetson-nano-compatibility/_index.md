@@ -76,9 +76,9 @@ lastmod: 2026-11-20
 - بطاقة الشبكة عالية الطاقة ALFA (AWUS036ACH) يمكن أن تصل إلى 800mA-1A
 - التوصية: استخدام تغذية DC + مفتاح USB 3.0 بتغذية مدمجة، لتجنب نقص التغذية مما يؤدي إلى قطع الاتصال أو إعادة تشغيل النظام
 
-## 3. تحليل مواصفات بطاقات الشبكة ALFA التي توزعها Yupitek ووحدة المعالجة المركزية
+## 3. تحليل مواصفات بطاقات الشبكة ALFA التي توزعها Yopitek ووحدة المعالجة المركزية
 
-حتى سبتمبر 2026، تشمل خط منتجات بطاقات الشبكة اللاسلكية USB لشركة ALFA Network التي توزعها Yupitek ما يلي:
+حتى سبتمبر 2026، تشمل خط منتجات بطاقات الشبكة اللاسلكية USB لشركة ALFA Network التي توزعها Yopitek ما يلي:
 
 | النموذج | مستوى Wi-Fi | وحدة المعالجة المركزية | واجهة | توافق مع Jetson Nano |
 |---|---|---|---|---|
@@ -140,7 +140,7 @@ lastmod: 2026-11-20
 
 ## 6. تحديد التوافق
 
-### جدول التوافق بين نماذج ALFA التي توزعها Yupitek × NVIDIA Jetson Nano
+### جدول التوافق بين نماذج ALFA التي توزعها Yopitek × NVIDIA Jetson Nano
 
 | النموذج | المعالج | طريقة التشغيل | استشعار USB | الاتصال بالإنترنت عبر STA | نمط AP | الشاشة | صعوبة التثبيت | التقييم الشامل |
 |---|---|---|---|---|---|---|---|---|
@@ -363,7 +363,7 @@ ip link show
 | morrownr/8812au GitHub | محرك RTL8812AU Linux (مستدام لـ Jetson Nano) | https://github.com/morrownr/8812au-20210820 | ✅ تم التحقق | 2026-09-03 |
 | morrownr/8821cu GitHub | محرك RTL8821CU Linux | https://github.com/morrownr/8821cu-20210916 | ✅ تم التحقق | 2026-09-03 |
 | دليل Linux لـ ALFA Soft AP WiFi Hotspot (Yopitek) | إعداد نموذج AP لـ ALFA على Linux | /ar/blog/alfa-soft-ap-wifi-hotspot-linux-guide/ | ✅ تم التحقق | 2026-09-03 |
-| ملخص منتجات شبكة ALFA (Yopitek) | مواصفات منتجات ALFA التي توزعها Yupitek | /ar/products/alfa/ | ✅ تم التحقق | 2026-09-03 |
+| ملخص منتجات شبكة ALFA (Yopitek) | مواصفات منتجات ALFA التي توزعها Yopitek | /ar/products/alfa/ | ✅ تم التحقق | 2026-09-03 |
 | morrownr/USB-WiFi Issue #314 | تقييم سابق من مشرف المشغل لمشغل المجتمع rtl8852/32au (RTL8832BU)؛ يتوفر مشغل مدمج rtw89_8852bu منذ النواة 6.17 | https://github.com/morrownr/USB-WiFi/issues/314 | ✅ تم التحقق | 2026-09-03 |
 | morrownr/USB-WiFi Discussion #292 | mt7921u.ko يتطلب kernel 5.19+ ليظهر في النواة (كلام مالك المحرك) | https://github.com/morrownr/USB-WiFi/discussions/292 | ✅ تم التحقق | 2026-09-03 |
 

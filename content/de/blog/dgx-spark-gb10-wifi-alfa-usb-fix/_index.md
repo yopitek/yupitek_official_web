@@ -352,7 +352,7 @@ Zehn Minuten, ein USB-Adapter, und Ihr KI-Server ist wirklich online.
 
 ---
 
-> 📌 **ALFA AWUS036ACM auf Lager** → [Yopitek Produktseite](/de/products/alfa/awus036acm/)
+> 📌 **ALFA AWUS036ACM: Für Kauf oder Angebot wenden Sie sich an Yopitek** → [Yopitek Produktseite](/de/products/alfa/awus036acm/)
 >
 > Yopitek Ltd ist autorisierter ALFA Network Distributor in Taiwan
 > Für Bestellungen oder technische Anfragen: sales@yupitek.com

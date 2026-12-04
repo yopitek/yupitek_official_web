@@ -352,7 +352,7 @@ Dix minutes, un adaptateur USB, et votre serveur IA est véritablement en ligne.
 
 ---
 
-> 📌 **ALFA AWUS036ACM en stock** → [Page produit Yopitek](/fr/products/alfa/awus036acm/)
+> 📌 **ALFA AWUS036ACM : pour un achat ou un devis, contactez Yopitek** → [Page produit Yopitek](/fr/products/alfa/awus036acm/)
 >
 > Yopitek Ltd est distributeur agréé ALFA Network à Taïwan
 > Pour commandes ou questions techniques : sales@yupitek.com

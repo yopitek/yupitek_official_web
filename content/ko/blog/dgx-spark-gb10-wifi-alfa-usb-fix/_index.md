@@ -355,7 +355,7 @@ ALFA AWUS036ACM 솔루션은 거의 어처구니없을 만큼 간단합니다: <
 
 ---
 
-> 📌 <strong>ALFA AWUS036ACM 지금 재고 보유</strong> → [Yopitek 제품 페이지](/ko/products/alfa/awus036acm/)
+> 📌 <strong>ALFA AWUS036ACM 구매·견적 문의는 Yopitek으로</strong> → [Yopitek 제품 페이지](/ko/products/alfa/awus036acm/)
 >
 > Yopitek Ltd는 대만의 공인 ALFA Network 유통업체입니다
 > 주문 또는 기술 문의: sales@yupitek.com

@@ -353,7 +353,7 @@ ALFA ACM + антенны с высоким усилением → Офисны�
 
 ---
 
-> 📌 **ALFA AWUS036ACM в наличии** → [Страница продукта Yopitek](/ru/products/alfa/awus036acm/)
+> 📌 **ALFA AWUS036ACM: по вопросам покупки и цен обращайтесь в Yopitek** → [Страница продукта Yopitek](/ru/products/alfa/awus036acm/)
 >
 > Yopitek Ltd — авторизованный дистрибьютор ALFA Network в Тайване
 > Для заказов или технических вопросов: sales@yupitek.com

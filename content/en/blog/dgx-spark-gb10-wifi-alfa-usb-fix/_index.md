@@ -356,7 +356,7 @@ Ten minutes, one USB adapter, and your AI Server is truly online.
 
 ---
 
-> 📌 **ALFA AWUS036ACM in stock now** → [Yopitek Product Page](/en/products/alfa/awus036acm/)
+> 📌 **ALFA AWUS036ACM — for purchase or a quote, contact Yopitek** → [Yopitek Product Page](/en/products/alfa/awus036acm/)
 >
 > Yopitek Ltd is an authorized ALFA Network distributor in Taiwan
 > For orders or technical inquiries: sales@yupitek.com

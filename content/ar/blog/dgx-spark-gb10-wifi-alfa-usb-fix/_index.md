@@ -352,7 +352,7 @@ ALFA ACM + هوائيات عالية الربح → Wi-Fi إدارة المكت�
 
 ---
 
-> 📌 **ALFA AWUS036ACM متوفر في المخزون** → [صفحة منتج Yopitek](/ar/products/alfa/awus036acm/)
+> 📌 **ALFA AWUS036ACM: للشراء أو طلب عرض سعر، تواصل مع Yopitek** → [صفحة منتج Yopitek](/ar/products/alfa/awus036acm/)
 >
 > Yopitek Ltd هي موزع معتمد لـ ALFA Network في تايوان
 > للطلبات أو الاستفسارات التقنية: sales@yupitek.com

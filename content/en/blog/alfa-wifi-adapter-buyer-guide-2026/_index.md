@@ -23,7 +23,7 @@ featureimage: "/images/blog/alfa-wifi-adapter-buyer-guide-2026.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 ---
 
-This guide cuts through the noise for network security engineers, enterprise IT professionals, and red teamers who need to pick the right ALFA Network USB WiFi adapter in 2026. We cover all eight current production models — [AWUS036ACS](/en/products/alfa/awus036acs/), [AWUS036ACH](/en/products/alfa/awus036ach/), [AWUS036ACM](/en/products/alfa/awus036acm/), [AWUS036EACS](/en/products/alfa/awus036eacs/), [AWUS036AX](/en/products/alfa/awus036ax/), [AWUS036AXER](/en/products/alfa/awus036axer/), [AWUS036AXM](/en/products/alfa/awus036axm/), and [AWUS036AXML](/en/products/alfa/awus036axml/) — comparing chipsets, driver maturity, OS support, and real-world use cases so you spend less time troubleshooting drivers and more time on the actual work.
+This guide cuts through the noise for network security engineers, enterprise IT professionals, and red teamers who need to pick the right ALFA Network USB WiFi adapter in 2026. We cover all eight ALFA models distributed by Yopitek — [AWUS036ACS](/en/products/alfa/awus036acs/), [AWUS036ACH](/en/products/alfa/awus036ach/), [AWUS036ACM](/en/products/alfa/awus036acm/), [AWUS036EACS](/en/products/alfa/awus036eacs/), [AWUS036AX](/en/products/alfa/awus036ax/), [AWUS036AXER](/en/products/alfa/awus036axer/), [AWUS036AXM](/en/products/alfa/awus036axm/), and [AWUS036AXML](/en/products/alfa/awus036axml/) — comparing chipsets, driver maturity, OS support, and real-world use cases so you spend less time troubleshooting drivers and more time on the actual work.
 
 {{< tldr >}}
 AWUS036ACH is the 2026 red team pick: 500 mW dual antenna AC1200 with the most mature RTL8812AU driver. For budget, choose AWUS036ACM. For enterprise 6E, choose AWUS036AXML (AX3000 tri-band).
@@ -45,7 +45,7 @@ Driver support is everything. Kali Linux and Ubuntu users on recent kernels have
 
 - **Kali Linux / Debian:** RTL8812AU (`dkms-rtl8812au`) and MT7921AUN (kernel native ≥ 5.18) are your two primary chipset families for penetration testing.
 - **Ubuntu 22.04 / 24.04:** Same driver landscape, but you may need to install HWE kernels or `firmware-misc-nonfree` for MT7921AUN.
-- **Windows 10/11:** ALFA supplies signed drivers for all current models. Installation is straightforward.
+- **Windows 10/11:** ALFA supplies signed drivers for all of the models distributed by Yopitek. Installation is straightforward.
 - **macOS Sonoma:** Only a handful of adapters have community-maintained kext support. Expect friction; plan for a VM workflow.
 - **Raspberry Pi (Kali NetHunter, ARM):** RTL8812AU models (ACH) and MT7612U models (ACM) are the safe choice. MT7921AUN can work but requires the `firmware-misc-nonfree` package and a recent enough kernel.
 
@@ -191,7 +191,7 @@ For operators who primarily work 2.4 and 5 GHz environments but want 6 GHz capab
 
 ### AWUS036AXML — The Flagship 6E Adapter
 
-The [AWUS036AXML](/en/products/alfa/awus036axml/) is ALFA's current flagship adapter. It features the MT7921AUN chipset, USB-C 3.2 connectivity, Bluetooth 5.2, and a single high-gain RP-SMA connector.
+The [AWUS036AXML](/en/products/alfa/awus036axml/) is the flagship of the ALFA adapters distributed by Yopitek. It features the MT7921AUN chipset, USB-C 3.2 connectivity, Bluetooth 5.2, and a single high-gain RP-SMA connector.
 
 **Key specs:**
 - Chipset: MT7921AUN (MediaTek)

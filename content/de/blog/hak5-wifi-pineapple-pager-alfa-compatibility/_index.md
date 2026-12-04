@@ -35,7 +35,7 @@ Doch um die Reichweite der Audits zu maximieren, Dualband-Scans (2,4 GHz & 5 GHz
 
 Die kurze Antwort lautet: **Ja – aber mit wichtigen technischen Einschränkungen bei Hardware und Software**.
 
-In diesem umfassenden Leitfaden analysieren wir die technischen Hürden (wie die CPU-Architektur und die Stromversorgung des USB-Ports), bewerten die Kompatibilität der aktuellen ALFA-Adapter und zeigen dir eine Schritt-für-Schritt-Anleitung für die CLI-Installation und Fehlerbehebung.
+In diesem umfassenden Leitfaden analysieren wir die technischen Hürden (wie die CPU-Architektur und die Stromversorgung des USB-Ports), bewerten die Kompatibilität der von Yopitek vertriebenen ALFA-Adapter und zeigen dir eine Schritt-für-Schritt-Anleitung für die CLI-Installation und Fehlerbehebung.
 
 ---
 
@@ -59,7 +59,7 @@ Leistungsstarke WLAN-Adapter wie der ALFA AWUS036ACH (RTL8812AU) oder der AWUS03
 
 ## 2. Kompatibilitätsmatrix der ALFA-Adapter
 
-Die folgende Tabelle zeigt die Kompatibilität aktueller ALFA Network USB-Adapter mit dem HAK5 Pager unter Pager OS (Kernel 6.6):
+Die folgende Tabelle zeigt die Kompatibilität der von Yopitek vertriebenen ALFA Network USB-Adapter mit dem HAK5 Pager unter Pager OS (Kernel 6.6):
 
 | ALFA-Modell | Chipsatz | Frequenzbänder | USB-Stromaufnahme | Status unter Kernel 6.6 | Installationsmethode | Monitor- & Injektionsmodus | Bewertung & Empfehlung |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

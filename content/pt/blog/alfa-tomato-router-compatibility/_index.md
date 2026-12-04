@@ -23,7 +23,7 @@ lastmod: 2026-11-20
 
 Pergunta do cliente: “O adaptador sem fio USB da série ALFA pode ser utilizado em roteadores que tenham sido flashados com o firmware Tomato?”
 
-Conclusão breve: Atualmente, todos os modelos ativos da série ALFA não possuem suporte a drivers para o Tomato (inclusive as versões derivadas, como FreshTomato e AdvancedTomato), não sendo recomendável seu uso. O Tomato é a plataforma de firmware de terceiro para roteadores que oferece o menor suporte a adaptadores WiFi USB, com o foco de desenvolvimento completamente voltado para o WiFi integrado em roteadores com chipsets Broadcom. Para uso de adaptadores WiFi USB em roteadores, é recomendável a utilização do OpenWrt.
+Conclusão breve: Atualmente, todos os modelos da série ALFA distribuídos pela Yopitek não possuem suporte a drivers para o Tomato (inclusive as versões derivadas, como FreshTomato e AdvancedTomato), não sendo recomendável seu uso. O Tomato é a plataforma de firmware de terceiro para roteadores que oferece o menor suporte a adaptadores WiFi USB, com o foco de desenvolvimento completamente voltado para o WiFi integrado em roteadores com chipsets Broadcom. Para uso de adaptadores WiFi USB em roteadores, é recomendável a utilização do OpenWrt.
 
 Corpo da análise: 9 modelos de adaptadores USB da série ALFA (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
 
@@ -63,7 +63,7 @@ O kernel do Tomato pré-definido inclui o módulo de driver de WiFi de código f
 
 ## 3. Análise das Especificações e Chipsets da Placa de Rede ALFA
 
-Até setembro de 2026, a linha de produtos de placas de rede sem fio USB da ALFA Network é a seguinte (baseada em 9 modelos):
+Até setembro de 2026, a linha de produtos de placas de rede sem fio USB da ALFA Network distribuídas pela Yopitek é a seguinte (baseada em 9 modelos):
 
 | Modelo | Nível Wi-Fi | Chipset | Interface | Estado do Driver Tomato |
 |---|---|---|---|---|
@@ -88,9 +88,9 @@ Até setembro de 2026, a linha de produtos de placas de rede sem fio USB da ALFA
 
 ⚠️ Mesmo que esses modelos antigos sejam compatíveis com o Tomato, o usuário precisará compilar manualmente os módulos de driver correspondentes para a versão do kernel, e o espaço do sistema de arquivos do Tomato geralmente não é suficiente para a instalação. Isso não é considerado "suporte", mas sim um "hack extremamente avançado".
 
-### 4.2 Modelos atuais que não são compatíveis com o Tomato
+### 4.2 Modelos distribuídos pela Yopitek que não são compatíveis com o Tomato
 
-Todos os modelos atuais ALFA (veja a tabela do Capítulo 3) não são compatíveis com o Tomato por os seguintes motivos:
+Todos os modelos ALFA distribuídos pela Yopitek (veja a tabela do Capítulo 3) não são compatíveis com o Tomato por os seguintes motivos:
 
 - Chipsets Realtek (RTL8812AU / RTL8811AU / RTL8821CU / RTL8832BU): O Tomato não possui nenhum driver correspondente e não pode ser instalado através da gestão de pacotes
 - Chipsets MediaTek (MT7612U / MT7610U / MT7921AUN): O Tomato não inclui os drivers mt76 / mt7921 e a equipe de desenvolvimento do FreshTomato não tem planos de adicioná-los
@@ -113,7 +113,7 @@ Conclusão: Para 99,9% dos usuários, a utilização da placa de rede WiFi USB A
 
 ## 6. Determinação de Compatibilidade
 
-### Matriz de Compatibilidade ALFA Modelos Atuais × Tomato
+### Matriz de Compatibilidade Modelos ALFA distribuídos pela Yopitek × Tomato
 
 | Modelo | Chipset | Suporte ao Núcleo USB | Detecção USB | STA Internet | Modo AP | Monitoramento | Avaliação Geral |
 |---|---|---|---|---|---|---|---|
@@ -131,7 +131,7 @@ Critério de Determinação: O Tomato (inclusive FreshTomato) não inclui nenhum
 
 ## 7. Passo a Passo Detalhado de Configuração
 
-Devido ao modelo ALFA atual não ser compatível com Tomato, esta seção fornece passos de verificação e soluções alternativas.
+Devido aos modelos ALFA distribuídos pela Yopitek não serem compatíveis com Tomato, esta seção fornece passos de verificação e soluções alternativas.
 
 ### 7.1 Verificação do Suporte do Router Tomato para WiFi USB (Passos de Troubleshooting)
 
@@ -231,7 +231,7 @@ Contra-argumentos: Se a versão futura do FreshTomato incluir explicitamente sup
 | Site Oficial do FreshTomato | Lista de versões mais recentes e dispositivos suportados pelo FreshTomato | https://freshtomato.org/ | ✅ Verificado | 2026-09-03 |
 | Documentação Oficial do OpenWrt | Drivers USB WiFi e configurações sem fio (referência comparativa) | https://openwrt.org/docs/start | ✅ Verificado | 2026-09-03 |
 | Fórum Oficial do OpenWrt | Discussões sobre drivers USB WiFi (referência comparativa) | https://forum.openwrt.org/ | ✅ Verificado | 2026-09-03 |
-| Catálogo de Produtos da ALFA Network (Yopitek) | Especificações dos produtos atuais da ALFA | /pt/products/alfa/ | ✅ Verificado | 2026-09-03 |
+| Catálogo de Produtos da ALFA Network (Yopitek) | Especificações dos produtos ALFA distribuídos pela Yopitek | /pt/products/alfa/ | ✅ Verificado | 2026-09-03 |
 
 Artigos Relacionados: [A Placa de Rede Wireless ALFA suporta DD-WRT?](/pt/blog/alfa-ddwrt-router-compatibility/) | [A Placa de Rede Wireless ALFA suporta OpenWrt?](/pt/blog/alfa-openwrt-router-compatibility/) | [A Placa de Rede Wireless ALFA suporta NVIDIA DGX Spark?](/pt/blog/alfa-nvidia-dgx-spark-compatibility/) | [A Placa de Rede Wireless ALFA suporta NVIDIA Jetson Nano?](/pt/blog/alfa-nvidia-jetson-nano-compatibility/)
 

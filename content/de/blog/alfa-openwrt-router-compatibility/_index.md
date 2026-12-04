@@ -25,7 +25,7 @@ Kunde fragt: "Kann das ALFA-Serie USB-WLAN-Netzwerkadapter auf einem OpenWrt-Rou
 
 Kurze Zusammenfassung: OpenWrt ist die beste Plattform unter den drei großen Drittanbieter-Routertreibersystemen (DD-WRT / OpenWrt / Tomato) für die Unterstützung der ALFA USB WiFi-Netzwerkadapter. MediaTek-Chipmodelle (AWUS036ACM / ACHM / AXML / AXM) werden durch die offiziellen kmod-mt76-Suite direkt unterstützt; Realtek-Chipmodelle (AWUS036ACH / ACS / EACS / AX / AXER) erfordern die Verwendung von von der Community gepflegten out-of-tree-Treiberpaketen, deren Verfügbarkeit von der OpenWrt-Version abhängt. AWUS036ACM (MT7612U) ist die beste Wahl, da der Treiber ausgereift, stabil und sowohl Monitoring als auch Injection unterstützt.
 
-Bewertungsgrundlage: ALFA hat derzeit 9 aktive USB-Netzwerkadapter (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
+Bewertungsgrundlage: die 9 von Yopitek vertriebenen ALFA-USB-Netzwerkadapter (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
 
 ## 2. Analyse der Software-Spezifikationen und Anforderungen
 
@@ -57,9 +57,9 @@ opkg install kmod-usb-core kmod-usb2 kmod-usb3 usbutils
 
 Die meisten modernen OpenWrt-Versionen enthalten bereits kmod-usb-core, aber usbutils (stellt die lsusb-Anweisung bereit) müssen Sie manuell installieren.
 
-## 3. Analyse der aktuellen ALFA Netzwerkkarte-Spezifikationen und Chipsets
+## 3. Analyse der Spezifikationen und Chipsets der von Yopitek vertriebenen ALFA-Netzwerkkarten
 
-Bis September 2026 umfasst die aktive USB-WLAN-Produktlinie von ALFA Network wie folgt (Bewertungsgrundlage: 9 Modelle):
+Bis September 2026 umfasst die von Yopitek vertriebene USB-WLAN-Produktlinie von ALFA Network wie folgt (Bewertungsgrundlage: 9 Modelle):
 
 | Modell | Wi-Fi-Stufe | Chipset | Schnittstelle | OpenWrt-Treiberpaket |
 |---|---|---|---|---|
@@ -112,7 +112,7 @@ Bis September 2026 umfasst die aktive USB-WLAN-Produktlinie von ALFA Network wie
 
 ## 6. Kompatibilitätsbewertung
 
-### ALFA laufende Modelle × OpenWrt Kompatibilitätsmatrix
+### Von Yopitek vertriebene ALFA-Modelle × OpenWrt Kompatibilitätsmatrix
 
 | Modell | Chipset | Treibermethode | USB-Erkennung | STA-Internet | AP-Modus | Monitor | Mindestversion | Gesamtbewertung |
 |---|---|---|---|---|---|---|---|---|
@@ -341,7 +341,7 @@ Widerspruchskonditionen: Wenn OpenWrt nachfolgende Paketupdates das Problem mit 
 | OpenWrt offizielle Dokumentation | OpenWrt offizieller Dokumentationseintrag (WLAN-Einstellungen / Paketverwaltung) | https://openwrt.org/docs/start | ✅ Geprüft | 2026-09-03 |
 | OpenWrt offizieller Forum | USB WiFi Treiber Diskussionseintrag | https://forum.openwrt.org/ | ✅ Geprüft | 2026-09-03 |
 | morrownr/8812au GitHub | RTL8812AU Linux Treiber Quellcode | https://github.com/morrownr/8812au-20210820 | ✅ Geprüft | 2026-09-03 |
-| ALFA Network Produktübersicht (Yopitek) | Aktuelle ALFA-Produktspezifikationen | /de/products/alfa/ | ✅ Geprüft | 2026-09-03 |
+| ALFA Network Produktübersicht (Yopitek) | Spezifikationen der von Yopitek vertriebenen ALFA-Produkte | /de/products/alfa/ | ✅ Geprüft | 2026-09-03 |
 | morrownr/USB-WiFi Issue #314 | Treiberbetreuer offizielle Erklärung: Empfehlung, rtl8852/32au (RTL8832BU) Chip zu meiden | https://github.com/morrownr/USB-WiFi/issues/314 | ✅ Geprüft | 2026-09-03 |
 | morrownr/USB-WiFi Diskussion #292 | mt7921u.ko benötigt Kernel 5.19+ für Anzeige im Kernel (Originalwortlaut des Treiberbetreuers) | https://github.com/morrownr/USB-WiFi/discussions/292 | ✅ Geprüft | 2026-09-03 |
 | OpenWrt offizieller Forum — Best USB WiFi dongle for Raspberry Pi 4B | Benutzerberichte über erfolgreiche Installation von kmod-mt7921u in OpenWrt 23.05.0 | https://forum.openwrt.org/t/best-usb-wifi-dongle-for-raspberry-pi-4b/160103 | ✅ Geprüft | 2026-09-03 |

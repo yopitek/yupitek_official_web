@@ -30,7 +30,7 @@ No entanto, para maximizar o alcance de auditoria, realizar operações simultâ
 
 A resposta curta é **sim, mas com ressalvas críticas de hardware e software**.
 
-Neste guia detalhado, analisaremos as limitações técnicas (como a arquitetura da CPU e os limites de alimentação das portas USB), avaliaremos a compatibilidade da linha atual de adaptadores da ALFA Network e forneceremos instruções passo a passo para a instalação de drivers e a resolução de problemas por meio da interface de linha de comando (CLI).
+Neste guia detalhado, analisaremos as limitações técnicas (como a arquitetura da CPU e os limites de alimentação das portas USB), avaliaremos a compatibilidade dos adaptadores da ALFA Network distribuídos pela Yopitek e forneceremos instruções passo a passo para a instalação de drivers e a resolução de problemas por meio da interface de linha de comando (CLI).
 
 {{< tldr >}}
 O Pager usa arquitetura MIPS sem suporte a DKMS. O AWUS036ACM e plug-and-play por ter driver MT7612U integrado ao kernel OpenWrt 6.6. O AWUS036ACH requer compilacao cruzada e tem bug de wiphy. A alimentacao USB 2.0 de 500mA exige hub externo.
@@ -61,7 +61,7 @@ Os adaptadores sem fio de alta potência como o ALFA AWUS036ACH (RTL8812AU) ou o
 
 ## 2. Matriz de compatibilidade de adaptadores ALFA
 
-A tabela a seguir avalia a compatibilidade dos adaptadores USB atuais da ALFA Network com o HAK5 Pager que executa o Pager OS (Kernel 6.6):
+A tabela a seguir avalia a compatibilidade dos adaptadores USB da ALFA Network distribuídos pela Yopitek com o HAK5 Pager que executa o Pager OS (Kernel 6.6):
 
 | Modelo ALFA | Chipset | Bandas suportadas | Consumo USB | Estado no Kernel 6.6 | Método de instalação | Suporte de Monitor e Injeção | Veredicto e recomendação |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

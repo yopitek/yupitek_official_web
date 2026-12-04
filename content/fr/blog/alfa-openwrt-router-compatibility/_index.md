@@ -25,7 +25,7 @@ Le client demande : « Peut-on utiliser la carte réseau USB ALFA série sur un 
 
 Conclusion rapide : OpenWrt est la plateforme des trois principaux systèmes d'exploitation tiers pour les routeurs (DD-WRT / OpenWrt / Tomato) qui offre le meilleur soutien aux cartes réseau USB WiFi ALFA. Les modèles de puces MediaTek (AWUS036ACM / ACHM / AXML / AXM) sont directement pris en charge par le kit officiel kmod-mt76 ; les modèles de puces Realtek (AWUS036ACH / ACS / EACS / AX / AXER) nécessitent l'utilisation de kits de pilotes out-of-tree maintenus par la communauté, leur disponibilité variant selon la version d'OpenWrt. Le modèle AWUS036ACM (MT7612U) est recommandé, ses pilotes sont matures, stables et prennent en charge l'écoute et l'injection.
 
-Évaluation des modèles : ALFA propose 9 cartes réseau USB actuelles (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
+Évaluation des modèles : les 9 cartes réseau USB ALFA distribuées par Yopitek (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
 
 ## 2. Analyser les spécifications et les besoins du logiciel cible
 
@@ -59,7 +59,7 @@ La plupart des versions modernes d'OpenWrt incluent déjà kmod-usb-core, mais u
 
 ## 3. Analyse des spécifications et des puces des cartes réseau ALFA
 
-Au 9 septembre 2026, la gamme de produits de cartes réseau USB sans fil actuels d'ALFA Network est la suivante (base : 9 modèles) :
+Au 9 septembre 2026, la gamme de produits de cartes réseau USB sans fil d'ALFA Network distribuées par Yopitek est la suivante (base : 9 modèles) :
 
 | Modèle | Niveau Wi-Fi | Puce | Interface | Paquet de pilotes OpenWrt |
 |---|---|---|---|---|
@@ -112,7 +112,7 @@ Au 9 septembre 2026, la gamme de produits de cartes réseau USB sans fil actuels
 
 ## 6. Détermination de la compatibilité
 
-### Matrice de compatibilité ALFA modèles actuels × OpenWrt
+### Matrice de compatibilité modèles ALFA distribués par Yopitek × OpenWrt
 
 | Modèle | Processeur | Mode de pilotage | Détection USB | STA Internet | Mode AP | Monitor | Version minimale | Évaluation globale |
 |---|---|---|---|---|---|---|---|---|
@@ -341,7 +341,7 @@ Conditions de réfutation : si les mises à jour ultérieures du kit OpenWrt cor
 | Documentation officielle OpenWrt | Entrée des documents officiels OpenWrt (réglage sans fil / gestion des paquets) | https://openwrt.org/docs/start | ✅ Vérifié | 2026-09-03 |
 | Forum officiel OpenWrt | Entrée de discussion sur les pilotes WiFi USB | https://forum.openwrt.org/ | ✅ Vérifié | 2026-09-03 |
 | morrownr/8812au GitHub | Pilote Linux RTL8812AU en amont | https://github.com/morrownr/8812au-20210820 | ✅ Vérifié | 2026-09-03 |
-| ALFA Network Catalogue de produits (Yopitek) | Spécifications des produits actuels d'ALFA | /fr/products/alfa/ | ✅ Vérifié | 2026-09-03 |
+| ALFA Network Catalogue de produits (Yopitek) | Spécifications des produits ALFA distribués par Yopitek | /fr/products/alfa/ | ✅ Vérifié | 2026-09-03 |
 | morrownr/USB-WiFi Issue #314 | Déclaration officielle du mainteneur de pilotes : recommandation d'éviter les puces rtl8852/32au (RTL8832BU) | https://github.com/morrownr/USB-WiFi/issues/314 | ✅ Vérifié | 2026-09-03 |
 | morrownr/USB-WiFi Discussion #292 | mt7921u.ko nécessite le kernel 5.19+ pour apparaître dans le noyau (dites du mainteneur de pilotes) | https://github.com/morrownr/USB-WiFi/discussions/292 | ✅ Vérifié | 2026-09-03 |
 | Forum officiel OpenWrt — Meilleur dongle USB WiFi pour Raspberry Pi 4B | Rapports des utilisateurs sur l'installation réussie de kmod-mt7921u avec OpenWrt 23.05.0 | https://forum.openwrt.org/t/best-usb-wifi-dongle-for-raspberry-pi-4b/160103 | ✅ Vérifié | 2026-09-03 |

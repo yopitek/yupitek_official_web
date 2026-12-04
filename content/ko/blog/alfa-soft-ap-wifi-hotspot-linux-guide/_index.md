@@ -93,7 +93,7 @@ iw list | grep -A 10 "Supported interface modes"
 
 ## 2. ALFA 제품 라인업 및 칩셋 개요 {#product-lineup}
 
-다음은 Yopitek가 판매하는 현행 ALFA 제품 라인업으로, 칩셋과 예비 Soft AP 평가를 함께 정리했습니다:
+다음은 Yopitek이 공급하는 ALFA 제품 라인업으로, 칩셋과 예비 Soft AP 평가를 함께 정리했습니다:
 
 | 모델 | 칩셋 | 드라이버 유형 | WiFi 규격 | Soft AP 등급 |
 |-------|---------|-------------|---------------|----------------|
@@ -110,7 +110,7 @@ iw list | grep -A 10 "Supported interface modes"
 
 ### Soft AP 상태: ✅ 완전 지원
 
-MT7612U는 ALFA 현행 라인업 중 가장 안정적인 Soft AP 칩셋입니다. 드라이버 `mt76x2u`는 2018년(커널 4.19)부터 공식 Linux 커널에 포함되어 있어, 어느 정도 최신인 시스템이라면 별도 설정 없이 바로 동작합니다 — <strong>`git clone`도, `dkms`도, 커널 업그레이드 후 재컴파일도 필요 없습니다.</strong>
+MT7612U는 Yopitek이 공급하는 ALFA 라인업 중 가장 안정적인 Soft AP 칩셋입니다. 드라이버 `mt76x2u`는 2018년(커널 4.19)부터 공식 Linux 커널에 포함되어 있어, 어느 정도 최신인 시스템이라면 별도 설정 없이 바로 동작합니다 — <strong>`git clone`도, `dkms`도, 커널 업그레이드 후 재컴파일도 필요 없습니다.</strong>
 
 ### 주요 장점
 

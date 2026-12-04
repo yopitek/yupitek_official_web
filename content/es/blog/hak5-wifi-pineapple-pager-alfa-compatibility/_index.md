@@ -36,7 +36,7 @@ Sin embargo, para maximizar el rango de auditoría, realizar operaciones simult�
 
 La respuesta corta es **sí, pero con advertencias críticas de hardware y software**.
 
-En esta guía detallada, analizaremos las limitaciones técnicas (como la arquitectura de la CPU y los límites de alimentación de los puertos USB), evaluaremos la compatibilidad de la línea actual de adaptadores de ALFA Network y le proporcionaremos instrucciones paso a paso para la instalación de controladores y la resolución de problemas mediante la interfaz de línea de comandos (CLI).
+En esta guía detallada, analizaremos las limitaciones técnicas (como la arquitectura de la CPU y los límites de alimentación de los puertos USB), evaluaremos la compatibilidad de los adaptadores de ALFA Network distribuidos por Yopitek y le proporcionaremos instrucciones paso a paso para la instalación de controladores y la resolución de problemas mediante la interfaz de línea de comandos (CLI).
 
 ---
 
@@ -60,7 +60,7 @@ Los adaptadores inalámbricos de alta potencia como el ALFA AWUS036ACH (RTL8812A
 
 ## 2. Matriz de compatibilidad de adaptadores ALFA
 
-La siguiente tabla evalúa la compatibilidad de los adaptadores USB actuales de ALFA Network con el HAK5 Pager que ejecuta Pager OS (Kernel 6.6):
+La siguiente tabla evalúa la compatibilidad de los adaptadores USB de ALFA Network distribuidos por Yopitek con el HAK5 Pager que ejecuta Pager OS (Kernel 6.6):
 
 | Modelo ALFA | Chipset | Bandas soportadas | Consumo USB | Estado en Kernel 6.6 | Método de instalación | Soporte de Monitor e Inyección | Veredicto y recomendación |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

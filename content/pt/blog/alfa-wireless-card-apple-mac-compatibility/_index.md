@@ -24,7 +24,7 @@ Este guia fornece a matriz de compatibilidade completa, explica os seis motivos 
 
 ## 1. A Matriz de Compatibilidade: Qual Placa ALFA Funciona em Qual Mac?
 
-Esta tabela é a referência definitiva. Ela avalia todos os 9 adaptadores wireless ALFA atualmente disponíveis (não descontinuados) da [linha de produtos ALFA da Yopitek](https://yupitek.com/en/products/alfa/) em quatro cenários de implantação.
+Esta tabela é a referência definitiva. Ela avalia todos os 9 adaptadores wireless ALFA da [linha de produtos ALFA distribuída pela Yopitek](https://yupitek.com/en/products/alfa/) em quatro cenários de implantação.
 
 ### 1.1 Matriz de Compatibilidade Completa
 
@@ -454,7 +454,7 @@ Em Macs com portas USB-A (Mac Mini, Mac Studio, MacBook Pro/Air mais antigos), n
 
 ---
 
-*Este artigo é baseado em pesquisa técnica compilada a partir da documentação do desenvolvedor Apple, repositórios GitHub (chris1111, aircrack-ng, morrownr), especificações de produtos ALFA Network, relatórios da comunidade Reddit/GitHub e documentação de testes reais. Todas as recomendações de produtos são baseadas na linha de produtos ALFA atualmente em estoque da Yopitek.*
+*Este artigo é baseado em pesquisa técnica compilada a partir da documentação do desenvolvedor Apple, repositórios GitHub (chris1111, aircrack-ng, morrownr), especificações de produtos ALFA Network, relatórios da comunidade Reddit/GitHub e documentação de testes reais. Todas as recomendações de produtos são baseadas na linha de produtos ALFA distribuída pela Yopitek.*
 
 *⚠️ Os equipamentos e técnicas descritos neste artigo destinam-se exclusivamente a auditorias de segurança de informações autorizadas e testes de penetração legais. Os usuários devem garantir a conformidade com as leis e regulamentos locais.*
 

@@ -23,7 +23,7 @@ lastmod: 2026-11-20
 
 고객 문의: "ALFA 시리즈 USB 무선 네트워크 카드를 DD-WRT 펌웨어로 플래싱한 라우터에서 사용할 수 있나요?"
 
-간단한 결론: 현재 ALFA 시리즈의 모든 현행 모델(AWUS036ACH / ACM / ACHM / ACS / EACS / AX / AXER / AXML / AXM, 총 9개 모델)은 DD-WRT에서 공식 드라이버 지원이 없으므로 사용을 권장하지 않습니다. (평가 근거: ALFA 현행 9개 USB 네트워크 카드 모델) DD-WRT의 USB WiFi 지원은 일부 구형 Atheros / Ralink 칩셋에 한정되며, 특정 컴파일 버전이 필요합니다. USB WiFi 네트워크 카드를 라우터에서 사용해야 한다면 OpenWrt로 전환하는 것을 권장합니다([ALFA 무선 네트워크 카드의 OpenWrt 호환성](https://yupitek.com/ko/blog/alfa-openwrt-router-compatibility/) 참조).
+간단한 결론: 현재 Yopitek이 공급하는 ALFA 시리즈의 모든 모델(AWUS036ACH / ACM / ACHM / ACS / EACS / AX / AXER / AXML / AXM, 총 9개 모델)은 DD-WRT에서 공식 드라이버 지원이 없으므로 사용을 권장하지 않습니다. (평가 근거: Yopitek이 공급하는 ALFA 9개 USB 네트워크 카드 모델) DD-WRT의 USB WiFi 지원은 일부 구형 Atheros / Ralink 칩셋에 한정되며, 특정 컴파일 버전이 필요합니다. USB WiFi 네트워크 카드를 라우터에서 사용해야 한다면 OpenWrt로 전환하는 것을 권장합니다([ALFA 무선 네트워크 카드의 OpenWrt 호환성](https://yupitek.com/ko/blog/alfa-openwrt-router-compatibility/) 참조).
 
 ## 2. 대상 소프트웨어 사양 및 요구사항 분석
 
@@ -51,9 +51,9 @@ DD-WRT는 ipkg 패키지 관리 시스템을 통해 추가 드라이버를 설�
 - 커뮤니티가 드라이버를 이식하여 추가하더라도 Flash / RAM 부족으로 설치하지 못하는 경우가 많습니다
 - DD-WRT는 USB WiFi의 Monitor Mode 및 Packet Injection 지원이 제한적입니다
 
-## 3. 현행 ALFA 네트워크 카드 사양 및 칩셋 분석
+## 3. Yopitek이 공급하는 ALFA 네트워크 카드 사양 및 칩셋 분석
 
-2026년 9월 기준, ALFA Network의 현행 USB 무선 네트워크 카드 라인업은 다음과 같습니다:
+2026년 9월 기준, Yopitek이 공급하는 ALFA Network USB 무선 네트워크 카드 라인업은 다음과 같습니다:
 
 | 모델 | Wi-Fi 등급 | 칩셋 | 인터페이스 | Linux 드라이버 상태 |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ DD-WRT는 ipkg 패키지 관리 시스템을 통해 추가 드라이버를 설�
 
 ### 4.2 DD-WRT에서 사용 불가능한 모델
 
-현행 ALFA 모델 전체(3번 표 참조)는 다음과 같은 이유로 DD-WRT에서 공식 지원되지 않습니다:
+Yopitek이 공급하는 ALFA 모델 전체(3번 표 참조)는 다음과 같은 이유로 DD-WRT에서 공식 지원되지 않습니다:
 
 - Realtek 칩셋 (RTL8812AU / RTL8811AU / RTL8821CU / RTL8832BU): DD-WRT에 해당 out-of-tree 드라이버 패키지가 없음
 - MediaTek 칩셋 (MT7612U / MT7610U / MT7921AUN): DD-WRT가 mt76 / mt7921 드라이버를 통합하지 않음
@@ -99,7 +99,7 @@ DD-WRT는 ipkg 패키지 관리 시스템을 통해 추가 드라이버를 설�
 
 ## 6. 호환성 판정
 
-### ALFA 현행 모델 × DD-WRT 호환성 매트릭스
+### Yopitek이 공급하는 ALFA 모델 × DD-WRT 호환성 매트릭스
 
 | 모델 | 칩셋 | USB 버스 감지 | 드라이버 로딩 | STA 인터넷 접속 | AP 모드 | Monitor | 종합 판정 |
 |---|---|---|---|---|---|---|---|
@@ -117,7 +117,7 @@ DD-WRT는 ipkg 패키지 관리 시스템을 통해 추가 드라이버를 설�
 
 ## 7. 단계별 상세 설정 절차
 
-현행 ALFA 모델은 DD-WRT에서 지원되지 않으므로, 이 섹션에서는 두 가지 대안 경로를 제시합니다:
+Yopitek이 공급하는 ALFA 모델은 DD-WRT에서 지원되지 않으므로, 이 섹션에서는 두 가지 대안 경로를 제시합니다:
 
 ### 경로 A: DD-WRT 라우터가 실제로 미지원인지 확인 (문제 해결 절차)
 
@@ -183,7 +183,7 @@ ipkg list | grep -i "wifi\|wireless\|8812\|mt76"
 
 ## 9. 알려진 제한 사항
 
-- **드라이버 부재**: DD-WRT는 현행 ALFA 모델용 USB WiFi 드라이버를 공식적으로 제공하지 않으며, 이것이 근본적인 제한입니다.
+- **드라이버 부재**: DD-WRT는 Yopitek이 공급하는 ALFA 모델용 USB WiFi 드라이버를 공식적으로 제공하지 않으며, 이것이 근본적인 제한입니다.
 - **하드웨어 자원**: DD-WRT로 플래싱 가능한 대부분의 라우터는 Flash(4-16MB)와 RAM(32-128MB)이 제한적이어서, 드라이버가 있더라도 설치하지 못할 수 있습니다.
 - **Monitor/Injection 미지원**: DD-WRT의 USB WiFi 아키텍처는 침투 테스트에 필요한 Monitor Mode 및 Packet Injection을 지원하지 않습니다.
 - **불안정한 AP 모드**: 동작 가능한 구형 Ralink 칩이라도, DD-WRT에서 USB WiFi의 AP 모드는 연결 끊김과 성능 문제가 자주 발생합니다.
@@ -201,7 +201,7 @@ ipkg list | grep -i "wifi\|wireless\|8812\|mt76"
 | DD-WRT 공식 Wiki — Installation | 설치 안내 (USB 지원 포함) | https://wiki.dd-wrt.com/wiki/Installation | ✅ 홈페이지 링크로 검증 | 2026-09-03 |
 | OpenWrt 공식 문서 | USB WiFi 비교 참고 자료 | https://openwrt.org/docs/start | ✅ 검증됨 | 2026-09-03 |
 | morrownr/8812au GitHub | RTL8812AU Linux 드라이버 (DD-WRT 미통합) | https://github.com/morrownr/8812au-20210820 | ✅ 검증됨 | 2026-09-03 |
-| ALFA Network 제품 개요 (Yopitek) | ALFA 현행 제품 사양 | https://yupitek.com/ko/products/alfa/ | ✅ 검증됨 | 2026-09-03 |
+| ALFA Network 제품 개요 (Yopitek) | Yopitek이 공급하는 ALFA 제품 사양 | https://yupitek.com/ko/products/alfa/ | ✅ 검증됨 | 2026-09-03 |
 
 관련 글: [ALFA 무선 카드는 OpenWrt를 지원하나요](https://yupitek.com/ko/blog/alfa-openwrt-router-compatibility/) | [ALFA 무선 카드는 Tomato를 지원하나요](https://yupitek.com/ko/blog/alfa-tomato-router-compatibility/)
 

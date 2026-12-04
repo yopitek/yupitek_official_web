@@ -22,7 +22,7 @@ lastmod: 2026-11-20
 ---
 
 > **Documento de Soporte Técnico · Versión 1.0 (redactado según blog-writing-rules.md v1.0)**
-> Máquina madre: En el cuadro de este documento técnico de Yopitek se incluyen 6 modelos de tarjetas de red USB ALFA en servicio (3 modelos MediaTek, 3 modelos Realtek).
+> Máquina madre: En el cuadro de este documento técnico de Yopitek se incluyen 6 modelos de tarjetas de red USB ALFA distribuidas por Yopitek (3 modelos MediaTek, 3 modelos Realtek).
 > Artículos relacionados: [¿Soporta la tarjeta de red inalámbrica ALFA la NVIDIA DGX Spark?](/es/blog/alfa-nvidia-dgx-spark-compatibility/) | [¿Soporta la tarjeta de red inalámbrica ALFA OpenWrt?](/es/blog/alfa-openwrt-router-compatibility/) | [¿Soporta la tarjeta de red inalámbrica ALFA la NVIDIA Jetson Nano?](/es/blog/alfa-nvidia-jetson-nano-compatibility/) | [¿Soporta la tarjeta de red inalámbrica ALFA Tomato?](/es/blog/alfa-tomato-router-compatibility/) | [¿Soporta la tarjeta de red inalámbrica ALFA DD-WRT?](/es/blog/alfa-ddwrt-router-compatibility/)
 
 ## Resumen en una frase

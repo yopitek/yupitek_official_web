@@ -23,9 +23,9 @@ lastmod: 2026-11-20
 
 Pregunta del cliente: «¿Los adaptadores inalámbricos USB de la serie ALFA pueden ser utilizados en routers que han sido flashados con el firmware Tomato?»
 
-Conclusión breve: Actualmente, todos los modelos activos de la serie ALFA no tienen soporte de controladores para Tomato (incluidos las versiones derivadas como FreshTomato y AdvancedTomato), y no se recomienda su uso. Tomato es la plataforma de firmware de terceros para routers que ofrece el menor soporte para WiFi USB, centrando su desarrollo principalmente en el WiFi integrado en los routers con chipsets Broadcom. Si es necesario utilizar una tarjeta de red WiFi USB en un router, se debe optar por OpenWrt.
+Conclusión breve: Actualmente, todos los modelos de la serie ALFA distribuidos por Yopitek no tienen soporte de controladores para Tomato (incluidos las versiones derivadas como FreshTomato y AdvancedTomato), y no se recomienda su uso. Tomato es la plataforma de firmware de terceros para routers que ofrece el menor soporte para WiFi USB, centrando su desarrollo principalmente en el WiFi integrado en los routers con chipsets Broadcom. Si es necesario utilizar una tarjeta de red WiFi USB en un router, se debe optar por OpenWrt.
 
-Determinación del sujeto: Se han evaluado 9 modelos de tarjetas de red USB activos de ALFA (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
+Determinación del sujeto: Se han evaluado 9 modelos de tarjetas de red USB ALFA distribuidos por Yopitek (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
 
 ## 2. Análisis de Especificaciones y Requisitos del Software de Objetivo
 
@@ -63,7 +63,7 @@ El núcleo central de Tomato (kernel) incluye por defecto el módulo de control 
 
 ## 3. Análisis de las Especificaciones y Chipsets de las Tarjetas de Red ALFA
 
-Hasta septiembre de 2026, la línea de productos de tarjetas de red inalámbricas USB de ALFA Network en servicio es la siguiente (evaluación de la madre: 9 modelos):
+Hasta septiembre de 2026, la línea de productos de tarjetas de red inalámbricas USB de ALFA Network distribuidas por Yopitek es la siguiente (evaluación de la madre: 9 modelos):
 
 | Modelo | Nivel Wi-Fi | Chipset | Interfaz | Estado del Controlador Tomato |
 |---|---|---|---|---|
@@ -88,9 +88,9 @@ Hasta septiembre de 2026, la línea de productos de tarjetas de red inalámbrica
 
 ⚠️ Incluso estos modelos antiguos, en Tomato se requiere que el usuario compila manualmente los módulos de controladores correspondientes a la versión del kernel, y el espacio del sistema de archivos de Tomato generalmente no es suficiente para la instalación. Esto no es considerado "soporte", sino una "hack extremadamente avanzada".
 
-### 4.2 Modelos en servicio que no son compatibles con Tomato
+### 4.2 Modelos distribuidos por Yopitek que no son compatibles con Tomato
 
-Todos los modelos ALFA en servicio (véase la tabla del capítulo 3) no son compatibles con Tomato por los siguientes motivos:
+Todos los modelos ALFA distribuidos por Yopitek (véase la tabla del capítulo 3) no son compatibles con Tomato por los siguientes motivos:
 
 - Chipsets Realtek (RTL8812AU / RTL8811AU / RTL8821CU / RTL8832BU): Tomato no tiene ningún controlador correspondiente, y tampoco se puede instalar a través del gestor de paquetes
 - Chipsets MediaTek (MT7612U / MT7610U / MT7921AUN): Tomato no incluye los controladores mt76 / mt7921, y el equipo de desarrollo de FreshTomato no tiene planes de incluirlos
@@ -98,7 +98,7 @@ Todos los modelos ALFA en servicio (véase la tabla del capítulo 3) no son comp
 
 ## 5. Requisitos de Entorno
 
-Dado que el modelo ALFA en uso no es compatible con Tomato, en esta sección se detallan las condiciones extremas necesarias en caso de que el cliente insista en intentarlo:
+Dado que los modelos ALFA distribuidos por Yopitek no son compatibles con Tomato, en esta sección se detallan las condiciones extremas necesarias en caso de que el cliente insista en intentarlo:
 
 | Ítem | Requisitos |
 |---|---|
@@ -113,7 +113,7 @@ Conclusión: Para el 99.9% de los usuarios, el uso de la tarjeta WiFi USB ALFA e
 
 ## 6. Determinación de Compatibilidad
 
-### Matriz de Compatibilidad ALFA Modelos Actuales × Tomato
+### Matriz de Compatibilidad Modelos ALFA distribuidos por Yopitek × Tomato
 
 | Modelo | Chipset | Soporte de Núcleo USB | Detección USB | Conexión STA | Modo AP | Monitor | Evaluación General |
 |---|---|---|---|---|---|---|---|
@@ -131,7 +131,7 @@ Criterio de determinación: El núcleo oficial de Tomato (incluido FreshTomato) 
 
 ## 7. Detallados pasos a paso para la configuración
 
-Dado que los modelos actuales de ALFA no son compatibles con Tomato, esta sección proporciona pasos de verificación y alternativas.
+Dado que los modelos ALFA distribuidos por Yopitek no son compatibles con Tomato, esta sección proporciona pasos de verificación y alternativas.
 
 ### 7.1 Verificación de tu router Tomato para soporte USB WiFi (pasos de depuración)
 
@@ -231,7 +231,7 @@ Condiciones de refutación: Si en el futuro la versión de FreshTomato incluye e
 | Sitio web oficial de FreshTomato | Lista de versiones más recientes y dispositivos compatibles de FreshTomato | https://freshtomato.org/ | ✅ Verificado | 2026-09-03 |
 | Documentación oficial de OpenWrt | Configuración de controladores WiFi USB (referencia comparativa) | https://openwrt.org/docs/start | ✅ Verificado | 2026-09-03 |
 | Foro oficial de OpenWrt | Discusiones sobre controladores WiFi USB (referencia comparativa) | https://forum.openwrt.org/ | ✅ Verificado | 2026-09-03 |
-| Catálogo de productos de ALFA Network (Yopitek) | Especificaciones de productos actuales de ALFA | /es/products/alfa/ | ✅ Verificado | 2026-09-03 |
+| Catálogo de productos de ALFA Network (Yopitek) | Especificaciones de productos ALFA distribuidos por Yopitek | /es/products/alfa/ | ✅ Verificado | 2026-09-03 |
 
 Artículos relacionados: [¿Soporta el adaptador inalámbrico ALFA DD-WRT?](/es/blog/alfa-ddwrt-router-compatibility/) | [¿Soporta el adaptador inalámbrico ALFA OpenWrt?](/es/blog/alfa-openwrt-router-compatibility/) | [¿Soporta el adaptador inalámbrico ALFA NVIDIA DGX Spark?](/es/blog/alfa-nvidia-dgx-spark-compatibility/) | [¿Soporta el adaptador inalámbrico ALFA NVIDIA Jetson Nano?](/es/blog/alfa-nvidia-jetson-nano-compatibility/)
 

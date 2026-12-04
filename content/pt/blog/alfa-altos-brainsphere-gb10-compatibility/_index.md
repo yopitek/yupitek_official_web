@@ -19,13 +19,13 @@ author: "benny-lai"
 lastmod: 2026-11-20
 ---
 
-> 📌 Este artigo foi atualizado com os testes no GX10 de novembro de 2026: no ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), as 9 placas de rede ALFA atuais usam todas drivers nativos do kernel, funcionam ao conectar e não precisam de DKMS. Dados completos em [Tabela de testes ARM64 das 9 placas de rede ALFA](/pt/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Testado apenas no GX10; os demais modelos GB10 não foram testados um a um.
+> 📌 Este artigo foi atualizado com os testes no GX10 de novembro de 2026: no ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), as 9 placas de rede ALFA distribuídas pela Yopitek usam todas drivers nativos do kernel, funcionam ao conectar e não precisam de DKMS. Dados completos em [Tabela de testes ARM64 das 9 placas de rede ALFA](/pt/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Testado apenas no GX10; os demais modelos GB10 não foram testados um a um.
 
 ## 1. Resumo do Problema
 
 Pergunta do cliente: “O adaptador de rede sem fio ALFA da série USB pode ser utilizado na estação de trabalho ALTOS BrainSphere GB10 F1 (NVIDIA GB10 Grace Blackwell)?”
 
-Conclusão resumida: A estação de trabalho ALTOS BrainSphere GB10 F1 e o NVIDIA DGX Spark usam o mesmo chip GB10 e a mesma família de kernel da NVIDIA. Testamos no ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia) os 9 adaptadores de rede USB atuais da ALFA (AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML): todos usam drivers nativos do kernel, funcionam ao conectar e não precisam de compilação nem de DKMS. Espera-se o mesmo comportamento, mas os testes foram feitos apenas no GX10; o ALTOS BrainSphere GB10 F1 não foi testado individualmente. Diferenças de funcionalidade: os modelos MediaTek MT7921 (AWUS036AXM / AXML) falham na injeção de pacotes (packet injection) no kernel stock 6.17, mas monitor, AP e WPA3 funcionam; nos outros 7 modelos, monitor e injeção foram testados e funcionam. A versão mínima do kernel em que cada driver entrou no mainline varia (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.13, AX/AXER 6.17); apenas kernels abaixo dessa versão precisam de drivers DKMS da comunidade. Atenção: O BrainSphere GB10 F1 possui 3 portas USB-C de dados + 1 porta de entrada USB-C PD, e os adaptadores de rede ALFA (exceto o AXML) precisam de um adaptador USB-C to USB-A.
+Conclusão resumida: A estação de trabalho ALTOS BrainSphere GB10 F1 e o NVIDIA DGX Spark usam o mesmo chip GB10 e a mesma família de kernel da NVIDIA. Testamos no ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia) os 9 adaptadores de rede USB ALFA distribuídos pela Yopitek (AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML): todos usam drivers nativos do kernel, funcionam ao conectar e não precisam de compilação nem de DKMS. Espera-se o mesmo comportamento, mas os testes foram feitos apenas no GX10; o ALTOS BrainSphere GB10 F1 não foi testado individualmente. Diferenças de funcionalidade: os modelos MediaTek MT7921 (AWUS036AXM / AXML) falham na injeção de pacotes (packet injection) no kernel stock 6.17, mas monitor, AP e WPA3 funcionam; nos outros 7 modelos, monitor e injeção foram testados e funcionam. A versão mínima do kernel em que cada driver entrou no mainline varia (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.13, AX/AXER 6.17); apenas kernels abaixo dessa versão precisam de drivers DKMS da comunidade. Atenção: O BrainSphere GB10 F1 possui 3 portas USB-C de dados + 1 porta de entrada USB-C PD, e os adaptadores de rede ALFA (exceto o AXML) precisam de um adaptador USB-C to USB-A.
 
 ## 2. Análise da Arquitetura de Especificações de Hardware de Objetivo
 
@@ -81,7 +81,7 @@ Os 4 portas USB do BrainSphere GB10 F1 são todas Type-C (3 de dados + 1 de entr
 
 ## 3. Análise das Especificações e Chipsets da Placa de Rede ALFA
 
-Até setembro de 2026, a linha de produtos de placas de rede USB sem fio da ALFA Network é a seguinte:
+Até setembro de 2026, a linha de produtos de placas de rede USB sem fio da ALFA Network distribuídas pela Yopitek é a seguinte:
 
 | Modelo | Nível Wi-Fi | Chipset | Interface | Driver Linux nativo (versão mínima do kernel) |
 |---|---|---|---|---|
@@ -139,7 +139,7 @@ Nota: o kernel 6.17 testado no GX10 já integra os drivers das 9 placas; a vers�
 
 ## 6. Determinação de Compatibilidade
 
-### Matriz de Compatibilidade ALFA Modelos Atuais × ALTOS BrainSphere GB10 F1
+### Matriz de Compatibilidade Modelos ALFA distribuídos pela Yopitek × ALTOS BrainSphere GB10 F1
 
 | Modelo | Chipset | Driver (nativo do kernel) | Detecção USB | STA Internet | Modo AP | Monitor | Injeção de pacotes | Dificuldade de Instalação | Avaliação Geral |
 |---|---|---|---|---|---|---|---|---|---|
@@ -247,7 +247,7 @@ Condições de refutação: As avaliações acima são baseadas no DGX OS (basea
 | Site Oficial da Altos Computing | Informações sobre o Produto BrainSphere GB10 F1 | https://www.altoscomputing.com/en-Us | ✅ Verificado | 2026-09-03 |
 | Página Oficial do NVIDIA DGX Spark | Informações sobre a Plataforma GB10 | https://www.nvidia.com/en-us/products/workstations/dgx-spark/ | ✅ Verificado | 2026-09-03 |
 | morrownr/8812au GitHub | Driver RTL8812AU para Linux | https://github.com/morrownr/8812au-20210820 | ✅ Verificado | 2026-09-03 |
-| Catálogo de Produtos da ALFA Network (Yopitek) | Especificações dos Produtos Atuais da ALFA | /pt/products/alfa/ | ✅ Verificado | 2026-09-03 |
+| Catálogo de Produtos da ALFA Network (Yopitek) | Especificações dos Produtos ALFA distribuídos pela Yopitek | /pt/products/alfa/ | ✅ Verificado | 2026-09-03 |
 | Tabela de testes ARM64 das 9 placas de rede ALFA (Yopitek) | Testes em máquina real no ASUS GX10 + Ubuntu 24.04 ARM64 | https://yupitek.com/pt/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/ | ✅ Testado | 2026-11-18 |
 
 Artigos Relacionados: [A Placa de Rede sem Fio ALFA suporta o NVIDIA DGX Spark?](/pt/blog/alfa-nvidia-dgx-spark-compatibility/) | [A Placa de Rede sem Fio ALFA suporta o ASUS Ascent GX10?](/pt/blog/alfa-asus-ascent-gx10-compatibility/) | [A Placa de Rede sem Fio ALFA suporta o GIGABYTE AI TOP ATOM?](/pt/blog/alfa-gigabyte-ai-top-atom-compatibility/) | [A Placa de Rede sem Fio ALFA suporta o MSI EdgeXpert?](/pt/blog/alfa-msi-edgexpert-compatibility/)

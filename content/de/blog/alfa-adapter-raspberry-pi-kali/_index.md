@@ -293,7 +293,7 @@ Beachte immer die lokalen Gesetze, bevor du Netzwerk-Scanning-Aktivitäten durch
 
 ## Weiterführende Informationen
 
-Die vollständige Anleitung zur Installation des RTL8812AU-Treibers unter Kali Linux (Desktop) und Ubuntu findest du in unserem Guide [ALFA-Treiber unter Kali Linux & Ubuntu installieren](/de/blog/install-alfa-driver-kali-ubuntu/). Wenn du dich noch nicht für einen Adapter entschieden hast, deckt der [ALFA WLAN-Adapter Kaufratgeber 2026](/de/blog/alfa-wifi-adapter-buyer-guide-2026/) jedes aktuelle Modell mit Chipsatz-Details und Anwendungsempfehlungen ab.
+Die vollständige Anleitung zur Installation des RTL8812AU-Treibers unter Kali Linux (Desktop) und Ubuntu findest du in unserem Guide [ALFA-Treiber unter Kali Linux & Ubuntu installieren](/de/blog/install-alfa-driver-kali-ubuntu/). Wenn du dich noch nicht für einen Adapter entschieden hast, deckt der [ALFA WLAN-Adapter Kaufratgeber 2026](/de/blog/alfa-wifi-adapter-buyer-guide-2026/) jedes von Yopitek vertriebene ALFA-Modell mit Chipsatz-Details und Anwendungsempfehlungen ab.
 
 ## Referenzen
 

@@ -296,7 +296,7 @@ Kismet 로그는 감지된 모든 네트워크에 대해 GPS 좌표를 캡처합
 
 ## 더 읽어보기
 
-데스크톱 Kali Linux 및 Ubuntu에서의 전체 RTL8812AU 드라이버 설치 가이드는 [Kali Linux 및 Ubuntu에서 ALFA 드라이버 설치하기](/ko/blog/install-alfa-driver-kali-ubuntu/) 가이드를 참조하시기 바랍니다. 어떤 어댑터를 구매할지 아직 고민 중이라면, [ALFA WiFi 어댑터 구매 가이드 2026](/ko/blog/alfa-wifi-adapter-buyer-guide-2026/)에서 칩셋 세부 정보와 사용 사례별 권장 사항과 함께 모든 현행 모델을 다룹니다.
+데스크톱 Kali Linux 및 Ubuntu에서의 전체 RTL8812AU 드라이버 설치 가이드는 [Kali Linux 및 Ubuntu에서 ALFA 드라이버 설치하기](/ko/blog/install-alfa-driver-kali-ubuntu/) 가이드를 참조하시기 바랍니다. 어떤 어댑터를 구매할지 아직 고민 중이라면, [ALFA WiFi 어댑터 구매 가이드 2026](/ko/blog/alfa-wifi-adapter-buyer-guide-2026/)에서 칩셋 세부 정보와 사용 사례별 권장 사항과 함께 Yopitek이 공급하는 모든 모델을 다룹니다.
 
 ## 참고 자료
 

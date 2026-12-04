@@ -293,7 +293,7 @@ Cumple siempre con las leyes locales antes de realizar cualquier actividad de es
 
 ## Lectura Adicional
 
-Para la guía completa de instalación del controlador RTL8812AU en Kali Linux y Ubuntu de escritorio, consulta la guía [Instalar Controlador ALFA en Kali Linux y Ubuntu](/es/blog/install-alfa-driver-kali-ubuntu/). Si aún estás decidiendo qué adaptador comprar, la [Guía de Compra de Adaptadores ALFA WiFi 2026](/es/blog/alfa-wifi-adapter-buyer-guide-2026/) cubre cada modelo actual con detalles del chipset y recomendaciones por caso de uso.
+Para la guía completa de instalación del controlador RTL8812AU en Kali Linux y Ubuntu de escritorio, consulta la guía [Instalar Controlador ALFA en Kali Linux y Ubuntu](/es/blog/install-alfa-driver-kali-ubuntu/). Si aún estás decidiendo qué adaptador comprar, la [Guía de Compra de Adaptadores ALFA WiFi 2026](/es/blog/alfa-wifi-adapter-buyer-guide-2026/) cubre cada modelo distribuido por Yopitek con detalles del chipset y recomendaciones por caso de uso.
 
 ## Referencias
 

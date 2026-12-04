@@ -22,7 +22,7 @@ lastmod: 2026-11-20
 ---
 
 > <strong>مستندات الدعم التقني · إصدار أول 2026-09-03 (مكتوب وفقًا لقواعد كتابة المدونات blog-writing-rules.md v1.0)</strong>
-> جسم التقييم: تم جمع 6 نماذج (3 نماذج من MediaTek و 3 نماذج من Realtek) من بطاقات الشبكة USB ALFA النشطة في هذا ملف التقني.
+> جسم التقييم: تم جمع 6 نماذج (3 نماذج من MediaTek و 3 نماذج من Realtek) من بطاقات الشبكة USB ALFA التي توزعها Yopitek في هذا ملف التقني.
 > المقالات ذات الصلة: [هل يدعم بطاقات الشبكة اللاسلكية ALFA NVIDIA DGX Spark](/ar/blog/alfa-nvidia-dgx-spark-compatibility/) | [هل يدعم بطاقات الشبكة اللاسلكية ALFA OpenWrt](/ar/blog/alfa-openwrt-router-compatibility/) | [هل يدعم بطاقات الشبكة اللاسلكية ALFA NVIDIA Jetson Nano](/ar/blog/alfa-nvidia-jetson-nano-compatibility/) | [هل يدعم بطاقات الشبكة اللاسلكية ALFA Tomato](/ar/blog/alfa-tomato-router-compatibility/) | [هل يدعم بطاقات الشبكة اللاسلكية ALFA DD-WRT](/ar/blog/alfa-ddwrt-router-compatibility/)
 
 ## نتيجة مختصرة
@@ -138,7 +138,7 @@ ip link   # يجب أن يظهر واجهة wlan جديدة
 | morrownr/8812au GitHub | محرك التشغيل RTL8812AU لـ Linux | https://github.com/morrownr/8812au-20210820 | ✅ تم التحقق | 2026-09-03 |
 | morrownr/8821cu GitHub | محرك التشغيل RTL8821CU لـ Linux (للنوى الأقدم من 6.2) | https://github.com/morrownr/8821cu-20210916 | ✅ تم التحقق | 2026-09-03 |
 | morrownr/rtl8852bu GitHub | محرك التشغيل RTL8832BU لـ Linux | https://github.com/morrownr/rtl8852bu-20250826 | ✅ تم التحقق | 2026-09-03 |
-| Yopitek ALFA منتجات السلسلة | نماذج النشطة والمواصفات | /ar/products/alfa/ | ✅ تم التحقق | 2026-09-03 |
+| Yopitek ALFA منتجات السلسلة | النماذج التي توزعها Yopitek والمواصفات | /ar/products/alfa/ | ✅ تم التحقق | 2026-09-03 |
 | Yopitek Blog: دليل Soft AP | تأكيد عمل نموذج AP | /ar/blog/alfa-soft-ap-wifi-hotspot-linux-guide/ | ✅ تم التحقق | 2026-09-03 |
 | ملفات التقنية على هذا الموقع 9 مقالات | معادلة المصفوفات والتحقق البيئي الأساسي | رابط متعلق (انظر المقالة المقدمة «مقالات مرتبطة») | ✅ تم التحقق | 2026-09-03 |
 

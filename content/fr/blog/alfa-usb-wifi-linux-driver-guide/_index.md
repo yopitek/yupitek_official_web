@@ -22,7 +22,7 @@ lastmod: 2026-11-20
 ---
 
 > **Document de support technique · 1ère version du 3 septembre 2026 (écrit selon les règles de blog-writing-rules.md v1.0)**
-> Matrice de référence : Les 6 modèles de cartes réseau USB ALFA actuels de Yopitek mentionnés dans ce document technique (3 modèles MediaTek, 3 modèles Realtek).
+> Matrice de référence : Les 6 modèles de cartes réseau USB ALFA distribués par Yopitek mentionnés dans ce document technique (3 modèles MediaTek, 3 modèles Realtek).
 > Articles associés : [Les cartes réseau sans fil ALFA sont-elles compatibles avec NVIDIA DGX Spark ?](/fr/blog/alfa-nvidia-dgx-spark-compatibility/) | [Les cartes réseau sans fil ALFA sont-elles compatibles avec OpenWrt ?](/fr/blog/alfa-openwrt-router-compatibility/) | [Les cartes réseau sans fil ALFA sont-elles compatibles avec NVIDIA Jetson Nano ?](/fr/blog/alfa-nvidia-jetson-nano-compatibility/) | [Les cartes réseau sans fil ALFA sont-elles compatibles avec Tomato ?](/fr/blog/alfa-tomato-router-compatibility/) | [Les cartes réseau sans fil ALFA sont-elles compatibles avec DD-WRT ?](/fr/blog/alfa-ddwrt-router-compatibility/)
 
 ## Un mot pour résumer
@@ -138,7 +138,7 @@ La conclusion de cet article n'est pas valable dans les conditions suivantes, ve
 | morrownr/8812au GitHub | Pilote RTL8812AU pour Linux | https://github.com/morrownr/8812au-20210820 | ✅ Vérifié | 2026-09-03 |
 | morrownr/8821cu GitHub | Pilote RTL8821CU pour Linux (pour les noyaux antérieurs à 6.2) | https://github.com/morrownr/8821cu-20210916 | ✅ Vérifié | 2026-09-03 |
 | morrownr/rtl8852bu GitHub | Pilote RTL8832BU pour Linux | https://github.com/morrownr/rtl8852bu-20250826 | ✅ Vérifié | 2026-09-03 |
-| Yopitek ALFA Produit Global | Modèles actuels et spécifications | /fr/products/alfa/ | ✅ Vérifié | 2026-09-03 |
+| Yopitek ALFA Produit Global | Modèles distribués par Yopitek et spécifications | /fr/products/alfa/ | ✅ Vérifié | 2026-09-03 |
 | Yopitek Blog : Guide Soft AP | Validation de l'implémentation AP | /fr/blog/alfa-soft-ap-wifi-hotspot-linux-guide/ | ✅ Vérifié | 2026-09-03 |
 | Documents Techniques du Site 9 Articles | Matrices de jugement et bases d'validation environnementale | Lien Relatif (voir en haut de l'article « Articles Relatifs ») | ✅ Vérifié | 2026-09-03 |
 

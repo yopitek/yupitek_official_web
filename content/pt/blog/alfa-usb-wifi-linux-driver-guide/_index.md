@@ -22,7 +22,7 @@ lastmod: 2026-11-20
 ---
 
 > **Documento de Suporte Técnico · 3 de setembro de 2026 - Versão Inicial (conforme as regras de escrita do blog-writing-rules.md v1.0)**
-> Matriz de Avaliação: A matriz deste documento técnico inclui 6 modelos de cartas de rede USB ALFA atuais (3 modelos MediaTek, 3 modelos Realtek).
+> Matriz de Avaliação: A matriz deste documento técnico inclui 6 modelos de cartas de rede USB ALFA distribuídas pela Yopitek (3 modelos MediaTek, 3 modelos Realtek).
 > Artigos Relacionados: [Carta de Rede Wireless ALFA suporta NVIDIA DGX Spark?](/pt/blog/alfa-nvidia-dgx-spark-compatibility/) | [Carta de Rede Wireless ALFA suporta OpenWrt?](/pt/blog/alfa-openwrt-router-compatibility/) | [Carta de Rede Wireless ALFA suporta NVIDIA Jetson Nano?](/pt/blog/alfa-nvidia-jetson-nano-compatibility/) | [Carta de Rede Wireless ALFA suporta Tomato?](/pt/blog/alfa-tomato-router-compatibility/) | [Carta de Rede Wireless ALFA suporta DD-WRT?](/pt/blog/alfa-ddwrt-router-compatibility/)
 
 ## Conclusão em uma frase
@@ -138,7 +138,7 @@ A conclusão deste artigo não se aplica nas seguintes condições, favor adotar
 | morrownr/8812au GitHub | Driver RTL8812AU para Linux | https://github.com/morrownr/8812au-20210820 | ✅ Verificado | 03/09/2026 |
 | morrownr/8821cu GitHub | Driver RTL8821CU para Linux (necessário só em kernel anterior ao 6.2; nativo a partir do 6.2) | https://github.com/morrownr/8821cu-20210916 | ✅ Verificado | 03/09/2026 |
 | morrownr/rtl8852bu GitHub | Driver RTL8832BU para Linux | https://github.com/morrownr/rtl8852bu-20250826 | ✅ Verificado | 03/09/2026 |
-| Yopitek ALFA Product Overview | Modelos atuais e especificações | /pt/products/alfa/ | ✅ Verificado | 03/09/2026 |
+| Yopitek ALFA Product Overview | Modelos distribuídos pela Yopitek e especificações | /pt/products/alfa/ | ✅ Verificado | 03/09/2026 |
 | Yopitek Blog: Guia Soft AP | Documentação de verificação do modo AP | /pt/blog/alfa-soft-ap-wifi-hotspot-linux-guide/ | ✅ Verificado | 03/09/2026 |
 | Documentos Técnicos do Site 9 | Matrizes de decisão e bases de verificação ambiental | Link Relativo (veja "Artigos Relacionados" no início do texto) | ✅ Verificado | 03/09/2026 |
 

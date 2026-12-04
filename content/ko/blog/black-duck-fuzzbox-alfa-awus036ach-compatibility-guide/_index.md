@@ -34,7 +34,7 @@ ALFA AWUS036ACH는 Black Duck FuzzBox 프로토콜 퍼징을 위한 유일한 �
 
 이 문제를 해결하기 위해 보안 팀은 전용 소프트웨어 및 하드웨어 실행 환경인 **Black Duck FuzzBox**(이전 명칭 Synopsys Defensics FuzzBox)를 사용합니다. 테스트를 수행하려면 FuzzBox OS를 안정적인 모니터 모드와 신뢰성 있는 원시 패킷 인젝션이 가능한 호환 고성능 USB 무선 어댑터와 함께 사용해야 합니다.
 
-이 호환성 가이드에서는 Yopitek의 현재 판매 중인 ALFA Network 제품 목록을 분석하고, 최신 Wi-Fi 6/6E 어댑터의 FuzzBox 검증 현황을 설명하며, 업계 표준 선택지인 **ALFA AWUS036ACH**(RTL8812AU)의 단계별 설정 가이드를 제공합니다.
+이 호환성 가이드에서는 Yopitek이 공급하는 ALFA Network 제품 목록을 분석하고, 최신 Wi-Fi 6/6E 어댑터의 FuzzBox 검증 현황을 설명하며, 업계 표준 선택지인 **ALFA AWUS036ACH**(RTL8812AU)의 단계별 설정 가이드를 제공합니다.
 
 ---
 
@@ -77,9 +77,9 @@ FuzzBox OS는 헤드리스 Linux 컨테이너 플랫폼으로 동작합니다. �
 
 ## 3. ALFA 어댑터 분석 및 GitHub 드라이버 위치
 
-현재 판매 중인 모델 가운데 올바른 어댑터를 선택하는 것이 매우 중요합니다. Yopitek의 현재 ALFA Network 재고를 FuzzBox OS 호환성 매트릭스와 비교해 보겠습니다.
+Yopitek이 공급하는 모델 가운데 올바른 어댑터를 선택하는 것이 매우 중요합니다. Yopitek이 공급하는 ALFA Network 제품 목록을 FuzzBox OS 호환성 매트릭스와 비교해 보겠습니다.
 
-### 3.1 현재 ALFA 모델에 대한 엄정한 평가
+### 3.1 Yopitek이 공급하는 ALFA 모델에 대한 엄정한 평가
 ALFA Network는 서로 다른 칩셋을 사용하여 어댑터를 제조합니다. 특정 칩셋만이 FuzzBox의 원시 인젝션 엔진을 지원합니다.
 
 | ALFA 모델 | 칩셋 | USB 버전 | Wi-Fi 세대 | FuzzBox 호환성 상태 |

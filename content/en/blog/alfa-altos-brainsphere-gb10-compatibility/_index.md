@@ -19,13 +19,13 @@ author: "benny-lai"
 lastmod: 2026-12-02
 ---
 
-> 📌 Updated with round-2 (2026-11-23–2026-12-02) GX10 test results: on the ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), all 9 current ALFA adapters use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed. Full data: [ALFA 9-Card ARM64 Test Matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Tested on the GX10 only; other GB10 models have not been tested individually.
+> 📌 Updated with round-2 (2026-11-23–2026-12-02) GX10 test results: on the ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), all 9 ALFA adapters distributed by Yopitek use in-kernel drivers and work as soon as they are plugged in, with no DKMS needed. Full data: [ALFA 9-Card ARM64 Test Matrix](/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/). Tested on the GX10 only; other GB10 models have not been tested individually.
 
 ## 1. Problem Summary
 
 Customer Inquiry: "Can the ALFA series USB wireless network cards be used on the ALTOS BrainSphere GB10 F1 (NVIDIA GB10 Grace Blackwell) AI workstation?"
 
-Short Conclusion: The ALTOS BrainSphere GB10 F1 and the NVIDIA DGX Spark use the same GB10 chip and the same NVIDIA kernel series. We tested ALFA's 9 current USB network cards (AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML) on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia): all of them use in-kernel drivers and work as soon as they are plugged in, with no compilation or DKMS required. The same behavior is expected, but testing was done on the GX10 only; the ALTOS BrainSphere GB10 F1 itself has not been tested. Functional differences (round 2, 2026-11-23–2026-12-02): all 9 models pass 2.4 & 5 GHz (5G 80 MHz) AP and WPA3-SAE (AXM & AXML also verified 6 GHz HE20 WPA3 AP; 6 GHz HE80 AP starts, client not connected — unverified); monitor mode and packet injection were verified on 7 models (6 at 30/30 = 100% on both bands, ACM at 73% / 90%, for authorized testing / owned networks only), while MediaTek MT7921AUN models (AWUS036AXM / AXML) remain unverified on GX10 / kernel 6.17 for monitor mode and packet injection. The minimum kernel version at which each driver entered mainline differs by card (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.14, AX/AXER 6.17); only older kernels below that version need community DKMS drivers. Note: The BrainSphere GB10 F1 has USB ports as 3 Type-C data ports + 1 Type-C PD input port, and the ALFA network cards (excluding AXML) require a USB-C to USB-A adapter.
+Short Conclusion: The ALTOS BrainSphere GB10 F1 and the NVIDIA DGX Spark use the same GB10 chip and the same NVIDIA kernel series. We tested the 9 ALFA USB network cards distributed by Yopitek (AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML) on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia): all of them use in-kernel drivers and work as soon as they are plugged in, with no compilation or DKMS required. The same behavior is expected, but testing was done on the GX10 only; the ALTOS BrainSphere GB10 F1 itself has not been tested. Functional differences (round 2, 2026-11-23–2026-12-02): all 9 models pass 2.4 & 5 GHz (5G 80 MHz) AP and WPA3-SAE (AXM & AXML also verified 6 GHz HE20 WPA3 AP; 6 GHz HE80 AP starts, client not connected — unverified); monitor mode and packet injection were verified on 7 models (6 at 30/30 = 100% on both bands, ACM at 73% / 90%, for authorized testing / owned networks only), while MediaTek MT7921AUN models (AWUS036AXM / AXML) remain unverified on GX10 / kernel 6.17 for monitor mode and packet injection. The minimum kernel version at which each driver entered mainline differs by card (ACM/ACHM 4.19, AXM/AXML 5.18, EACS 6.2, ACH/ACS 6.14, AX/AXER 6.17); only older kernels below that version need community DKMS drivers. Note: The BrainSphere GB10 F1 has USB ports as 3 Type-C data ports + 1 Type-C PD input port, and the ALFA network cards (excluding AXML) require a USB-C to USB-A adapter.
 
 ## 2. Analysis of Target Hardware Specification Architecture
 
@@ -79,9 +79,9 @@ Impact on ALFA Compatibility: No impact expected (tested on the GX10 only; other
 
 The BrainSphere GB10 F1 has 4 USB ports, all of which are Type-C (3 data + 1 PD input), while the ALFA full series network cards (except AXML for USB-C) are USB Type-A, requiring a converter.
 
-## 3. Analysis of Current ALFA Network Card Specifications and Chipsets
+## 3. Analysis of the Specifications and Chipsets of ALFA Network Cards Distributed by Yopitek
 
-As of September 2026, ALFA Network's current lineup of USB wireless network cards is as follows:
+As of September 2026, the ALFA Network USB wireless network cards distributed by Yopitek are as follows:
 
 | Model | Wi-Fi Level | Chipset | Interface | Linux In-kernel Driver (minimum kernel version) |
 |---|---|---|---|---|
@@ -138,7 +138,7 @@ Note: The kernel 6.17 tested on the GX10 already includes drivers for all 9 card
 
 ## 6. Compatibility Determination
 
-### ALFA Current Models × ALTOS BrainSphere GB10 F1 Compatibility Matrix
+### ALFA Models Distributed by Yopitek × ALTOS BrainSphere GB10 F1 Compatibility Matrix
 
 | Model | Chipset | Driver (in-kernel) | USB Detection | STA Internet | AP Mode | Monitor | Packet Injection | Installation Difficulty | Overall Rating |
 |---|---|---|---|---|---|---|---|---|---|
@@ -246,7 +246,7 @@ Countercondition: The above judgments are based on DGX OS (Ubuntu-based, kernel 
 | Altos Computing Official Website | BrainSphere GB10 F1 Product Information | https://www.altoscomputing.com/en-Us | ✅ Verified | 2026-09-03 |
 | NVIDIA DGX Spark Official Page | GB10 Platform Information | https://www.nvidia.com/en-us/products/workstations/dgx-spark/ | ✅ Verified | 2026-09-03 |
 | morrownr/8812au GitHub | RTL8812AU Linux Driver | https://github.com/morrownr/8812au-20210820 | ✅ Verified | 2026-09-03 |
-| ALFA Network Product Overview (Yopitek) | ALFA Current Product Specifications | /en/products/alfa/ | ✅ Verified | 2026-09-03 |
+| ALFA Network Product Overview (Yopitek) | Specifications of ALFA Products Distributed by Yopitek | /en/products/alfa/ | ✅ Verified | 2026-09-03 |
 | ALFA 9-Card ARM64 Test Matrix (Yopitek) | Hands-on tests on ASUS GX10 + Ubuntu 24.04 ARM64 | https://yupitek.com/en/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/ | ✅ Tested (Round 2) | 2026-12-02 |
 
 Related Articles: [Does ALFA Wireless Network Card Support NVIDIA DGX Spark](/en/blog/alfa-nvidia-dgx-spark-compatibility/) | [Does ALFA Wireless Network Card Support ASUS Ascent GX10](/en/blog/alfa-asus-ascent-gx10-compatibility/) | [Does ALFA Wireless Network Card Support GIGABYTE AI TOP ATOM](/en/blog/alfa-gigabyte-ai-top-atom-compatibility/) | [Does ALFA Wireless Network Card Support MSI EdgeXpert](/en/blog/alfa-msi-edgexpert-compatibility/)

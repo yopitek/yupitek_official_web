@@ -23,9 +23,9 @@ lastmod: 2026-11-20
 
 Client demande : « Peut-on utiliser la carte réseau sans fil USB de la série ALFA sur un routeur qui a été flashé avec le firmware Tomato ? »
 
-Conclusion rapide : Actuellement, tous les modèles actuels de la série ALFA ne sont pas compatibles avec Tomato (y compris FreshTomato et AdvancedTomato) en ce qui concerne les pilotes, et il est fortement déconseillé de l'utiliser. Tomato est la plateforme la moins compatible avec les cartes réseau sans fil USB parmi les trois principaux firmware tiers pour les routeurs. Son développement se concentre principalement sur le WiFi intégré des routeurs Broadcom. Si vous avez besoin d'utiliser une carte réseau sans fil USB sur un routeur, il est préférable d'opter pour OpenWrt.
+Conclusion rapide : Actuellement, tous les modèles de la série ALFA distribués par Yopitek ne sont pas compatibles avec Tomato (y compris FreshTomato et AdvancedTomato) en ce qui concerne les pilotes, et il est fortement déconseillé de l'utiliser. Tomato est la plateforme la moins compatible avec les cartes réseau sans fil USB parmi les trois principaux firmware tiers pour les routeurs. Son développement se concentre principalement sur le WiFi intégré des routeurs Broadcom. Si vous avez besoin d'utiliser une carte réseau sans fil USB sur un routeur, il est préférable d'opter pour OpenWrt.
 
-Éléments de jugement : Les 9 cartes réseau USB actuelles de la série ALFA (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
+Éléments de jugement : Les 9 cartes réseau USB de la série ALFA distribuées par Yopitek (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
 
 ## 2. Analyser les spécifications et les besoins du logiciel cible
 
@@ -61,9 +61,9 @@ Le noyau de Tomato prévoit par défaut l'implémentation fermée du pilote WiFi
 - Le système de fichiers de Tomato a très peu d'espace (généralement 4-16MB), il n'y a pas d'espace pour installer manuellement les pilotes.
 - Tomato n'a pas de système de gestion de paquets moderne comme opkg, et il n'est pas possible d'installer des pilotes kmod de la même manière qu'avec OpenWrt.
 
-## 3. Analyse les spécifications et les puces des cartes réseau ALFA actuelles
+## 3. Analyse les spécifications et les puces des cartes réseau ALFA distribuées par Yopitek
 
-Au 9 septembre 2026, la gamme de produits de cartes réseau USB sans fil actuels d'ALFA Network est la suivante (base : 9 modèles) :
+Au 9 septembre 2026, la gamme de produits de cartes réseau USB sans fil d'ALFA Network distribuées par Yopitek est la suivante (base : 9 modèles) :
 
 | Modèle | Niveau Wi-Fi | Puce | Interface | État du pilote Tomato |
 |---|---|---|---|---|
@@ -88,9 +88,9 @@ Au 9 septembre 2026, la gamme de produits de cartes réseau USB sans fil actuels
 
 ⚠️ Même pour ces modèles anciens, il est nécessaire pour l'utilisateur de compiler manuellement les modules de pilote correspondant à la version du noyau sur Tomato, et l'espace du système de fichiers de Tomato est généralement insuffisant pour l'installation. Ce n'est pas une «prise en charge», mais un «hack extrêmement avancé».
 
-### 4.2 Modèles actuels inutilisables sur Tomato
+### 4.2 Modèles distribués par Yopitek inutilisables sur Tomato
 
-Tous les modèles actuels ALFA (voir le tableau de la section 3) ne sont pas utilisables sur Tomato pour les raisons suivantes :
+Tous les modèles ALFA distribués par Yopitek (voir le tableau de la section 3) ne sont pas utilisables sur Tomato pour les raisons suivantes :
 
 - Puces Realtek (RTL8812AU / RTL8811AU / RTL8821CU / RTL8832BU) : Tomato n'a aucun pilote correspondant, et il n'est pas possible de l'installer via le gestionnaire de paquets
 - Puces MediaTek (MT7612U / MT7610U / MT7921AUN) : Tomato n'intègre pas les pilotes mt76 / mt7921, et l'équipe de développement de FreshTomato n'a pas l'intention de les ajouter
@@ -98,7 +98,7 @@ Tous les modèles actuels ALFA (voir le tableau de la section 3) ne sont pas uti
 
 ## 5. Besoins Environnementaux
 
-Étant donné que les modèles actuels ALFA ne sont pas disponibles sur Tomato, nous listons ici les conditions extrêmes nécessaires si le client tient à essayer :
+Étant donné que les modèles ALFA distribués par Yopitek ne sont pas disponibles sur Tomato, nous listons ici les conditions extrêmes nécessaires si le client tient à essayer :
 
 | Item | Besoins |
 |---|---|
@@ -113,7 +113,7 @@ Conclusion : Pour 99,9% des utilisateurs, l'utilisation de la carte réseau WiFi
 
 ## 6. Détermination de la compatibilité
 
-### Matrice de compatibilité ALFA modèles actuels × Tomato
+### Matrice de compatibilité modèles ALFA distribués par Yopitek × Tomato
 
 | Modèle | Processeur | Support du noyau USB | Détection USB | STA Internet | Mode AP | Monitor | Évaluation globale |
 |---|---|---|---|---|---|---|---|
@@ -131,7 +131,7 @@ Critère de détermination : Le noyau officiel de Tomato (y compris FreshTomato)
 
 ## 7. Détails ultra détaillés des étapes à suivre
 
-Puisque les modèles actuels ALFA ne sont pas disponibles sur Tomato, cette section fournit des étapes de vérification et des solutions de remplacement.
+Puisque les modèles ALFA distribués par Yopitek ne sont pas disponibles sur Tomato, cette section fournit des étapes de vérification et des solutions de remplacement.
 
 ### 7.1 Vérification de la compatibilité de votre routeur Tomato avec le WiFi USB (étapes de dépannage)
 
@@ -231,7 +231,7 @@ Contre-arguments : Si une version future de FreshTomato ajoute explicitement la 
 | Site officiel de FreshTomato | Liste des versions les plus récentes et des appareils pris en charge par FreshTomato | https://freshtomato.org/ | ✅ Vérifié | 2026-09-03 |
 | Documentation officielle d'OpenWrt | Pilotes WiFi USB et paramètres sans fil (référence comparative) | https://openwrt.org/docs/start | ✅ Vérifié | 2026-09-03 |
 | Forum officiel d'OpenWrt | Discussions sur les pilotes WiFi USB (référence comparative) | https://forum.openwrt.org/ | ✅ Vérifié | 2026-09-03 |
-| Aperçu des produits d'ALFA Network (Yopitek) | Spécifications des produits actuels d'ALFA | /fr/products/alfa/ | ✅ Vérifié | 2026-09-03 |
+| Aperçu des produits d'ALFA Network (Yopitek) | Spécifications des produits ALFA distribués par Yopitek | /fr/products/alfa/ | ✅ Vérifié | 2026-09-03 |
 
 Articles associés : [Est-ce que la carte réseau sans fil ALFA est compatible avec DD-WRT ?](/fr/blog/alfa-ddwrt-router-compatibility/) | [Est-ce que la carte réseau sans fil ALFA est compatible avec OpenWrt ?](/fr/blog/alfa-openwrt-router-compatibility/) | [Est-ce que la carte réseau sans fil ALFA est compatible avec NVIDIA DGX Spark ?](/fr/blog/alfa-nvidia-dgx-spark-compatibility/) | [Est-ce que la carte réseau sans fil ALFA est compatible avec NVIDIA Jetson Nano ?](/fr/blog/alfa-nvidia-jetson-nano-compatibility/)
 

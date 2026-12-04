@@ -24,7 +24,7 @@ lastmod: 2026-11-20
 
 Kunde fragt: "Kann das ALFA-Serie USB-WLAN-Modul auf der NVIDIA Jetson Nano-Entwicklungsplatine verwendet werden?"
 
-Kurze Zusammenfassung: Die Jetson Nano unterstützt die meisten ALFA Netzwerkkarten, aber die Hauptbeschränkung liegt in der alten Linux-Kernel-Version 4.9 von JetPack 4.x (Beurteilung: ALFA hat derzeit 9 aktive USB-Netzwerkkarten, davon sind 3 sofort nutzbar, 2 erfordern eine erweiterte Kompilierung, 2 sind nicht überprüft und 2 nicht verwendbar). Realtek-Chipmodelle (AWUS036ACH / ACS / EACS) können direkt den out-of-tree-Treiber kompilieren und sind eine praktische Wahl für die Jetson Nano; MediaTek MT7612U / MT7610U erfordern einen Backport oder eine eigene Kompilierung des mt76-Treibers; Das Wi-Fi 6E-Modell MT7921AUN (AWUS036AXML / AXM) ist aufgrund der Notwendigkeit eines Kernel 5.18+ auf der Jetson Nano tatsächlich nicht verwendbar. Für den Durchdringungstest ist AWUS036ACH (RTL8812AU) die erste Wahl, für den allgemeinen Internetgebrauch ist AWUS036ACH (stabil) oder AWUS036ACM (erfordert Kompilierung von mt76) die erste Wahl.
+Kurze Zusammenfassung: Die Jetson Nano unterstützt die meisten ALFA Netzwerkkarten, aber die Hauptbeschränkung liegt in der alten Linux-Kernel-Version 4.9 von JetPack 4.x (Beurteilung: 9 von Yopitek vertriebene ALFA-USB-Netzwerkkarten, davon sind 3 sofort nutzbar, 2 erfordern eine erweiterte Kompilierung, 2 sind nicht überprüft und 2 nicht verwendbar). Realtek-Chipmodelle (AWUS036ACH / ACS / EACS) können direkt den out-of-tree-Treiber kompilieren und sind eine praktische Wahl für die Jetson Nano; MediaTek MT7612U / MT7610U erfordern einen Backport oder eine eigene Kompilierung des mt76-Treibers; Das Wi-Fi 6E-Modell MT7921AUN (AWUS036AXML / AXM) ist aufgrund der Notwendigkeit eines Kernel 5.18+ auf der Jetson Nano tatsächlich nicht verwendbar. Für den Durchdringungstest ist AWUS036ACH (RTL8812AU) die erste Wahl, für den allgemeinen Internetgebrauch ist AWUS036ACH (stabil) oder AWUS036ACM (erfordert Kompilierung von mt76) die erste Wahl.
 
 ## 2. Analyse der Zielhardware-Spezifikation
 
@@ -76,9 +76,9 @@ Die 4 USB 3.0 Type-A-Ports des Jetson Nano Development Boards teilen sich die St
 - ALFA High-Power Netzwerkkarte (AWUS036ACH) erreicht einen Spitzenwert von 800mA-1A
 - Empfehlung: Verwenden Sie DC-Stromversorgung + mit Strom versorgten USB 3.0 Hub, um Stromausfälle zu vermeiden, die zu Unterbrechungen oder Systemneustarts führen könnten
 
-## 3. Analyse der aktuellen ALFA Netzwerkkarte-Spezifikationen und Chipsets
+## 3. Analyse der Spezifikationen und Chipsets der von Yopitek vertriebenen ALFA-Netzwerkkarten
 
-Bis September 2026 umfasst die aktive USB-WLAN-Produktlinie von ALFA Network wie folgt:
+Bis September 2026 umfasst die von Yopitek vertriebene USB-WLAN-Produktlinie von ALFA Network wie folgt:
 
 | Modell | Wi-Fi-Stufe | Chipset | Schnittstelle | Jetson Nano-Kompatibilität |
 |---|---|---|---|---|
@@ -140,7 +140,7 @@ Bis September 2026 umfasst die aktive USB-WLAN-Produktlinie von ALFA Network wie
 
 ## 6. Kompatibilitätsbewertung
 
-### ALFA laufende Modelle × NVIDIA Jetson Nano Kompatibilitätsmatrix
+### Von Yopitek vertriebene ALFA-Modelle × NVIDIA Jetson Nano Kompatibilitätsmatrix
 
 | Modell | Chipset | Treibermethode | USB-Erkennung | STA-Internet | AP-Modus | Monitor | Installationskomplexität | Gesamtbewertung |
 |---|---|---|---|---|---|---|---|---|
@@ -364,7 +364,7 @@ Widerspruchskonditionen: Diese Beurteilungen basieren auf JetPack 4.6.x (Kernel 
 | morrownr/8812au GitHub | RTL8812AU Linux-Treiber (Jetson Nano kompatibel) | https://github.com/morrownr/8812au-20210820 | ✅ Geprüft | 2026-09-03 |
 | morrownr/8821cu GitHub | RTL8821CU Linux-Treiber | https://github.com/morrownr/8821cu-20210916 | ✅ Geprüft | 2026-09-03 |
 | ALFA Soft AP WiFi Hotspot Linux Guide (Yopitek) | ALFA AP-Modus-Einrichtung unter Linux | /de/blog/alfa-soft-ap-wifi-hotspot-linux-guide/ | ✅ Geprüft | 2026-09-03 |
-| ALFA Network Produktübersicht (Yopitek) | ALFA aktuelle Produkt-Spezifikationen | /de/products/alfa/ | ✅ Geprüft | 2026-09-03 |
+| ALFA Network Produktübersicht (Yopitek) | Spezifikationen der von Yopitek vertriebenen ALFA-Produkte | /de/products/alfa/ | ✅ Geprüft | 2026-09-03 |
 | morrownr/USB-WiFi Issue #314 | Frühere Einschätzung des Treiberpflegers zum Community-Treiber rtl8852/32au (RTL8832BU); seit Kernel 6.17 gibt es den integrierten Treiber rtw89_8852bu | https://github.com/morrownr/USB-WiFi/issues/314 | ✅ Geprüft | 2026-09-03 |
 | morrownr/USB-WiFi Discussion #292 | mt7921u.ko erscheint nur im Kernel bei Kernel 5.19+ (Wortlaut des Treiberpflegers) | https://github.com/morrownr/USB-WiFi/discussions/292 | ✅ Geprüft | 2026-09-03 |
 

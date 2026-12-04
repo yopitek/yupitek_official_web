@@ -42,7 +42,7 @@ However, to maximize its auditing range, conduct dual-band (2.4 GHz & 5 GHz) ope
 
 The short answer is **yes—but with critical hardware and software caveats**. 
 
-In this comprehensive guide, we dissect the technical constraints (such as CPU architecture and USB power limits), evaluate the compatibility of ALFA's current product line, and provide step-by-step CLI installation and troubleshooting instructions.
+In this comprehensive guide, we dissect the technical constraints (such as CPU architecture and USB power limits), evaluate the compatibility of the ALFA product line distributed by Yopitek, and provide step-by-step CLI installation and troubleshooting instructions.
 
 ---
 
@@ -66,7 +66,7 @@ High-power wireless adapters like the ALFA AWUS036ACH (RTL8812AU) or AWUS036AXML
 
 ## 2. ALFA Adapter Compatibility Matrix
 
-The table below evaluates the compatibility of current ALFA Network USB adapters with the HAK5 Pager running Pager OS (Kernel 6.6):
+The table below evaluates the compatibility of the ALFA Network USB adapters distributed by Yopitek with the HAK5 Pager running Pager OS (Kernel 6.6):
 
 | ALFA Model | Chipset | Band Support | USB Power Draw | Linux Kernel 6.6 Status | Installation Method | Monitor & Injection | Verdict & Recommendation |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

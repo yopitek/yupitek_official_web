@@ -25,7 +25,7 @@ lastmod: 2026-11-20
 
 الخلاصة القصيرة: OpenWrt يُعتبر أفضل منصة من بين الثلاثة أنظمة التشغيل الثالثة للروترور (DD-WRT / OpenWrt / Tomato) في دعم بطاقات الشبكة اللاسلكية USB من سلسلة ALFA. حيث يمكن دعم موديلات المعالجات MediaTek (AWUS036ACM / ACHM / AXML / AXM) عبر حزم kmod-mt76 الرسمية؛ بينما تحتاج موديلات المعالجات Realtek (AWUS036ACH / ACS / EACS / AX / AXER) إلى استخدام حزم التعريفات خارج الشجرة (out-of-tree) التي تُعتني بها المجتمع، ويمكن أن تختلف قابلية الاستخدام بناءً على إصدار OpenWrt. يُفضل استخدام AWUS036ACM (MT7612U) حيث أن القيادة متقدمة ومستقرة وتدعم الاستماع والإدراج.
 
-الجسم المحدد: جميع بطاقات الشبكة اللاسلكية USB من سلسلة ALFA الحالية (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
+الجسم المحدد: جميع بطاقات الشبكة اللاسلكية USB من سلسلة ALFA التي توزعها Yopitek (AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM).
 
 ## 2. تحليل مواصفات وتحديد احتياجات البرمجيات المستهدفة
 
@@ -59,7 +59,7 @@ opkg install kmod-usb-core kmod-usb2 kmod-usb3 usbutils
 
 ## 3. تحليل مواصفات بطاقات الشبكة الخاصة بـ ALFA ووحدة المعالجة المركزية
 
-حتى سبتمبر 2026، تشمل خط منتجات بطاقات الشبكة اللاسلكية الخاصة بـ ALFA Network الحالية ما يلي (الجسم الرئيسي: 9 نماذج):
+حتى سبتمبر 2026، تشمل خط منتجات بطاقات الشبكة اللاسلكية الخاصة بـ ALFA Network التي توزعها Yopitek ما يلي (الجسم الرئيسي: 9 نماذج):
 
 | النموذج | مستوى Wi-Fi | وحدة المعالجة المركزية | واجهة | حزمة أجهزة التوجيه OpenWrt |
 |---|---|---|---|---|
@@ -112,7 +112,7 @@ opkg install kmod-usb-core kmod-usb2 kmod-usb3 usbutils
 
 ## 6. تحديد التوافق
 
-### جدول التوافق بين نماذج ALFA الحالية و OpenWrt
+### جدول التوافق بين نماذج ALFA التي توزعها Yopitek و OpenWrt
 
 | النموذج | المعالج | طريقة التشغيل | استشعار USB | الاتصال عبر STA | نموذج AP | المراقبة | الإصدار الأدنى | التقييم الشامل |
 |---|---|---|---|---|---|---|---|---|
@@ -341,7 +341,7 @@ opkg list | grep rtw89
 | وثائق OpenWrt الرسمية | مدخل وثائق OpenWrt الرسمية (إعدادات اللاسلكي / إدارة الحزم) | https://openwrt.org/docs/start | ✅ تم التحقق | 2026-09-03 |
 | منتدى OpenWrt الرسمي | مدخل مناقشة محركات الـ USB WiFi | https://forum.openwrt.org/ | ✅ تم التحقق | 2026-09-03 |
 | morrownr/8812au GitHub | المورد الأصلي لمحركات الـ RTL8812AU لـ Linux | https://github.com/morrownr/8812au-20210820 | ✅ تم التحقق | 2026-09-03 |
-| ملخص منتجات ALFA Network (Yopitek) | مواصفات المنتجات الحالية لـ ALFA | /ar/products/alfa/ | ✅ تم التحقق | 2026-09-03 |
+| ملخص منتجات ALFA Network (Yopitek) | مواصفات منتجات ALFA التي توزعها Yopitek | /ar/products/alfa/ | ✅ تم التحقق | 2026-09-03 |
 | morrownr/USB-WiFi Issue #314 | بيان رسمي من قدماء المحركات: يُنصح بتجنب الرقائق rtl8852/32au (RTL8832BU) | https://github.com/morrownr/USB-WiFi/issues/314 | ✅ تم التحقق | 2026-09-03 |
 | morrownr/USB-WiFi Discussion #292 | mt7921u.ko يتطلب kernel 5.19+ ليظهر في النواة (كلام قدماء المحركات) | https://github.com/morrownr/USB-WiFi/discussions/292 | ✅ تم التحقق | 2026-09-03 |
 | منتدى OpenWrt الرسمي — أفضل وحدة توصيل WiFi USB للـ Raspberry Pi 4B | تقارير المستخدمين حول نجاح تثبيت kmod-mt7921u في OpenWrt 23.05.0 | https://forum.openwrt.org/t/best-usb-wifi-dongle-for-raspberry-pi-4b/160103 | ✅ تم التحقق | 2026-09-03 |

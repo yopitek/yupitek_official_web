@@ -13,7 +13,7 @@ tags:
   - "Compatibility"
 categories:
   - "路由器韧体"
-description: "目前 Yupitek 代理的 ALFA 全系列机型（AWUS036ACH / ACM / ACHM / ACS / EACS / AX / AXER / AXML / AXM，共 9 款）在 DD-WRT 上均无官方驱动支持，不建议使用。（判定母体：Yupitek 代理的 9 款 ALFA USB 网卡）DD-WRT 的 USB WiFi 支持仅限极少数旧型 Atheros / Ralink 晶片，且需特定编译版本。若需要在路由器上使用 USB WiFi 网卡，建议改用 OpenWrt。"
+description: "目前 Yopitek 代理的 ALFA 全系列机型（AWUS036ACH / ACM / ACHM / ACS / EACS / AX / AXER / AXML / AXM，共 9 款）在 DD-WRT 上均无官方驱动支持，不建议使用。（判定母体：Yopitek 代理的 9 款 ALFA USB 网卡）DD-WRT 的 USB WiFi 支持仅限极少数旧型 Atheros / Ralink 晶片，且需特定编译版本。若需要在路由器上使用 USB WiFi 网卡，建议改用 OpenWrt。"
 featureimage: ""
 author: "benny-lai"
 lastmod: 2026-11-20
@@ -23,7 +23,7 @@ lastmod: 2026-11-20
 
 客户询问：「ALFA 系列 USB 无线网卡能否在刷了 DD-WRT 韧体的路由器上使用？」
 
-简短结论：目前 Yupitek 代理的 ALFA 全系列机型（AWUS036ACH / ACM / ACHM / ACS / EACS / AX / AXER / AXML / AXM，共 9 款）在 DD-WRT 上均无官方驱动支持，不建议使用。（判定母体：Yupitek 代理的 9 款 ALFA USB 网卡）DD-WRT 的 USB WiFi 支持仅限极少数旧型 Atheros / Ralink 晶片，且需特定编译版本。若需要在路由器上使用 USB WiFi 网卡，建议改用 OpenWrt（见 [ALFA 无线网卡是否支持 OpenWrt](/zh-cn/blog/alfa-openwrt-router-compatibility/)）。
+简短结论：目前 Yopitek 代理的 ALFA 全系列机型（AWUS036ACH / ACM / ACHM / ACS / EACS / AX / AXER / AXML / AXM，共 9 款）在 DD-WRT 上均无官方驱动支持，不建议使用。（判定母体：Yopitek 代理的 9 款 ALFA USB 网卡）DD-WRT 的 USB WiFi 支持仅限极少数旧型 Atheros / Ralink 晶片，且需特定编译版本。若需要在路由器上使用 USB WiFi 网卡，建议改用 OpenWrt（见 [ALFA 无线网卡是否支持 OpenWrt](/zh-cn/blog/alfa-openwrt-router-compatibility/)）。
 
 ## 2. 分析目标软体规格与需求
 
@@ -53,7 +53,7 @@ DD-WRT 透过 ipkg 套件管理系统安装额外驱动，但官方套件库中 
 
 ## 3. 分析目前 ALFA 网路卡规格和晶片组
 
-截至 2026 年 9 月，Yupitek 代理的 ALFA Network USB 无线网卡产品线如下：
+截至 2026 年 9 月，Yopitek 代理的 ALFA Network USB 无线网卡产品线如下：
 
 | 机型 | Wi-Fi 等级 | 晶片组 | 介面 | Linux 驱动状态 |
 |---|---|---|---|---|
@@ -77,9 +77,9 @@ DD-WRT 透过 ipkg 套件管理系统安装额外驱动，但官方套件库中 
 | AWUS036H | Realtek RTL8187L | rtl8187 | 极旧型，部分版本支持，仅 2.4GHz / 54Mbps |
 | AWUS050NH | Atheros AR9170 | carl9170 / ar9170usb | 极旧型，双频，但已停产多年 |
 
-### 4.2 在 DD-WRT 上不可用的 Yupitek 代理机型
+### 4.2 在 DD-WRT 上不可用的 Yopitek 代理机型
 
-所有 Yupitek 代理的 ALFA 机型（见第 3 节表格）均不被 DD-WRT 官方支持，原因：
+所有 Yopitek 代理的 ALFA 机型（见第 3 节表格）均不被 DD-WRT 官方支持，原因：
 
 - Realtek 晶片（RTL8812AU / RTL8811AU / RTL8821CU / RTL8832BU）：DD-WRT 无对应 out-of-tree 驱动套件
 - MediaTek 晶片（MT7612U / MT7610U / MT7921AUN）：DD-WRT 未编入 mt76 / mt7921 驱动
@@ -99,7 +99,7 @@ DD-WRT 透过 ipkg 套件管理系统安装额外驱动，但官方套件库中 
 
 ## 6. 相容性判定
 
-### Yupitek 代理的 ALFA 机型 × DD-WRT 相容性矩阵
+### Yopitek 代理的 ALFA 机型 × DD-WRT 相容性矩阵
 
 | 机型 | 晶片组 | USB 汇流排侦测 | 驱动载入 | STA 上网 | AP 模式 | Monitor | 综合判定 |
 |---|---|---|---|---|---|---|---|
@@ -117,7 +117,7 @@ DD-WRT 透过 ipkg 套件管理系统安装额外驱动，但官方套件库中 
 
 ## 7. 超详细 Step by Step 设定步骤
 
-由于 Yupitek 代理的 ALFA 机型在 DD-WRT 上不可用，本节提供两种替代路径：
+由于 Yopitek 代理的 ALFA 机型在 DD-WRT 上不可用，本节提供两种替代路径：
 
 ### 路径 A：确认你的 DD-WRT 路由器是否真的不支持（除错步骤）
 
@@ -183,7 +183,7 @@ ipkg list | grep -i "wifi\|wireless\|8812\|mt76"
 
 ## 9. 已知限制
 
-- 驱动缺失：DD-WRT 官方不提供 Yupitek 代理的 ALFA 机型的 USB WiFi 驱动，这是最根本的限制
+- 驱动缺失：DD-WRT 官方不提供 Yopitek 代理的 ALFA 机型的 USB WiFi 驱动，这是最根本的限制
 - 硬体资源：多数可刷 DD-WRT 的路由器 Flash（4-16MB）和 RAM（32-128MB）有限，即使有驱动也可能无法安装
 - 监听 / 注入不支持：DD-WRT 的 USB WiFi 架构不支持渗透测试所需的 Monitor Mode 与 Packet Injection
 - AP 模式不稳定：即使旧型 Ralink 晶片可运作，USB WiFi 的 AP 模式在 DD-WRT 上常见断线与效能问题
@@ -201,7 +201,7 @@ ipkg list | grep -i "wifi\|wireless\|8812\|mt76"
 | DD-WRT 官方 Wiki — Installation | 安装说明（含 USB 支持） | https://wiki.dd-wrt.com/wiki/Installation | ✅ 经主页连结确认存在 | 2026-09-03 |
 | OpenWrt 官方文件 | USB WiFi 对比参考 | https://openwrt.org/docs/start | ✅ 已查核 | 2026-09-03 |
 | morrownr/8812au GitHub | RTL8812AU Linux 驱动（DD-WRT 未整合） | https://github.com/morrownr/8812au-20210820 | ✅ 已查核 | 2026-09-03 |
-| ALFA Network 产品总览（Yopitek） | Yupitek 代理的 ALFA 产品规格 | /zh-cn/products/alfa/ | ✅ 已查核 | 2026-09-03 |
+| ALFA Network 产品总览（Yopitek） | Yopitek 代理的 ALFA 产品规格 | /zh-cn/products/alfa/ | ✅ 已查核 | 2026-09-03 |
 
 相关文章：[ALFA 无线网卡是否支持 OpenWrt](/zh-cn/blog/alfa-openwrt-router-compatibility/)｜[ALFA 无线网卡是否支持 Tomato](/zh-cn/blog/alfa-tomato-router-compatibility/)
 

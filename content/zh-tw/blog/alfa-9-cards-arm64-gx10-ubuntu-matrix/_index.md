@@ -44,7 +44,7 @@ Yopitek（ALFA Network 台灣經銷）在 ASUS GX10（ARM64 / Ubuntu 24.04 / ker
 - **AP 與 WPA3-SAE 9 款全員過關**：9 款皆完成 2.4 & 5 GHz（5G 80 MHz）WPA3-SAE AP（ACM 2.4G 僅 WPA3，WPA2 用戶端未連上；AXM / AXML 另實測 6 GHz HE20 WPA3 AP，6 GHz HE80 為 AP 可啟動、用戶端未連上／未驗證）。
 - **ARM64 免編譯**：9 款全走 kernel 6.17 內建驅動，插上即用、免 DKMS。
 
-Yopitek 是 ALFA Network 的台灣經銷商。客戶選購 USB 無線網卡時，最常問的三個問題幾乎都一樣：「這張卡在我的 Linux 環境能不能進 monitor mode？能不能做 injection？能不能架 AP？」與其憑規格表回答，我們直接把 Yupitek 代理的 9 款 ALFA 網卡搬上自家實驗桌，在 **ASUS GX10（ARM64）** 搭配 **Ubuntu 24.04 LTS** 的環境逐張實測，把 Monitor、Injection、AP、WPA3-SAE 四條能力線一次拉出來比較，並且誠實標注哪幾張「在這個平台做不到什麼」。
+Yopitek 是 ALFA Network 的台灣經銷商。客戶選購 USB 無線網卡時，最常問的三個問題幾乎都一樣：「這張卡在我的 Linux 環境能不能進 monitor mode？能不能做 injection？能不能架 AP？」與其憑規格表回答，我們直接把 Yopitek 代理的 9 款 ALFA 網卡搬上自家實驗桌，在 **ASUS GX10（ARM64）** 搭配 **Ubuntu 24.04 LTS** 的環境逐張實測，把 Monitor、Injection、AP、WPA3-SAE 四條能力線一次拉出來比較，並且誠實標注哪幾張「在這個平台做不到什麼」。
 
 需要先講清楚定位：本文所有測試都在 Yopitek 自有的設備與自有辦公室 Wi-Fi 上完成，對象是我們自己的測試手機。這是經銷商對產品相容性與能力邊界的硬體驗證，不是針對第三方網路的攻擊教學。文中不提供任何對外部網路的操作步驟；injection 與 handshake 相關能力，一律在自有封閉環境、對自有裝置量測。
 

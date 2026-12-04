@@ -22,7 +22,7 @@ lastmod: 2026-12-02
 ---
 
 > **技術支援文件 · 2026-09-03 初版（依 blog-writing-rules.md v1.0 規範撰寫）**
-> 判定母體：Yupitek 代理的 ALFA USB 網路卡中本次技術文件矩陣已收錄的 6 款機型（3 款 MediaTek、3 款 Realtek）。
+> 判定母體：Yopitek 代理的 ALFA USB 網路卡中本次技術文件矩陣已收錄的 6 款機型（3 款 MediaTek、3 款 Realtek）。
 > 相關文章：[ALFA 無線網路卡是否支援 NVIDIA DGX Spark](https://yupitek.com/zh-tw/blog/alfa-nvidia-dgx-spark-compatibility/)｜[ALFA 無線網路卡是否支援 OpenWrt](https://yupitek.com/zh-tw/blog/alfa-openwrt-router-compatibility/)｜[ALFA 無線網路卡是否支援 NVIDIA Jetson Nano](https://yupitek.com/zh-tw/blog/alfa-nvidia-jetson-nano-compatibility/)｜[ALFA 無線網路卡是否支援 Tomato](https://yupitek.com/zh-tw/blog/alfa-tomato-router-compatibility/)｜[ALFA 無線網路卡是否支援 DD-WRT](https://yupitek.com/zh-tw/blog/alfa-ddwrt-router-compatibility/)
 
 ## 一句話結論

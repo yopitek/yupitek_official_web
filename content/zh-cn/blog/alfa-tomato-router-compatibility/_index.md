@@ -13,7 +13,7 @@ tags:
   - "Compatibility"
 categories:
   - "路由器韧体"
-description: "目前 Yupitek 代理的 ALFA 全系列机型在 Tomato（含 FreshTomato / AdvancedTomato 等衍生版本）上均无驱动支持，完全不建议使用。Tomato 是三大第三方路由器韧体中对 USB WiFi 支持最弱的平台，其开发重心完全放在 Broadcom 晶片路由器的内建 WiFi 上。若需要在路由器上使用 USB WiFi 网卡，应改用 OpenWrt。"
+description: "目前 Yopitek 代理的 ALFA 全系列机型在 Tomato（含 FreshTomato / AdvancedTomato 等衍生版本）上均无驱动支持，完全不建议使用。Tomato 是三大第三方路由器韧体中对 USB WiFi 支持最弱的平台，其开发重心完全放在 Broadcom 晶片路由器的内建 WiFi 上。若需要在路由器上使用 USB WiFi 网卡，应改用 OpenWrt。"
 featureimage: ""
 author: "benny-lai"
 lastmod: 2026-11-20
@@ -23,9 +23,9 @@ lastmod: 2026-11-20
 
 客户询问：「ALFA 系列 USB 无线网卡能否在刷了 Tomato 韧体的路由器上使用？」
 
-简短结论：目前 Yupitek 代理的 ALFA 全系列机型在 Tomato（含 FreshTomato / AdvancedTomato 等衍生版本）上均无驱动支持，完全不建议使用。Tomato 是三大第三方路由器韧体中对 USB WiFi 支持最弱的平台，其开发重心完全放在 Broadcom 晶片路由器的内建 WiFi 上。若需要在路由器上使用 USB WiFi 网卡，应改用 OpenWrt。
+简短结论：目前 Yopitek 代理的 ALFA 全系列机型在 Tomato（含 FreshTomato / AdvancedTomato 等衍生版本）上均无驱动支持，完全不建议使用。Tomato 是三大第三方路由器韧体中对 USB WiFi 支持最弱的平台，其开发重心完全放在 Broadcom 晶片路由器的内建 WiFi 上。若需要在路由器上使用 USB WiFi 网卡，应改用 OpenWrt。
 
-判定母体：Yupitek 代理的 9 款 ALFA USB 网卡（AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM）。
+判定母体：Yopitek 代理的 9 款 ALFA USB 网卡（AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM）。
 
 ## 2. 分析目标软体规格与需求
 
@@ -63,7 +63,7 @@ Tomato 的核心（kernel）预设仅编入 Broadcom 路由器内建 WiFi 的闭
 
 ## 3. 分析目前 ALFA 网路卡规格和晶片组
 
-截至 2026 年 9 月，Yupitek 代理的 ALFA Network USB 无线网卡产品线如下（判定母体：9 款）：
+截至 2026 年 9 月，Yopitek 代理的 ALFA Network USB 无线网卡产品线如下（判定母体：9 款）：
 
 | 机型 | Wi-Fi 等级 | 晶片组 | 介面 | Tomato 驱动状态 |
 |---|---|---|---|---|
@@ -88,9 +88,9 @@ Tomato 的核心（kernel）预设仅编入 Broadcom 路由器内建 WiFi 的闭
 
 ⚠️ 即使是上述旧型机型，在 Tomato 上也需要使用者自行交叉编译对应 kernel 版本的驱动模组，且 Tomato 的档案系统空间通常不足以安装。这不属于「支持」，而是「极度进阶的 hack」。
 
-### 4.2 在 Tomato 上完全不可用的 Yupitek 代理机型
+### 4.2 在 Tomato 上完全不可用的 Yopitek 代理机型
 
-所有 Yupitek 代理的 ALFA 机型（见第 3 节表格）在 Tomato 上均不可用，原因：
+所有 Yopitek 代理的 ALFA 机型（见第 3 节表格）在 Tomato 上均不可用，原因：
 
 - Realtek 晶片（RTL8812AU / RTL8811AU / RTL8821CU / RTL8832BU）：Tomato 无任何对应驱动，也无法透过套件管理安装
 - MediaTek 晶片（MT7612U / MT7610U / MT7921AUN）：Tomato 未编入 mt76 / mt7921 驱动，且 FreshTomato 开发团队无计划加入
@@ -98,7 +98,7 @@ Tomato 的核心（kernel）预设仅编入 Broadcom 路由器内建 WiFi 的闭
 
 ## 5. 环境需求
 
-由于 Yupitek 代理的 ALFA 机型在 Tomato 上不可用，本节列出「若客户坚持尝试」所需的极端条件：
+由于 Yopitek 代理的 ALFA 机型在 Tomato 上不可用，本节列出「若客户坚持尝试」所需的极端条件：
 
 | 项目 | 需求 |
 |---|---|
@@ -113,7 +113,7 @@ Tomato 的核心（kernel）预设仅编入 Broadcom 路由器内建 WiFi 的闭
 
 ## 6. 相容性判定
 
-### Yupitek 代理的 ALFA 机型 × Tomato 相容性矩阵
+### Yopitek 代理的 ALFA 机型 × Tomato 相容性矩阵
 
 | 机型 | 晶片组 | USB 核心支持 | USB 侦测 | STA 上网 | AP 模式 | Monitor | 综合评价 |
 |---|---|---|---|---|---|---|---|
@@ -131,7 +131,7 @@ Tomato 的核心（kernel）预设仅编入 Broadcom 路由器内建 WiFi 的闭
 
 ## 7. 超详细 Step by Step 设定步骤
 
-由于 Yupitek 代理的 ALFA 机型在 Tomato 上不可用，本节提供验证步骤与替代方案。
+由于 Yopitek 代理的 ALFA 机型在 Tomato 上不可用，本节提供验证步骤与替代方案。
 
 ### 7.1 验证你的 Tomato 路由器是否支持 USB WiFi（除错步骤）
 
@@ -231,7 +231,7 @@ Tomato 对 Broadcom 路由器的内建 WiFi 支持完善，若你的需求是一
 | FreshTomato 官方网站 | FreshTomato 最新版本与支持装置列表 | https://freshtomato.org/ | ✅ 已查核 | 2026-09-03 |
 | OpenWrt 官方文档 | USB WiFi 驱动与无线设定（对比参考） | https://openwrt.org/docs/start | ✅ 已查核 | 2026-09-03 |
 | OpenWrt 官方论坛 | USB WiFi 驱动讨论（对比参考） | https://forum.openwrt.org/ | ✅ 已查核 | 2026-09-03 |
-| ALFA Network 产品总览（Yopitek） | Yupitek 代理的 ALFA 产品规格 | /zh-cn/products/alfa/ | ✅ 已查核 | 2026-09-03 |
+| ALFA Network 产品总览（Yopitek） | Yopitek 代理的 ALFA 产品规格 | /zh-cn/products/alfa/ | ✅ 已查核 | 2026-09-03 |
 
 相关文章：[ALFA 无线网卡是否支持 DD-WRT](/zh-cn/blog/alfa-ddwrt-router-compatibility/)｜[ALFA 无线网卡是否支持 OpenWrt](/zh-cn/blog/alfa-openwrt-router-compatibility/)｜[ALFA 无线网卡是否支持 NVIDIA DGX Spark](/zh-cn/blog/alfa-nvidia-dgx-spark-compatibility/)｜[ALFA 无线网卡是否支持 NVIDIA Jetson Nano](/zh-cn/blog/alfa-nvidia-jetson-nano-compatibility/)
 

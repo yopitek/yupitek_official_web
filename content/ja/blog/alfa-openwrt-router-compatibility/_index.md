@@ -25,7 +25,7 @@ lastmod: 2026-11-20
 
 簡潔な結論：OpenWrtは、DD-WRT / OpenWrt / Tomatoの三大サードパーティ製ルーターファームウェアの中で、ALFA USB WiFiネットワークアダプターのサポートが最も良いプラットフォームです。MediaTekチップセット機種（AWUS036ACM / ACHM / AXML / AXM）は、公式のkmod-mt76シリーズパッケージを通じて直接サポートされます；Realtekチップセット機種（AWUS036ACH / ACS / EACS / AX / AXER）は、コミュニティで保守されているout-of-treeドライバーパッケージを使用する必要があり、利用可能性はOpenWrtのバージョンによって異なります。AWUS036ACM（MT7612U）が推奨されます。ドライバが成熟し、安定しており、監視と注入をサポートしています。
 
-判定基準：Yupitekが取り扱うALFA 9モデルのUSBネットワークアダプター（AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM）。
+判定基準：Yopitekが取り扱うALFA 9モデルのUSBネットワークアダプター（AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM）。
 
 ## 2. 目標ソフトウェアの規格と要求の分析
 
@@ -59,7 +59,7 @@ opkg install kmod-usb-core kmod-usb2 kmod-usb3 usbutils
 
 ## 3. 現在のALFAネットワークカード規格およびチップセットの分析
 
-2026年9月現在、Yupitekが取り扱うALFA NetworkのUSB無線ネットワークカード製品ラインは以下の通りです（判定基準：9モデル）：
+2026年9月現在、Yopitekが取り扱うALFA NetworkのUSB無線ネットワークカード製品ラインは以下の通りです（判定基準：9モデル）：
 
 | 機種 | Wi-Fi レベル | チップセット | インターフェース | OpenWrt ドライバーソフトウェア |
 |---|---|---|---|---|
@@ -112,7 +112,7 @@ opkg install kmod-usb-core kmod-usb2 kmod-usb3 usbutils
 
 ## 6. 互換性判定
 
-### Yupitekが取り扱うALFAモデル × OpenWrt 互換性マトリックス
+### Yopitekが取り扱うALFAモデル × OpenWrt 互換性マトリックス
 
 | 機種 | チップセット | ドライバー方式 | USB 検出 | STA 接続 | AP モード | Monitor | 最低バージョン | 総合評価 |
 |---|---|---|---|---|---|---|---|---|

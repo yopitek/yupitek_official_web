@@ -76,7 +76,7 @@ FuzzBox OS 作為無週邊（headless）Linux 容器平台運作。軟體規格�
 
 ## 3. ALFA 網路卡分析與 GitHub 驅動程式位置
 
-從 Yupitek 代理的型號中選擇正確的網路卡至關重要。讓我們將 Yopitek 的 ALFA Network 現貨庫存與 FuzzBox OS 相容性矩陣進行比較。
+從 Yopitek 代理的型號中選擇正確的網路卡至關重要。讓我們將 Yopitek 的 ALFA Network 現貨庫存與 FuzzBox OS 相容性矩陣進行比較。
 
 ### 3.1 現行 ALFA 型號嚴格評估
 ALFA Network 使用不同的晶片組製造網路卡。只有特定的晶片組才支援 FuzzBox 的原始注入引擎。

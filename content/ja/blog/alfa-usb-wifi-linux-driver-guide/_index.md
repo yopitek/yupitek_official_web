@@ -22,7 +22,7 @@ lastmod: 2026-11-20
 ---
 
 > **技術支援文書 · 2026年9月3日 初版（blog-writing-rules.md v1.0 に準拠して作成）**
-> 判定対象：Yupitekが取り扱うALFA USB ネットワークアダプターの中で、本技術文書マトリックスに収録されている6モデル（MediaTek 3モデル、Realtek 3モデル）。
+> 判定対象：Yopitekが取り扱うALFA USB ネットワークアダプターの中で、本技術文書マトリックスに収録されている6モデル（MediaTek 3モデル、Realtek 3モデル）。
 > 関連記事：[ALFA ネットワークアダプターが NVIDIA DGX Spark に対応しているか](/ja/blog/alfa-nvidia-dgx-spark-compatibility/)｜[ALFA ネットワークアダプターが OpenWrt に対応しているか](/ja/blog/alfa-openwrt-router-compatibility/)｜[ALFA ネットワークアダプターが NVIDIA Jetson Nano に対応しているか](/ja/blog/alfa-nvidia-jetson-nano-compatibility/)｜[ALFA ネットワークアダプターが Tomato に対応しているか](/ja/blog/alfa-tomato-router-compatibility/)｜[ALFA ネットワークアダプターが DD-WRT に対応しているか](/ja/blog/alfa-ddwrt-router-compatibility/)
 
 ## 一言でまとめ

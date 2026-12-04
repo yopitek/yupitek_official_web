@@ -20,15 +20,15 @@ author: "benny-lai"
 lastmod: 2026-12-02
 ---
 
-> 📌 本文已依第二輪（2026-11-23～2026-12-02）GX10 實測更新：在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）上，Yupitek 代理的 9 款 ALFA 網路卡全部使用 kernel 內建驅動，插上即可用，不需 DKMS。完整數據見 [ALFA 9 款網路卡 ARM64 實測總表](/zh-tw/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。僅在 GX10 實測，其他 GB10 機型未逐台測試。
+> 📌 本文已依第二輪（2026-11-23～2026-12-02）GX10 實測更新：在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）上，Yopitek 代理的 9 款 ALFA 網路卡全部使用 kernel 內建驅動，插上即可用，不需 DKMS。完整數據見 [ALFA 9 款網路卡 ARM64 實測總表](/zh-tw/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。僅在 GX10 實測，其他 GB10 機型未逐台測試。
 
 ## 1. 問題摘要
 
 客戶詢問：「ALFA 系列 USB 無線網路卡能否在 NVIDIA DGX Spark（GB10 Grace Blackwell）個人 AI 超級電腦上使用？」
 
-簡短結論：DGX Spark 執行 NVIDIA DGX OS（基於 Ubuntu，kernel 6.x）。我們在同為 GB10 平台的 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）實測 Yupitek 代理的 9 款 ALFA USB 網路卡，全部使用 kernel 內建驅動，插上即可用，不需編譯或 DKMS。DGX Spark 使用同一款 GB10 與 NVIDIA kernel 系列，預期行為相同，但僅在 GX10 實測，DGX Spark 未逐台測試。功能差異（第二輪 2026-11-23～2026-12-02）：9 款皆通過 2.4 & 5 GHz（5G 80 MHz）AP 與 WPA3-SAE（AXM／AXML 另實測通過 6 GHz HE20 WPA3 AP，6G HE80 為 AP 可啟動、用戶端未連上／未驗證）；7 款已驗證監聽與封包注入（其中 6 款兩頻 30/30＝100%，ACM 為 73%／90%，僅限授權測試／自有網路），MediaTek MT7921AUN 機型（AWUS036AXM / AXML）的監聽與注入在 GX10 / kernel 6.17 上未驗證。各卡驅動進入主線的最低 kernel 版本不同（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17），低於該版本的舊 kernel 才需要社群 DKMS 驅動。注意：DGX Spark 的 USB 埠均為 USB Type-C，ALFA 網路卡為 USB Type-A，需使用 USB-C to USB-A 轉接器或傳輸線。
+簡短結論：DGX Spark 執行 NVIDIA DGX OS（基於 Ubuntu，kernel 6.x）。我們在同為 GB10 平台的 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）實測 Yopitek 代理的 9 款 ALFA USB 網路卡，全部使用 kernel 內建驅動，插上即可用，不需編譯或 DKMS。DGX Spark 使用同一款 GB10 與 NVIDIA kernel 系列，預期行為相同，但僅在 GX10 實測，DGX Spark 未逐台測試。功能差異（第二輪 2026-11-23～2026-12-02）：9 款皆通過 2.4 & 5 GHz（5G 80 MHz）AP 與 WPA3-SAE（AXM／AXML 另實測通過 6 GHz HE20 WPA3 AP，6G HE80 為 AP 可啟動、用戶端未連上／未驗證）；7 款已驗證監聽與封包注入（其中 6 款兩頻 30/30＝100%，ACM 為 73%／90%，僅限授權測試／自有網路），MediaTek MT7921AUN 機型（AWUS036AXM / AXML）的監聽與注入在 GX10 / kernel 6.17 上未驗證。各卡驅動進入主線的最低 kernel 版本不同（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17），低於該版本的舊 kernel 才需要社群 DKMS 驅動。注意：DGX Spark 的 USB 埠均為 USB Type-C，ALFA 網路卡為 USB Type-A，需使用 USB-C to USB-A 轉接器或傳輸線。
 
-判定母體：Yupitek 代理的 9 款 ALFA USB 網路卡（AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM）。
+判定母體：Yopitek 代理的 9 款 ALFA USB 網路卡（AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM）。
 
 ## 2. 分析目標硬體規格架構
 
@@ -91,7 +91,7 @@ DGX Spark 的 4 個 USB 埠均為 Type-C，而 ALFA 全系列網路卡（除 AXM
 
 ## 3. 分析目前 ALFA 網路卡規格和晶片組
 
-截至 2026 年 9 月，Yupitek 代理的 ALFA Network USB 無線網路卡產品線如下（判定母體：9 款）：
+截至 2026 年 9 月，Yopitek 代理的 ALFA Network USB 無線網路卡產品線如下（判定母體：9 款）：
 
 | 機型 | Wi-Fi 等級 | 晶片組 | 介面 | Linux 內建驅動（最低 kernel 版本） |
 |---|---|---|---|---|
@@ -151,7 +151,7 @@ DGX Spark 的 4 個 USB 埠均為 Type-C，而 ALFA 全系列網路卡（除 AXM
 
 ## 6. 相容性判定
 
-### Yupitek 代理的 ALFA 機型 × NVIDIA DGX Spark（GB10）相容性矩陣
+### Yopitek 代理的 ALFA 機型 × NVIDIA DGX Spark（GB10）相容性矩陣
 
 | 機型 | 晶片組 | 驅動（kernel 內建） | USB 偵測 | STA 上網 | AP 模式 | Monitor | 封包注入 | 安裝難度 | 綜合評價 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -323,7 +323,7 @@ GX10 實測：kernel 內建 `rtw89_8852bu` 自動載入，monitor 收訊強，�
 | Linux kernel mt76 驅動文件 | MediaTek mt76 / mt7921 mainline 驅動說明（含各晶片支援起始 kernel 版本） | https://wireless.wiki.kernel.org/en/users/drivers/mediatek | ✅ 已查核 | 2026-09-03 |
 | ALFA Soft AP WiFi Hotspot Linux Guide（Yopitek） | ALFA 在 Linux 上的 AP 模式設定指南 | https://yupitek.com/zh-tw/blog/alfa-soft-ap-wifi-hotspot-linux-guide/ | ✅ 已查核 | 2026-09-03 |
 | ALFA 9 款網路卡 ARM64 實測總表（Yopitek） | ASUS GX10 + Ubuntu 24.04 ARM64 實機測試 | https://yupitek.com/zh-tw/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/ | ✅ 實測（第二輪） | 2026-12-02 |
-| ALFA Network 產品總覽（Yopitek） | Yupitek 代理的 ALFA 產品規格 | https://yupitek.com/zh-tw/products/alfa/ | ✅ 已查核 | 2026-09-03 |
+| ALFA Network 產品總覽（Yopitek） | Yopitek 代理的 ALFA 產品規格 | https://yupitek.com/zh-tw/products/alfa/ | ✅ 已查核 | 2026-09-03 |
 | morrownr/USB-WiFi Issue #314 | 驅動維護者官方聲明：建議避開 rtl8852/32au（RTL8832BU）晶片 | https://github.com/morrownr/USB-WiFi/issues/314 | ✅ 已查核 | 2026-09-03 |
 | morrownr/8812au-20210820 GitHub | RTL8812AU 驅動狀態最新公告（in-kernel rtw88_8812au 需 kernel ≥ 6.14） | https://github.com/morrownr/8812au-20210820 | ✅ 已查核 | 2026-09-03 |
 

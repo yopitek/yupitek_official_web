@@ -1,6 +1,6 @@
 ---
 title: "ALFA AWUS036ACM（MT7612U）：在 Raspberry Pi 上設定 IBSS Ad Hoc 與 802.11s Mesh——步驟與實測結果"
-description: "說明如何在 Raspberry Pi 上用 ALFA AWUS036ACM（MT7612U，核心內建 mt76x2u）設定 IBSS Ad Hoc 與 802.11s Mesh。我們在 ASUS GX10／kernel 6.17 平台的實測：AWUS036ACM 與 AWUS036ACHM 都能單機啟動 802.11s Mesh（兩台互連未測）；IBSS 模式下 ACM 可切換模式但未成功加入網路，ACHM 未驗證。"
+description: "在 Raspberry Pi 上用 ALFA AWUS036ACM 設定 IBSS 與 802.11s Mesh。GX10 實測：ACM、ACHM 可單機啟動 Mesh；ACM 的 IBSS 未成功加入網路，ACHM 未驗證。"
 date: 2026-03-27
 author: "benny-lai"
 lastmod: 2026-12-02
@@ -737,7 +737,7 @@ sudo tcpdump -i mon0 -w capture.pcap
 
 ### 關鍵因素：mac80211 相容性
 
-USB WiFi 無線網路卡是否能在 Linux 上支援 IBSS 和 802.11s Mesh，完全取決於其驅動程式架構。只有**基於 mac80211 的核心內驅動程式**才會開放這些模式。自行實作 WiFi 協定堆疊的驅動程式（大多數核心外 Realtek 驅動程式）根本不包含 IBSS 或 Mesh 功能。
+USB WiFi 無線網路卡能否在 Linux 上跑 IBSS 和 802.11s Mesh，取決於驅動程式。**基於 mac80211 的驅動程式**是必要條件，但不是每個 mac80211 驅動都實作 IBSS 或 Mesh：rtw88、rtw89、mt7921u 都是核心內建的 mac80211 驅動，在我們的實測中 IBSS 與 Mesh 都未通過。詳見下表。
 
 ### 第二輪實測結果
 
@@ -760,11 +760,11 @@ USB WiFi 無線網路卡是否能在 Linux 上支援 IBSS 和 802.11s Mesh，完
 在我們實測的 9 張 ALFA 網卡中，AWUS036ACM 與 AWUS036ACHM 能啟動 802.11s Mesh，兩者都還沒測兩台互連。IBSS 方面，ACM 可切換模式但未成功加入網路，ACHM 未驗證。專案若依賴 IBSS，請先在自己的硬體上測試。
 
 此外，AWUS036ACM 還提供：
-- **AC1200 雙頻**——可在 2.4 GHz（涵蓋範圍）或 5 GHz（吞吐量）上執行 IBSS/Mesh
+- **AC1200 雙頻**（ALFA 規格：2.4 GHz 與 5 GHz）
 - **USB 3.0 介面**（ALFA 規格）
 - **2 支可拆卸 RP-SMA 天線**——可升級至高增益方向性天線，將 Mesh 通訊距離大幅延伸，遠超隨附的 5 dBi 全向天線
-- **VIF 支援**——可在同一張無線網路卡上同時執行 Mesh 骨幹與 AP 模式
-- **支援 Raspberry Pi 3B+、4 和 5**——跨所有 Pi 世代均保持一致
+- **驅動宣告 VIF 組合**——Mesh 與 AP 同時運作未測
+- **Raspberry Pi 3B+、4、5**——mt76x2u 已在主線核心（≥ 4.19）；我們的實測在 ASUS GX10 上進行，不是 Raspberry Pi
 
 ---
 

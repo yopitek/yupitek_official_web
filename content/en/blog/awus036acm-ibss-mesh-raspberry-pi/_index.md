@@ -1,6 +1,6 @@
 ---
 title: "ALFA AWUS036ACM (MT7612U): Setting Up IBSS Ad Hoc and 802.11s Mesh on Raspberry Pi — Steps and Test Results"
-description: "How to set up IBSS Ad Hoc and 802.11s Mesh with the ALFA AWUS036ACM (MT7612U, in-kernel mt76x2u) on Raspberry Pi. Test results on our ASUS GX10 / kernel 6.17 platform: the AWUS036ACM and the AWUS036ACHM each started a single-node 802.11s mesh (two-node links not tested); in IBSS mode the ACM switched modes but did not join a network, and the ACHM is unverified."
+description: "Set up IBSS Ad Hoc and 802.11s Mesh with the ALFA AWUS036ACM on Raspberry Pi. GX10 tests: ACM and ACHM started a single-node mesh; ACM IBSS did not join."
 date: 2026-03-27
 author: "benny-lai"
 lastmod: 2026-12-02
@@ -735,7 +735,7 @@ sudo tcpdump -i mon0 -w capture.pcap
 
 ### The Decisive Factor: mac80211 Compliance
 
-Whether a USB WiFi adapter supports IBSS and 802.11s mesh on Linux depends entirely on its driver architecture. Only **mac80211-based in-kernel drivers** expose these modes. Drivers that implement their own WiFi stack (most out-of-kernel Realtek drivers) simply do not include IBSS or mesh functionality.
+Whether a USB WiFi adapter can run IBSS and 802.11s mesh on Linux depends on its driver. A **mac80211-based driver** is a prerequisite, but not every mac80211 driver implements IBSS or mesh: rtw88, rtw89 and mt7921u are all in-kernel mac80211 drivers, yet they did not pass IBSS or mesh in our tests. See the table below.
 
 ### Round-2 Test Results
 
@@ -758,11 +758,11 @@ Tested on ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17), not on Raspberry Pi.
 Of the 9 ALFA adapters we tested, the AWUS036ACM and the AWUS036ACHM started an 802.11s mesh. Two-node mesh links were not tested on either. For IBSS, the ACM switched modes but did not join a network, and the ACHM is unverified. If your project depends on IBSS, test it on your own hardware first.
 
 Additionally, the AWUS036ACM offers:
-- **AC1200 dual-band** — supports IBSS/mesh on either 2.4 GHz (range) or 5 GHz (throughput)
+- **AC1200 dual-band** (ALFA specification: 2.4 GHz and 5 GHz)
 - **USB 3.0 interface** (ALFA specification)
 - **2× detachable RP-SMA antennas** — upgrade to high-gain directional antennas to extend mesh range far beyond the included 5 dBi dipoles
-- **VIF support** — run mesh backbone and AP mode simultaneously on one adapter
-- **Works on Raspberry Pi 3B+, 4, and 5** — consistent across all Pi generations
+- **VIF combinations declared by the driver** — running mesh and AP at the same time was not tested
+- **Raspberry Pi 3B+, 4, and 5** — mt76x2u is in the mainline kernel (≥ 4.19); our tests ran on ASUS GX10, not on Raspberry Pi
 
 ---
 

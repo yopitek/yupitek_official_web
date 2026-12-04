@@ -20,15 +20,15 @@ author: "benny-lai"
 lastmod: 2026-12-02
 ---
 
-> 📌 本文已依第二轮（2026-11-23～2026-12-02）GX10 实测更新：在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）上，ALFA 现役 9 款网卡全部使用 kernel 内置驱动，插上即可用，不需 DKMS。完整数据见 [ALFA 9 款网卡 ARM64 实测总表](/zh-cn/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。仅在 GX10 实测，其他 GB10 机型未逐台测试。
+> 📌 本文已依第二轮（2026-11-23～2026-12-02）GX10 实测更新：在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）上，Yopitek 代理的 9 款 ALFA 网卡全部使用 kernel 内置驱动，插上即可用，不需 DKMS。完整数据见 [ALFA 9 款网卡 ARM64 实测总表](/zh-cn/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。仅在 GX10 实测，其他 GB10 机型未逐台测试。
 
 ## 1. 问题摘要
 
 客户询问：「ALFA 系列 USB 无线网卡能否在 MSI EdgeXpert（NVIDIA GB10 Grace Blackwell）AI 超级电脑上使用？」
 
-简短结论：MSI EdgeXpert 与 NVIDIA DGX Spark 使用同一款 GB10 芯片与 NVIDIA kernel 系列。我们在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）实测 ALFA 现役 9 款 USB 网卡（AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML），全部使用 kernel 内置驱动，插上即可用，不需编译或 DKMS。预期行为相同，但仅在 GX10 实测，MSI EdgeXpert 未逐台测试。功能差异（第二轮 2026-11-23～2026-12-02）：9 款皆通过 2.4 & 5 GHz（5G 80 MHz）AP 与 WPA3-SAE（AXM／AXML 另实测通过 6 GHz HE20 WPA3 AP，6G HE80 为 AP 可启动、客户端未连上／未验证）；7 款已验证监听与数据包注入（其中 6 款两频 30/30＝100%，ACM 为 73%／90%，仅限授权测试／自有网络），MediaTek MT7921AUN 机型（AWUS036AXM / AXML）的监听与注入在 GX10 / kernel 6.17 上未验证。各卡驱动进入主线的最低 kernel 版本不同（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17），低于该版本的旧 kernel 才需要社区 DKMS 驱动。注意：EdgeXpert 的 4 个 USB 端口均为 USB Type-C（20Gbps），ALFA 网卡（AXML 除外）需使用 USB-C to USB-A 转接器。
+简短结论：MSI EdgeXpert 与 NVIDIA DGX Spark 使用同一款 GB10 芯片与 NVIDIA kernel 系列。我们在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）实测 Yopitek 代理的 9 款 ALFA USB 网卡（AWUS036ACM / ACHM / ACH / ACS / EACS / AX / AXER / AXM / AXML），全部使用 kernel 内置驱动，插上即可用，不需编译或 DKMS。预期行为相同，但仅在 GX10 实测，MSI EdgeXpert 未逐台测试。功能差异（第二轮 2026-11-23～2026-12-02）：9 款皆通过 2.4 & 5 GHz（5G 80 MHz）AP 与 WPA3-SAE（AXM／AXML 另实测通过 6 GHz HE20 WPA3 AP，6G HE80 为 AP 可启动、客户端未连上／未验证）；7 款已验证监听与数据包注入（其中 6 款两频 30/30＝100%，ACM 为 73%／90%，仅限授权测试／自有网络），MediaTek MT7921AUN 机型（AWUS036AXM / AXML）的监听与注入在 GX10 / kernel 6.17 上未验证。各卡驱动进入主线的最低 kernel 版本不同（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17），低于该版本的旧 kernel 才需要社区 DKMS 驱动。注意：EdgeXpert 的 4 个 USB 端口均为 USB Type-C（20Gbps），ALFA 网卡（AXML 除外）需使用 USB-C to USB-A 转接器。
 
-判定母体：ALFA 现役 9 款 USB 网卡（AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM）。
+判定母体：Yopitek 代理的 9 款 ALFA USB 网卡（AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM）。
 
 ## 2. 分析目标硬件规格架构
 
@@ -85,7 +85,7 @@ EdgeXpert 的 4 个 USB 端口均为 Type-C，ALFA 全系列网卡（除 AXML �
 
 ## 3. 分析目前 ALFA 网卡规格和芯片组
 
-截至 2026 年 9 月，ALFA Network 现役 USB 无线网卡产品线如下（判定母体：9 款）：
+截至 2026 年 9 月，Yopitek 代理的 ALFA Network USB 无线网卡产品线如下（判定母体：9 款）：
 
 | 机型 | Wi-Fi 等级 | 芯片组 | 接口 | Linux 内置驱动（最低 kernel 版本） |
 |---|---|---|---|---|
@@ -141,7 +141,7 @@ EdgeXpert 的 4 个 USB 端口均为 Type-C，ALFA 全系列网卡（除 AXML �
 
 ## 6. 兼容性判定
 
-### ALFA 现役机型 × MSI EdgeXpert（GB10）兼容性矩阵
+### Yopitek 代理的 ALFA 机型 × MSI EdgeXpert（GB10）兼容性矩阵
 
 | 机型 | 芯片组 | 驱动（kernel 内置） | USB 检测 | STA 上网 | AP 模式 | Monitor | 数据包注入 | 安装难度 | 综合评价 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -261,7 +261,7 @@ sudo aireplay-ng --test $IF
 | NVIDIA DGX Spark 官方页面 | GB10 平台信息 | https://www.nvidia.com/en-us/products/workstations/dgx-spark/ | ✅ 已查核 | 2026-09-03 |
 | morrownr/8812au GitHub | RTL8812AU Linux 驱动 | https://github.com/morrownr/8812au-20210820 | ✅ 已查核 | 2026-09-03 |
 | ALFA 9 款网卡 ARM64 实测总表（Yopitek） | ASUS GX10 + Ubuntu 24.04 ARM64 实机测试 | https://yupitek.com/zh-cn/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/ | ✅ 实测（第二轮） | 2026-12-02 |
-| ALFA Network 产品总览（Yopitek） | ALFA 现役产品规格 | /zh-cn/products/alfa/ | ✅ 已查核 | 2026-09-03 |
+| ALFA Network 产品总览（Yopitek） | Yopitek 代理的 ALFA 产品规格 | /zh-cn/products/alfa/ | ✅ 已查核 | 2026-09-03 |
 
 相关文章：[ALFA 无线网卡是否支持 NVIDIA DGX Spark](/zh-cn/blog/alfa-nvidia-dgx-spark-compatibility/)｜[ALFA 无线网卡是否支持 ASUS Ascent GX10](/zh-cn/blog/alfa-asus-ascent-gx10-compatibility/)｜[ALFA 无线网卡是否支持 ALTOS BrainSphere GB10 F1](/zh-cn/blog/alfa-altos-brainsphere-gb10-compatibility/)｜[ALFA 无线网卡是否支持 GIGABYTE AI TOP ATOM](/zh-cn/blog/alfa-gigabyte-ai-top-atom-compatibility/)｜[ALFA 无线网卡是否支持 NVIDIA Jetson Nano](/zh-cn/blog/alfa-nvidia-jetson-nano-compatibility/)
 

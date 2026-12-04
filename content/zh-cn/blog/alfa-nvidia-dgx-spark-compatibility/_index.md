@@ -20,15 +20,15 @@ author: "benny-lai"
 lastmod: 2026-12-02
 ---
 
-> 📌 本文已依第二轮（2026-11-23～2026-12-02）GX10 实测更新：在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）上，ALFA 现役 9 款网卡全部使用 kernel 内置驱动，插上即可用，不需 DKMS。完整数据见 [ALFA 9 款网卡 ARM64 实测总表](/zh-cn/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。仅在 GX10 实测，其他 GB10 机型未逐台测试。
+> 📌 本文已依第二轮（2026-11-23～2026-12-02）GX10 实测更新：在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）上，Yopitek 代理的 9 款 ALFA 网卡全部使用 kernel 内置驱动，插上即可用，不需 DKMS。完整数据见 [ALFA 9 款网卡 ARM64 实测总表](/zh-cn/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。仅在 GX10 实测，其他 GB10 机型未逐台测试。
 
 ## 1. 问题摘要
 
 客户询问：「ALFA 系列 USB 无线网卡能否在 NVIDIA DGX Spark（GB10 Grace Blackwell）个人 AI 超级电脑上使用？」
 
-简短结论：DGX Spark 运行 NVIDIA DGX OS（基于 Ubuntu，kernel 6.x）。我们在同为 GB10 平台的 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）实测 ALFA 现役 9 款 USB 网卡，全部使用 kernel 内置驱动，插上即可用，不需编译或 DKMS。DGX Spark 使用同一款 GB10 与 NVIDIA kernel 系列，预期行为相同，但仅在 GX10 实测，DGX Spark 未逐台测试。功能差异（第二轮 2026-11-23～2026-12-02）：9 款皆通过 2.4 & 5 GHz（5G 80 MHz）AP 与 WPA3-SAE（AXM／AXML 另实测通过 6 GHz HE20 WPA3 AP，6G HE80 为 AP 可启动、客户端未连上／未验证）；7 款已验证监听与数据包注入（其中 6 款两频 30/30＝100%，ACM 为 73%／90%，仅限授权测试／自有网络），MediaTek MT7921AUN 机型（AWUS036AXM / AXML）的监听与注入在 GX10 / kernel 6.17 上未验证。各卡驱动进入主线的最低 kernel 版本不同（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17），低于该版本的旧 kernel 才需要社区 DKMS 驱动。注意：DGX Spark 的 USB 端口均为 USB Type-C，ALFA 网卡为 USB Type-A，需使用 USB-C to USB-A 转接器或传输线。
+简短结论：DGX Spark 运行 NVIDIA DGX OS（基于 Ubuntu，kernel 6.x）。我们在同为 GB10 平台的 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）实测 Yopitek 代理的 9 款 ALFA USB 网卡，全部使用 kernel 内置驱动，插上即可用，不需编译或 DKMS。DGX Spark 使用同一款 GB10 与 NVIDIA kernel 系列，预期行为相同，但仅在 GX10 实测，DGX Spark 未逐台测试。功能差异（第二轮 2026-11-23～2026-12-02）：9 款皆通过 2.4 & 5 GHz（5G 80 MHz）AP 与 WPA3-SAE（AXM／AXML 另实测通过 6 GHz HE20 WPA3 AP，6G HE80 为 AP 可启动、客户端未连上／未验证）；7 款已验证监听与数据包注入（其中 6 款两频 30/30＝100%，ACM 为 73%／90%，仅限授权测试／自有网络），MediaTek MT7921AUN 机型（AWUS036AXM / AXML）的监听与注入在 GX10 / kernel 6.17 上未验证。各卡驱动进入主线的最低 kernel 版本不同（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17），低于该版本的旧 kernel 才需要社区 DKMS 驱动。注意：DGX Spark 的 USB 端口均为 USB Type-C，ALFA 网卡为 USB Type-A，需使用 USB-C to USB-A 转接器或传输线。
 
-判定母体：ALFA 现役 9 款 USB 网卡（AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM）。
+判定母体：Yopitek 代理的 9 款 ALFA USB 网卡（AWUS036ACM / ACHM / ACS / EACS / ACH / AX / AXER / AXML / AXM）。
 
 ## 2. 分析目标硬件规格架构
 
@@ -91,7 +91,7 @@ DGX Spark 的 4 个 USB 端口均为 Type-C，而 ALFA 全系列网卡（除 AXM
 
 ## 3. 分析目前 ALFA 网卡规格和芯片组
 
-截至 2026 年 9 月，ALFA Network 现役 USB 无线网卡产品线如下（判定母体：9 款）：
+截至 2026 年 9 月，Yopitek 代理的 ALFA Network USB 无线网卡产品线如下（判定母体：9 款）：
 
 | 机型 | Wi-Fi 等级 | 芯片组 | 接口 | Linux 内置驱动（最低 kernel 版本） |
 |---|---|---|---|---|
@@ -151,7 +151,7 @@ DGX Spark 的 4 个 USB 端口均为 Type-C，而 ALFA 全系列网卡（除 AXM
 
 ## 6. 兼容性判定
 
-### ALFA 现役机型 × NVIDIA DGX Spark（GB10）兼容性矩阵
+### Yopitek 代理的 ALFA 机型 × NVIDIA DGX Spark（GB10）兼容性矩阵
 
 | 机型 | 芯片组 | 驱动（kernel 内置） | USB 检测 | STA 上网 | AP 模式 | Monitor | 数据包注入 | 安装难度 | 综合评价 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -323,7 +323,7 @@ GX10 实测：kernel 内置 `rtw89_8852bu` 自动加载，monitor 接收强，�
 | Linux kernel mt76 驱动文档 | MediaTek mt76 / mt7921 mainline 驱动说明（含各芯片支持起始 kernel 版本） | https://wireless.wiki.kernel.org/en/users/drivers/mediatek | ✅ 已查核 | 2026-09-03 |
 | ALFA Soft AP WiFi Hotspot Linux Guide（Yopitek） | ALFA 在 Linux 上的 AP 模式设置指南 | /zh-cn/blog/alfa-soft-ap-wifi-hotspot-linux-guide/ | ✅ 已查核 | 2026-09-03 |
 | ALFA 9 款网卡 ARM64 实测总表（Yopitek） | ASUS GX10 + Ubuntu 24.04 ARM64 实机测试 | https://yupitek.com/zh-cn/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/ | ✅ 实测（第二轮） | 2026-12-02 |
-| ALFA Network 产品总览（Yopitek） | ALFA 现役产品规格 | /zh-cn/products/alfa/ | ✅ 已查核 | 2026-09-03 |
+| ALFA Network 产品总览（Yopitek） | Yopitek 代理的 ALFA 产品规格 | /zh-cn/products/alfa/ | ✅ 已查核 | 2026-09-03 |
 | morrownr/USB-WiFi Issue #314 | 驱动维护者官方声明：建议避开 rtl8852/32au（RTL8832BU）芯片 | https://github.com/morrownr/USB-WiFi/issues/314 | ✅ 已查核 | 2026-09-03 |
 | morrownr/8812au-20210820 GitHub | RTL8812AU 驱动状态最新公告（in-kernel rtw88_8812au 需 kernel ≥ 6.14） | https://github.com/morrownr/8812au-20210820 | ✅ 已查核 | 2026-09-03 |
 

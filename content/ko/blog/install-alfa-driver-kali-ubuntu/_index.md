@@ -218,7 +218,7 @@ lsmod | grep 88XXau
 
 ---
 
-## MT7612U 드라이버 (AWUS036ACM, AWUS036ACX)
+## MT7612U 드라이버 (AWUS036ACM)
 
 MT7612U 칩셋은 드라이버가 버전 **4.19**부터 메인라인 Linux 커널의 일부였기 때문에, 네 가지 중 가장 작동시키기 쉽습니다. Kali Linux 2022+와 Ubuntu 20.04+에서는 드라이버 설치가 전혀 필요 없습니다.
 

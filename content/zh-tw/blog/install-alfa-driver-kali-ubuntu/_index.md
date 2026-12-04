@@ -215,7 +215,7 @@ lsmod | grep 88XXau
 
 ---
 
-## MT7612U 驅動程式（AWUS036ACM、AWUS036ACX）
+## MT7612U 驅動程式（AWUS036ACM）
 
 MT7612U 晶片組是四款中最容易設定的，因為它的驅動程式自 Linux 核心 **4.19** 起就已內建。在 Kali Linux 2022+ 和 Ubuntu 20.04+ 上，完全不需要另外安裝驅動程式。
 

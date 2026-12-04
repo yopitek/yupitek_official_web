@@ -14,7 +14,7 @@ tags:
   - "Linux-WiFi"
 categories:
   - "邊緣 AI / 單板電腦"
-description: "Jetson Nano 可使用多數 ALFA 網路卡，但關鍵限制在於 JetPack 4.x 的 Linux kernel 4.9 版本較舊（判定母體：ALFA 現役 9 款 USB 網路卡，其中 3 款成熟可用、2 款需進階編譯、2 款未驗證、2 款不可用）。Realtek 晶片機型（AWUS036ACH / ACS / EACS）可直接編譯 out-of-tree 驅動，是 Jetson Nano 上的實用選擇；MediaTek MT7612U / MT7610U 需 backport 或自行編譯 mt76 驅動；Wi-Fi 6E 的 MT7921AUN 機型（AWUS036AXML / AXM）因需要 kernel 5.18+，在 Jetson Nano 上實際不可用。"
+description: "Jetson Nano 可使用多數 ALFA 網路卡，但關鍵限制在於 JetPack 4.x 的 Linux kernel 4.9 版本較舊（判定母體：Yopitek 代理的 9 款 ALFA USB 網路卡，其中 3 款成熟可用、2 款需進階編譯、2 款未驗證、2 款不可用）。Realtek 晶片機型（AWUS036ACH / ACS / EACS）可直接編譯 out-of-tree 驅動，是 Jetson Nano 上的實用選擇；MediaTek MT7612U / MT7610U 需 backport 或自行編譯 mt76 驅動；Wi-Fi 6E 的 MT7921AUN 機型（AWUS036AXML / AXM）因需要 kernel 5.18+，在 Jetson Nano 上實際不可用。"
 featureimage: ""
 author: "benny-lai"
 lastmod: 2026-12-02
@@ -24,7 +24,7 @@ lastmod: 2026-12-02
 
 客戶詢問：「ALFA 系列 USB 無線網路卡能否在 NVIDIA Jetson Nano 開發板上使用？」
 
-簡短結論：Jetson Nano 可使用多數 ALFA 網路卡，但關鍵限制在於 JetPack 4.x 的 Linux kernel 4.9 版本較舊（判定母體：ALFA 現役 9 款 USB 網路卡，其中 3 款成熟可用、2 款需進階編譯、2 款未驗證、2 款不可用）。Realtek 晶片機型（AWUS036ACH / ACS / EACS）可直接編譯 out-of-tree 驅動，是 Jetson Nano 上的實用選擇；MediaTek MT7612U / MT7610U 需 backport 或自行編譯 mt76 驅動；Wi-Fi 6E 的 MT7921AUN 機型（AWUS036AXML / AXM）因需要 kernel 5.18+，在 Jetson Nano 上實際不可用。滲透測試場景首選 AWUS036ACH（RTL8812AU），一般上網場景首選 AWUS036ACH（穩定）或 AWUS036ACM（需編譯 mt76）。
+簡短結論：Jetson Nano 可使用多數 ALFA 網路卡，但關鍵限制在於 JetPack 4.x 的 Linux kernel 4.9 版本較舊（判定母體：Yopitek 代理的 9 款 ALFA USB 網路卡，其中 3 款成熟可用、2 款需進階編譯、2 款未驗證、2 款不可用）。Realtek 晶片機型（AWUS036ACH / ACS / EACS）可直接編譯 out-of-tree 驅動，是 Jetson Nano 上的實用選擇；MediaTek MT7612U / MT7610U 需 backport 或自行編譯 mt76 驅動；Wi-Fi 6E 的 MT7921AUN 機型（AWUS036AXML / AXM）因需要 kernel 5.18+，在 Jetson Nano 上實際不可用。滲透測試場景首選 AWUS036ACH（RTL8812AU），一般上網場景首選 AWUS036ACH（穩定）或 AWUS036ACM（需編譯 mt76）。
 
 ## 2. 分析目標硬體規格架構
 
@@ -78,7 +78,7 @@ Jetson Nano 開發板的 4 個 USB 3.0 Type-A 埠共用電源預算：
 
 ## 3. 分析目前 ALFA 網路卡規格和晶片組
 
-截至 2026 年 9 月，ALFA Network 現役 USB 無線網路卡產品線如下：
+截至 2026 年 9 月，Yopitek 代理的 ALFA Network USB 無線網路卡產品線如下：
 
 | 機型 | Wi-Fi 等級 | 晶片組 | 介面 | Jetson Nano 適用性 |
 |---|---|---|---|---|
@@ -140,7 +140,7 @@ Jetson Nano 開發板的 4 個 USB 3.0 Type-A 埠共用電源預算：
 
 ## 6. 相容性判定
 
-### ALFA 現役機型 × NVIDIA Jetson Nano 相容性矩陣
+### Yopitek 代理的 ALFA 機型 × NVIDIA Jetson Nano 相容性矩陣
 
 | 機型 | 晶片組 | 驅動方式 | USB 偵測 | STA 上網 | AP 模式 | Monitor | 安裝難度 | 綜合評價 |
 |---|---|---|---|---|---|---|---|---|
@@ -364,7 +364,7 @@ ip link show
 | morrownr/8812au GitHub | RTL8812AU Linux 驅動（Jetson Nano 適用） | https://github.com/morrownr/8812au-20210820 | ✅ 已查核 | 2026-09-03 |
 | morrownr/8821cu GitHub | RTL8821CU Linux 驅動 | https://github.com/morrownr/8821cu-20210916 | ✅ 已查核 | 2026-09-03 |
 | ALFA Soft AP WiFi Hotspot Linux Guide（Yopitek） | ALFA 在 Linux 上的 AP 模式設定指南 | https://yupitek.com/zh-tw/blog/alfa-soft-ap-wifi-hotspot-linux-guide/ | ✅ 已查核 | 2026-09-03 |
-| ALFA Network 產品總覽（Yopitek） | ALFA 現役產品規格 | https://yupitek.com/zh-tw/products/alfa/ | ✅ 已查核 | 2026-09-03 |
+| ALFA Network 產品總覽（Yopitek） | Yopitek 代理的 ALFA 產品規格 | https://yupitek.com/zh-tw/products/alfa/ | ✅ 已查核 | 2026-09-03 |
 | morrownr/USB-WiFi Issue #314 | 驅動維護者對 rtl8852/32au（RTL8832BU）社群驅動的歷史評論；kernel 6.17 起已有內建 rtw89_8852bu 驅動 | https://github.com/morrownr/USB-WiFi/issues/314 | ✅ 已查核 | 2026-09-03 |
 | morrownr/USB-WiFi Discussion #292 | mt7921u.ko 需 kernel 5.19+ 才會出現於核心（驅動維護者原話） | https://github.com/morrownr/USB-WiFi/discussions/292 | ✅ 已查核 | 2026-09-03 |
 

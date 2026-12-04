@@ -70,7 +70,7 @@ El chipset inalámbrico — no la marca o el número de modelo del adaptador —
 
 **RTL8812AU** — El chipset AC1200 de doble banda de Realtek. Probado en batalla desde 2015, con un controlador comunitario bien mantenido (`aircrack-ng/rtl8812au`). Impulsa el AWUS036ACH. Ampliamente considerado el estándar de oro para pentesting.
 
-**MT7612U** — El chipset AC1200 de MediaTek. Una característica impresionante: ha sido integrado al kernel de Linux principal desde la versión 4.19 como `mt76x2u`, lo que significa que frecuentemente no se necesita instalar ningún controlador. Impulsa el AWUS036ACM y el AWUS036ACX.
+**MT7612U** — El chipset AC1200 de MediaTek. Una característica impresionante: ha sido integrado al kernel de Linux principal desde la versión 4.19 como `mt76x2u`, lo que significa que frecuentemente no se necesita instalar ningún controlador. Impulsa el AWUS036ACM.
 
 
 **MT7921AUN** — El chipset AX1800 Wi-Fi 6E de MediaTek. El más nuevo de los cuatro, con soporte del kernel integrado en la versión 5.18. Impulsa el AWUS036AXML. Importante para futuras necesidades a medida que las redes de 6 GHz se vuelven más prevalentes.

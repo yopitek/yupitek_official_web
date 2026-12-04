@@ -1,6 +1,6 @@
 ---
-title: "ALFA AWUS036ACM：Raspberry Pi で IBSS アドホックと 802.11s メッシュネットワークを構築する（MT7612U）"
-description: "ALFA AWUS036ACM（MT7612U）は、Raspberry Pi 上で IBSS アドホックと 802.11s メッシュネットワークを完全にサポートする唯一の現行 ALFA USB WiFi アダプターです。ドライバーのインストール不要で、すぐに使えます。設定手順を詳しく解説します。"
+title: "ALFA AWUS036ACM（MT7612U）：Raspberry Pi で IBSS アドホックと 802.11s メッシュを設定する — 手順と実測結果"
+description: "ALFA AWUS036ACM で Raspberry Pi に IBSS と 802.11s メッシュを設定。GX10 での実測：ACM と ACHM は単体でメッシュを起動、ACM の IBSS はネットワークに参加できず。"
 date: 2026-03-27
 draft: false
 showBreadcrumbs: true
@@ -11,8 +11,8 @@ hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過�
 author: "benny-lai"
 lastmod: 2026-07-02
 faq:
-  - question: "AWUS036ACMがALFAの中で唯一IBSS/Meshをサポートする選択肢なのはなぜですか？"
-    answer: "そのmt76x2uドライバーはLinux mac80211上に構築され、IBSSとMesh Pointインターフェースタイプを完全に開放しています。他のALFAモデルは多くがカーネル外ドライバーを使用し、これらのモードを含んでいません。"
+  - question: "IBSSや802.11s Meshを使えるALFAアダプターはどれですか？"
+    answer: "ASUS GX10／カーネル6.17でテストしたALFAアダプター9機種のうち、AWUS036ACMとAWUS036ACHMは単体で802.11s Meshを起動できました。どちらも2台間の接続は未テストです。IBSSモードでは、ACMはモードの切り替えはできたもののネットワークには参加できず、ACHMは未検証です。残りの7機種は、同環境でIBSS・Meshのいずれも通過しませんでした。"
   - question: "IBSS Ad Hocと802.11s Meshの違いは？"
     answer: "IBSSは中央APのないピアツゥピアネットワークで、全ノードが直接通信範囲内にある必要があります。802.11sはHWMP自動マルチホップルーティングと自己修復機能を持ち、シングルホップ範囲を超えて拡張できます。"
   - question: "Raspberry PiでAWUS036ACMを使うのにドライバーインストールは必要ですか？"
@@ -22,15 +22,15 @@ faq:
   - question: "Meshネットワークを再起動後も維持するには？"
     answer: "iwで作成した仮想インターフェースは再起動後に保持されないため、systemdサービス（mesh-point.serviceなど）を作成して起動時にインターフェースを自動再構築しMeshに参加させます。"
 ---
-1. [IBSS と 802.11s メッシュとは何か、そしてなぜ重要なのか？](#1-what-are-ibss-and-80211s-mesh) 2. [ALFA AWUS036ACM ハードウェア仕様](#2-alfa-awus036acm-hardware-specifications) 3. [Raspberry Pi 上の MT7612U ドライバー](#3-the-mt7612u-driver-on-raspberry-pi) 4. [モード 1：IBSS アドホックネットワーク](#4-mode-1-ibss-ad-hoc-networking) 5. [モード 2：802.11s メッシュポイントネットワーク](#5-mode-2-80211s-mesh-point-networking) 6. [実際の使用例](#6-real-world-use-cases) 7. [AWUS036ACM がこの用途で唯一の ALFA の選択肢である理由](#7-why-the-awus036acm-is-the-only-alfa-choice-for-this) 8. [よくある質問とトラブルシューティング](#8-faq-and-troubleshooting) 9. [購入先](#9-where-to-buy)
+1. [IBSS と 802.11s メッシュとは何か、そしてなぜ重要なのか？](#1-what-are-ibss-and-80211s-mesh) 2. [ALFA AWUS036ACM ハードウェア仕様](#2-alfa-awus036acm-hardware-specifications) 3. [Raspberry Pi 上の MT7612U ドライバー](#3-the-mt7612u-driver-on-raspberry-pi) 4. [モード 1：IBSS アドホックネットワーク](#4-mode-1-ibss-ad-hoc-networking) 5. [モード 2：802.11s メッシュポイントネットワーク](#5-mode-2-80211s-mesh-point-networking) 6. [実際の使用例](#6-real-world-use-cases) 7. [IBSS とメッシュに対応する ALFA アダプターはどれか](#7-which-alfa-adapters-support-ibss-and-mesh) 8. [よくある質問とトラブルシューティング](#8-faq-and-troubleshooting) 9. [購入先](#9-where-to-buy)
 
 
 {{< tldr >}}
-AWUS036ACMはMT7612Uチップセットを採用し、そのmt76x2uドライバーはLinux mac80211上に構築されIBSS Ad Hocと802.11s Mesh Pointモードを完全サポートします。本記事では両モードの動作原理、ステップバイステップ設定、実際の応用シーンを詳解します。
+AWUS036ACMはMT7612Uチップセットを採用し、そのインカーネルmt76x2uドライバーはLinux mac80211上に構築され、IBSS Ad Hocと802.11s Mesh Pointのインターフェースタイプを公開しています。ASUS GX10／カーネル6.17での実測では、メッシュは単体で起動し、IBSSはネットワークに参加できませんでした。本記事では両モードの動作原理、ステップバイステップ設定、実際の応用シーンを詳解します。
 {{< /tldr >}}
 ルーターなしで Raspberry Pi ノード間に WiFi ネットワークを構築しようとしたことがある方、あるいは中間ホップを経由して自動的にトラフィックをルーティングする自己修復型のワイヤレスメッシュを作ろうとしたことがある方なら、ほとんどの USB WiFi アダプターではそれができないことをすぐに気づかれたはずです。カーネルドライバーが必要なモードを公開していないのです。
 
-**MediaTek MT7612U** チップセットを搭載した **ALFA AWUS036ACM** は、その例外です。インカーネルの `mt76` ドライバーは Linux mac80211 インターフェースを完全に実装しているため、Raspberry Pi 上で **IBSS（アドホック）** モードと **802.11s メッシュポイント** モードの両方をネイティブにサポートしています。ドライバーのコンパイルは不要で、すぐに使い始められます。
+**MediaTek MT7612U** チップセットを搭載した **ALFA AWUS036ACM** は、インカーネルの `mt76` ドライバーを使用します。このドライバーは Linux mac80211 インターフェース上に構築されており、Raspberry Pi 上で **IBSS（アドホック）** と **802.11s メッシュポイント** の両方のインターフェースタイプを公開しています。ドライバーのコンパイルは不要です。
 
 このガイドでは、両モードの動作原理を詳しく説明し、ステップバイステップの設定手順を提供し、それぞれのモードをいつ選択すべきかを解説します。
 
@@ -722,37 +722,38 @@ sudo tcpdump -i mon0 -w capture.pcap
 
 ---
 
-## 7. AWUS036ACM がこの用途で唯一の ALFA の選択肢である理由 {#7-why-the-awus036acm-is-the-only-alfa-choice-for-this}
+## 7. IBSS とメッシュに対応する ALFA アダプターはどれか {#7-which-alfa-adapters-support-ibss-and-mesh}
 
 ### 決定的な要因：mac80211 準拠
 
-USB WiFi アダプターが Linux で IBSS と 802.11s メッシュをサポートするかどうかは、完全にドライバーアーキテクチャに依存します。**mac80211 ベースのインカーネルドライバー**だけがこれらのモードを公開します。独自の WiFi スタックを実装しているドライバー（ほとんどのアウトオブカーネル Realtek ドライバー）は、IBSS やメッシュ機能を単純に含んでいません。
+USB WiFi アダプターが Linux で IBSS と 802.11s メッシュを動作させられるかどうかは、ドライバーによって決まります。**mac80211 ベースのドライバー**であることは前提条件ですが、すべての mac80211 ドライバーが IBSS やメッシュを実装しているわけではありません。rtw88、rtw89、mt7921u はいずれもインカーネルの mac80211 ドライバーですが、今回の実測では IBSS・メッシュとも通過しませんでした。下表を参照してください。
 
-### 他のすべての現行 ALFA アダプターの状況
+### 第 2 ラウンドのテスト結果
 
-| モデル | チップセット | ドライバー | IBSS | 802.11s メッシュ | 備考 |
-|---|---|---|---|---|---|
-| **AWUS036ACM** | MT7612U | mt76x2u（インカーネル ≥ 4.19） | ✅ | ✅ | **唯一の選択肢** |
-| AWUS036ACH | RTL8812AU | rtw88（インカーネル ≥ 6.13） | ✅（カーネル ≥ 6.13 のみ） | ❌ | 新しいインカーネルドライバー、メッシュポイントなし |
-| AWUS036ACS | RTL8811AU | rtl8812au-dkms（OOK） | ❌ | ❌ | アウトオブカーネルドライバー、IBSS/メッシュなし |
-| AWUS036AX | RTL8832BU | rtw88（インカーネル） | ❌ | ❌ | Raspberry Pi サポートなし |
-| AWUS036AXER | RTL8832BU | rtw88（インカーネル） | ❌ | ❌ | Raspberry Pi サポートなし |
-| AWUS036AXM | MT7921AUN | mt7921u（インカーネル ≥ 5.18） | ❌ | ❌ | mt7921u は IBSS を公開しない |
-| AWUS036AXML | MT7921AUN | mt7921u（インカーネル ≥ 5.18） | ❌ | ❌ | mt7921u は IBSS を公開しない |
-| ~~AWUS036ACHM~~ | ~~MT7610U~~ | ~~mt76x0u~~ | ~~✅~~ | ~~✅~~ | **製造終了 — 廃番** |
+テスト環境は ASUS GX10（Ubuntu 24.04 ARM64、カーネル 6.17）で、Raspberry Pi ではありません。
+
+| モデル | チップセット | ドライバー | IBSS | 802.11s メッシュ |
+|---|---|---|---|---|
+| **AWUS036ACM** | MT7612U | mt76x2u（インカーネル ≥ 4.19） | モード切り替えは成功、ネットワークには参加できず | ✅ 単体で起動、2 台間接続は未テスト |
+| **AWUS036ACHM** | MT7610U | mt76x0u（インカーネル ≥ 4.19） | 未検証 | ✅ 単体で起動（2.4 GHz ch1）、2 台間接続は未テスト |
+| AWUS036ACH | RTL8812AU | rtw88_8812au（インカーネル ≥ 6.14） | ❌ ドライバーは宣言、モード切り替えで -95 を返す | ❌ iw で宣言なし |
+| AWUS036ACS | RTL8811AU | rtw88_8821au（インカーネル ≥ 6.14） | ❌ ドライバーは宣言、モード切り替えで -95 を返す | ❌ 宣言なし |
+| AWUS036EACS | RTL8821CU | rtw88_8821cu（インカーネル ≥ 6.2） | ❌ モード切り替えで -95 を返す | ❌ iw で宣言なし |
+| AWUS036AX | RTL8832BU | rtw89_8852bu（インカーネル ≥ 6.17） | ❌ iw で宣言なし | ❌ iw で宣言なし |
+| AWUS036AXER | RTL8832BU | rtw89_8852bu（インカーネル ≥ 6.17） | ❌ iw で宣言なし | ❌ iw で宣言なし |
+| AWUS036AXM | MT7921AUN | mt7921u（インカーネル ≥ 5.18） | ❌ iw で宣言なし | ❌ iw で宣言なし |
+| AWUS036AXML | MT7921AUN | mt7921u（インカーネル ≥ 5.18） | ❌ iw で宣言なし | ❌ iw で宣言なし |
 
 ### これがユーザーにとって意味すること
 
-AWUS036ACHM（MT7610U）はこれらのモードをサポートしていた以前の ALFA アダプターでしたが、現在は廃番です。Raspberry Pi 上でクリーンなプラグ＆プレイの IBSS と 802.11s メッシュを提供する、現在製造中の他の ALFA USB アダプターは存在しません。
-
-**AWUS036ACM は単に最良の選択肢というだけでなく、このユースケースにおける ALFA の現行ラインナップで唯一の選択肢です。**
+テストした ALFA アダプター 9 機種のうち、AWUS036ACM と AWUS036ACHM は 802.11s メッシュを起動できました。どちらも 2 台間のメッシュ接続は未テストです。IBSS については、ACM はモードの切り替えはできたもののネットワークには参加できず、ACHM は未検証です。IBSS が必要なプロジェクトでは、まずお手持ちのハードウェアでテストしてください。
 
 さらに、AWUS036ACM は以下も提供しています：
-- **AC1200 デュアルバンド** — 2.4 GHz（レンジ重視）または 5 GHz（スループット重視）のどちらでも IBSS/メッシュをサポート
-- **USB 3.0** — Pi 4/5 の USB 3.0 ポートで帯域幅を最大限活用
+- **AC1200 デュアルバンド**（ALFA 仕様：2.4 GHz と 5 GHz）
+- **USB 3.0 インターフェース**（ALFA 仕様）
 - **着脱式 RP-SMA アンテナ × 2** — 高ゲイン指向性アンテナに換装して、付属の 5 dBi ダイポールをはるかに超えるメッシュ範囲を実現
-- **VIF サポート** — メッシュバックボーンと AP モードを 1 台のアダプターで同時に実行
-- **Raspberry Pi 3B+、4、5 で動作** — すべての Pi 世代にわたって一貫したサポート
+- **ドライバーが宣言する VIF の組み合わせ** — メッシュと AP の同時運用は未テスト
+- **Raspberry Pi 3B+、4、5** — mt76x2u はメインラインカーネル（4.19 以降）に収録済み。今回のテストは Raspberry Pi ではなく ASUS GX10 で実施
 
 ---
 
@@ -855,14 +856,13 @@ ALFA AWUS036ACM は、ALFA Network の公式リセラーである [yupitek.com](
 |---|---|
 | チップセット | MediaTek MT7612U |
 | WiFi | AC1200（867 + 300 Mbps）、デュアルバンド |
-| IBSS アドホック | ✅ 2020 年以降のすべての Raspberry Pi OS バージョン |
-| 802.11s メッシュ | ✅ プラグ＆プレイ |
+| IBSS アドホック | GX10 での実測ではネットワークに参加できず（第 2 ラウンド） |
+| 802.11s メッシュ | ✅ 単体で起動、2 台間接続は未テスト |
 | インカーネルドライバー | ✅ mt76x2u（カーネル 4.19 以降） |
 | Pi でのプラグ＆プレイ | ✅ インストール不要 |
 | 着脱式アンテナ | ✅ 5 dBi RP-SMA × 2 |
-| IBSS + メッシュ対応の唯一の現行 ALFA モデル | ✅ はい |
 
-Raspberry Pi ノード間にワイヤレスネットワークを構築する必要がある場合——2 デバイスの直接リンクであれ、マルチホップの自己修復型メッシュであれ——ALFA AWUS036ACM はそれを実現するアダプターです。
+Raspberry Pi でメッシュを構築するプロジェクトなら、まず AWUS036ACM（または AWUS036ACHM）でテストを始めてください。2 台間の接続はご自身の環境で確認してください。
 
 ---
 

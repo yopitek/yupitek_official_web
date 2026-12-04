@@ -1,6 +1,6 @@
 ---
-title: "ALFA AWUS036ACM：在 Raspberry Pi 上启用 IBSS Ad Hoc 与 802.11s Mesh 网络（MT7612U）"
-description: "ALFA AWUS036ACM（MT7612U）是目前唯一在售的 ALFA USB WiFi 无线网卡，可在 Raspberry Pi 上完整支持 IBSS Ad Hoc 与 802.11s Mesh 网络——即插即用，无需安装驱动程序。本文详解配置步骤。"
+title: "ALFA AWUS036ACM（MT7612U）：在 Raspberry Pi 上配置 IBSS Ad Hoc 与 802.11s Mesh——步骤与实测结果"
+description: "在 Raspberry Pi 上用 ALFA AWUS036ACM 配置 IBSS 与 802.11s Mesh。GX10 实测：ACM、ACHM 可单机启动 Mesh；ACM 的 IBSS 未能加入网络，ACHM 未验证。"
 date: 2026-03-27
 author: "benny-lai"
 lastmod: 2026-12-02
@@ -11,8 +11,8 @@ tags: ["ALFA", "AWUS036ACM", "MT7612U", "Raspberry Pi", "IBSS", "Ad Hoc", "802.1
 featureimage: "/images/blog/awus036acm-ibss-mesh-raspberry-pi.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 faq:
-  - question: "AWUS036ACM 为什么是 ALFA 中唯一支持 IBSS/Mesh 的选择？"
-    answer: "其 mt76x2u 驱动程序建构于 Linux mac80211 之上，完整开放 IBSS 与 Mesh Point 接口类型；其他 ALFA 型号多采核心外驱动程序，不包含这些模式。"
+  - question: "哪些 ALFA 无线网卡可以运行 IBSS 或 802.11s Mesh？"
+    answer: "在我们于 ASUS GX10／kernel 6.17 实测的 9 款 ALFA 无线网卡中，AWUS036ACM 与 AWUS036ACHM 能单机启动 802.11s Mesh，两者均未测试两台互联。IBSS 模式下 ACM 可切换模式但未能加入网络，ACHM 未验证。其余 7 款在该平台上 IBSS 与 Mesh 均未通过。"
   - question: "IBSS Ad Hoc 与 802.11s Mesh 有什么差异？"
     answer: "IBSS 是无中央 AP 的对等网络，所有节点须在直接通讯范围内；802.11s 具备 HWMP 自动多跳路由与自愈能力，可延伸超出单跳范围。"
   - question: "Raspberry Pi 上使用 AWUS036ACM 需要安装驱动吗？"
@@ -22,21 +22,21 @@ faq:
   - question: "如何让 Mesh 网络在重开机后持续运行？"
     answer: "通过 iw 建立的虚拟接口不会在重开机后保留，需建立 systemd 服务（如 mesh-point.service）在开机时自动重建接口并加入 Mesh。"
 ---
-1. [什么是 IBSS 与 802.11s Mesh，为何重要？](#1-what-are-ibss-and-80211s-mesh) 2. [ALFA AWUS036ACM 硬件规格](#2-alfa-awus036acm-hardware-specifications) 3. [MT7612U 驱动程序在 Raspberry Pi 上的表现](#3-the-mt7612u-driver-on-raspberry-pi) 4. [模式一：IBSS Ad Hoc 组网](#4-mode-1-ibss-ad-hoc-networking) 5. [模式二：802.11s Mesh Point 组网](#5-mode-2-80211s-mesh-point-networking) 6. [实际应用场景](#6-real-world-use-cases) 7. [为何 AWUS036ACM 是 ALFA 系列中的唯一选择](#7-why-the-awus036acm-is-the-only-alfa-choice-for-this) 8. [常见问题与故障排查](#8-faq-and-troubleshooting) 9. [购买渠道](#9-where-to-buy)
+1. [什么是 IBSS 与 802.11s Mesh，为何重要？](#1-what-are-ibss-and-80211s-mesh) 2. [ALFA AWUS036ACM 硬件规格](#2-alfa-awus036acm-hardware-specifications) 3. [MT7612U 驱动程序在 Raspberry Pi 上的表现](#3-the-mt7612u-driver-on-raspberry-pi) 4. [模式一：IBSS Ad Hoc 组网](#4-mode-1-ibss-ad-hoc-networking) 5. [模式二：802.11s Mesh Point 组网](#5-mode-2-80211s-mesh-point-networking) 6. [实际应用场景](#6-real-world-use-cases) 7. [哪些 ALFA 无线网卡支持 IBSS 与 Mesh](#7-which-alfa-adapters-support-ibss-and-mesh) 8. [常见问题与故障排查](#8-faq-and-troubleshooting) 9. [购买渠道](#9-where-to-buy)
 
 如果你曾尝试在**不借助路由器**的情况下，在多台 Raspberry Pi 节点之间搭建 WiFi 网络——或者构建一个能够自动通过中间跳点转发流量、具备自愈能力的无线 Mesh——你很快就会发现：绝大多数 USB WiFi 无线网卡根本做不到。内核驱动程序压根不开放所需的工作模式。
 
 {{< tldr >}}
-AWUS036ACM 采用 MT7612U 芯片组，其 mt76x2u 驱动程序建构于 Linux mac80211 之上，完整支持 IBSS Ad Hoc 与 802.11s Mesh Point 模式。本文详解两种模式的运行原理、逐步设定与实际应用场景。
+AWUS036ACM 采用 MT7612U 芯片组，其内核原生 mt76x2u 驱动程序建构于 Linux mac80211 之上，开放 IBSS Ad Hoc 与 802.11s Mesh Point 接口类型。我们在 ASUS GX10／kernel 6.17 上的实测中，Mesh 单机启动通过，IBSS 未能加入网络。本文详解两种模式的运行原理、逐步设定与实际应用场景。
 {{< /tldr >}}
 
 
-ALFA AWUS036ACM 搭载 MediaTek MT7612U 芯片组，是 ALFA 现行产品中唯一能在 Raspberry Pi 上完整支持 IBSS Ad Hoc 与 802.11s Mesh 网络的 USB WiFi 无线网卡，即插即用无需安装驱动。
+ALFA AWUS036ACM 搭载 MediaTek MT7612U 芯片组，内核原生驱动程序在 Raspberry Pi 上开放 IBSS Ad Hoc 与 802.11s Mesh Point 模式，无需安装驱动。本款与其他 ALFA 无线网卡的实测结果见[第 7 节](#7-which-alfa-adapters-support-ibss-and-mesh)。
 
 
 
 
-**ALFA AWUS036ACM** 搭载 **MediaTek MT7612U** 芯片，是个例外。其内核原生 `mt76` 驱动程序完整实现了 Linux mac80211 接口，因此在 Raspberry Pi 上天然支持 **IBSS（Ad Hoc）** 模式和 **802.11s Mesh Point** 模式——开箱即用，无需编译任何驱动程序。
+**ALFA AWUS036ACM** 搭载 **MediaTek MT7612U** 芯片，使用建构于 Linux mac80211 接口之上的内核原生 `mt76` 驱动程序，在 Raspberry Pi 上开放 **IBSS（Ad Hoc）** 与 **802.11s Mesh Point** 两种接口类型，无需编译任何驱动程序。
 
 本文将详细讲解两种模式的工作原理，提供逐步配置指南，并告诉你在何种场景下该选择哪种模式。
 
@@ -728,37 +728,38 @@ sudo tcpdump -i mon0 -w capture.pcap
 
 ---
 
-## 7. 为何 AWUS036ACM 是 ALFA 系列中的唯一选择 {#7-why-the-awus036acm-is-the-only-alfa-choice-for-this}
+## 7. 哪些 ALFA 无线网卡支持 IBSS 与 Mesh {#7-which-alfa-adapters-support-ibss-and-mesh}
 
 ### 决定性因素：mac80211 合规性
 
-USB WiFi 无线网卡能否在 Linux 上支持 IBSS 和 802.11s Mesh，完全取决于其驱动程序架构。只有**基于 mac80211 的内核原生驱动程序**才会开放这些模式。自行实现 WiFi 协议栈的驱动程序（绝大多数内核外 Realtek 驱动程序）根本不包含 IBSS 或 Mesh 功能。
+USB WiFi 无线网卡能否在 Linux 上运行 IBSS 和 802.11s Mesh，取决于驱动程序。**基于 mac80211 的驱动程序**是必要条件，但并非每个 mac80211 驱动都实现了 IBSS 或 Mesh：rtw88、rtw89、mt7921u 都是内核原生的 mac80211 驱动，在我们的实测中 IBSS 与 Mesh 均未通过。详见下表。
 
-### ALFA 现役全系列无线网卡一览
+### 第二轮实测结果
 
-| 型号 | 芯片 | 驱动程序 | IBSS | 802.11s Mesh | 备注 |
-|---|---|---|---|---|---|
-| **AWUS036ACM** | MT7612U | mt76x2u（内核 ≥ 4.19） | ✅ | ✅ | **唯一选择** |
-| AWUS036ACH | RTL8812AU | rtw88（内核 ≥ 6.14） | ✅（仅限内核 ≥ 6.14） | ❌ | 新内核驱动程序；不支持 Mesh Point |
-| AWUS036ACS | RTL8811AU | rtl8812au-dkms（OOK） | ❌ | ❌ | 内核外驱动程序；不支持 IBSS/Mesh |
-| AWUS036AX | RTL8832BU | rtw88（内核原生） | ❌ | ❌ | 不支持 Raspberry Pi |
-| AWUS036AXER | RTL8832BU | rtw88（内核原生） | ❌ | ❌ | 不支持 Raspberry Pi |
-| AWUS036AXM | MT7921AUN | mt7921u（内核 ≥ 5.18） | ❌ | ❌ | mt7921u 不开放 IBSS |
-| AWUS036AXML | MT7921AUN | mt7921u（内核 ≥ 5.18） | ❌ | ❌ | mt7921u 不开放 IBSS |
-| ~~AWUS036ACHM~~ | ~~MT7610U~~ | ~~mt76x0u~~ | ~~✅~~ | ~~✅~~ | **已停产** |
+测试平台为 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17），并非 Raspberry Pi。
+
+| 型号 | 芯片 | 驱动程序 | IBSS | 802.11s Mesh |
+|---|---|---|---|---|
+| **AWUS036ACM** | MT7612U | mt76x2u（内核 ≥ 4.19） | 可切换模式，未能加入网络 | ✅ 单机启动；两台互联未测 |
+| **AWUS036ACHM** | MT7610U | mt76x0u（内核 ≥ 4.19） | 未验证 | ✅ 单机启动（2.4 GHz ch1）；两台互联未测 |
+| AWUS036ACH | RTL8812AU | rtw88_8812au（内核 ≥ 6.14） | ❌ 驱动有声明，切换时返回 -95 | ❌ iw 未声明 |
+| AWUS036ACS | RTL8811AU | rtw88_8821au（内核 ≥ 6.14） | ❌ 驱动有声明，切换时返回 -95 | ❌ 未声明 |
+| AWUS036EACS | RTL8821CU | rtw88_8821cu（内核 ≥ 6.2） | ❌ 切换时返回 -95 | ❌ iw 未声明 |
+| AWUS036AX | RTL8832BU | rtw89_8852bu（内核 ≥ 6.17） | ❌ iw 未声明 | ❌ iw 未声明 |
+| AWUS036AXER | RTL8832BU | rtw89_8852bu（内核 ≥ 6.17） | ❌ iw 未声明 | ❌ iw 未声明 |
+| AWUS036AXM | MT7921AUN | mt7921u（内核 ≥ 5.18） | ❌ iw 未声明 | ❌ iw 未声明 |
+| AWUS036AXML | MT7921AUN | mt7921u（内核 ≥ 5.18） | ❌ iw 未声明 | ❌ iw 未声明 |
 
 ### 这对你意味着什么
 
-AWUS036ACHM（MT7610U）是此前支持上述模式的 ALFA 无线网卡，现已停产。目前 ALFA 在售的 USB 无线网卡中，没有其他型号能在 Raspberry Pi 上实现干净的即插即用 IBSS 和 802.11s Mesh。
-
-**AWUS036ACM 不只是最佳选择——在 ALFA 现役产品线中，它是这一用途的唯一选择。**
+在我们实测的 9 款 ALFA 无线网卡中，AWUS036ACM 与 AWUS036ACHM 能启动 802.11s Mesh，两者均尚未测试两台互联。IBSS 方面，ACM 可切换模式但未能加入网络，ACHM 未验证。如果你的项目依赖 IBSS，请先在自己的硬件上测试。
 
 此外，AWUS036ACM 还具备：
-- **AC1200 双频** ——可在 2.4 GHz（覆盖范围）或 5 GHz（吞吐量）上运行 IBSS/Mesh
-- **USB 3.0** ——在 Pi 4/5 的 USB 3.0 接口上充分发挥带宽潜力
+- **AC1200 双频**（ALFA 规格：2.4 GHz 与 5 GHz）
+- **USB 3.0 接口**（ALFA 规格）
 - **2 根可拆卸 RP-SMA 天线** ——更换高增益定向天线后，Mesh 覆盖范围可远超随附的 5 dBi 全向天线
-- **VIF 支持** ——单块无线网卡同时运行 Mesh 骨干网络和 AP 模式
-- **兼容 Raspberry Pi 3B+、4 和 5** ——跨代一致，无需担心兼容性问题
+- **驱动声明 VIF 组合** ——Mesh 与 AP 同时运行未测试
+- **Raspberry Pi 3B+、4、5** ——mt76x2u 已进入主线内核（≥ 4.19）；我们的实测在 ASUS GX10 上进行，并非 Raspberry Pi
 
 ---
 
@@ -859,14 +860,13 @@ ALFA AWUS036ACM 可在 [yupitek.com](https://yupitek.com) 购买——ALFA Netwo
 |---|---|
 | 芯片 | MediaTek MT7612U |
 | WiFi | AC1200（867 + 300 Mbps），双频 |
-| IBSS Ad Hoc | ✅ 2020 年起所有 Raspberry Pi OS 版本均支持 |
-| 802.11s Mesh | ✅ 即插即用 |
+| IBSS Ad Hoc | GX10 实测未能加入网络（第二轮） |
+| 802.11s Mesh | ✅ 单机启动通过；两台互联未测 |
 | 内核原生驱动程序 | ✅ mt76x2u（内核 4.19 起支持） |
 | Raspberry Pi 即插即用 | ✅ 无需任何安装步骤 |
 | 可拆卸天线 | ✅ 2× 5 dBi RP-SMA |
-| ALFA 系列中同时支持 IBSS + Mesh 的唯一现役型号 | ✅ 是 |
 
-无论你想构建两台 Pi 之间的直连链路，还是多跳自愈 Mesh——只要涉及 Raspberry Pi 节点间的无线组网，ALFA AWUS036ACM 就是让一切成为可能的那块无线网卡。
+要在 Raspberry Pi 上做 Mesh 项目，可以先从 AWUS036ACM（或 AWUS036ACHM）开始测试；两台互联请在自己的环境中实测确认。
 
 ---
 

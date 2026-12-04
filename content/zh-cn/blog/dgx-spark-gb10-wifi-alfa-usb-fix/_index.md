@@ -20,10 +20,10 @@ faq:
   - question: "ALFA USB 网卡修复 Wi-Fi 问题需要多久？"
     answer: "十分钟以内。通过 USB-C 转 USB-A 转接器接上 GX10 的 USB-C 端口后，系统自动加载驱动，通过 nmcli 指令扫描并连接 WiFi 即可完成，不需编译驱动或重开机。"
   - question: "可以在 DGX Spark 上用其他 ALFA 网卡吗？"
-    answer: "可以。我们在 ASUS GX10（GB10、Ubuntu 24.04 ARM64、kernel 6.17）实测 ALFA 现役 9 款网卡，全部使用 kernel 内置驱动，插上即可用，不需 DKMS；AWUS036ACH 使用内置 rtw88_8812au。但 AWUS036AXM / AXML 的监听模式与数据包注入在 GX10 / kernel 6.17 上未验证（两款皆实测通过 6 GHz HE20 WPA3 AP）。其他 GB10 机型未逐台测试。"
+    answer: "可以。我们在 ASUS GX10（GB10、Ubuntu 24.04 ARM64、kernel 6.17）实测 Yopitek 代理的 9 款 ALFA 网卡，全部使用 kernel 内置驱动，插上即可用，不需 DKMS；AWUS036ACH 使用内置 rtw88_8812au。但 AWUS036AXM / AXML 的监听模式与数据包注入在 GX10 / kernel 6.17 上未验证（两款皆实测通过 6 GHz HE20 WPA3 AP）。其他 GB10 机型未逐台测试。"
 ---
 
-> 📌 本文已依第二轮（2026-11-23～2026-12-02）GX10 实测更新：在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）上，ALFA 现役 9 款网卡全部使用 kernel 内置驱动，插上即可用，不需 DKMS。完整数据见 [ALFA 9 款网卡 ARM64 实测总表](/zh-cn/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。仅在 GX10 实测，其他 GB10 机型未逐台测试。
+> 📌 本文已依第二轮（2026-11-23～2026-12-02）GX10 实测更新：在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）上，Yopitek 代理的 9 款 ALFA 网卡全部使用 kernel 内置驱动，插上即可用，不需 DKMS。完整数据见 [ALFA 9 款网卡 ARM64 实测总表](/zh-cn/blog/alfa-9-cards-arm64-gx10-ubuntu-matrix/)。仅在 GX10 实测，其他 GB10 机型未逐台测试。
 
 你期待已久的 **NVIDIA DGX Spark**（代号 Project DIGITS）终于到货了。
 
@@ -129,7 +129,7 @@ NVIDIA 官方仅测试 DGX OS（基于 Ubuntu 24.04），**所有 GB10 平台皆
 2. ✅ **ARM64 (aarch64) 完整支持**——能在 GB10 上即插即用
 3. ✅ **成熟稳定**——经过社区广泛验证
 
-ALFA 现役 9 款 USB 网卡在 GX10 实测的 kernel 6.17 上都符合这三点（GX10 实测，见文末「其他 ALFA 网卡」）。本文以最适合用作管理网络的 AWUS036ACM 为例。
+Yopitek 代理的 9 款 ALFA USB 网卡在 GX10 实测的 kernel 6.17 上都符合这三点（GX10 实测，见文末「其他 ALFA 网卡」）。本文以最适合用作管理网络的 AWUS036ACM 为例。
 
 ### 🥇 推荐：ALFA AWUS036ACM
 
@@ -313,7 +313,7 @@ A：当然。MT7612U 的驱动是 Linux Kernel 主线的一部分，Ubuntu、Deb
 
 ## 其他 ALFA 网卡：GX10 实测结果
 
-我们在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）实测 ALFA 现役 9 款网卡，全部使用 kernel 内置驱动，插上即可用，不需 DKMS。其他 GB10 机型（DGX Spark、MSI EdgeXpert、GIGABYTE AI TOP ATOM、ALTOS BrainSphere、HP ZGX Nano）使用同一款 GB10 与 NVIDIA kernel 系列，预期行为相同，但未逐台测试。
+我们在 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）实测 Yopitek 代理的 9 款 ALFA 网卡，全部使用 kernel 内置驱动，插上即可用，不需 DKMS。其他 GB10 机型（DGX Spark、MSI EdgeXpert、GIGABYTE AI TOP ATOM、ALTOS BrainSphere、HP ZGX Nano）使用同一款 GB10 与 NVIDIA kernel 系列，预期行为相同，但未逐台测试。
 
 | 型号 | 芯片 | 内置驱动 | 数据包注入（GX10 实测） | 适合用途 |
 |------|------|----------|----------------------|----------|

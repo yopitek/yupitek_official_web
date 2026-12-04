@@ -217,7 +217,7 @@ lsmod | grep 88XXau
 
 ---
 
-## Driver MT7612U (AWUS036ACM, AWUS036ACX)
+## Driver MT7612U (AWUS036ACM)
 
 O chipset MT7612U é o mais fácil dos quatro para colocar em funcionamento, pois seu driver faz parte do kernel Linux mainline desde a versão **4.19**. No Kali Linux 2022+ e Ubuntu 20.04+, nenhuma instalação de driver é necessária.
 

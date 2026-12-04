@@ -1,12 +1,12 @@
 ---
-title: "ALFA AWUS036ACM: Enabling IBSS Ad Hoc and 802.11s Mesh Networking on Raspberry Pi with MT7612U"
-description: "The ALFA AWUS036ACM (MT7612U) is the only currently active ALFA USB WiFi adapter that fully supports IBSS Ad Hoc and 802.11s Mesh networking on Raspberry Pi — plug-and-play, no driver installation required. Learn how to set it up."
+title: "ALFA AWUS036ACM (MT7612U): Setting Up IBSS Ad Hoc and 802.11s Mesh on Raspberry Pi — Steps and Test Results"
+description: "Set up IBSS Ad Hoc and 802.11s Mesh with the ALFA AWUS036ACM on Raspberry Pi. GX10 tests: ACM and ACHM started a single-node mesh; ACM IBSS did not join."
 date: 2026-03-27
 author: "benny-lai"
 lastmod: 2026-12-02
 faq:
-  - question: "Why is AWUS036ACM the only ALFA adapter that supports IBSS/Mesh?"
-    answer: "Its mt76x2u driver is built on Linux mac80211, which fully exposes IBSS and Mesh Point interface types. Other ALFA models use out-of-tree drivers that do not include these modes."
+  - question: "Which ALFA adapters can run IBSS or 802.11s Mesh?"
+    answer: "Of the 9 ALFA adapters we tested on ASUS GX10 / kernel 6.17, the AWUS036ACM and the AWUS036ACHM started a single-node 802.11s mesh; two-node links were not tested on either. In IBSS mode the ACM switched modes but did not join a network, and the ACHM is unverified. The other 7 adapters did not pass IBSS or mesh on that platform."
   - question: "What is the difference between IBSS Ad Hoc and 802.11s Mesh?"
     answer: "IBSS is a peer-to-peer network with no central AP, where all nodes must be in direct communication range. 802.11s has HWMP automatic multi-hop routing and self-healing, extending beyond single-hop range."
   - question: "Does AWUS036ACM need driver installation on Raspberry Pi?"
@@ -22,16 +22,16 @@ tags: ["ALFA", "AWUS036ACM", "MT7612U", "Raspberry Pi", "IBSS", "Ad Hoc", "802.1
 featureimage: "/images/blog/awus036acm-ibss-mesh-raspberry-pi.webp"
 hideFeatureImage: true  # 1024x1024／16:9 原圖在 975x280 框內會裁掉過半，暫不顯示頁面封面；featureimage 保留供社群分享預覽
 ---
-1. [What Are IBSS and 802.11s Mesh — and Why Do They Matter?](#1-what-are-ibss-and-80211s-mesh) 2. [ALFA AWUS036ACM Hardware Specifications](#2-alfa-awus036acm-hardware-specifications) 3. [The MT7612U Driver on Raspberry Pi](#3-the-mt7612u-driver-on-raspberry-pi) 4. [Mode 1: IBSS Ad Hoc Networking](#4-mode-1-ibss-ad-hoc-networking) 5. [Mode 2: 802.11s Mesh Point Networking](#5-mode-2-80211s-mesh-point-networking) 6. [Real-World Use Cases](#6-real-world-use-cases) 7. [Why the AWUS036ACM Is the Only ALFA Choice for This](#7-why-the-awus036acm-is-the-only-alfa-choice-for-this) 8. [FAQ and Troubleshooting](#8-faq-and-troubleshooting) 9. [Where to Buy](#9-where-to-buy)
+1. [What Are IBSS and 802.11s Mesh — and Why Do They Matter?](#1-what-are-ibss-and-80211s-mesh) 2. [ALFA AWUS036ACM Hardware Specifications](#2-alfa-awus036acm-hardware-specifications) 3. [The MT7612U Driver on Raspberry Pi](#3-the-mt7612u-driver-on-raspberry-pi) 4. [Mode 1: IBSS Ad Hoc Networking](#4-mode-1-ibss-ad-hoc-networking) 5. [Mode 2: 802.11s Mesh Point Networking](#5-mode-2-80211s-mesh-point-networking) 6. [Real-World Use Cases](#6-real-world-use-cases) 7. [Which ALFA Adapters Support IBSS and Mesh](#7-which-alfa-adapters-support-ibss-and-mesh) 8. [FAQ and Troubleshooting](#8-faq-and-troubleshooting) 9. [Where to Buy](#9-where-to-buy)
 
 If you have ever tried to build a WiFi network between Raspberry Pi nodes **without a router** — or create a self-healing wireless mesh that routes traffic automatically through intermediate hops — you quickly discover that most USB WiFi adapters cannot do it. The kernel driver simply does not expose the necessary modes.
 
 {{< tldr >}}
-AWUS036ACM uses the MT7612U chipset. Its mt76x2u driver is built on Linux mac80211, fully supporting IBSS Ad Hoc and 802.11s Mesh Point modes. This article covers operation principles, step-by-step setup, and real-world applications for both modes.
+AWUS036ACM uses the MT7612U chipset. Its in-kernel mt76x2u driver is built on Linux mac80211 and exposes the IBSS Ad Hoc and 802.11s Mesh Point interface types. In our tests on ASUS GX10 / kernel 6.17, a single-node mesh started; IBSS did not join a network. This article covers operation principles, step-by-step setup, and real-world applications for both modes.
 {{< /tldr >}}
 
 
-The ALFA AWUS036ACM with MediaTek MT7612U chipset is the only current ALFA USB WiFi adapter that fully supports IBSS Ad Hoc and 802.11s Mesh networking on Raspberry Pi, plug-and-play with no driver installation required.
+The ALFA AWUS036ACM with the MediaTek MT7612U chipset uses an in-kernel driver that exposes IBSS Ad Hoc and 802.11s Mesh Point modes on Raspberry Pi, with no driver installation required. Our test results for this and the other ALFA adapters are in [section 7](#7-which-alfa-adapters-support-ibss-and-mesh).
 
 
 
@@ -39,7 +39,7 @@ The ALFA AWUS036ACM with MediaTek MT7612U chipset is the only current ALFA USB W
 
 
 
-The **ALFA AWUS036ACM**, powered by the **MediaTek MT7612U** chipset, is the exception. Its in-kernel `mt76` driver implements the complete Linux mac80211 interface, which means it natively supports both **IBSS (Ad Hoc)** mode and **802.11s Mesh Point** mode on Raspberry Pi — out of the box, with no driver compilation required.
+The **ALFA AWUS036ACM**, powered by the **MediaTek MT7612U** chipset, uses the in-kernel `mt76` driver, which is built on the Linux mac80211 interface and exposes both **IBSS (Ad Hoc)** and **802.11s Mesh Point** interface types on Raspberry Pi, with no driver compilation required.
 
 This guide explains exactly how both modes work, provides step-by-step setup instructions, and shows you when to choose one mode over the other.
 
@@ -731,37 +731,38 @@ sudo tcpdump -i mon0 -w capture.pcap
 
 ---
 
-## 7. Why the AWUS036ACM Is the Only ALFA Choice for This
+## 7. Which ALFA Adapters Support IBSS and Mesh {#7-which-alfa-adapters-support-ibss-and-mesh}
 
 ### The Decisive Factor: mac80211 Compliance
 
-Whether a USB WiFi adapter supports IBSS and 802.11s mesh on Linux depends entirely on its driver architecture. Only **mac80211-based in-kernel drivers** expose these modes. Drivers that implement their own WiFi stack (most out-of-kernel Realtek drivers) simply do not include IBSS or mesh functionality.
+Whether a USB WiFi adapter can run IBSS and 802.11s mesh on Linux depends on its driver. A **mac80211-based driver** is a prerequisite, but not every mac80211 driver implements IBSS or mesh: rtw88, rtw89 and mt7921u are all in-kernel mac80211 drivers, yet they did not pass IBSS or mesh in our tests. See the table below.
 
-### Where Every Other Active ALFA Adapter Stands
+### Round-2 Test Results
 
-| Model | Chipset | Driver | IBSS | 802.11s Mesh | Notes |
-|---|---|---|---|---|---|
-| **AWUS036ACM** | MT7612U | mt76x2u (in-kernel ≥ 4.19) | ✅ | ✅ | **The only choice** |
-| AWUS036ACH | RTL8812AU | rtw88 (in-kernel ≥ 6.14) | ✅ (kernel ≥ 6.14 only) | ❌ | New in-kernel driver; no mesh point |
-| AWUS036ACS | RTL8811AU | rtl8812au-dkms (OOK) | ❌ | ❌ | Out-of-kernel driver; no IBSS/mesh |
-| AWUS036AX | RTL8832BU | rtw88 (in-kernel) | ❌ | ❌ | No Raspberry Pi support |
-| AWUS036AXER | RTL8832BU | rtw88 (in-kernel) | ❌ | ❌ | No Raspberry Pi support |
-| AWUS036AXM | MT7921AUN | mt7921u (in-kernel ≥ 5.18) | ❌ | ❌ | mt7921u does not expose IBSS |
-| AWUS036AXML | MT7921AUN | mt7921u (in-kernel ≥ 5.18) | ❌ | ❌ | mt7921u does not expose IBSS |
-| ~~AWUS036ACHM~~ | ~~MT7610U~~ | ~~mt76x0u~~ | ~~✅~~ | ~~✅~~ | **End of Life — discontinued** |
+Tested on ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17), not on Raspberry Pi.
+
+| Model | Chipset | Driver | IBSS | 802.11s Mesh |
+|---|---|---|---|---|
+| **AWUS036ACM** | MT7612U | mt76x2u (in-kernel ≥ 4.19) | Mode switch OK; did not join a network | ✅ Single-node start; two-node not tested |
+| **AWUS036ACHM** | MT7610U | mt76x0u (in-kernel ≥ 4.19) | Unverified | ✅ Single-node start (2.4 GHz ch1); two-node not tested |
+| AWUS036ACH | RTL8812AU | rtw88_8812au (in-kernel ≥ 6.14) | ❌ Declared by the driver, mode switch returns -95 | ❌ Not declared by iw |
+| AWUS036ACS | RTL8811AU | rtw88_8821au (in-kernel ≥ 6.14) | ❌ Declared by the driver, mode switch returns -95 | ❌ Not declared |
+| AWUS036EACS | RTL8821CU | rtw88_8821cu (in-kernel ≥ 6.2) | ❌ Mode switch returns -95 | ❌ Not declared by iw |
+| AWUS036AX | RTL8832BU | rtw89_8852bu (in-kernel ≥ 6.17) | ❌ Not declared by iw | ❌ Not declared by iw |
+| AWUS036AXER | RTL8832BU | rtw89_8852bu (in-kernel ≥ 6.17) | ❌ Not declared by iw | ❌ Not declared by iw |
+| AWUS036AXM | MT7921AUN | mt7921u (in-kernel ≥ 5.18) | ❌ Not declared by iw | ❌ Not declared by iw |
+| AWUS036AXML | MT7921AUN | mt7921u (in-kernel ≥ 5.18) | ❌ Not declared by iw | ❌ Not declared by iw |
 
 ### What This Means for You
 
-The AWUS036ACHM (MT7610U) was the previous ALFA adapter that supported these modes — it is now discontinued. There is no other currently-manufactured ALFA USB adapter that provides clean, plug-and-play IBSS and 802.11s Mesh on Raspberry Pi.
-
-**The AWUS036ACM is not just the best choice — it is the only choice in ALFA's current lineup for this use case.**
+Of the 9 ALFA adapters we tested, the AWUS036ACM and the AWUS036ACHM started an 802.11s mesh. Two-node mesh links were not tested on either. For IBSS, the ACM switched modes but did not join a network, and the ACHM is unverified. If your project depends on IBSS, test it on your own hardware first.
 
 Additionally, the AWUS036ACM offers:
-- **AC1200 dual-band** — supports IBSS/mesh on either 2.4 GHz (range) or 5 GHz (throughput)
-- **USB 3.0** — full bandwidth utilisation on Pi 4/5 USB 3.0 ports
+- **AC1200 dual-band** (ALFA specification: 2.4 GHz and 5 GHz)
+- **USB 3.0 interface** (ALFA specification)
 - **2× detachable RP-SMA antennas** — upgrade to high-gain directional antennas to extend mesh range far beyond the included 5 dBi dipoles
-- **VIF support** — run mesh backbone and AP mode simultaneously on one adapter
-- **Works on Raspberry Pi 3B+, 4, and 5** — consistent across all Pi generations
+- **VIF combinations declared by the driver** — running mesh and AP at the same time was not tested
+- **Raspberry Pi 3B+, 4, and 5** — mt76x2u is in the mainline kernel (≥ 4.19); our tests ran on ASUS GX10, not on Raspberry Pi
 
 ---
 
@@ -861,14 +862,13 @@ Included in the box:
 |---|---|
 | Chipset | MediaTek MT7612U |
 | WiFi | AC1200 (867 + 300 Mbps), dual-band |
-| IBSS Ad Hoc | ✅ All Raspberry Pi OS versions from 2020 |
-| 802.11s Mesh | ✅ Plug & play |
+| IBSS Ad Hoc | Did not join a network in our GX10 test (round 2) |
+| 802.11s Mesh | ✅ Single-node start; two-node not tested |
 | In-kernel driver | ✅ mt76x2u (since kernel 4.19) |
 | Plug & Play on Pi | ✅ No installation needed |
 | Detachable antennas | ✅ 2× 5 dBi RP-SMA |
-| Only active ALFA model with IBSS + Mesh | ✅ Yes |
 
-If you need to build a wireless network between Raspberry Pi nodes — whether a two-device direct link or a multi-hop self-healing mesh — the ALFA AWUS036ACM is the adapter that makes it work.
+For Raspberry Pi mesh projects, the AWUS036ACM (or the AWUS036ACHM) is the ALFA adapter to start testing with; verify two-node links on your own setup.
 
 ---
 

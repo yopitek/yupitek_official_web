@@ -454,7 +454,7 @@ Apple Silicon Mac（M1/M2/M3/M4）使用無法載入 x86_64 核心擴充功能�
 
 ---
 
-*本文基於來自 Apple 開發者文件、GitHub 儲存庫（chris1111、aircrack-ng、morrownr）、ALFA Network 產品規格、Reddit/GitHub 社群報告與實際測試文件的技術研究彙整而成。所有產品建議均基於 Yopitek 目前現貨的 ALFA 產品線。*
+*本文基於來自 Apple 開發者文件、GitHub 儲存庫（chris1111、aircrack-ng、morrownr）、ALFA Network 產品規格、Reddit/GitHub 社群報告與實際測試文件的技術研究彙整而成。所有產品建議均基於 Yopitek 代理的 ALFA 產品線。*
 
 *⚠️ 本文所述設備與技術僅供授權資訊安全稽核與合法滲透測試使用。使用者必須確保符合當地法律法規。*
 
